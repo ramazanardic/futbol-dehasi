@@ -1028,7 +1028,7 @@ def research_template(ctx: Ctx, old: dict | None = None) -> dict:
                   "maçın tamamıysa [\"hepsi\"]); bunlar tercihten çıkarılır. Destekliyor ya da belirsizse boş bırak. "
                   "Kadın maçını araştırma; kategori doğrulanamıyorsa dışarıda bırak. "
                   "Her aileyi ayrı yaz: açık/kapalı, hesaplandı, veri-model eksik veya tercih dışı. "
-                  "Hesapta kullanılan motoru ve kaynağını göster. Çifte Şans ve Tek/Çift tercih dışı. "
+                  "Hesapta kullanılan motoru ve kaynağını göster. "
                   "İsteğe bağlı 'baglam': {\"faktorler\": [{\"tur\", \"etkilenen\": ev/dep/gol, \"yon\": 1/-1, "
                   "\"siddet\": 0-3, \"kaynak_url\", \"kaynak_zamani\"}], \"risk\": dusuk/orta/yuksek, \"no_bet\"}; "
                   "yüksek risk ya da no_bet güven kademesini PAS yapar, olasılığı değiştirmez. "
@@ -1274,8 +1274,6 @@ def _price_issue(odds, size, source, age):
 def report_match(match, now):
     """Only the filtered value list is actionable. Keep the legacy comparison field for readers."""
     from quantfoot.markets.selection_policy import MAX_EDGE, market_min_edge
-    from quantfoot.models.kapanis_motoru import _disallowed_market
-
     row = asdict(match)
     age = match.price_age_h(now)
     fresh = age is not None and 0 <= age <= TAZE_FIYAT_SA
@@ -1296,7 +1294,6 @@ def report_match(match, now):
     approved = [p for p in row["tercih"].get("degerli", [])
                 if not main_issue and match.ko > now and p["odds"] > 1.0
                 and (not goal_issue or p["market"] in {"MS 1", "MS X", "MS 2"})
-                and not _disallowed_market(p["market"])
                 and market_min_edge(p["market"]) <= p["edge"] < MAX_EDGE]
     # A single time-stamped quote can provide a diagnostic, not a new approval.
     from quantfoot.models.consensus_engine import (
@@ -1362,8 +1359,6 @@ def report_match(match, now):
 
 def confidence_rankings(matches, now):
     """Rank already eligible offers by probability, keeping policy approval separate."""
-    from quantfoot.models.kapanis_motoru import _disallowed_market
-
     approved, model_only = [], []
     for match in matches:
         if excluded(asdict(match)):
@@ -1377,7 +1372,7 @@ def confidence_rankings(matches, now):
             for pick in picks:
                 market, odds, prob = pick["market"], pick["odds"], pick.get("probability")
                 if (prob is None or not math.isfinite(prob) or not 0 <= prob <= 1
-                        or not math.isfinite(odds) or odds <= 1.0 or _disallowed_market(market)
+                        or not math.isfinite(odds) or odds <= 1.0
                         or not any(offers.get(market) == odds for offers in
                                    (match.nesine, match.nesine_yari, match.nesine_ek))):
                     continue
@@ -1393,8 +1388,6 @@ def confidence_rankings(matches, now):
 
 def comparable_two_motors(ctx):
     """Same fixture and exact native full-match target; Yarı never participates."""
-    from quantfoot.models.kapanis_motoru import _disallowed_market
-
     from quantfoot.markets.selection_policy import MIN_EDGE, market_min_edge
 
     by_key = {}
@@ -1413,7 +1406,7 @@ def comparable_two_motors(ctx):
         official = {p["market"]: p for p in report["onayli_secimler"]}
         offered = {**match.nesine, **match.nesine_ek}
         for market in match.kapanis_yerel_pazarlar:
-            if (market_min_edge(market) > MIN_EDGE or _disallowed_market(market)
+            if (market_min_edge(market) > MIN_EDGE
                     or ("2.5" in issues and market not in {"MS 1", "MS X", "MS 2"})):
                 continue
             odds = offered.get(market)

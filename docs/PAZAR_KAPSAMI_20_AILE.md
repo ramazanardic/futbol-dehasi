@@ -8,11 +8,11 @@
 | No | Bahis Ailesi | Nesine Maç | MTID | Nesine Seçenek | Hesaplanan Seçenek | MarketBook Kapasitesi | Politika |
 |---:|---|---:|---:|---:|---:|---:|---|
 | 1 | Maç Sonucu | 1040 | 2 | 3,055 | 2,922 | 3 | Resmî kasa onayı (%4–%50 EV) |
-| 2 | Çifte Şans | 995 | 4 | 3,912 | 0 | 3 | YASAKLI (AGENTS.md: Çifte Şans önerilmez) |
+| 2 | Çifte Şans | 995 | 4 | 3,912 | 0 | 3 | Beklenen değer filtresi (%4–%50 EV) |
 | 3 | Beraberlikte İade | 0 | 0 | 0 | 0 | 2 | Bilgi / model desteği |
 | 4 | Alt/Üst | 1003 | 7 | 4,059 | 3,472 | 12 | Resmî kasa onayı (2.5) / Model tahmini |
 | 5 | Toplam Gol Aralığı | 420 | 1 | 1,680 | 1,680 | 6 | Günlük MarketBook + İleri ölçüm aktif |
-| 6 | Tek/Çift | 994 | 3 | 3,258 | 0 | 4 | Tercih dışı (yazı-tura / değer üretmez) |
+| 6 | Tek/Çift | 994 | 3 | 3,258 | 0 | 4 | Beklenen değer filtresi (%4–%50 EV) |
 | 7 | Karşılıklı Gol | 998 | 7 | 5,671 | 3,554 | 7 | Günlük + İleri piyasa ölçümü aktif |
 | 8 | Avrupa Handikabı | 988 | 2 | 4,205 | 3,912 | 18 | Model tahmini (kasa onayı yok) |
 | 9 | Asya Handikabı / Asya Alt-Üst | 0 | 0 | 0 | 0 | 76 | Model desteği var, Nesine'de kapalı |
@@ -32,5 +32,5 @@
 
 - **16. Golcü ve 17. Oyuncu Özel:** Nesine bu pazarları maça özel dinamik oyuncu adlarıyla (`ad` alanı) ve çoğunlukla uzatma dahil (`Uzt. Dahil`) olarak açar. Ücretsiz kaynaklarda maç önü kesinleşmiş ilk 11 + şut/dakika payı, oyuncu bazlı keskin piyasa referansı ve `sonuclar.jsonl` içinde oyuncu gol/kart/pas sonuçlandırması yoktur; veri yokken tahmin uydurulmaz (`MarketBook` yalnız açık `PlayerProfile` verildiğinde hesaplar).
 - **19. Kart:** Nesine ana kart pazarını `MTID 301` (`Kart Puanı Alt/Üst`, İddaa'nın 1/2 kart puanı ölçeği: sarı=1, kırmızı=2, çizgiler 3.5/4.5/5.5) ile açarken arşiv `matches.csv` ham kart adedini (`HY+HR`), `CardDistribution` ise İngiliz `10/25` kart puanı ölçeğini (`15.5–75.5`) kullanır ve keskin kart referansı yoktur; bu nedenle günlük sistemde yalnız açık `Model tahmini` etiketiyle sunulur.
-- **2. Çifte Şans & 6. Tek/Çift:** `AGENTS.md` kuralı gereği Çifte Şans önerilmez; Tek/Çift ise değer üretmediği için tercih kapsamı dışındadır (`MarketBook` yalnız iç dağılım tutarlılığı için hesaplar).
+- **2. Çifte Şans & 6. Tek/Çift:** Diğer aileler gibi beklenen değer filtresinden geçer; çifte şans oranı yalnız aynı bültendeki üçlü sonuçla tutarlıysa okunur.
 - **15. Gol Zamanı:** Dakika bazlı gol sonuçlandırması `sonuclar.jsonl`'da yoktur; yalnız İY/MS skorundan kesin sonuçlanan `En Çok Gol Olacak Yarı` (`MTID 48`) ölçülür.

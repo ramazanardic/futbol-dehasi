@@ -13,7 +13,6 @@ from quantfoot.markets.selection_policy import MAX_EDGE, MIN_EDGE, value_thresho
 EPS = 1e-9
 SOURCE_WEIGHTS = {"pinnacle": 1.0, "betfair": 0.7, "smarkets": 0.55, "matchbook": 0.5, "polymarket": 0.4}
 _EXCHANGES = frozenset(SOURCE_WEIGHTS) - {"pinnacle"}
-_DISALLOWED = ("çifte şans", "cifte sans", "tek/çift", "tek/cift")
 
 
 def _provider(source: str) -> str | None:
@@ -211,9 +210,6 @@ def quarter_kelly_stake(market: str, fair_prob: float, book_odds: float, *, frac
                        max_stake: float = 0.02, correlated_bets_same_slate: int = 0,
                        min_edge: float = MIN_EDGE, max_edge: float = MAX_EDGE) -> float:
     """Simulated stake fraction, not an order or an estimate of actual correlation."""
-    low = market.casefold().strip()
-    if low.replace(" ", "") in {"1x", "x2", "12"} or any(tok in low for tok in _DISALLOWED):
-        return 0.0
     if not all(math.isfinite(x) for x in (fair_prob, book_odds, fraction, max_stake, min_edge, max_edge)):
         return 0.0
     if book_odds <= 1.0 or not 0 < fair_prob < 1 or not 0 <= fraction <= 1 or not 0 <= max_stake <= 1:

@@ -244,7 +244,7 @@ def test_only_matches_real_money_and_all_market_families():
     ]
     parsed = parse_gamma_events(events, now=now, min_volume_24h=5000.0, only_matches=True)
     ids = {r["id"] for r in parsed}
-    assert ids == {"m_ms", "m_skor"}  # Sezonluk, ölü ($200) ve Double Chance elendi
+    assert ids == {"m_ms", "m_skor", "m_dc"}  # Sezonluk ve ölü ($200) elendi; çifte şans kalır
     by_id = {r["id"]: r for r in parsed}
     assert by_id["m_ms"]["market_family"] == "MS"
     assert by_id["m_ms"]["is_fresh_money"] is True

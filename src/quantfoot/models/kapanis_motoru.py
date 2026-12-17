@@ -13,9 +13,8 @@ Why this design (reports/research/kapanis_motoru.md):
 * Picks: a pick is only recommended when its expected value passes the common threshold (the offered price must
   beat the sharp fair price by the market's margin, ``selection_policy.value_threshold``). Among those the most
   probable one is the match's recommendation (``oneri``); without one the match is a pass. The most probable
-  market at the minimum odds or more (``en_olasi``) is reported for information only: at a high-margin book it is
-  almost always negative expected value, so it is never a recommendation. Double chance is never offered and
-  nothing is a guarantee.
+  priced market (``en_olasi``) is reported for information only: at a high-margin book it is almost always negative
+  expected value, so it is never a recommendation. Nothing is a guarantee.
 """
 
 from __future__ import annotations
@@ -190,7 +189,7 @@ def implied_over25(p1x2: np.ndarray, coefficients: Sequence[float] = IMPLIED_OVE
 
 
 def market_probabilities(grids: np.ndarray) -> dict[str, np.ndarray]:
-    """Every default market of AGENTS.md (full time; double chance deliberately absent) from score grids."""
+    """Every full-time market the selection uses, from score grids (double chance and odd/even included)."""
     m = np.asarray(grids, dtype=float)
     if m.ndim == 2:
         m = m[None]
@@ -200,6 +199,11 @@ def market_probabilities(grids: np.ndarray) -> dict[str, np.ndarray]:
         under = _mass(m, total < line)
         out[f"{line} Alt"] = under
         out[f"{line} Üst"] = 1.0 - under
+    out["ÇŞ 1X"] = out["MS 1"] + out["MS X"]
+    out["ÇŞ 12"] = out["MS 1"] + out["MS 2"]
+    out["ÇŞ X2"] = out["MS X"] + out["MS 2"]
+    out["Çift"] = _mass(m, total % 2 == 0)
+    out["Tek"] = 1.0 - out["Çift"]
     out["KG Var"] = _mass(m, _BTTS)
     out["KG Yok"] = 1.0 - out["KG Var"]
     out["Ev 1.5 Üst"] = _mass(m, _H >= 2)
@@ -254,12 +258,6 @@ def _pick(market: str, p: float, odds: float) -> Pick:
     return Pick(market, round(p, 4), odds, round(edge, 4), round(ham_pay(p, odds), 4))
 
 
-def _disallowed_market(market: str) -> bool:
-    from quantfoot.markets.selection_policy import disallowed_market
-
-    return disallowed_market(market)
-
-
 def select_picks(
     probabilities: Mapping[str, float],
     offered_odds: Mapping[str, float],
@@ -279,12 +277,13 @@ def select_picks(
       recommendation (it replaces the old "safest" pick, which chose by probability and ignored expected value).
 
     ``offered_odds`` must hold real bookmaker prices (e.g. Nesine); a market without one is never picked and the
-    model's fair price is never used in its place. Double chance and odd/even are never picked.
+    model's fair price is never used in its place. Every market, double chance and odd/even included, passes the
+    same expected-value filter.
     """
     max_edge = min(MAX_EDGE, max_edge)
     candidates: list[tuple[str, float, float]] = []
     for market, odds in offered_odds.items():
-        if market not in probabilities or _disallowed_market(market):
+        if market not in probabilities:
             continue
         try:
             o, p = float(odds), float(probabilities[market])

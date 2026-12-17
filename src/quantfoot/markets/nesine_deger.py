@@ -262,22 +262,39 @@ def _valid_pair(oc: Mapping[Any, float | None], min_margin: float = 0.99, max_ma
 
 
 def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
-    """Nesine bülteninden AGENTS.md varsayılan ek pazarları (KG, 2Y, 0.5–4.5, takım golü, gol aralığı, kombine).
+    """Nesine bülteninden ek pazarlar (KG, 2Y, 0.5–4.5, takım golü, gol aralığı, kombine, çifte şans, tek/çift).
 
-    Çifte Şans (``MTID=3, 8, 10``) ve Tek/Çift (``MTID=49, 450``) tercih kapsamına hiçbir zaman dahil edilmez.
+    Çifte Şans (``MTID=3`` maç, ``8`` İY, ``10`` 2Y; sıra 1X, 12, X2) yalnız aynı bültendeki üçlü sonuçla
+    (``MTID=1``, ``7``, ``9``) tutarlıysa alınır. Tek/Çift ``MTID=49`` maç, ``450`` İY (sıra Tek, Çift).
     """
+    markets = list(markets)
     merged: dict[str, float] = {}
     conflicted: set[str] = set()
+    trios: dict[Any, list[float]] = {}
+    for m in markets:
+        if "MS" in m and str(m.get("MS")) not in ("1",):
+            continue
+        if m.get("MTID") in (1, 7, 9):
+            oc3 = {o.get("N"): _odd(o.get("O")) for o in m.get("OCA") or []}
+            if all(oc3.get(n) for n in (1, 2, 3)):
+                trios.setdefault(m.get("MTID"), [float(oc3[n]) for n in (1, 2, 3)])  # type: ignore[arg-type]
     for m in markets:
         out: dict[str, float] = {}
         if "MS" in m and str(m.get("MS")) not in ("1",):
             continue
         mtid = m.get("MTID")
-        if mtid in (3, 8, 10, 49, 450):
-            continue
         oc = {o.get("N"): _odd(o.get("O")) for o in m.get("OCA") or []}
         sov = _sov_float(m.get("SOV"))
-        if mtid == 9 and all(oc.get(n) for n in (1, 2, 3)):
+        if mtid in _DC_MTID and all(oc.get(n) for n in (1, 2, 3)):
+            dc = [float(oc[n]) for n in (1, 2, 3)]  # type: ignore[arg-type]
+            ref = trios.get(_DC_MTID[mtid][1])
+            if ref is not None and _dc_consistent(dc, ref):
+                prefix = _DC_MTID[mtid][0]
+                out.update({f"{prefix}ÇŞ 1X": dc[0], f"{prefix}ÇŞ 12": dc[1], f"{prefix}ÇŞ X2": dc[2]})
+        elif mtid in (49, 450) and _valid_pair(oc):
+            prefix = "" if mtid == 49 else "İY "
+            out.update({f"{prefix}Tek": oc[1], f"{prefix}Çift": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 9 and all(oc.get(n) for n in (1, 2, 3)):
             out.update({"2Y 1": oc[1], "2Y X": oc[2], "2Y 2": oc[3]})  # type: ignore[dict-item]
         elif mtid == 207 and sov in (None, 0.5) and _valid_pair(oc):
             out.update({"0.5 Alt": oc[1], "0.5 Üst": oc[2]})  # type: ignore[dict-item]
@@ -376,6 +393,28 @@ def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
         else:
             merged.update(out)
     return merged
+
+
+# Çifte Şans pazar kimliği → (etiket öneki, tutarlılık için aynı yarının üçlü sonuç kimliği).
+_DC_MTID: dict[int, tuple[str, int]] = {3: ("", 1), 8: ("İY ", 7), 10: ("2Y ", 9)}
+DC_TOL = 0.06
+
+
+def _dc_consistent(dc: list[float], trio: list[float]) -> bool:
+    """Çifte şans oranlarının ima ettiği olasılıklar (1X, 12, X2) üçlü sonucun ikili toplamlarına yakın mı.
+
+    Kimlik ya da sıra yanlış okunursa fark büyür ve pazar alınmaz.
+    """
+    if not (all(math.isfinite(o) and o > 1.0 for o in dc + trio)):
+        return False
+    inv = [1.0 / o for o in dc]
+    if not 1.94 <= sum(inv) <= 2.40:
+        return False
+    q = [2.0 * v / sum(inv) for v in inv]
+    t = [1.0 / o for o in trio]
+    p = [v / sum(t) for v in t]
+    implied = [p[0] + p[1], p[0] + p[2], p[1] + p[2]]
+    return max(abs(a - b) for a, b in zip(q, implied)) <= DC_TOL
 
 
 def _full(oc: Mapping[Any, float | None], n: int) -> list[float] | None:

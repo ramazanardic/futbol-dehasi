@@ -40,7 +40,6 @@ TAZE_DK = 20.0       # keskin fiyat bundan eskiyse kullanılmaz
 SAAT_KAYMA_DK = 2.0  # fiyat saatinin turun saatinden bu kadar ileride olması saat farkı sayılır, fiyat atılmaz
 TSI = dt.timezone(dt.timedelta(hours=3))
 _TR = str.maketrans("çğıöşüâîûÇĞİÖŞÜ", "cgiosuaiucgiosu")
-_YASAK_PAZAR = ("çifte şans", "cifte sans", "tek/çift", "tek/cift")
 
 _DIRECT_BINARY = {
     "both teams to score": ("KG Var", "KG Yok"),
@@ -85,11 +84,6 @@ def _slug(name: Any) -> str:
 
 def _utc(value: Any) -> dt.datetime | None:
     return nd._parse_time(value)
-
-
-def _yasak_mi(sel: Any) -> bool:
-    low = str(sel or "").casefold().strip()
-    return low.replace(" ", "") in {"1x", "x2", "12"} or any(tok in low for tok in _YASAK_PAZAR)
 
 
 def anahtar(row: Mapping[str, Any]) -> str:
@@ -298,7 +292,7 @@ def _ek_aday_satirlari(near: list[Mapping[str, Any]], fresh: list[Mapping[str, A
                     price = float(o)
                 except (TypeError, ValueError):
                     continue
-                if not _yasak_mi(sel) and math.isfinite(price) and price > 1.0:
+                if math.isfinite(price) and price > 1.0:
                     extra_odds[str(sel)] = price
         if not extra_odds:
             continue
@@ -351,8 +345,6 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
     seen_keys: set[str] = set()
     for r in rows:
         sel = str(r["selection"])
-        if _yasak_mi(sel):
-            continue
         odds = float(r["nesine_odds"])
         if not math.isfinite(odds) or odds <= 1.0:
             continue

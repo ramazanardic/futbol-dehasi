@@ -209,11 +209,13 @@ def _to_nesine_label(label: str) -> str:
 
 
 def flatten_nesine_goals(book: Mapping[str, Any]) -> dict[str, float]:
-    """Extract Nesine-labelled goal/half/combo probabilities from MarketBook (excludes Çifte Şans & Tek/Çift)."""
+    """Extract Nesine-labelled goal/half/combo probabilities from MarketBook (double chance and odd/even included)."""
     out: dict[str, float] = {}
     families = (
         "1. Maç Sonucu",
+        "2. Çifte Şans",
         "4. Alt/Üst",
+        "6. Tek/Çift",
         "5. Toplam Gol Aralığı",
         "7. Karşılıklı Gol",
         "8. Avrupa Handikabı",
@@ -228,14 +230,14 @@ def flatten_nesine_goals(book: Mapping[str, Any]) -> dict[str, float]:
     for fam in families:
         block = book.get(fam) or {}
         for k, v in block.items():
-            if not isinstance(v, (int, float)) or "ÇŞ" in k or "Çifte" in k:
+            if not isinstance(v, (int, float)):
                 continue
             out[_to_nesine_label(k)] = float(v)
     return out
 
 
 def summarize_market_book(book: Mapping[str, Any], *, nesine_odds: Mapping[str, float] | None = None) -> dict[str, Any]:
-    """Summarize calculated families, option counts and Nesine overlap without breaking AGENTS.md rules."""
+    """Summarize calculated families, option counts and Nesine overlap."""
     families = {}
     total_options = 0
     for k, v in book.items():
@@ -255,7 +257,6 @@ def summarize_market_book(book: Mapping[str, Any], *, nesine_odds: Mapping[str, 
         "aileler": families,
         "nesine_eslesen_sayisi": len(matched),
         "haric_tutulan_politikalar": {
-            "2. Çifte Şans": "AGENTS.md yasağı (tercih dışı)",
             "16. Golcü": "Oyuncu kadro/keskin piyasa verisi yok" if "16. Golcü" not in book else "kadro girdisiyle hesaplandı",
             "17. Oyuncu Özel": "Oyuncu kadro/keskin piyasa verisi yok" if "17. Oyuncu Özel" not in book else "kadro girdisiyle hesaplandı",
         },

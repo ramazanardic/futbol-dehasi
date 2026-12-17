@@ -7,7 +7,7 @@ filtresinden geçen tercih (geçen yoksa Pas). En olası seçenek yalnız bilgi 
         --oran "MS 1=2.00" --oran "KG Var=1.70" --oran "2.5 Üst=1.85"
 
 --oran ile verilen fiyatlar bültende gerçekten görülen oranlar olmalı (ör. Nesine). Oranı verilmeyen pazar
-tercih edilmez; motor adil oranı bülten oranı yerine kullanmaz. Çifte şans hiç önerilmez.
+tercih edilmez; motor adil oranı bülten oranı yerine kullanmaz.
 """
 
 from __future__ import annotations

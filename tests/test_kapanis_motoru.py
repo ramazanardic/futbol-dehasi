@@ -70,13 +70,15 @@ def test_default_engine_raises_btts_above_raw_grid():
     assert cal["KG Var"][0] > raw["KG Var"][0]
 
 
-def test_picks_need_real_odds_without_fixed_floor_and_skip_double_chance():
+def test_picks_need_real_odds_without_fixed_floor_and_include_double_chance():
     probs = predict_from_odds((2.1, 3.4, 3.6), (1.95, 1.9))
-    probs = {**probs, "Çifte Şans 1X": 0.73}
-    out = select_picks(probs, {"1.5 Üst": 1.20, "Çifte Şans 1X": 1.45, "MS 1": 2.35, "KG Var": 1.70, "Yok": 3.0})
+    assert probs["ÇŞ 1X"] == pytest.approx(probs["MS 1"] + probs["MS X"])
+    assert probs["Tek"] + probs["Çift"] == pytest.approx(1.0)
+    dc_odds = round(1.08 / probs["ÇŞ 1X"], 2)
+    out = select_picks(probs, {"1.5 Üst": 1.20, "ÇŞ 1X": dc_odds, "MS 1": 2.35, "KG Var": 1.70, "Yok": 3.0})
     # Sabit alt oran yok: 1,20'lik 1.5 Üst aday olur, ama değeri yoksa önerilmez.
     assert out["en_olasi"].market == "1.5 Üst"
-    assert [c.market for c in out["degerli"]] == ["MS 1"]
+    assert sorted(c.market for c in out["degerli"]) == ["MS 1", "ÇŞ 1X"]
     assert select_picks(probs, {"1.5 Üst": 1.20})["degerli"] == []
     assert select_picks(probs, {"1.5 Üst": 1.0})["en_olasi"] is None
 
@@ -181,14 +183,14 @@ def test_selection_threshold_depends_on_market_not_engine():
 
     probs = {"2.5 Üst": 0.8, "Korner 9.5 Üst": 0.8, "İY 0.5 Üst": 0.8,
              "2Y 1": 0.8, "Ev İY 1.5 Alt": 0.8, "İki Yarıda KG Var": 0.8,
-             "İY/MS 1/1": 0.8, "1X": 0.8}
+             "İY/MS 1/1": 0.8, "ÇŞ 1X": 0.8}
     near = {market: 1.30 for market in probs}  # %4 avantaj
     value = select_picks(probs, near)["degerli"]
-    assert {pick.market for pick in value} == {"2.5 Üst", "Korner 9.5 Üst"}
+    assert {pick.market for pick in value} == {"2.5 Üst", "Korner 9.5 Üst", "ÇŞ 1X"}
 
     above = {market: 1.32 for market in probs}  # %5,6 avantaj
     value = select_picks(probs, above)["degerli"]
-    assert {pick.market for pick in value} == set(probs) - {"1X"}
+    assert {pick.market for pick in value} == set(probs)
 
 
 def test_shared_selector_keeps_common_limits():
@@ -200,10 +202,11 @@ def test_shared_selector_keeps_common_limits():
     assert not select_picks({"Kart 4.5 Üst": .8}, {})["degerli"]
 
 
-@pytest.mark.parametrize("label", ["İY 1X", "İY 12", "2Y X2", "Toplam Gol Tek", "Double Chance 1X", "Odd/Even Odd"])
-def test_forbidden_market_alias_does_not_become_a_pick(label):
+@pytest.mark.parametrize("label", ["ÇŞ 1X", "İY ÇŞ 12", "2Y ÇŞ X2", "Tek", "İY Çift"])
+def test_double_chance_and_odd_even_pass_the_same_value_filter(label):
     out = select_picks({label: 0.7, "İY/MS 1/2": 0.6}, {label: 1.6, "İY/MS 1/2": 1.8})
-    assert [pick.market for pick in out["degerli"]] == ["İY/MS 1/2"]
+    assert sorted(pick.market for pick in out["degerli"]) == sorted([label, "İY/MS 1/2"])
+    assert not select_picks({label: 0.6}, {label: 1.6})["degerli"]
 
 
 @pytest.mark.parametrize(("x12", "ou"), [([1.01, 1.01, 1.01], None),
