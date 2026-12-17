@@ -1,15 +1,15 @@
 {
- "started_utc": "2026-12-17T07:28:36+00:00",
+ "started_utc": "2026-12-17T07:58:35+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 18,
-  "smarkets_markets": 1581,
-  "smarkets_contracts": 1996,
-  "smarkets_markets_illiquid": 517,
+  "smarkets_markets": 1578,
+  "smarkets_contracts": 1994,
+  "smarkets_markets_illiquid": 516,
   "smarkets_references": 12,
   "matchbook_events": 200,
   "matchbook_references": 0,
-  "polymarket_events": 982,
+  "polymarket_events": 981,
   "polymarket_references": 0,
   "references_total": 233,
   "usable_refreshed": 12
@@ -19,29 +19,29 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-16T05:37:44.482640Z",
-   "description": "",
+   "created": "2026-12-13T12:29:52.169368Z",
+   "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/thailand-fa-cup/2026/12/17/08-00/kasembundit-university-fc-vs-police-tero-f-c",
+   "full_slug": "/sport/football/indonesia-super-league/2026/12/17/08-30/psm-makassar-vs-garudayaksa-fc",
    "hidden": false,
-   "id": "45504617",
-   "inplay_enabled": false,
-   "modified": "2026-12-17T06:49:05.976871Z",
-   "name": "Kasembundit University FC vs Police Tero F.C.",
-   "parent_id": "45501973",
+   "id": "45500436",
+   "inplay_enabled": true,
+   "modified": "2026-12-17T07:15:05.438682Z",
+   "name": "PSM Makassar vs Garudayaksa FC",
+   "parent_id": "44550616",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "KAS vs. POL",
-   "slug": "kasembundit-university-fc-vs-police-tero-f-c",
-   "special_rules": "",
+   "short_name": "PSM vs. GAR",
+   "slug": "psm-makassar-vs-garudayaksa-fc",
+   "special_rules": null,
    "start_date": "2026-12-17",
-   "start_datetime": "2026-12-17T08:00:00Z",
+   "start_datetime": "2026-12-17T08:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "THA",
-    "country_name": "Thailand",
+    "country_code": "IDN",
+    "country_name": "Indonesia",
     "neutral": false
    }
   },
@@ -118,9 +118,7 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 18,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 18,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 18,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 17,
-   "TO_QUALIFY | To qualify": 2,
-   "METHOD_OF_QUALIFICATION | Method of qualification": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 16,
    "ASIAN_HANDICAP | Asian Handicap Al-Riyadh -0.5 / Al-Ittihad Jeddah +0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Al-Riyadh +0.5 / Al-Ittihad Jeddah -0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Al-Riyadh +1.0 / Al-Ittihad Jeddah -1.0": 1,
@@ -136,7 +134,9 @@
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Riyadh +1.0 / Al-Ittihad Jeddah -1.0": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Riyadh +1.5 / Al-Ittihad Jeddah -1.5": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Riyadh -1.0 / Al-Ittihad Jeddah +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Riyadh +1.0 / Al-Ittihad Jeddah -1.0 (3-way)": 1
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Riyadh +1.0 / Al-Ittihad Jeddah -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Riyadh +2.0 / Al-Ittihad Jeddah -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Al-Riyadh over/under 0.5 goals": 1
   },
   "smarkets_contract": {
    "competitor_id": 17903376,
@@ -159,26 +159,30 @@
    "509132776": {
     "bids": [
      {
+      "price": 1515,
+      "quantity": 2617951
+     },
+     {
       "price": 1471,
-      "quantity": 6672047
+      "quantity": 1646172
      },
      {
       "price": 1429,
-      "quantity": 15375601
+      "quantity": 8377700
      },
      {
       "price": 1389,
-      "quantity": 7421500
+      "quantity": 14188524
      }
     ],
     "offers": [
      {
-      "price": 1613,
-      "quantity": 1115979
+      "price": 1667,
+      "quantity": 3808611
      },
      {
       "price": 1695,
-      "quantity": 622580
+      "quantity": 1018029
      },
      {
       "price": 1754,
@@ -186,11 +190,7 @@
      },
      {
       "price": 1786,
-      "quantity": 8663300
-     },
-     {
-      "price": 1818,
-      "quantity": 1222195
+      "quantity": 9880734
      }
     ]
    }
@@ -1007,20 +1007,20 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 300,
-   "total | Total": 148,
-   "total | 1st Half Total": 56,
-   "one_x_two | Match Odds": 19,
-   "both_to_score | Both Teams To Score": 19,
-   "correct_score | Correct Score": 19,
-   "other | Draw No Bet": 19,
-   "other | Double Chance": 19,
-   "other | Half-time Result": 13,
+   "handicap | Handicap": 318,
+   "total | Total": 156,
+   "total | 1st Half Total": 59,
+   "one_x_two | Match Odds": 20,
+   "both_to_score | Both Teams To Score": 20,
+   "correct_score | Correct Score": 20,
+   "other | Draw No Bet": 20,
+   "other | Double Chance": 20,
+   "other | Half-time Result": 14,
    "other | Half Time Result": 6,
    "half_time_full_time | Half Time/Full Time": 3
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-17T07:29:00+00:00",
+ "finished_utc": "2026-12-17T07:59:01+00:00",
  "refresh_status": "published"
 }
