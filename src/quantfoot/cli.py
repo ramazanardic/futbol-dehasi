@@ -43,7 +43,9 @@ from quantfoot.models.weibull_copula import (
 from quantfoot.strategy.kelly import (
     baker_mchale_kelly_fraction,
     maclean_doubling_before_halving,
+    leg_correlation,
     optimize_correlated_kelly,
+    payoff_sign_grid,
 )
 from quantfoot.strategy.value import bayesian_log_odds_blend, evaluate_1x2_value, evaluate_multimarket_value
 from quantfoot.strategy.bahis_miktari import GUN_TAVAN, SECIM_TAVAN
@@ -431,7 +433,8 @@ def _score_live_fixture(
             if steam_1x2 is not None and steam_1x2[sel_idx] <= -0.05:
                 warn = f" [STEAM WARNING: {steam_1x2[sel_idx]:+.1%} against]"
             p_std = float(std_1x2[sel_idx] * args.fund_weight + 0.015)
-            match_opps.append((opp.market, opp.selection + warn, opp.model_prob, opp.offered_odds, opp.expected_value, p_std, bool(warn)))
+            match_opps.append((opp.market, opp.selection + warn, opp.model_prob, opp.offered_odds, opp.expected_value, p_std, bool(warn),
+                               payoff_sign_grid(mat.shape, "1x2", sel_idx)))
 
     if fx.ou_line is not None and fx.ou_odds is not None:
         p_over, p_under = over_under_probability(mat, fx.ou_line)
@@ -450,7 +453,8 @@ def _score_live_fixture(
             ev = (1.0 - p_push) * (p_val * o_val - 1.0)  # a push refunds the stake
             if 1.0 < o_val <= args.max_odds and ev >= args.min_ev:
                 p_kelly = max(0.0, min(1.0, (ev + 1.0) / o_val))
-                match_opps.append((f"O/U {fx.ou_line}", label, p_kelly, o_val, float(ev), ou_std * (1.0 - p_push), False))
+                match_opps.append((f"O/U {fx.ou_line}", label, p_kelly, o_val, float(ev), ou_std * (1.0 - p_push), False,
+                                   payoff_sign_grid(mat.shape, "ou", label.startswith("Over"), fx.ou_line)))
 
     if fx.ah_line is not None and fx.ah_odds is not None:
         p_mkt_ah = devig(list(fx.ah_odds), method=args.devig).probabilities
@@ -467,13 +471,14 @@ def _score_live_fixture(
                     steam_warn = steam_1x2 is not None and steam_1x2[0 if is_home else 2] <= -0.05
                     lbl = label + (" [STEAM WARNING]" if steam_warn else "")
                     p_std = float(std_1x2[0 if is_home else 2] * args.fund_weight + 0.015)
-                    match_opps.append(("Spread/AH", lbl, float(p_eff), o_val, float(ev), p_std, steam_warn))
+                    match_opps.append(("Spread/AH", lbl, float(p_eff), o_val, float(ev), p_std, steam_warn,
+                                       payoff_sign_grid(mat.shape, "ah", is_home, fx.ah_line)))
 
     if not match_opps:
         print("  No +EV signals above threshold.")
     else:
         match_key = f"{fx.home_team} vs {fx.away_team}"
-        for mkt, sel, p_val, o_val, ev, p_std, has_warn in match_opps:
+        for mkt, sel, p_val, o_val, ev, p_std, has_warn, sign in match_opps:
             stake = baker_mchale_kelly_fraction(p_val, o_val, prob_std=p_std, multiplier=args.kelly_mult, max_stake=SECIM_TAVAN)
             print(
                 f"  +EV [{mkt:9s}] {sel:34s} | P={p_val:.1%} (±{p_std:.1%}) | "
@@ -481,7 +486,8 @@ def _score_live_fixture(
             )
             if not has_warn:
                 portfolio_candidates.append(
-                    {"match": match_key, "label": f"{match_key} | {sel}", "prob": p_val, "odds": o_val, "ev": ev}
+                    {"match": match_key, "label": f"{match_key} | {sel}", "prob": p_val, "odds": o_val, "ev": ev,
+                     "sign": sign, "mat": mat}
                 )
 
 
@@ -665,10 +671,11 @@ def _cmd_slate(args: argparse.Namespace) -> None:
         top = sorted(portfolio_candidates, key=lambda x: x["ev"], reverse=True)[:12]
         n = len(top)
         corr = np.eye(n, dtype=float)
-        for i in range(n):
-            for j in range(i + 1, n):
-                if top[i]["match"] == top[j]["match"]:
-                    corr[i, j] = corr[j, i] = 0.25
+        # Aynı maçın bacakları skor tablosundan gelen gerçek korelasyonla (eskiden sabit 0,25; denetim Y4).
+        for key in {x["match"] for x in top}:
+            ix = [i for i, x in enumerate(top) if x["match"] == key]
+            if len(ix) > 1:
+                corr[np.ix_(ix, ix)] = leg_correlation(top[ix[0]]["mat"], [top[i]["sign"] for i in ix])
         res = optimize_correlated_kelly(
             probs=[x["prob"] for x in top],
             odds=[x["odds"] for x in top],
