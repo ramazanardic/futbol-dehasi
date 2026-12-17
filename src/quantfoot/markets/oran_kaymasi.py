@@ -37,21 +37,10 @@ MISSING_SHARE = 0.20
 
 
 def _devig_power(odds: np.ndarray) -> np.ndarray:
-    inv = 1.0 / np.asarray(odds, dtype=float)
-    out = np.full_like(inv, np.nan)
-    ok = np.all(np.isfinite(inv), axis=1) & np.all(inv > 0, axis=1) & np.all(inv < 1, axis=1)
-    if not ok.any():
-        return out
-    v = inv[ok]
-    lo, hi = np.full(len(v), 0.5), np.full(len(v), 3.0)
-    for _ in range(60):
-        k = 0.5 * (lo + hi)
-        s = (v ** k[:, None]).sum(1)
-        lo = np.where(s > 1, k, lo)
-        hi = np.where(s > 1, hi, k)
-    p = v ** (0.5 * (lo + hi))[:, None]
-    out[ok] = p / p.sum(1, keepdims=True)
-    return out
+    """Power devig; the batch implementation shared with Kapanış Motoru (invalid rows are NaN)."""
+    from quantfoot.models.kapanis_motoru import devig_power_batch
+
+    return devig_power_batch(np.asarray(odds, dtype=float))
 
 
 def _logit(p: np.ndarray) -> np.ndarray:
