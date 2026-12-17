@@ -518,6 +518,10 @@ _SAME_CLUB_ALIASES: dict[str, str] = {
     "gd sagrada esperanca": "sagrada esperanca",
     "stade d abidjan": "stade abidjan",
     "amed": "amed sfk",
+    # football-data kısaltmaları: tek kelime eşleşmesi bunları başka kulübe bağlıyordu (denetim K1)
+    "sporting kc": "sporting kansas city",
+    "pari nn": "nizhny novgorod",
+    "atletico go": "atletico goianiense",
     "magpies": "fcb magpies",
 }
 for _alias, _target in _SAME_CLUB_ALIASES.items():
@@ -881,17 +885,68 @@ def resolve_clubelo_rating(
     if compact_target and compact_target in compact_index:
         return compact_index[compact_target]
 
-    # 3. Safe unique token match for clubs like "Fenerbahce SK" vs "Fenerbahce"
-    tokens = [t for t in stripped.split() if len(t) >= 4]
+    # 3. Token match for abbreviations ("Sp Braga" -> "braga", "Raith Rvs" -> "raith rovers"). Short tokens are
+    #    not ignored: each must abbreviate a token of the candidate, otherwise "Sporting KC" (1464) takes Sporting
+    #    CP's rating (1838) and "Pari NN" takes Royal Pari's. A generic word alone ("sporting", "atletico") is never
+    #    enough when the name carries anything else. Ambiguity returns None.
+    all_tokens = _join_initials(stripped.split())
+    tokens = [t for t in all_tokens if len(t) >= 4]
+    short = [t for t in all_tokens if len(t) < 4]
     if len(tokens) == 1 and tokens[0] in norm_index:
-        return norm_index[tokens[0]]
-    if tokens:
+        if not (short and tokens[0] in _GENERIC_CLUB_TOKENS):
+            return norm_index[tokens[0]]
+        return None
+    if tokens and not (len(tokens) == 1 and tokens[0] in _GENERIC_CLUB_TOKENS and short):
         matches = [
             val
             for nk, val in norm_index.items()
-            if all(tok in nk.split() for tok in tokens)
+            if all(tok in nk.split() for tok in tokens) and _abbreviates(short, nk.split(), tokens)
         ]
         if len(matches) == 1:
             return matches[0]
 
     return None
+
+
+# A lone word like these names many clubs: "Sporting KC" is not Sporting CP, "Atletico GO" is not Atletico Madrid.
+_GENERIC_CLUB_TOKENS = frozenset({
+    "racing", "sporting", "real", "inter", "atletico", "athletic", "united", "city", "olympic", "olympique",
+    "dynamo", "dinamo", "nacional", "national", "deportivo", "independiente", "universidad", "union", "sport",
+    "santos", "rangers", "wanderers", "rovers", "academica", "saint", "santa",
+})
+
+
+def _join_initials(tokens: list[str]) -> list[str]:
+    """Merge runs of single letters ("u a n l" -> "uanl") so dotted abbreviations survive normalisation."""
+    out: list[str] = []
+    run = ""
+    for t in tokens:
+        if len(t) == 1 and t.isalpha():
+            run += t
+            continue
+        if run:
+            out.append(run)
+            run = ""
+        out.append(t)
+    if run:
+        out.append(run)
+    return out
+
+
+def _is_subsequence(short: str, word: str) -> bool:
+    it = iter(word)
+    return bool(word) and short[0] == word[0] and all(ch in it for ch in short)
+
+
+def _abbreviates(short: list[str], cand: list[str], matched: list[str]) -> bool:
+    """Every short token abbreviates a candidate token (prefix-subsequence) or a run of them (initials)."""
+    free = [t for t in cand if t not in matched]
+    for s in short:
+        if s in cand:
+            continue
+        if any(_is_subsequence(s, w) for w in free):
+            continue
+        if any("".join(w[0] for w in free[i:i + len(s)]) == s for i in range(len(free) - len(s) + 1)):
+            continue
+        return False
+    return True
