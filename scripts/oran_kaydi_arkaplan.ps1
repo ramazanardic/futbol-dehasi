@@ -40,6 +40,14 @@ function Durdur-Kayit {
             Write-Host "Durduruluyor: süreç $($_.ProcessId)"
             Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
         }
+    Start-Sleep -Seconds 2
+    $kalan = Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe'" |
+        Where-Object { $_.CommandLine -and $_.CommandLine -like "*oran_kaydi.py*" }
+    if ($kalan) {
+        $idler = ($kalan | ForEach-Object { $_.ProcessId }) -join ", "
+        Write-Host "DURDURULAMADI: süreç $idler hâlâ çalışıyor. PowerShell'i 'Yönetici olarak çalıştır' ile açıp bu komutu yeniden deneyin."
+        exit 1
+    }
 }
 
 if ($Kaldir) {
@@ -59,13 +67,12 @@ if ($Durdur) {
 
 if ($Yeniden) {
     Durdur-Kayit
-    if (-not (Get-ScheduledTask -TaskName $GorevAdi -ErrorAction SilentlyContinue)) {
-        Write-Host "'$GorevAdi' görevi yok; önce parametresiz çalıştırıp kurun."
-        exit 1
+    if (Get-ScheduledTask -TaskName $GorevAdi -ErrorAction SilentlyContinue) {
+        Start-ScheduledTask -TaskName $GorevAdi
+        Write-Host "Yeniden başladı (yeni kodla). Günlük: $Log"
+        exit 0
     }
-    Start-ScheduledTask -TaskName $GorevAdi
-    Write-Host "Yeniden başladı (yeni kodla). Günlük: $Log"
-    exit 0
+    Write-Host "'$GorevAdi' görevi yok; şimdi kuruluyor."
 }
 
 # --- Kur / güncelle ---

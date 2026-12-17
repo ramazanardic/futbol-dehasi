@@ -90,7 +90,7 @@ Bu komut önce bir turu önde çalıştırır (GitHub girişi gerekirse o an ist
 açmaz; 10 dakikada bir tur atar, kapanmadan önce 5 dakikada bir yeniden başlar, tek kopya çalışır.
 
 - Günlük: `tahminler\oran_kaydi.log` (`Get-Content tahminler\oran_kaydi.log -Tail 20`).
-- Kod güncellenince (`git pull` sonrası) yeniden başlat: `powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Yeniden`
+- Kod güncellemesi kendiliğinden yüklenir: döngü her turda `git pull` yapar; `scripts/oran_kaydi.py` ya da `src/quantfoot` değiştiyse kilidi bırakıp aynı argümanlarla yeni bir kopya başlatır ve eski kopya çıkar (günlükte "Kod güncellendi; yeni kodla yeniden başlıyor."). Elle yeniden başlatmak gerekirse: `powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Yeniden` (görev yoksa kurar; eski süreç durdurulamazsa "DURDURULAMADI" yazar).
 - Durdur: `... oran_kaydi_arkaplan.ps1 -Durdur` (görev kalır, `Start-ScheduledTask -TaskName "Nesine oran kaydi"` ile başlar).
 - Tamamen kaldır: `... oran_kaydi_arkaplan.ps1 -Kaldir` (ya da `Unregister-ScheduledTask -TaskName "Nesine oran kaydi"`).
 - GitHub'a göndermeden kurmak: `-GitHubsuz`.
@@ -125,8 +125,8 @@ okur; ek turlarla birlikte saatte en çok 6–10 istek olur.
 
 `--git-push` açıkken her turun sonunda `scripts/ev_toplama.py` ayrı süreç olarak çalışır; yazdıkları Nesine oran
 kaydıyla aynı commit'te GitHub'a gider. Ayrı süreç olduğu için bu betiğe sonradan eklenen işler bir sonraki
-`git pull`'dan sonra kendiliğinden çalışır; döngüyü yeniden başlatmak gerekmez. (Bu bağlantının kendisi ilk kez
-geldiğinde bir kez `oran_kaydi_arkaplan.ps1 -Yeniden` gerekir.) Bilgisayarda kalan durum: `tahminler/ev_toplama/durum.json`. Son turun özeti (sayılar, okunamayan günler, çökme) `data/ev_toplama/son_tur.json` dosyasıyla GitHub'a gider.
+`git pull`'dan sonra kendiliğinden çalışır; döngüyü yeniden başlatmak gerekmez. (Kendini yenileme özelliği gelmeden önce başlamış bir
+döngü için bir kez `oran_kaydi_arkaplan.ps1 -Yeniden` gerekir.) Bilgisayarda kalan durum: `tahminler/ev_toplama/durum.json`. Son turun özeti (sayılar, okunamayan günler, çökme) `data/ev_toplama/son_tur.json` dosyasıyla GitHub'a gider.
 
 - **Nesine sonuçları** (`data/ev_toplama/nesine_sonuc/<YYYY-AA>/<gün>.jsonl`): Nesine canlı skor sayfasının herkese
   açık sonuç akışından (`ls.nesine.com/api/v2/LiveScore/GetUnliveMatches`) biten, ertelenen ya da iptal edilen
