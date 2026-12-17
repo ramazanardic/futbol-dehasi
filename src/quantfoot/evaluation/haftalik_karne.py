@@ -339,7 +339,7 @@ def render(v: Mapping[str, Any], start: dt.datetime, end: dt.datetime, now: dt.d
     # Pas tercihleri: motor başarısından ayrı
     pas = [p for p in hafta_settled if p.get("tur") in PAS_TURLERI]
     lines += ["## Pas tercihleri (bu hafta, oynanmaz)", ""]
-    lines.append(f"- Maç başına en güvenli tercih: {_satir_ozet(ozet(pas))}.")
+    lines.append(f"- Maç başına en olası seçenek (bilgi): {_satir_ozet(ozet(pas))}.")
     lines.append("- Bunlar değer değil, değerli seçimi olmayan maçta 1,25 ve üstü en olası seçenek; raporda Pas "
                  "yazar. Nesine marjıyla alındığı için CLV'si doğal olarak eksidir; yukarıdaki motor ve değerli "
                  "seçim sayılarına girmez.")

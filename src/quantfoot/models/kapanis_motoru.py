@@ -10,9 +10,12 @@ Why this design (reports/research/kapanis_motoru.md):
   distribution. A grid fitted to 1X2 and 2.5 goals prices "both teams score" about 1.5 points too low on
   every season since 2019 (the first with Pinnacle goal prices); a two-parameter logistic correction learned
   on past seasons removes most of it, and the grid is raked to the corrected value so combinations stay consistent.
-* Picks: the "safest" pick is the highest calibrated probability among markets offered at the minimum odds
-  or more (default 1.25, double chance never offered). A "value" pick needs the offered price to beat the
-  sharp fair price by a margin. Neither is a guarantee.
+* Picks: a pick is only recommended when its expected value passes the common threshold (the offered price must
+  beat the sharp fair price by the market's margin, ``selection_policy.value_threshold``). Among those the most
+  probable one is the match's recommendation (``oneri``); without one the match is a pass. The most probable
+  market at the minimum odds or more (``en_olasi``) is reported for information only: at a high-margin book it is
+  almost always negative expected value, so it is never a recommendation. Double chance is never offered and
+  nothing is a guarantee.
 """
 
 from __future__ import annotations
@@ -265,7 +268,13 @@ def select_picks(
     min_edge: float = MIN_EDGE,
     max_edge: float = MAX_EDGE,
 ) -> dict[str, object]:
-    """The safest pick and the value picks among markets with a real offered price of at least ``min_odds``.
+    """Expected-value-filtered picks among markets with a real offered price of at least ``min_odds``.
+
+    * ``degerli``: every market whose expected value ``p * odds - 1`` reaches the market's threshold
+      (``value_threshold``) and stays below ``max_edge``, best expected value first.
+    * ``oneri``: the most probable of ``degerli``; ``None`` means pass.
+    * ``en_olasi``: the most probable market regardless of expected value. Information only, never a
+      recommendation (it replaces the old "safest" pick, which chose by probability and ignored expected value).
 
     ``offered_odds`` must hold real bookmaker prices (e.g. Nesine); a market without one is never picked and the
     model's fair price is never used in its place. Double chance and odd/even are never picked.
@@ -284,13 +293,32 @@ def select_picks(
             continue
         candidates.append((market, p, o))
     # Pick fields are rounded for display. Decisions must use the unrounded inputs.
-    best = max(candidates, key=lambda c: c[1], default=None)
-    safest = _pick(*best) if best is not None else None
+    likeliest = max(candidates, key=lambda c: c[1], default=None)
     # Compare p * odds to the gross-return threshold, avoiding cancellation at the exact edge boundary.
-    raw_value = (c for c in candidates if 1.0 + value_threshold(c[0], minimum=min_edge) <= c[1] * c[2] < 1.0 + max_edge)
+    raw_value = [c for c in candidates if passes_ev_filter(c[0], c[1], c[2], min_edge=min_edge, max_edge=max_edge)]
+    best_value = max(raw_value, key=lambda c: (c[1], c[1] * c[2]), default=None)
     value = [_pick(*c) for c in sorted(raw_value, key=lambda c: c[1] * c[2], reverse=True)]
     return {
-        "en_guvenli": safest,
+        "oneri": _pick(*best_value) if best_value is not None else None,
         "degerli": value,
-        "not": "Olasılıklar garanti değildir; en güvenli tercih bile kaybedebilir.",
+        "en_olasi": _pick(*likeliest) if likeliest is not None else None,
+        "not": ("Yalnız beklenen değeri eşiği geçen seçim önerilir; geçen yoksa Pas. En olası seçenek bilgi içindir, "
+                "öneri değildir. Olasılıklar garanti değildir."),
     }
+
+
+def passes_ev_filter(
+    market: str, probability: float, odds: float, *, min_edge: float = MIN_EDGE, max_edge: float = MAX_EDGE,
+) -> bool:
+    """The common expected-value gate: ``p * odds - 1`` must reach the market's threshold and stay below ``max_edge``.
+
+    An edge of ``max_edge`` or more is treated as a mismatch, never as value.
+    """
+    try:
+        p, o = float(probability), float(odds)
+    except (TypeError, ValueError, OverflowError):
+        return False
+    if not (math.isfinite(p) and math.isfinite(o) and 0 <= p <= 1 and o > 1.0):
+        return False
+    gross = p * o
+    return 1.0 + value_threshold(market, minimum=min_edge) <= gross < 1.0 + min(MAX_EDGE, max_edge)

@@ -634,19 +634,19 @@ def st_deger(ctx: Ctx) -> str:
                 m.pazar_kitabi = summarize_market_book(book, nesine_odds=nes_all)
         if m.kapanis and m.nesine:
             picks = select_picks(m.kapanis, m.nesine, min_odds=MIN_ODDS)
-            m.tercih = {"en_guvenli": asdict(picks["en_guvenli"]) if picks["en_guvenli"] else None,
+            m.tercih = {"en_olasi": asdict(picks["en_olasi"]) if picks["en_olasi"] else None,
                         "degerli": [asdict(p) for p in picks["degerli"]]}
         if m.yari and m.nesine_yari:
             ypicks = select_picks(m.yari, m.nesine_yari, min_odds=MIN_ODDS)
             if ypicks["degerli"]:
                 degerli = list(m.tercih.get("degerli") or []) + [asdict(p) for p in ypicks["degerli"]]
                 degerli.sort(key=lambda r: -r["edge"])
-                m.tercih.setdefault("en_guvenli", None)
+                m.tercih.setdefault("en_olasi", None)
                 m.tercih["degerli"] = degerli
                 yari_pick_count += len(ypicks["degerli"])
-            if not m.tercih.get("en_guvenli") and ypicks["en_guvenli"]:
+            if not m.tercih.get("en_olasi") and ypicks["en_olasi"]:
                 m.tercih.setdefault("degerli", [])
-                m.tercih["en_guvenli"] = asdict(ypicks["en_guvenli"])
+                m.tercih["en_olasi"] = asdict(ypicks["en_olasi"])
         if m.nesine_ek and (m.kapanis or m.yari):
             # Türetilmiş/kombine pazarlarda çoklu keskin büro doğrulaması olmadığından "Model tahmini" adayıdır.
             birlesik = {**(m.yari or {}), **(m.kapanis or {})}
@@ -1151,18 +1151,18 @@ def st_eleme(ctx: Ctx) -> str:
                 m.model_adaylari = []
         else:
             if celisen and m.tercih:
-                safest, value = m.tercih.get("en_guvenli"), m.tercih.get("degerli") or []
+                likeliest, value = m.tercih.get("en_olasi"), m.tercih.get("degerli") or []
                 keep = [p for p in value if not _celisiyor(p["market"], celisen)]
                 gone = [p["market"] for p in value if _celisiyor(p["market"], celisen)]
-                if safest and _celisiyor(safest["market"], celisen):
-                    gone.append(safest["market"])
-                    safest = None
+                if likeliest and _celisiyor(likeliest["market"], celisen):
+                    gone.append(likeliest["market"])
+                    likeliest = None
                 if gone:
                     m.elenen += [{"secim": g, "neden": "araştırma motorla çelişiyor"} for g in dict.fromkeys(gone)]
                     n_celiski += 1
-                m.tercih = {"en_guvenli": safest, "degerli": keep}
+                m.tercih = {"en_olasi": likeliest, "degerli": keep}
             if kadro_res and m.tercih:
-                safest, value = m.tercih.get("en_guvenli"), m.tercih.get("degerli") or []
+                likeliest, value = m.tercih.get("en_olasi"), m.tercih.get("degerli") or []
                 keep, vetoed = [], []
                 for p in value:
                     karar = kadro_karar(kadro_res, p["market"])
@@ -1174,15 +1174,15 @@ def st_eleme(ctx: Ctx) -> str:
                             note = f"Kadro/fikstür uyarısı: {karar['gerekce']}"
                             if note not in m.notlar:
                                 m.notlar.append(note)
-                if safest:
-                    karar_s = kadro_karar(kadro_res, safest["market"])
+                if likeliest:
+                    karar_s = kadro_karar(kadro_res, likeliest["market"])
                     if karar_s["karar"] == "veto":
-                        vetoed.append((safest["market"], karar_s["gerekce"] or "kadro riski"))
-                        safest = None
+                        vetoed.append((likeliest["market"], karar_s["gerekce"] or "kadro riski"))
+                        likeliest = None
                 if vetoed:
                     m.elenen += [{"secim": s, "neden": g} for s, g in vetoed]
                     n_kadro += 1
-                m.tercih = {"en_guvenli": safest, "degerli": keep}
+                m.tercih = {"en_olasi": likeliest, "degerli": keep}
             elif kadro_res:
                 karar = kadro_karar(kadro_res, "")
                 if karar["karar"] in ("veto", "uyari") and karar["gerekce"]:
@@ -1603,9 +1603,9 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             if m.nesine_yari:
                 iy_offers = " · ".join(f"{k} {v:.2f}" for k, v in list(m.nesine_yari.items())[:6])
                 lines.append(f"- Nesine İY/MS: {iy_offers}")
-            safest, value = m.tercih.get("en_guvenli"), report["onayli_secimler"]
+            likeliest, value = m.tercih.get("en_olasi"), report["onayli_secimler"]
             if issues:
-                safest = None
+                likeliest = None
             if m.elenen:
                 lines.append("- Tercihten çıkarılan: " + "; ".join(f"{e['secim']} ({e['neden']})" for e in m.elenen))
             if m.elenen and not m.tercih:
@@ -1623,10 +1623,10 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                                  "(1X2 tanısı; onay durumunu değiştirmez).")
             elif issues:
                 lines.append("- Tercih: Pas (fiyat kontrolü).")
-            elif safest:
-                lines.append(f"- Tercih: değerli seçim yok, Pas. En olası ≥{MIN_ODDS:.2f}: {safest['market']} @ "
-                             f"{safest['odds']:.2f} ({_pct(safest['probability'])}, beklenen getiri "
-                             f"%{100 * safest['edge']:.1f})")
+            elif likeliest:
+                lines.append(f"- Tercih: beklenen değer eşiğini geçen seçim yok, Pas. Bilgi (öneri değil), en olası "
+                             f"≥{MIN_ODDS:.2f}: {likeliest['market']} @ {likeliest['odds']:.2f} "
+                             f"({_pct(likeliest['probability'])}, beklenen getiri %{100 * likeliest['edge']:.1f})")
             else:
                 lines.append(f"- Tercih: {MIN_ODDS:.2f} ve üstü oranla seçenek yok, Pas.")
         else:

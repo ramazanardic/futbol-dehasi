@@ -74,9 +74,9 @@ def test_picks_need_real_odds_of_at_least_130_and_skip_double_chance():
     probs = predict_from_odds((2.1, 3.4, 3.6), (1.95, 1.9))
     probs = {**probs, "Çifte Şans 1X": 0.73}
     out = select_picks(probs, {"1.5 Üst": 1.20, "Çifte Şans 1X": 1.45, "MS 1": 2.35, "KG Var": 1.70, "Yok": 3.0})
-    assert out["en_guvenli"].market == "KG Var"
+    assert out["en_olasi"].market == "KG Var"
     assert [c.market for c in out["degerli"]] == ["MS 1"]
-    assert select_picks(probs, {"1.5 Üst": 1.20})["en_guvenli"] is None
+    assert select_picks(probs, {"1.5 Üst": 1.20})["en_olasi"] is None
 
 
 def test_predict_from_odds_requires_valid_price():
@@ -161,14 +161,14 @@ def test_no_goal_price_reads_the_total_from_the_draw_price():
 def test_pick_rejects_invalid_probabilities_without_hiding_valid_candidates():
     p = {"MS 1": float("nan"), "MS X": 1.2, "MS 2": 0.61, "KG Var": None, "KG Yok": -0.08}
     picks = select_picks(p, {k: 1.50 for k in p})
-    assert picks["en_guvenli"].market == "MS 2"
+    assert picks["en_olasi"].market == "MS 2"
     assert not picks["degerli"]
 
 
 def test_pick_ranks_and_filters_before_display_rounding():
     p = {"MS 1": 0.51998, "MS X": 0.51999}
     picks = select_picks(p, {"MS 1": 2.0, "MS X": 2.0})
-    assert picks["en_guvenli"].market == "MS X"
+    assert picks["en_olasi"].market == "MS X"
     assert picks["degerli"] == []
     p = {"MS 1": 0.74999}
     picks = select_picks(p, {"MS 1": 2.0})
@@ -210,3 +210,35 @@ def test_forbidden_market_alias_does_not_become_a_pick(label):
 def test_closing_prediction_does_not_use_invalid_market_vectors(x12, ou):
     with pytest.raises(ValueError):
         predict_from_odds(x12, ou)
+
+
+# ---------------------------------------------------------------- expected-value filter replaces the "safest" pick
+def test_no_safest_recommendation_most_likely_is_information_only():
+    """The likeliest market is never recommended when its expected value is negative."""
+    probs = {"MS 1": 0.70, "MS X": 0.18, "MS 2": 0.12}
+    picks = select_picks(probs, {"MS 1": 1.30, "MS X": 4.50, "MS 2": 7.00})
+    assert "en_guvenli" not in picks
+    assert picks["en_olasi"].market == "MS 1" and picks["en_olasi"].edge < 0
+    assert picks["oneri"] is None and picks["degerli"] == []
+
+
+def test_recommendation_is_most_probable_pick_that_passes_ev_filter():
+    probs = {"MS 1": 0.55, "MS X": 0.25, "MS 2": 0.20, "2.5 Üst": 0.60}
+    offers = {"MS 1": 1.80, "MS X": 4.40, "MS 2": 6.00, "2.5 Üst": 1.55}
+    picks = select_picks(probs, offers)
+    # 2.5 Üst is likeliest but -7% EV; MS 1 (−1%) fails; MS X +10%, MS 2 +20% pass.
+    assert picks["en_olasi"].market == "2.5 Üst"
+    assert [p.market for p in picks["degerli"]] == ["MS 2", "MS X"]
+    assert picks["oneri"].market == "MS X"
+    assert picks["oneri"].edge >= 0.04
+
+
+def test_ev_filter_uses_half_threshold_and_mismatch_ceiling():
+    from quantfoot.models.kapanis_motoru import passes_ev_filter
+
+    assert passes_ev_filter("MS 1", 0.52, 2.0)  # +4% full match
+    assert not passes_ev_filter("İY 1", 0.52, 2.0)  # +4% < 5% half threshold
+    assert passes_ev_filter("İY 1", 0.53, 2.0)
+    assert not passes_ev_filter("MS 1", 0.80, 2.0)  # +60%: mismatch, never value
+    assert not passes_ev_filter("MS 1", float("nan"), 2.0)
+    assert not passes_ev_filter("MS 1", 0.6, 1.0)

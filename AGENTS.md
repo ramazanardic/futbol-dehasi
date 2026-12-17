@@ -128,7 +128,7 @@ Açıkça sorulan başka bir pazar ayrıca analiz edilebilir (ör. İY/MS 1/2 ve
 
 ## Tahminlerin denetimi
 
-- Günlük JSON'da yalnız `onayli_secimler` alanını değer onayı olarak oku. `en_guvenli` yalnız izleme kaydıdır. Rapordaki güven kademesi (`guven`: Tier A/B/C/PAS, [Faz 6](docs/FAZ6_MOTOR.md)) ölçülmüş isabete dayalı bir güven etiketidir; değer onayı yerine geçmez. Kullanıcı filtresini gevşetse bile izleme sonuçlarını onaylı seçimlerden ayrı göster.
+- Günlük JSON'da yalnız `onayli_secimler` alanını değer onayı olarak oku. `tercih.en_olasi` (en olası seçenek) yalnız bilgidir, öneri değildir; beklenen değere bakmaz ve Nesine marjıyla neredeyse her zaman eksi getirilidir. İleri kayıttaki `tur=en_guvenli` satırları bu izleme kaydıdır (tür adı süreklilik için korunur). Rapordaki güven kademesi (`guven`: Tier A/B/C/PAS, [Faz 6](docs/FAZ6_MOTOR.md)) ölçülmüş isabete dayalı bir güven etiketidir; değer onayı yerine geçmez. Kullanıcı filtresini gevşetse bile izleme sonuçlarını onaylı seçimlerden ayrı göster.
 - Aynı maçın farklı zamanlarda kaydedilen pazarlarını tek maç sayısıyla karıştırma. Motor karşılaştırmasında aynı maç ve aynı pazar şartını kontrol et. Yarı motorunun ikinci yarı seçimi, maç sonu seçimiyle aynı olay değildir.
 - Devre arası tahminini yalnız doğrulanmış ilk yarı skoru ile ayrı üret. Maç öncesi kaydını değiştirme. Deneyler ve yöntem için `docs/DEVRE_DENETIMI.md` dosyasına bak.
 
