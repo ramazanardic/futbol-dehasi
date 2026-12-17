@@ -17,6 +17,9 @@ from typing import Any, Iterable, Mapping
 
 __all__ = ["HEDEFLER", "fetch_uzun_vade", "hedef_cozumle", "motivasyon_skorlari", "uzun_vade_sozlesmeleri"]
 
+UZUN_VADE_MAX_SPREAD = 0.10  # alış-satış farkı bundan genişse sözleşme kullanılmaz
+TEK_TARAF_SINIR = 0.02  # tek taraflı defter yalnız uçta (≈0 ya da ≈1) kabul edilir
+
 HEDEFLER = ("sampiyonluk", "ilk4", "kume_dusme", "tur_atlama")
 _KALIPLAR: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("kume_dusme", re.compile(r"^will (?P<takim>.+?) be relegated(?: from (?:the )?(?P<lig>.+?))?\??$", re.I)),
@@ -57,13 +60,26 @@ def _evet_fiyati(market: Mapping[str, Any]) -> float | None:
             return None
     if not isinstance(outcomes, list) or not isinstance(prices, list) or len(outcomes) != len(prices):
         return None
-    for o, p in zip(outcomes, prices, strict=True):
-        if str(o).strip().casefold() == "yes":
-            try:
-                v = float(p)
-            except (TypeError, ValueError):
-                return None
-            return v if 0.0 <= v <= 1.0 else None
+    if not outcomes or str(outcomes[0]).strip().casefold() != "yes":
+        return None
+    # Gamma bestBid/bestAsk "Yes" tarafıdır. outcomePrices geniş defterde anlamsız orta noktadır
+    # (canlı örnek: alış 0,005 / satış 0,99 → "%49,75 Avrupa'ya katılır").
+    def _f(x: Any) -> float | None:
+        try:
+            v = float(x)
+        except (TypeError, ValueError):
+            return None
+        return v if 0.0 <= v <= 1.0 else None
+
+    bid, ask = _f(market.get("bestBid")), _f(market.get("bestAsk"))
+    if bid is not None and ask is not None:
+        if ask < bid or ask - bid > UZUN_VADE_MAX_SPREAD:
+            return None
+        return (bid + ask) / 2.0
+    if bid is None and ask is not None:
+        return ask / 2.0 if ask <= TEK_TARAF_SINIR else None  # alıcısız ama neredeyse sıfır
+    if ask is None and bid is not None:
+        return (1.0 + bid) / 2.0 if bid >= 1.0 - TEK_TARAF_SINIR else None
     return None
 
 

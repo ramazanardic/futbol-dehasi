@@ -438,13 +438,17 @@ def sharp_fair(ref: Mapping[str, Any]) -> dict[str, float]:
 
 def source_rank(source: Any) -> int:
     """Keskin kaynak sırası (küçük önce): 0 canlı Pinnacle, 1 canlı borsa orta fiyatı (Smarkets, Matchbook),
-    2 football-data dosyası, 3 diğer.
+    2 football-data dosyası, 3 diğer (Polymarket dahil: keskin kaynak değildir, ayrı izlenir).
 
     football-data'nın fiyatı canlı değil: dosyadaki oranlar sitenin dosyayı güncellediği anda toplanır (hafta sonu
     maçları için çoğunlukla cuma, hafta içi için salı) ve Betfair için orta değil geri (back) fiyattır. Önceden
     "betfair" adı yüzünden borsalarla aynı sırada, 2.5 fiyatı ve büro sayısı yüzünden çoğu maçta canlı borsanın
     önüne geçiyordu (11 Ara: 151 maçta)."""
     s = str(source or "").lower()
+    if "polymarket" in s:
+        # AGENTS.md keskin sırası yalnız Pinnacle, Smarkets/Matchbook ve football-data'dır. Polymarket defteri çoğu
+        # maçta ince (onlarca dolar) ve 17 Ara canlı testinde takım golü satırları maç 2,5'ini eziyordu.
+        return 3
     if "football-data" in s:
         return 2
     return 0 if "pinnacle" in s else 1 if ("betfair" in s or "borsa" in s) else 3

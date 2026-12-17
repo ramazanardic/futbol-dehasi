@@ -67,11 +67,16 @@ def test_hedef_cozumle(soru, beklenen):
 def test_motivasyon_belirsizlikten_gelir():
     ev = {"title": "EPL", "markets": [
         {"question": "Will Arsenal win the Premier League?", "outcomes": '["Yes", "No"]',
-         "outcomePrices": '["0.55", "0.45"]', "volumeNum": 50_000},
+         "outcomePrices": '["0.55", "0.45"]', "volumeNum": 50_000,
+         "bestBid": 0.54, "bestAsk": 0.56},
         {"question": "Will Arsenal be relegated from the Premier League?", "outcomes": ["Yes", "No"],
-         "outcomePrices": ["0.001", "0.999"], "volumeNum": 9_000},
+         "outcomePrices": ["0.001", "0.999"], "volumeNum": 9_000, "bestAsk": 0.002},
         {"question": "Will Burnley be relegated from the Premier League?", "outcomes": ["Yes", "No"],
-         "outcomePrices": ["0.97", "0.03"], "volumeNum": 9_000},
+         "outcomePrices": ["0.97", "0.03"], "volumeNum": 9_000,
+         "bestBid": 0.96, "bestAsk": 0.98},
+        {"question": "Will Everton be relegated from the Premier League?", "outcomes": ["Yes", "No"],
+         "outcomePrices": ["0.4975", "0.5025"], "volumeNum": 9_000,
+         "bestBid": 0.005, "bestAsk": 0.99},                            # boş defter orta noktası: alınmaz
         {"question": "Will Leeds be relegated from the Premier League?", "outcomes": ["Yes", "No"],
          "outcomePrices": ["0.5", "0.5"], "volumeNum": 500},           # hacim taban altında
         {"question": "Will Spurs win the Premier League?", "outcomes": ["Yes", "No"],

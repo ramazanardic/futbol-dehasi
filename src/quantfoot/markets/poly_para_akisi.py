@@ -92,7 +92,10 @@ FUTURES_KEYWORDS = (
     "promoted",
     "qualify for",
 )
-_SCORE_RE = re.compile(r"\b\d+\s*-\s*\d+\b")
+_SCORE_RE = re.compile(r"(?<![\d-])\d{1,2}\s*-\s*\d{1,2}(?![\d-])")  # 2-1 skoru; 2026-12-17 tarihi değil
+
+
+RADAR_MAX_SPREAD = 0.04  # alış-satış farkı bundan genişse fiyat para akışı sayılmaz
 
 
 def _parse_json_list(val: Any) -> list[Any]:
@@ -272,6 +275,12 @@ def parse_gamma_events(
             if not prices:
                 continue
             yes_prob = _to_float(prices[0], -1.0)
+            # Boş/geniş defterde outcomePrices anlamsız orta noktadır (ör. 0,001–0,25 → %12,5 "5-0" skoru).
+            # Tek taraflı ya da boş defter (alış yok) para akışı kanıtı değildir.
+            bid, ask = _to_float(m.get("bestBid"), -1.0), _to_float(m.get("bestAsk"), -1.0)
+            if not (0.0 < bid <= ask) or ask - bid > RADAR_MAX_SPREAD:
+                continue
+            yes_prob = (bid + ask) / 2.0
             if not (0.02 <= yes_prob <= 0.98):
                 continue
             yes_label = str(outcomes[0]) if outcomes else ""

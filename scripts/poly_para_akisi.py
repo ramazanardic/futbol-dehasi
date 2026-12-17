@@ -69,7 +69,7 @@ def _health(status: str, count: int, *, dry: bool):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Nesine'den bağımsız Polymarket + Kalshi maç pazarları para akışı radarı")
-    ap.add_argument("--min-delta", type=float, default=0.03, help="Anlık alarm için en az olasılık kayması (0.03 = %3)")
+    ap.add_argument("--min-delta", type=float, default=0.03, help="Anlık alarm için en az olasılık kayması (0.03 = %%3)")
     ap.add_argument("--min-vol", type=float, default=5000.0, help="Gerçek para filtresi: en az 24s hacim (USD)")
     ap.add_argument("--pencere-saat", type=float, default=72.0, help="Yaklaşan tek maç penceresi (saat)")
     ap.add_argument("--cooldown-saat", type=float, default=3.0, help="Aynı yönde tekrar alarm kilidi (saat)")
