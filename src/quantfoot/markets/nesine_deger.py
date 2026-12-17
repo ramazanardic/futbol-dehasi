@@ -408,7 +408,7 @@ def _dc_consistent(dc: list[float], trio: list[float]) -> bool:
     if not (all(math.isfinite(o) and o > 1.0 for o in dc + trio)):
         return False
     inv = [1.0 / o for o in dc]
-    if not 1.94 <= sum(inv) <= 2.40:
+    if not 1.94 <= sum(inv) <= 2.70:  # Nesine çifte şans payı yüksek: toplam çoğunlukla ~2,5
         return False
     q = [2.0 * v / sum(inv) for v in inv]
     t = [1.0 / o for o in trio]
