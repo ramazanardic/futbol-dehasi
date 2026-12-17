@@ -1088,3 +1088,24 @@ def test_sabit_saat_gercek_deftere_yazamaz(tmp_path):
     assert fixed_clock_problem("2026-12-11T10:00Z", [real], [real])
     assert fixed_clock_problem("2026-12-11T10:00Z", [real / "2026-12"], [real])
     assert S.main(["--simdi", "2026-12-11T10:00:00+00:00", "--adim", "ozet"]) == 2
+
+
+def test_nadir_pazarda_taban_isabet_ve_beceri():
+    s = IK.Score()
+    for _ in range(19):
+        s.add([0.1, 0.9], 1)  # hep "Alt" dedi, olmadı
+    s.add([0.1, 0.9], 0)
+    r = s.row()
+    assert r["isabet"] == r["taban_isabet"] == 0.95
+    assert r["brier_beceri"] is not None and r["brier_beceri"] > -1
+    assert IK.Score().row() == {"n": 0}
+
+
+def test_wilson_araligi_dusuk_bantta_sapmayi_gosterir():
+    from quantfoot.evaluation.metrics import wilson_interval
+
+    lo, hi = wilson_interval(1, 99)
+    assert lo < 0.01 < hi < 0.067  # %6,7 tahmin, %1 gerçekleşme: tahmin aralığın dışında
+    assert wilson_interval(0, 0) == (0.0, 1.0)
+    lo, hi = wilson_interval(50, 100)
+    assert abs((lo + hi) / 2 - 0.5) < 1e-9

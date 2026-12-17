@@ -10,6 +10,17 @@ from quantfoot.strategy.kelly import kelly_fraction
 from quantfoot.strategy.bahis_miktari import SECIM_TAVAN
 
 
+def wilson_interval(hits: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Gerçekleşen oran için Wilson aralığı (küçük n ve 0/1'e yakın oranlarda normal yaklaşımdan güvenilir)."""
+    if n <= 0:
+        return 0.0, 1.0
+    p = hits / n
+    den = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / den
+    half = z * float(np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
 def _normalize_probs(probs: np.ndarray) -> np.ndarray:
     arr = np.asarray(probs, dtype=float)
     if arr.ndim != 2 or arr.shape[1] == 0:
