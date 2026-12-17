@@ -345,6 +345,21 @@ def ledger_health(ledger: Ledger, kinds: Sequence[str] = ("tahminler",)) -> list
     return lines
 
 
+def fixed_clock_problem(simdi: str | None, targets: Iterable[Path | str], protected: Iterable[Path | str]) -> str | None:
+    """``--simdi`` (sabit saat) yalnız testler içindir: gerçek deftere ya da rapora geçmiş/gelecek tarihli kayıt yazamaz.
+
+    Sorun varsa açıklama, yoksa None döner."""
+    if not simdi:
+        return None
+    guard = [Path(p).resolve() for p in protected]
+    for target in targets:
+        t = Path(target).resolve()
+        if any(t == g or g in t.parents or t in g.parents for g in guard):
+            return (f"--simdi yalnız test klasörüyle kullanılır; {target} gerçek ileri kayıt klasörü. "
+                    "Kayıt saati beyana değil gerçek saate dayanmalı.")
+    return None
+
+
 def utc(text: Any) -> dt.datetime:
     d = dt.datetime.fromisoformat(str(text).replace("Z", "+00:00"))
     return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)

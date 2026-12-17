@@ -6,6 +6,9 @@ Eski ``git diff --numstat`` denetimi ``.gz`` dosyalarında silmeyi göremiyordu 
 
 Tek izinli istisna, deponun tek kuralı: kadın futbolu satırları (``fixture_scope.excluded``) defterden çıkarılabilir.
 
+Yeni satırların ``kayit_utc``'si de denetlenir: yazıldığı commit'ten (çalışma ağacında şimdiden) en çok 3 saat eski,
+en çok 15 dakika ileri olabilir. Böylece "maç öncesi yazıldı" beyanı commit zamanıyla çapraz doğrulanır.
+
 Kullanım:
   python scripts/defter_ekleme_denetimi.py                 # HEAD ile çalışma ağacı (iş akışı commit'ten önce)
   python scripts/defter_ekleme_denetimi.py --ref HEAD^1    # PR birleşme commit'i ile tabanı
@@ -14,6 +17,7 @@ Kullanım:
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import gzip
 import json
 import subprocess
@@ -24,6 +28,12 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 LEDGER = "data/ileri_kayit"
+# Yeni satırın ``kayit_utc``'si yazıldığı commit'in (ya da şimdiki saatin) çevresinde olmalı. Geçmiş 30 saatte tüm
+# türlerde fark birkaç dakika; sonuçlar en çok ~45 dk. Geriye tarihli satır (--simdi gibi) ve gelecek tarihli satır
+# reddedilir. ``sonuclar`` maç sonrası gözlem, ``nesine_geriye`` bilinçli geriye dönük doldurma: alt sınır yok.
+MAX_LAG = dt.timedelta(hours=3)
+MAX_LEAD = dt.timedelta(minutes=15)
+NO_LOWER_BOUND = {"sonuclar", "nesine_geriye"}
 
 
 def _git(*args: str) -> bytes:
@@ -77,9 +87,53 @@ def _excluded_line(line: bytes) -> bool:
     return isinstance(row, dict) and bool(excluded(row))
 
 
-def compare(old: dict[tuple[str, str], bytes], new: dict[tuple[str, str], bytes]) -> tuple[list[str], int]:
-    """Hata satırları ve kural gereği çıkarılan (kadın futbolu) satır sayısı."""
+def _stamp(line: bytes) -> dt.datetime | None:
+    try:
+        row = json.loads(line)
+        d = dt.datetime.fromisoformat(str(row["kayit_utc"]).replace("Z", "+00:00"))
+    except (ValueError, KeyError, TypeError):
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+
+
+def time_errors(kind: str, added: list[bytes], ref: dt.datetime) -> list[str]:
+    """Eklenen satırların kayıt saati, yazıldığı an (commit ya da şimdi) ile uyumlu mu."""
+    late = early = 0
+    sample = b""
+    for line in added:
+        t = _stamp(line)
+        if t is None:
+            continue
+        if t > ref + MAX_LEAD:
+            early += 1
+            sample = sample or line
+        elif kind not in NO_LOWER_BOUND and t < ref - MAX_LAG:
+            late += 1
+            sample = sample or line
+    out = []
+    if early:
+        out.append(f"{early} yeni satırın kayıt saati yazıldığı andan sonra (gelecek tarihli)")
+    if late:
+        out.append(f"{late} yeni satırın kayıt saati yazıldığı andan {MAX_LAG} daha eski (geriye tarihli)")
+    return [f"{e} (ör. {sample[:120]!r})" for e in out]
+
+
+def compare(old: dict[tuple[str, str], bytes], new: dict[tuple[str, str], bytes],
+            ref_time: dt.datetime | None = None) -> tuple[list[str], int]:
+    """Hata satırları ve kural gereği çıkarılan (kadın futbolu) satır sayısı.
+
+    ``ref_time`` verilirse eklenen satırların ``kayit_utc``'si de o ana göre denetlenir."""
     errors, purged = [], 0
+    if ref_time is not None:
+        for key, after in sorted(new.items()):
+            before = old.get(key, b"")
+            if after.startswith(before):
+                added = after[len(before):].splitlines()
+            else:
+                gone = Counter(before.splitlines()) - Counter(after.splitlines())
+                kept_n = len(before.splitlines()) - sum(gone.values())
+                added = after.splitlines()[kept_n:]
+            errors += [f"{key[0]}/{key[1]}: {e}" for e in time_errors(key[1], added, ref_time)]
     for key, before in sorted(old.items()):
         after = new.get(key, b"")
         if after.startswith(before):
@@ -110,7 +164,8 @@ def check_commit(sha: str) -> list[str]:
     keys = {k for k in map(_stream_key, changed.decode().split("\n")) if k}
     if not keys:
         return []
-    errors, _ = compare(_assemble(files_at(parents[0], keys)), _assemble(files_at(sha, keys)))
+    when = dt.datetime.fromtimestamp(int(_git("show", "-s", "--format=%ct", sha)), dt.timezone.utc)
+    errors, _ = compare(_assemble(files_at(parents[0], keys)), _assemble(files_at(sha, keys)), when)
     return [f"{sha[:9]} {e}" for e in errors]
 
 
@@ -124,7 +179,8 @@ def main(argv: list[str] | None = None) -> int:
         errors = [e for sha in shas.decode().split() for e in check_commit(sha)]
         label = f"son {args.son_saat:g} saatteki commit'ler"
     else:
-        errors, purged = compare(_assemble(files_at(args.ref)), _assemble(files_in_tree()))
+        errors, purged = compare(_assemble(files_at(args.ref)), _assemble(files_in_tree()),
+                                 dt.datetime.now(dt.timezone.utc))
         label = f"{args.ref} ile çalışma ağacı"
         if purged:
             print(f"Bilgi: kadın futbolu kuralı gereği {purged} satır defterden çıkarıldı.")
