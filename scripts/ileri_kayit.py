@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import subprocess
 import sys
@@ -138,6 +139,35 @@ def _latest_prices(group: list[dict], now: dt.datetime, kickoff: str, *, half: b
     if not merged:
         return {}
     return {key: merged.get(key) for key in PRICE_KEYS if key in merged or key in BASE_PRICE_KEYS}
+
+
+# Düşük eşikli ayrı liste (Ramazan, 17 Ara: "Eşiği düşür"). Değer listesine karışmaz ve değerli sayılmaz.
+# Eşik scripts/esik_egrisi.py ile seçildi (11-18 Ara, 578 maç): MS, 2.5, İY, İY/MS'de EV ≥ -%8 günde ~3-4 öneri;
+# kapanış keskin fiyatına göre beklenen getiri -%17 ± 2 (Nesine'nin ~%25 payı). -%5'te günde ~2, -%10'da ~7 öneri,
+# kayıp her eşikte -%15..-%17. Değer eşiğini (MIN_EDGE) geçenler zaten değer listesinde, burada tekrar edilmez.
+DUSUK_ESIK = -0.08
+DUSUK_ESIK_PAZARLARI = ("MS 1", "MS X", "MS 2", "2.5 Üst", "2.5 Alt", "İY 1", "İY X", "İY 2")
+
+
+def dusuk_esik_secimleri(probs: dict, offered: dict, esik: float = DUSUK_ESIK) -> list:
+    """EV'si [esik, pazarın değer eşiği) aralığındaki seçimler, EV'ye göre azalan."""
+    from quantfoot.markets.selection_policy import value_threshold
+    from quantfoot.models.kapanis_motoru import MAX_EDGE, _pick
+
+    out = []
+    for market, odds in offered.items():
+        if market not in probs or not (market in DUSUK_ESIK_PAZARLARI or market.startswith("İY/MS ")):
+            continue
+        try:
+            o, p = float(odds), float(probs[market])
+        except (TypeError, ValueError):
+            continue
+        if not (math.isfinite(o) and o > 1.0 and math.isfinite(p) and 0 < p < 1):
+            continue
+        ev = p * o - 1.0
+        if esik <= ev < min(value_threshold(market), MAX_EDGE):
+            out.append((market, p, o))
+    return [_pick(*c) for c in sorted(out, key=lambda c: c[1] * c[2], reverse=True)]
 
 
 def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tuple[dict, dict, dict]:
@@ -483,13 +513,15 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         chosen += [("motor_deger", p) for p in picks["degerli"]]
         if yari_offered:
             chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered)["degerli"]]
+        chosen += [("dusuk_esik", p) for p in dusuk_esik_secimleri({**full, **yari}, {**offered, **yari_offered})]
         for tur, p in chosen:
             sel = IK.norm_market(p.market)
             if (rec["id"], tur, sel) in have_pick:
                 continue
             have_pick.add((rec["id"], tur, sel))
             new_s.append({**base, **pick_proof, "tur": tur, "secim": sel, "oran": float(p.odds), "adil_p": p.probability,
-                          "ev": p.edge, "keskin": prices["kaynak"], "pas": tur == "en_guvenli"})
+                          "ev": p.edge, "keskin": prices["kaynak"], "pas": tur == "en_guvenli",
+                          **({"dusuk_esik": DUSUK_ESIK} if tur == "dusuk_esik" else {})})
     if clock is not None:
         finished = clock()
         for batch in (new_t, new_p, new_s, new_n, new_broad):

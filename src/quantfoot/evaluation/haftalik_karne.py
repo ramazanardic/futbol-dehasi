@@ -336,6 +336,14 @@ def render(v: Mapping[str, Any], start: dt.datetime, end: dt.datetime, now: dt.d
                  "(Nesine kapanışına göre ölçü aşağıda).")
     lines.append("")
 
+    dusuk = [p for p in hafta_settled if p.get("tur") == "dusuk_esik"]
+    if dusuk:
+        lines += ["## Düşük eşikli ayrı liste (bu hafta)", ""]
+        lines.append(f"- EV ≥ -%8 seçimler (MS, 2,5, İY, İY/MS): {_satir_ozet(ozet(dusuk))}.")
+        lines.append("- Değer listesi değildir: Nesine payı yüzünden beklenen getiri eksidir (11-18 Ara ölçümünde "
+                     "kapanışa göre -%17). Değerli seçim sayılarına girmez.")
+        lines.append("")
+
     # Pas tercihleri: motor başarısından ayrı
     pas = [p for p in hafta_settled if p.get("tur") in PAS_TURLERI]
     lines += ["## Pas tercihleri (bu hafta, oynanmaz)", ""]

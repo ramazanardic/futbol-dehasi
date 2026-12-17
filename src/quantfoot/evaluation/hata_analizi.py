@@ -34,6 +34,7 @@ Z_ESIK = -1.96        # tutan sayısı beklenenden bu kadar standart sapma aşa�
 ESKI_FIYAT_SAAT = 2.0
 UZUN_ORAN_P = 0.40
 PAS_TURLERI = ("en_guvenli",)  # değer değil, "en olası"; oynanmaz, hata analizine girmez
+AYRI_TURLER = ("dusuk_esik",)  # düşük eşikli ayrı liste; değerli seçim hatasına karışmaz
 
 NEDEN_ACIKLAMA = {
     "negatif_ev": "seçim anında keskin fiyata göre değersizdi (EV < 0)",
@@ -276,7 +277,7 @@ def analiz(ledger: IK.Ledger, min_n: int = MIN_N) -> dict[str, Any]:
     sec, tah, son, fiy, nes, pro = ledger.read_canonical("secimler", "tahminler", "sonuclar", "fiyatlar", "nesine", "pro")
     settled = IK.settle_picks(sec, tah, son, fiy)
     tum = zenginlestir(settled, sec, tah, fiy, nes)
-    tur_rows = [r for r in tum if r.get("tur") not in PAS_TURLERI]
+    tur_rows = [r for r in tum if r.get("tur") not in PAS_TURLERI + AYRI_TURLER]
     rows = _tekil_secimler(tur_rows)
     pas = [r for r in tum if r.get("tur") in PAS_TURLERI]
     kayip = [r for r in rows if r.get("tuttu") is False]
