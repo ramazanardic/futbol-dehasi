@@ -79,8 +79,8 @@ def test_log_pool_blend_symmetry_and_validation():
 
 
 def test_quarter_kelly_preserves_shared_policy_and_advantage_limits():
-    for market in ("Çifte Şans 1X", "Tek/Çift Tek", "12", "x2"):
-        assert quarter_kelly_stake(market, 0.84, 1.6) == 0
+    for market in ("ÇŞ 1X", "Tek", "İY Çift"):  # çifte şans ve tek/çift aynı kuraldan geçer
+        assert quarter_kelly_stake(market, 0.70, 1.6) > 0
     assert quarter_kelly_stake("MS 1", 0.90, 1.20) > 0  # sabit alt oran yok; avantaj %8
     assert quarter_kelly_stake("İY 1", 0.52, 2) == 0
     base = quarter_kelly_stake("İY 1", 0.53, 2)

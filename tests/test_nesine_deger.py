@@ -123,7 +123,7 @@ def test_fetch_reports_http_error(monkeypatch):
         raise AssertionError("hata bekleniyordu")
 
 
-def test_parse_prebulten_extracts_extended_markets_and_excludes_double_chance():
+def test_parse_prebulten_extracts_extended_markets_with_double_chance_and_odd_even():
     pay = _payload()
     pay["sg"]["EA"][0]["MA"].extend([
         {"MTID": 3, "MS": 1, "OCA": [{"N": 1, "O": 1.35}, {"N": 2, "O": 1.25}, {"N": 3, "O": 1.50}]},  # Çifte Şans
@@ -133,6 +133,10 @@ def test_parse_prebulten_extracts_extended_markets_and_excludes_double_chance():
         {"MTID": 20, "MS": 1, "SOV": "1.5", "OCA": [{"N": 1, "O": 1.65}, {"N": 2, "O": 2.05}]},  # Ev 1,5
         {"MTID": 343, "MS": 1, "OCA": [{"N": 1, "O": 4.40}, {"N": 4, "O": 3.30}]},  # MS & 2,5
         {"MTID": 446, "MS": 1, "OCA": [{"N": 2, "O": 2.25}, {"N": 3, "O": 2.40}]},  # 2,5 & KG
+        {"MTID": 10, "MS": 1, "OCA": [{"N": 1, "O": 1.33}, {"N": 2, "O": 1.45}, {"N": 3, "O": 1.48}]},  # 2Y ÇŞ
+        {"MTID": 8, "MS": 1, "OCA": [{"N": 1, "O": 1.20}, {"N": 2, "O": 1.60}, {"N": 3, "O": 1.40}]},  # İY ÇŞ
+        {"MTID": 49, "MS": 1, "OCA": [{"N": 1, "O": 1.90}, {"N": 2, "O": 1.85}]},  # Tek/Çift
+        {"MTID": 450, "MS": 1, "OCA": [{"N": 1, "O": 2.00}, {"N": 2, "O": 1.75}]},  # İY Tek/Çift
     ])
     row = nd.parse_prebulten(pay)[0]
     assert row["odds"] == {"MS 1": 2.30, "MS X": 3.40, "MS 2": 2.90, "2,5 Alt": 1.80, "2,5 Üst": 1.95}
@@ -140,7 +144,18 @@ def test_parse_prebulten_extracts_extended_markets_and_excludes_double_chance():
     assert ek["KG Var"] == 1.72 and ek["KG Yok"] == 1.98
     assert ek["2Y 1"] == 2.45 and ek["3.5 Üst"] == 2.85 and ek["Ev 1.5 Üst"] == 2.05
     assert ek["MS 1 + 2.5 Üst"] == 3.30 and ek["2.5 Üst + KG Var"] == 2.25
-    assert not any("1-X" in k or "Çifte" in k for k in ek)
+    assert (ek["ÇŞ 1X"], ek["ÇŞ 12"], ek["ÇŞ X2"]) == (1.35, 1.25, 1.50)
+    assert (ek["2Y ÇŞ 1X"], ek["2Y ÇŞ 12"], ek["2Y ÇŞ X2"]) == (1.33, 1.45, 1.48)
+    assert not any(k.startswith("İY ÇŞ") for k in ek)  # İY üçlü sonucu yok: tutarlılık denetlenemez
+    assert (ek["Tek"], ek["Çift"], ek["İY Tek"], ek["İY Çift"]) == (1.90, 1.85, 2.00, 1.75)
+
+
+def test_double_chance_must_match_the_same_list_result_prices():
+    trio = [2.30, 3.40, 2.90]
+    assert nd._dc_consistent([1.35, 1.25, 1.50], trio)
+    assert not nd._dc_consistent([1.50, 1.25, 1.35], trio)  # sıra kayması
+    assert not nd._dc_consistent([2.30, 3.40, 2.90], trio)  # üçlü sonuç çifte şans sanılmış
+    assert not nd._dc_consistent([1.35, 1.0, 1.50], trio)
 
 
 def test_live_value_floor_never_accepts_reference_older_than_two_hours():

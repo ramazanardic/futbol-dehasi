@@ -406,16 +406,17 @@ def test_report_excludes_pas_comparisons(tmp_path):
     assert row["tercih"]["en_olasi"] and row["karar"] == "PAS" and not row["onayli_secimler"]
 
 
-def test_low_odds_need_no_fixed_floor_and_excluded_markets_stay_closed(tmp_path):
+def test_low_odds_need_no_fixed_floor_and_double_chance_and_odd_even_pass_the_same_filter(tmp_path):
     from quantfoot.models.kapanis_motoru import select_picks
 
     assert [p.market for p in select_picks({"MS 1": .95}, {"MS 1": 1.24})["degerli"]] == ["MS 1"]
     ctx, match = _priced_match(tmp_path)
     match.tercih = {"degerli": [
         {"market": key, "odds": odds, "edge": .06}
-        for key, odds in (("MS 1", 1.25), ("MS X", 1.24), ("1X", 1.25), ("İY Tek", 1.25))
+        for key, odds in (("MS 1", 1.25), ("MS X", 1.24), ("ÇŞ 1X", 1.25), ("İY Tek", 1.25))
     ]}
-    assert [p["market"] for p in G.report_match(match, ctx.now)["onayli_secimler"]] == ["MS 1", "MS X"]
+    assert [p["market"] for p in G.report_match(match, ctx.now)["onayli_secimler"]] == [
+        "MS 1", "MS X", "ÇŞ 1X", "İY Tek"]
 
 
 def test_research_template_adds_new_topics_and_all_market_families_to_existing_match(tmp_path):

@@ -3,7 +3,7 @@
 Özellikler (0 TL / anahtarsız):
 - Yalnız önümüzdeki 72 saatteki erkek futbol maçlarını tarar (şampiyonluk/sezonluk pazarlar hariç).
 - Polymarket'teki tüm maç pazar ailelerini ([MS], [GOL], [KG], [SKOR], [IY], [2Y], [HANDIKAP],
-  [KART], [KORNER], [OYUNCU], [DIGER]) kapsar; Çifte Şans ve Tek/Çift elenir.
+  [KART], [KORNER], [OYUNCU], [DIGER]) kapsar.
 - Gerçek para filtresi (varsayılan 24s hacim >= 5.000 USD) ile ölü pazarları ayıklar.
 - Aynı maçın alt pazarlarını tek blokta gruplar, TAZE PARA etiketi ve 3 saatlik cooldown uygular.
 - Kalshi açık API eşleşmelerinde ÇİFT BORSA ONAYI (+10 güven) ve haftalık CLV karnesi tutar.
@@ -62,9 +62,6 @@ EXCLUDED_KEYWORDS = (
     "ncaa",
     "super bowl",
     "american football",
-    "double chance",
-    "odd/even",
-    "odd or even",
 )
 FUTURES_KEYWORDS = (
     "champion",

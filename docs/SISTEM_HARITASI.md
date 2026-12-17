@@ -50,7 +50,7 @@ Eski web paneli ve statik sayfa 11 Aralık'ta kaldırıldı. [Güncel panel](../
 İş bölümü: script sayısal kısmı yapar, komutu çalıştıran yapay zekâ her maçı kendi web araştırmasıyla inceler.
 Script sırayla: `git pull` → `references.json`'dan günün başlamamış maçları (aynı maçın farklı kaynakları birleştirilir)
 → Premier Lig için FPL sakat/cezalı listesi → Kapanış Motoru → Yarı Motoru → Nesine değer listesi ve maç başına
-tercih (beklenen değer filtresi; sabit alt oran yok; çifte şans ve tek/çift yok) → oran kayması (Bet365 fiyatı olan maçlar) → korner/kart (Model tahmini) →
+tercih (beklenen değer filtresi; sabit alt oran yok; çifte şans ve tek/çift dahil) → oran kayması (Bet365 fiyatı olan maçlar) → korner/kart (Model tahmini) →
 `arastirma.json`'daki araştırma → isteğe bağlı tam maç dosyası. Her adım bağımsızdır; düşen adım raporun
 "Eksik kalanlar" bölümüne yazılır. Çıktı `tahminler/gunluk/<tarih>/` altında `rapor.md`, `rapor.json` ve
 `arastirma.json` (git'e girmez). İlk çalıştırmada `arastirma.json` uygun maçlar için araştırma başlıklarıyla (form, ligdeki durum,

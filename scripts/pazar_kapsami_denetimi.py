@@ -100,11 +100,11 @@ def classify_market(mtid: str, title: str) -> tuple[int, str]:
 
 FAMILY_POLICY = {
     1: ("Pinnacle/Borsa + Kapanış + İlk Motor", "Yüksek (Tam veri)", "Resmî kasa onayı (%4–%50 EV)"),
-    2: ("MarketBook (sadece iç tutarlılık)", "Var", "YASAKLI (AGENTS.md: Çifte Şans önerilmez)"),
+    2: ("Kapanış + Yarı + MarketBook", "Var (MTID 3, 8, 10)", "Beklenen değer filtresi (%4–%50 EV)"),
     3: ("MarketBook / Asian Outcome", "Nesine standart bültende sınırlı", "Bilgi / model desteği"),
     4: ("Kapanış + Yarı + MarketBook + İlk Motor", "Yüksek (Tam veri)", "Resmî kasa onayı (2.5) / Model tahmini"),
     5: ("MarketBook (0-1, 2-3, 4-5, 6+)", "Tam skor verisi", "Günlük MarketBook + İleri ölçüm aktif"),
-    6: ("MarketBook (sadece iç tutarlılık)", "Var", "Tercih dışı (yazı-tura / değer üretmez)"),
+    6: ("Kapanış + Yarı + MarketBook", "Var (MTID 49, 450)", "Beklenen değer filtresi (%4–%50 EV)"),
     7: ("Kapanış + Yarı + MarketBook + İlk Motor", "Tam skor verisi", "Günlük + İleri piyasa ölçümü aktif"),
     8: ("MarketBook (Hnd(-3..+3))", "Nesine MTID 268 açık, keskin oran yok", "Model tahmini (kasa onayı yok)"),
     9: ("MarketBook (Asya Handikabı & Alt/Üst)", "Nesine standart bültende yok", "Model desteği var, Nesine'de kapalı"),
@@ -309,7 +309,7 @@ def run_audit(out_csv: Path, out_md: Path) -> pd.DataFrame:
         "",
         "- **16. Golcü ve 17. Oyuncu Özel:** Nesine bu pazarları maça özel dinamik oyuncu adlarıyla (`ad` alanı) ve çoğunlukla uzatma dahil (`Uzt. Dahil`) olarak açar. Ücretsiz kaynaklarda maç önü kesinleşmiş ilk 11 + şut/dakika payı, oyuncu bazlı keskin piyasa referansı ve `sonuclar.jsonl` içinde oyuncu gol/kart/pas sonuçlandırması yoktur; veri yokken tahmin uydurulmaz (`MarketBook` yalnız açık `PlayerProfile` verildiğinde hesaplar).",
         "- **19. Kart:** Nesine ana kart pazarını `MTID 301` (`Kart Puanı Alt/Üst`, İddaa'nın 1/2 kart puanı ölçeği: sarı=1, kırmızı=2, çizgiler 3.5/4.5/5.5) ile açarken arşiv `matches.csv` ham kart adedini (`HY+HR`), `CardDistribution` ise İngiliz `10/25` kart puanı ölçeğini (`15.5–75.5`) kullanır ve keskin kart referansı yoktur; bu nedenle günlük sistemde yalnız açık `Model tahmini` etiketiyle sunulur.",
-        "- **2. Çifte Şans & 6. Tek/Çift:** `AGENTS.md` kuralı gereği Çifte Şans önerilmez; Tek/Çift ise değer üretmediği için tercih kapsamı dışındadır (`MarketBook` yalnız iç dağılım tutarlılığı için hesaplar).",
+        "- **2. Çifte Şans & 6. Tek/Çift:** Diğer aileler gibi beklenen değer filtresinden geçer; çifte şans oranı yalnız aynı bültendeki üçlü sonuçla tutarlıysa okunur.",
         "- **15. Gol Zamanı:** Dakika bazlı gol sonuçlandırması `sonuclar.jsonl`'da yoktur; yalnız İY/MS skorundan kesin sonuçlanan `En Çok Gol Olacak Yarı` (`MTID 48`) ölçülür.",
     ]
     out_md.parent.mkdir(parents=True, exist_ok=True)
