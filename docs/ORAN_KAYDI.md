@@ -91,7 +91,8 @@ açmaz; 10 dakikada bir tur atar, kapanmadan önce 5 dakikada bir yeniden başla
 
 - Günlük: `tahminler\oran_kaydi.log` (`Get-Content tahminler\oran_kaydi.log -Tail 20`).
 - Kod güncellemesi kendiliğinden yüklenir: döngü her turda `git pull` yapar; `scripts/oran_kaydi.py` ya da `src/quantfoot` değiştiyse kilidi bırakıp aynı argümanlarla yeni bir kopya başlatır ve eski kopya çıkar (günlükte "Kod güncellendi; yeni kodla yeniden başlıyor."). Elle yeniden başlatmak gerekirse: `powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Yeniden` (görev yoksa kurar; eski süreç durdurulamazsa "DURDURULAMADI" yazar).
-- Durdur: `... oran_kaydi_arkaplan.ps1 -Durdur` (görev kalır, `Start-ScheduledTask -TaskName "Nesine oran kaydi"` ile başlar).
+- Çökme: görevin ikinci tetiği (bekçi) her 10 dakikada bir betiği başlatmayı dener. Döngü çalışıyorsa yeni kopya kilidi alamayıp sessizce çıkar; döngü çökmüş ya da kapanmışsa o kopya devralır. (Kendini yenileyen döngü ayrı süreç olduğundan Görev Zamanlayıcı onu "çalışıyor" görmez; bekçi bu yüzden var.)
+- Durdur: `... oran_kaydi_arkaplan.ps1 -Durdur` (görev kalır ama kapatılır, yoksa bekçi yeniden başlatır; `-Yeniden` görevi açıp başlatır).
 - Tamamen kaldır: `... oran_kaydi_arkaplan.ps1 -Kaldir` (ya da `Unregister-ScheduledTask -TaskName "Nesine oran kaydi"`).
 - GitHub'a göndermeden kurmak: `-GitHubsuz`.
 

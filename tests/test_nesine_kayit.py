@@ -309,6 +309,17 @@ def test_loop_keeps_running_if_restart_fails(tmp_path, monkeypatch):
     assert mod.tek_kopya(tmp_path / "kok" / ".kilit") is not None  # çıkınca kilit bırakıldı
 
 
+def test_watchdog_launch_exits_quietly_when_loop_runs(tmp_path, monkeypatch):
+    mod = _mod()
+    kok = tmp_path / "kok"
+    calisan = mod.tek_kopya(kok / ".kilit")  # çalışan döngü
+    monkeypatch.setattr(mod, "run_once", lambda *a, **k: (_ for _ in ()).throw(AssertionError("tur çalışmamalı")))
+    log = tmp_path / "oran_kaydi.log"
+    assert mod.main(["--dongu", "10", "--git-pull", "--kok", str(kok), "--log", str(log)]) == 0
+    assert not log.exists()  # bekçi her 10 dakikada bir günlüğe satır yazmaz
+    calisan.close()
+
+
 def test_kod_imzasi_reads_git_tree():
     mod = _mod()
     imza = mod.kod_imzasi()

@@ -449,14 +449,17 @@ def yeni_kodla_baslat(argv: list[str]) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.log:
-        _log_ac(args.log)
     kilit = None
     if args.dongu > 0:
         kilit = tek_kopya(Path(args.kok) / ".kilit")
         if kilit is None:
-            print("Kayıt zaten çalışıyor (başka bir kopya); bu kopya çıkıyor.", flush=True)
+            # Zamanlanmış görevin bekçi tetiği 10 dakikada bir buraya gelir: döngü çalışıyorsa sessizce çık
+            # (günlüğe her seferinde satır yazılmasın); döngü çökmüşse kilit boştur ve bu kopya devralır.
+            if not args.log:
+                print("Kayıt zaten çalışıyor (başka bir kopya); bu kopya çıkıyor.", flush=True)
             return 0
+    if args.log:
+        _log_ac(args.log)
     rec = Recorder(args.kok)
     ayna = NK.Ayna(args.git_kok) if args.git_push else None
     if args.dongu <= 0:

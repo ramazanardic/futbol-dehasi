@@ -5,11 +5,13 @@ Kurar ya da günceller: kullanıcı oturumu açılınca başlayan, gizli "Nesine
 Görev pythonw ile (konsol penceresi yok) şunu çalıştırır:
     scripts\oran_kaydi.py --dongu 10 --git-pull --git-push --keskin --log tahminler\oran_kaydi.log
 Aynı adla görev varsa onu değiştirir, ikinci görev açmaz. Betik zaten tek kopya çalışır (kilit dosyası).
+Görev ayrıca her 10 dakikada bir yeniden tetiklenir (bekçi): döngü çalışıyorsa yeni kopya kilidi alamayıp sessizce
+çıkar; döngü çökmüş ya da kapanmışsa o kopya devralır. Böylece çökme ve kod güncellemesi elle müdahale istemez.
 
 Kullanım (depo klasöründe):
     powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1            # kur / güncelle ve başlat
     powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Yeniden   # yeni kodla yeniden başlat
-    powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Durdur    # durdur (görev kalır)
+    powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Durdur    # durdur (görev kalır, kapatılır)
     powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Kaldir    # durdur ve görevi sil
     powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -GitHubsuz # GitHub'a göndermeden kur
 
@@ -60,14 +62,19 @@ if ($Kaldir) {
 }
 
 if ($Durdur) {
+    # Bekçi tetiği görevi 10 dakikada bir başlatır: kalıcı durdurmak için görev kapatılır.
+    if (Get-ScheduledTask -TaskName $GorevAdi -ErrorAction SilentlyContinue) {
+        Disable-ScheduledTask -TaskName $GorevAdi | Out-Null
+    }
     Durdur-Kayit
-    Write-Host "Durduruldu. Yeniden başlatmak: Start-ScheduledTask -TaskName '$GorevAdi'"
+    Write-Host "Durduruldu. Yeniden başlatmak: powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Yeniden"
     exit 0
 }
 
 if ($Yeniden) {
     Durdur-Kayit
     if (Get-ScheduledTask -TaskName $GorevAdi -ErrorAction SilentlyContinue) {
+        Enable-ScheduledTask -TaskName $GorevAdi | Out-Null
         Start-ScheduledTask -TaskName $GorevAdi
         Write-Host "Yeniden başladı (yeni kodla). Günlük: $Log"
         exit 0
@@ -105,18 +112,20 @@ try {
 $argumanlar = "`"$Betik`" --dongu $Dakika --git-pull$gitBayrak --keskin --log `"$Log`""
 $eylem = New-ScheduledTaskAction -Execute $pythonw -Argument $argumanlar -WorkingDirectory $Depo
 $tetik = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
+# Bekçi: süresiz, $Dakika dakikada bir. Döngü çalışıyorsa yeni kopya kilidi alamayıp sessizce çıkar.
+$bekci = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(2) -RepetitionInterval (New-TimeSpan -Minutes $Dakika)
 $ayar = New-ScheduledTaskSettingsSet -Hidden -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero) `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable `
     -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 5)
 $kisi = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
 
-Register-ScheduledTask -TaskName $GorevAdi -Action $eylem -Trigger $tetik -Settings $ayar -Principal $kisi `
+Register-ScheduledTask -TaskName $GorevAdi -Action $eylem -Trigger @($tetik, $bekci) -Settings $ayar -Principal $kisi `
     -Description "Nesine oranlarını $Dakika dakikada bir kaydeder (futbol-dehasi, scripts\oran_kaydi_arkaplan.ps1)." `
     -Force | Out-Null
 Start-ScheduledTask -TaskName $GorevAdi
 
 Write-Host ""
-Write-Host "Kuruldu ve başladı: '$GorevAdi' (pencere açmaz, oturum açılınca kendiliğinden başlar)."
+Write-Host "Kuruldu ve başladı: '$GorevAdi' (pencere açmaz, oturum açılınca başlar, durursa $Dakika dakika içinde yeniden başlar)."
 Write-Host "Günlük:  Get-Content '$Log' -Tail 20"
 Write-Host "Durdur:  powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Durdur"
 Write-Host "Kaldır:  powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Kaldir"
