@@ -997,3 +997,55 @@ def test_secondary_full_time_does_not_require_unavailable_half_time():
     assert result["ft"] == [2, 1] and result["ht"] is None
     assert not parse({**event, "Trh1": "3", "Trh2": "1"})
     assert not parse({**event, "Trh1": "garbage", "Trh2": "1"})
+
+
+def _nesine_proof(**kw):
+    base = {"ft": [2, 1], "ht": [1, 0], "durum": "FT", "gun": "2026-12-12", "ilk_gorulme": "2026-12-12T19:10:00+00:00",
+            "ht_gorulme": "2026-12-12T19:10:00+00:00", "home": "Galatasaray", "away": "Fenerbahçe", "lig": "Süper Lig"}
+    return {**base, **kw}
+
+
+def test_nesine_code_settles_fixture_espn_cannot_match(tmp_path, monkeypatch):
+    from quantfoot.data import espn_eslestir, verified_results
+
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    assert led.nesine_identities()[0]  # kod 101 -> tahmin
+    monkeypatch.setattr(espn_eslestir, "espn_day_events", lambda day: [])
+    monkeypatch.setattr(verified_results, "fetch_day", lambda day: {"Stages": []})
+    now = T0 + dt.timedelta(hours=12)
+    stats = S.sonuc(led, now, day_events=lambda day: [], fetch_event=lambda eid: None, clock=lambda: now,
+                    nesine_kanit={"101": _nesine_proof()})
+    assert stats["sonuc"] == stats["nesine_sonuc"] == 1
+    [row] = led.read("sonuclar")
+    assert row["kaynak"] == "Nesine" and row["nesine_event"] == "101"
+    assert row["ft"] == [2, 1] and row["ht"] == [1, 0] and row["kayit_utc"] == "2026-12-12T19:10:00+00:00"
+    (results,) = led.read_canonical("sonuclar")
+    assert [r["ft"] for r in results] == [[2, 1]]
+    # Aynı kod ikinci kez kullanılmaz.
+    assert S.sonuc(led, now, day_events=lambda day: [], fetch_event=lambda eid: None, clock=lambda: now,
+                   nesine_kanit={"101": _nesine_proof()})["aranan"] == 0
+
+
+@pytest.mark.parametrize("proof", [
+    _nesine_proof(gun="2026-12-13"),                          # başka günün maçı
+    _nesine_proof(ilk_gorulme="2026-12-12T16:00:00+00:00"),   # başlamadan önce "görülmüş" skor
+])
+def test_nesine_result_needs_matching_day_and_post_kickoff_sighting(tmp_path, proof):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    now = T0 + dt.timedelta(hours=12)
+    stats = S.sonuc(led, now, day_events=lambda day: [], fetch_event=lambda eid: None, clock=lambda: now,
+                    nesine_kanit={"101": proof})
+    assert stats["sonuc"] == 0 and stats["nesine_teyitsiz"] == 1
+
+
+def test_conflicting_espn_and_nesine_scores_block_the_match(tmp_path):
+    rows = [{"id": "m", "kickoff_utc": KO, "kayit_utc": "2026-12-12T19:00:00+00:00", "ft": [2, 1], "durum": "FT",
+             "kaynak": "Nesine", "nesine_event": "101"},
+            {"id": "m", "kickoff_utc": KO, "kayit_utc": "2026-12-12T19:30:00+00:00", "ft": [2, 2], "durum": "FT",
+             "espn_event": "9"}]
+    assert IK.verified_results(rows) == {}
+    # Aynı Nesine kodu iki maça bağlanamaz.
+    twin = [{**rows[0]}, {**rows[0], "id": "n"}]
+    assert IK.verified_results(twin) == {}

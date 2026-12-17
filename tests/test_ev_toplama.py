@@ -176,3 +176,24 @@ def test_tur_sure_dolunca_kalan_gunleri_sonraki_tura_birakir(tmp_path):
     assert yerel.get("dolduruldu") and "dolan_gunler" not in yerel
     eski = [d for d in sorulan if d < "2026-12-16"]
     assert len(eski) == len(set(eski)) == 13 - 3
+
+
+def test_sonuc_kanitlari_drops_conflicts_and_records_half_time_sighting(tmp_path):
+    def row(kod, t, ms, iy=None, st="MS", gun="2026-12-12"):
+        r = {"kod": kod, "gun": gun, "st": st, "es": [], "home": "A", "away": "B", "lig": "L", "t": t, "ms": ms}
+        if iy:
+            r["iy"] = iy
+        return r
+
+    day = tmp_path / ET.SONUC / "2026-12" / "2026-12-12.jsonl"
+    day.parent.mkdir(parents=True)
+    rows = [row(1, "2026-12-12T19:00:00+00:00", [2, 1]), row(1, "2026-12-12T19:30:00+00:00", [2, 1], [1, 0]),
+            row(2, "2026-12-12T19:00:00+00:00", [1, 1]), row(2, "2026-12-12T19:30:00+00:00", [2, 1]),
+            row(3, "2026-12-12T19:00:00+00:00", [0, 0], st="ERT"),
+            {**row(4, "2026-12-12T19:00:00+00:00", [1, 0]), "lig": "Kadınlar Ligi"}]
+    day.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    got = ET.sonuc_kanitlari(tmp_path)
+    assert set(got) == {"1"}
+    assert got["1"]["ft"] == [2, 1] and got["1"]["ht"] == [1, 0]
+    assert got["1"]["ilk_gorulme"] == "2026-12-12T19:00:00+00:00"
+    assert got["1"]["ht_gorulme"] == "2026-12-12T19:30:00+00:00"

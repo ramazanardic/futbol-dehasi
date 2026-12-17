@@ -672,7 +672,7 @@ def verified_results(rows, predictions=None, *, identity_warnings=None):
 
     def note_rejection(row, reason):
         if identity_warnings is not None:
-            for provider in ("espn_event", "livescore_event"):
+            for provider in ("espn_event", "livescore_event", "nesine_event"):
                 if row.get(provider):
                     rejected.add((provider, str(row[provider]), row["id"], reason))
 
@@ -709,7 +709,7 @@ def verified_results(rows, predictions=None, *, identity_warnings=None):
                 continue
         except (ValueError, KeyError, TypeError):
             continue
-        for provider in ("espn_event", "livescore_event"):
+        for provider in ("espn_event", "livescore_event", "nesine_event"):
             if row.get(provider):
                 events[provider, str(row[provider])].add(mid)
         observed = result_known_at(row, kickoff=ko)
@@ -934,6 +934,9 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
     secondary = sum(j.sonuc.get("kaynak") == "LiveScore" for j in rows)
     if secondary:
         lines.append(f"LiveScore üzerinden doğrulanan sonuç: {secondary}.")
+    nesine = sum(j.sonuc.get("kaynak") == "Nesine" for j in rows)
+    if nesine:
+        lines.append(f"Nesine sonuç akışından (ev bilgisayarı, maç koduyla) doğrulanan sonuç: {nesine}.")
     manual = sum(j.sonuc.get("kaynak") == "Çift kaynak" for j in rows)
     if manual:
         lines.append(f"İki kaynak bağlantısıyla elle doğrulanan sonuç: {manual}.")
