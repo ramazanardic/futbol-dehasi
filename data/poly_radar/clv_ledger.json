@@ -326,5 +326,35 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7663736",
+    "question": "Will Brighton & Hove Albion FC win on 2026-12-17?",
+    "horizon": "MAC",
+    "signal_prob": 0.525,
+    "direction": 1,
+    "confidence": 59,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T17:44:58.692072+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7664811",
+    "question": "Spread: AS Monaco FC (-2.5)",
+    "horizon": "MAC",
+    "signal_prob": 0.715,
+    "direction": 1,
+    "confidence": 53,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T17:44:58.692072+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
