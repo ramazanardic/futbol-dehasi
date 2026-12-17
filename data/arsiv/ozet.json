@@ -12,8 +12,8 @@
   "tekrar": 143528,
   "dis_tekrar": 278804
  },
- "mac": 386122,
- "yarisma": 795,
+ "mac": 380469,
+ "yarisma": 794,
  "takim": 11208,
  "yil_araligi": [
   "2020",
@@ -22,31 +22,32 @@
  "yil_sayisi": 7,
  "turlere_gore_mac": {
   "hazirlik": 1902,
-  "kita_kulup": 15826,
-  "kupa": 10592,
-  "lig": 354761,
-  "milli": 3041
+  "kita_kulup": 15625,
+  "kupa": 10422,
+  "lig": 349482,
+  "milli": 3038
  },
  "turlere_gore_yarisma": {
   "hazirlik": 2,
   "kita_kulup": 45,
   "kupa": 61,
-  "lig": 638,
+  "lig": 637,
   "milli": 49
  },
  "kaynaga_gore_mac": {
-  "espn": 76689,
-  "football_charts": 38819,
-  "footballcsv": 632,
+  "espn": 75531,
+  "football-data": 207,
+  "football_charts": 38704,
+  "footballcsv": 568,
   "martj42": 197,
-  "openfootball": 100301,
-  "openligadb": 200,
-  "schochastics": 128576,
-  "wikipedia": 40708
+  "openfootball": 99609,
+  "openligadb": 104,
+  "schochastics": 128445,
+  "wikipedia": 37104
  },
- "iy_skoru_olan_mac": 150476,
- "yarisma_sezon_cifti": 3440,
- "tarihsiz_mac": 5432,
+ "iy_skoru_olan_mac": 149195,
+ "yarisma_sezon_cifti": 3431,
+ "tarihsiz_mac": 1828,
  "oyuncu_satiri": 7919,
  "oyuncu_satiri_kaynaga_gore": {
   "jfjelstul/worldcup": 681,

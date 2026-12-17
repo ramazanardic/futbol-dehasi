@@ -26,7 +26,7 @@ from quantfoot.data import arsiv as A
 from quantfoot.data.veri_kesimi import satir_tutulur
 from arsiv_ozet import refresh_summary
 
-RANK = {"football-data": 0, "openfootball": 1, "footballcsv": 2, "jfjelstul/worldcup": 3, "martj42": 4, "wikipedia": 5, "espn": 6}
+RANK = A.KAYNAK_ONCELIGI
 OF_SKIP_DIRS = {"players", "clubs", "leagues", "internationals", "internationals.more", "world.more", ".git"}
 OF_NOISE = ("rsssf", "planetworldcup", "rapidarchiv.at", "austriasoccer.at", "attic", "more")
 
