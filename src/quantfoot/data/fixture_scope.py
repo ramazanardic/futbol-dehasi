@@ -86,6 +86,9 @@ def _marked(value: str, team: bool) -> bool:
     return bool(_MARKER.search(text) or (team and _TEAM_SUFFIX.search(text)))
 
 
+_PAIR_KEYS = (("home", "away"), ("ev", "dep"), ("HN", "AN"), ("HomeTeam", "AwayTeam"), ("home_team", "away_team"))
+
+
 def _pair_marked(home: object, away: object) -> bool:
     sides = [str(v or "").replace("_", " ").strip() for v in (home, away)]
     return all(sides) and all(_PAIR_SUFFIX.search(v) for v in sides)
@@ -114,8 +117,7 @@ def excluded(row: Mapping) -> bool:
                 "displayName", "shortDisplayName"):
         if row.get(key) and _marked(str(row[key]), True):
             return True
-    for home_key, away_key in (("home", "away"), ("ev", "dep"), ("HN", "AN"), ("HomeTeam", "AwayTeam"),
-                               ("home_team", "away_team")):
+    for home_key, away_key in _PAIR_KEYS:
         if _pair_marked(row.get(home_key), row.get(away_key)):
             return True
     return False
@@ -143,6 +145,7 @@ _FRAME_LEAGUE_COLS = ("Division", "Div", "League", "league", "league_name", "lig
                       "competition", "tournament", "sezon_slug", "kaynak_lig")
 _FRAME_TEAM_COLS = ("HomeTeam", "AwayTeam", "home", "away", "home_team", "away_team", "ev", "dep", "HN", "AN",
                     "Home", "Away", "team_h", "team_a", "fd_home", "fd_away")
+_FRAME_PAIR_COLS = _PAIR_KEYS + (("Home", "Away"), ("team_h", "team_a"), ("fd_home", "fd_away"))
 
 
 def kadin_maskesi(df):
@@ -168,8 +171,14 @@ def kadin_maskesi(df):
     for col in ("gender", "sex"):
         if col in df.columns:
             mask |= df[col].astype(str).str.casefold().isin({"f", "w", "female", "women"})
+    for home_col, away_col in _FRAME_PAIR_COLS:
+        if home_col in df.columns and away_col in df.columns:
+            home = df[home_col].astype("string").fillna("").str.replace("_", " ").str.strip()
+            away = df[away_col].astype("string").fillna("").str.replace("_", " ").str.strip()
+            mask |= (home.str.contains(_PAIR_SUFFIX) & away.str.contains(_PAIR_SUFFIX)).fillna(False).astype(bool)
     if "id" in df.columns:
-        mask |= df["id"].isin(_LEGACY_EXCLUDED_IDS)
+        ids = df["id"].astype("string")
+        mask |= df["id"].isin(_LEGACY_EXCLUDED_IDS) | ids.str.match(_PAIR_ID).fillna(False).astype(bool)
     return mask
 
 
