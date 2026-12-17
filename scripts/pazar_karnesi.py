@@ -350,7 +350,8 @@ def xg_shifted_grids(priced: pd.DataFrame, grids: np.ndarray) -> tuple[np.ndarra
     return out, q, info
 
 
-def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = False) -> tuple[dict, dict]:
+def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = False,
+                save: Path | None = None) -> tuple[dict, dict]:
     names, ev, groups = build_markets()
     evf = ev.astype(float)
     df = load_archive()
@@ -384,6 +385,10 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = Fa
     P, Y, Q, te = np.concatenate(P), np.concatenate(Y), np.concatenate(Q), pd.concat(tests).reset_index(drop=True)
     col = {n: i for i, n in enumerate(names)}
     gun = te.MatchDate.dt.strftime("%Y-%m-%d").to_numpy()  # aynı günün maçları birlikte yeniden örneklenir
+    if save is not None:  # maç maç tahminler: iki sürümü karne_kiyas.py eşli karşılaştırır
+        mac = (gun + "|" + te.HomeTeam.astype(str).to_numpy() + "|" + te.AwayTeam.astype(str).to_numpy()).astype(str)
+        np.savez_compressed(save, P=P, Y=Y.astype(np.int8), gun=gun.astype(str), mac=mac, names=np.array(names),
+                            gruplar=json.dumps(groups, ensure_ascii=False))
     rep: dict = {"mac": int(len(te)), "lig": int(te.Division.nunique()),
                  "sezonlar": sorted(int(s) for s in te.season.unique()),
                  "donem": [str(te.MatchDate.min().date()), str(te.MatchDate.max().date())],
@@ -720,10 +725,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ilk-test", type=int, default=2020)
     ap.add_argument("--xg-formu", action="store_true",
                     help="arşiv tablolarına sızıntısız xG formu kaydırması uygula; sonuç *_xg dosyalarına yazılır")
+    ap.add_argument("--tahmin-kaydet", type=Path, default=None,
+                    help="arşivin maç maç tahminlerini .npz'ye yaz (scripts/karne_kiyas.py ile eşli karşılaştırma için)")
     args = ap.parse_args(argv)
     arch = roi = None
     if not args.hizli:
-        arch, roi = run_archive(args.ilk_test, xg_form=args.xg_formu)
+        arch, roi = run_archive(args.ilk_test, xg_form=args.xg_formu, save=args.tahmin_kaydet)
     fwd = run_forward()
     out_json, out_md = OUT_JSON, OUT_MD
     if args.xg_formu:
