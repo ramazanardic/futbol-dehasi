@@ -1077,3 +1077,14 @@ def test_defter_bozuk_satirlari_sayar(tmp_path):
     assert any("2 satır" in line for line in ledger_health(led))
     led2 = Ledger(tmp_path / "bos")
     assert ledger_health(led2) == []
+
+
+def test_sabit_saat_gercek_deftere_yazamaz(tmp_path):
+    from quantfoot.evaluation.ileri_kayit import fixed_clock_problem
+
+    real = tmp_path / "data" / "ileri_kayit"
+    assert fixed_clock_problem(None, [real], [real]) is None
+    assert fixed_clock_problem("2026-12-11T10:00Z", [tmp_path / "test"], [real]) is None
+    assert fixed_clock_problem("2026-12-11T10:00Z", [real], [real])
+    assert fixed_clock_problem("2026-12-11T10:00Z", [real / "2026-12"], [real])
+    assert S.main(["--simdi", "2026-12-11T10:00:00+00:00", "--adim", "ozet"]) == 2

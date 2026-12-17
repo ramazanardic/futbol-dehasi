@@ -185,15 +185,17 @@ def test_round_problems_make_the_step_fail():
     assert S.tur_sorunlari({"keskin": 3, "keskin_hata": [], "hata": ["github: HTTP 502"]}) == ["github: HTTP 502"]
 
 
-def test_main_returns_error_when_nesine_unreachable(monkeypatch, capsys):
+def test_main_returns_error_when_nesine_unreachable(monkeypatch, capsys, tmp_path):
     def down(*a, **k):
         raise RuntimeError("HTTP 403")
 
     monkeypatch.setattr(S, "tur", down)
-    assert S.main(["--simdi", "2026-12-11T14:00:00+00:00"]) == 1
+    assert S.main(["--simdi", "2026-12-11T14:00:00+00:00", "--kok", str(tmp_path)]) == 1
     assert "::error" in capsys.readouterr().out
     monkeypatch.setattr(S, "tur", lambda args, now: {"keskin": 4, "keskin_hata": [], "aday": 0})
-    assert S.main(["--simdi", "2026-12-11T14:00:00+00:00"]) == 0
+    assert S.main(["--simdi", "2026-12-11T14:00:00+00:00", "--kok", str(tmp_path)]) == 0
+    # sabit saat gerçek deftere yazamaz (geçmiş tarihli kayıt)
+    assert S.main(["--simdi", "2026-12-11T14:00:00+00:00"]) == 2
 
 
 def test_source_quality_gate_and_single_exchange_warning():

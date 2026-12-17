@@ -787,6 +787,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    problem = IK.fixed_clock_problem(args.simdi, [args.kok, args.rapor], [DEFAULT_ROOT, DEFAULT_REPORTS])
+    if problem:
+        print(f"::error::{problem}")
+        return 2
     now = IK.utc(args.simdi) if args.simdi else dt.datetime.now(dt.timezone.utc)
     ledger = IK.Ledger(args.kok)
     run: dict[str, Any] = {"kayit_utc": IK.iso(now), "adim": args.adim}

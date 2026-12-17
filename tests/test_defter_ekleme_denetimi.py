@@ -42,3 +42,18 @@ def test_gz_ve_duz_dosya_tek_akis():
     assert D.compare(streams, after) == ([], 0)
     lost = D._assemble({"data/ileri_kayit/2026-12-12/kor_pazar.jsonl.gz": gzip.compress(_line("m1") + _line("m3"))})
     assert D.compare(streams, lost)[0]
+
+
+def test_kayit_saati_commit_saatiyle_kiyaslanir():
+    import datetime as dt
+
+    ref = dt.datetime(2026, 12, 17, 12, 0, tzinfo=dt.timezone.utc)
+    ok = _line("m1", kayit_utc="2026-12-17T11:55:00+00:00")
+    back = _line("m2", kayit_utc="2026-12-16T09:00:00+00:00")
+    future = _line("m3", kayit_utc="2026-12-17T13:00:00Z")
+    assert D.compare({}, {("d", "tahminler"): ok}, ref) == ([], 0)
+    errors, _ = D.compare({("d", "tahminler"): ok}, {("d", "tahminler"): ok + back + future}, ref)
+    assert len(errors) == 2 and "geriye tarihli" in errors[1] and "gelecek tarihli" in errors[0]
+    # eski satırlar yeniden denetlenmez; sonuçlar ve geriye dönük doldurma için alt sınır yok
+    assert D.compare({("d", "tahminler"): back}, {("d", "tahminler"): back + ok}, ref) == ([], 0)
+    assert D.compare({}, {("d", "sonuclar"): back, ("d", "nesine_geriye"): back}, ref) == ([], 0)

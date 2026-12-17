@@ -211,6 +211,10 @@ def tur_sorunlari(run: dict[str, Any]) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     """Tur işini yapamazsa 1 döner (iş akışı başarısız turları sayar ve iş kırmızı biter)."""
     args = build_parser().parse_args(argv)
+    problem = IK.fixed_clock_problem(args.simdi, [args.kok], [ROOT / "data" / "ileri_kayit"])
+    if problem:
+        print(f"::error::{problem}")
+        return 2
     now = IK.utc(args.simdi) if args.simdi else dt.datetime.now(dt.timezone.utc)
     try:
         run = tur(args, now) if args.simdi else tur(args, now, clock=lambda: dt.datetime.now(dt.timezone.utc))
