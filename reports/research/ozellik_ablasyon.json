@@ -1,0 +1,127 @@
+{
+ "tarih": "2026-12-16",
+ "bas": "2023-01-01",
+ "adim_ay": 6,
+ "ozellik_sayisi": {
+  "guc": 12,
+  "guc+form": 85,
+  "guc+form+yari": 101,
+  "tum_istatistik": 122,
+  "tum_istatistik+acilis_piyasa": 128
+ },
+ "pazarlar": {
+  "1x2": {
+   "n": 36175,
+   "piyasa_pinnacle_kapanis": {
+    "log_loss": 0.99862,
+    "brier": 0.59712,
+    "ece": 0.00487
+   },
+   "piyasa_acilis": {
+    "log_loss": 1.00088,
+    "brier": 0.59868,
+    "ece": 0.00656
+   },
+   "guc": {
+    "log_loss": 1.01892,
+    "brier": 0.61058,
+    "ece": 0.00385
+   },
+   "guc+form": {
+    "log_loss": 1.01594,
+    "brier": 0.60864,
+    "ece": 0.00541
+   },
+   "guc+form+yari": {
+    "log_loss": 1.01603,
+    "brier": 0.6087,
+    "ece": 0.00553
+   },
+   "tum_istatistik": {
+    "log_loss": 1.01604,
+    "brier": 0.60864,
+    "ece": 0.00529
+   },
+   "tum_istatistik+acilis_piyasa": {
+    "log_loss": 1.00181,
+    "brier": 0.59918,
+    "ece": 0.00625
+   }
+  },
+  "ust25": {
+   "n": 22486,
+   "piyasa_pinnacle_kapanis": {
+    "log_loss": 0.67359,
+    "brier": 0.48083,
+    "ece": 0.00467
+   },
+   "piyasa_acilis": {
+    "log_loss": 0.67609,
+    "brier": 0.48323,
+    "ece": 0.00373
+   },
+   "guc": {
+    "log_loss": 0.68788,
+    "brier": 0.4948,
+    "ece": 0.01114
+   },
+   "guc+form": {
+    "log_loss": 0.68278,
+    "brier": 0.48975,
+    "ece": 0.00412
+   },
+   "guc+form+yari": {
+    "log_loss": 0.68289,
+    "brier": 0.48984,
+    "ece": 0.00204
+   },
+   "tum_istatistik": {
+    "log_loss": 0.68189,
+    "brier": 0.48888,
+    "ece": 0.00585
+   },
+   "tum_istatistik+acilis_piyasa": {
+    "log_loss": 0.67773,
+    "brier": 0.48479,
+    "ece": 0.00521
+   }
+  }
+ },
+ "favori_dilimleri": [
+  {
+   "dilim": "0.00-0.45",
+   "n": 19430,
+   "piyasa_acilis": 0.4016,
+   "model": 0.3964,
+   "gerceklesen": 0.3973
+  },
+  {
+   "dilim": "0.45-0.55",
+   "n": 14342,
+   "piyasa_acilis": 0.4965,
+   "model": 0.4734,
+   "gerceklesen": 0.4902
+  },
+  {
+   "dilim": "0.55-0.65",
+   "n": 8675,
+   "piyasa_acilis": 0.5935,
+   "model": 0.5574,
+   "gerceklesen": 0.5948
+  },
+  {
+   "dilim": "0.65-0.75",
+   "n": 4106,
+   "piyasa_acilis": 0.6951,
+   "model": 0.6536,
+   "gerceklesen": 0.7004
+  },
+  {
+   "dilim": "0.75-1.00",
+   "n": 2213,
+   "piyasa_acilis": 0.8124,
+   "model": 0.7578,
+   "gerceklesen": 0.8247
+  }
+ ]
+}

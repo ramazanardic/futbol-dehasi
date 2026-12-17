@@ -587,3 +587,39 @@ def test_report_markdown_shows_quarter_kelly_and_single_exchange_warning(tmp_pat
     assert "çeyrek Kelly %" in md
     assert "Kaynak kapısı: tek borsa kaynağı" in md
     assert "⚠ tek borsa" in md
+
+
+def _guven_maci(**kapanis):
+    m = G.Match("Elche CF", "Sevilla", "2026-12-11T20:00:00Z", "SP1", "Pinnacle", [1.6, 4.0, 6.0], [1.9, 1.95])
+    m.kapanis = {"MS 1": 0.62, "MS X": 0.23, "MS 2": 0.15, "2.5 Üst": 0.5, "2.5 Alt": 0.5, "KG Var": 0.45,
+                 "KG Yok": 0.55, **kapanis}
+    return m
+
+
+def test_guven_kademesi_adimi(tmp_path, monkeypatch):
+    cfg = {"pazarlar": {"MS": {"A": 0.74, "B": 0.66, "C": 0.56, "konformal_q80": 0.5},
+                        "2.5": {"A": None, "B": 0.7, "C": 0.6, "konformal_q80": 0.55},
+                        "KG": {"A": None, "B": None, "C": 0.58, "konformal_q80": 0.5}}}
+    path = tmp_path / "guven.json"
+    path.write_text(json.dumps(cfg), encoding="utf-8")
+    monkeypatch.setattr(G, "GUVEN_YOLU", path)
+    ctx = _ctx(tmp_path, [])
+    m = _guven_maci()
+    ctx.matches = [m]
+    assert "1 maç" in G.st_guven(ctx)
+    assert m.guven["MS"] == {"secim": "MS 1", "olasilik": 0.62, "kademe": "C"}
+    assert m.guven["2.5"]["kademe"] == "PAS" and m.guven["KG"]["kademe"] == "PAS"
+    m.arastirma = {"celisen": G.celisen_secimler({"celisen_secimler": ["MS 1"]}), "baglam": None}
+    G.st_guven(ctx)
+    assert m.guven["MS"]["kademe"] == "PAS" and m.guven["MS"]["neden"] == "araştırma/bağlam"
+
+
+def test_baglam_ozeti_pas_ve_onizleme():
+    m = _guven_maci()
+    entry = {"baglam": {"risk": "yuksek", "faktorler": [
+        {"tur": "kadro_krizi", "etkilenen": "ev", "yon": -1, "siddet": 2, "kaynak_url": "https://ornek.org/a",
+         "kaynak_zamani": "2026-12-11T10:00:00+00:00"}]}}
+    o = G.baglam_ozeti(entry, m)
+    assert o["pas"] and o["onizleme"]["MS 1"] < 0.62 and o["onizleme"]["kullanilan_faktor"] == 1
+    assert "gecersiz" in G.baglam_ozeti({"baglam": {"risk": "felaket"}}, m)
+    assert G.baglam_ozeti({}, m) is None

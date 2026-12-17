@@ -64,6 +64,12 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `skor_tahmin_olcum.py`: skor tahmini ve beraberlik ölçümü (2019-2022 öğren, 2023+ sına); 2.5 fiyatı yokken MS fiyatından gol katsayıları (`--fit`) → `reports/research/skor_tahmini.md`.
 - `ilk11_piyasa_testi.py`: ilk 11 fiyata bilgi ekliyor mu.
 - `ilk11_guncelleme_dogrulama.py`: ilk 11 güncellemesinin üretim koduyla geçmiş testi (etkiler 2022 öncesinde öğrenilir) → `reports/research/ilk11_guncelleme.md`.
+- `kiyas_acik_kaynak.py`: penaltyblog modelleri (Dixon-Coles, Poisson, Negatif Binom, Bivariate) ile depodaki modeller ve Pinnacle kapanışı aynı maçlarda, haftalık yeniden eğitimle (penaltyblog ayrı ortama kurulur; depoya bağımlılık eklenmez) → `reports/research/kiyas_acik_kaynak.md`.
+- `konformal_olcum.py`: Pinnacle kapanışı üzerinde kayan pencereli konformal tahmin kümeleri (kapsama, küme boyu, tek sonuç isabeti; genel ve lig eşiği) → `reports/research/konformal_olcum.md`.
+- `lig_kalibrasyon_olcum.py`: Pinnacle kapanışının lig bazlı sıcaklık/ev/beraberlik düzeltmesi, aylık yeniden kestirim; ham, genel, lig ve küçültülmüş lig kolları → `reports/research/lig_kalibrasyon_olcum.md`.
+- `ozellik_uret.py`: Faz 5 zamana sadık özellik tablosu (6 katman, gün kapanışlı) → `reports/research/ozellik_cache/ozellikler.pkl` (depoya girmez) ve kapsama raporu `reports/research/ozellik_katmani.md`.
+- `ozellik_ablasyon.py`: özellik katmanlarının walk-forward LightGBM ile örneklem dışı katkısı ve favori yanılgısı tablosu → `reports/research/ozellik_ablasyon.md`.
+- `faz7_dogrulama.py`: Faz 6 motoru (DC + LightGBM + piyasa stacking, ortak matris pazarları, güven kademesi, korner NB) için walk-forward öncesi/sonrası doğrulama; log-loss, Brier, ECE, kademe isabeti, CLV, ROI, düşüş, lig kırılımı → `reports/research/faz7_dogrulama.md`.
 - `xg_etki_olcum.py`: gerçek xG, şut tahminine göre ilk motoru iyileştiriyor mu (walk-forward) → `reports/research/xg_etki.md`.
 - `evaluate_corner_card_models.py`: takım korner/kart reytingleri lig ortalamasını geçiyor mu.
 - `pazar_kapsami_denetimi.py`: 20 bahis ailesi için `data/nesine_kayit` ve `MarketBook` sistem geneli pazar kapsamı denetimi (`docs/PAZAR_KAPSAMI_20_AILE.md`).
