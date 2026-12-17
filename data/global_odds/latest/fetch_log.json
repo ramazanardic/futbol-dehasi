@@ -1,13 +1,13 @@
 {
- "started_utc": "2026-12-17T13:14:00+00:00",
+ "started_utc": "2026-12-17T13:44:00+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 39,
-  "smarkets_markets": 4503,
+  "smarkets_markets": 4511,
   "smarkets_contracts": 4568,
-  "smarkets_markets_illiquid": 901,
+  "smarkets_markets_illiquid": 864,
   "smarkets_references": 36,
-  "matchbook_events": 205,
+  "matchbook_events": 204,
   "matchbook_references": 0,
   "polymarket_events": 982,
   "polymarket_references": 3,
@@ -26,8 +26,8 @@
    "full_slug": "/sport/football/turkey-1-lig/2026/12/17/14-00/mardin-1969-spor-vs-sariyer-g-k",
    "hidden": false,
    "id": "45500574",
-   "inplay_enabled": false,
-   "modified": "2026-12-17T02:09:19.869785Z",
+   "inplay_enabled": true,
+   "modified": "2026-12-17T13:43:35.045077Z",
    "name": "Mardin Buyuksehir Belediyespor vs Sariyer G.K.",
    "parent_id": "29558817",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -159,12 +159,16 @@
    "491237937": {
     "bids": [
      {
-      "price": 714,
-      "quantity": 8378076
+      "price": 741,
+      "quantity": 8106604
      },
      {
-      "price": 667,
-      "quantity": 22106046
+      "price": 714,
+      "quantity": 11169157
+     },
+     {
+      "price": 690,
+      "quantity": 13945855
      },
      {
       "price": 645,
@@ -173,16 +177,8 @@
     ],
     "offers": [
      {
-      "price": 741,
-      "quantity": 1080030
-     },
-     {
-      "price": 769,
-      "quantity": 36505653
-     },
-     {
       "price": 800,
-      "quantity": 17509520
+      "quantity": 44686727
      },
      {
       "price": 909,
@@ -1007,7 +1003,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 537,
+   "handicap | Handicap": 538,
    "total | Total": 285,
    "total | 1st Half Total": 107,
    "total | Away Team Total Goals": 57,
@@ -1027,6 +1023,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-17T13:14:13+00:00",
+ "finished_utc": "2026-12-17T13:44:13+00:00",
  "refresh_status": "published"
 }
