@@ -81,6 +81,15 @@ def _gun_kullanilan(rows: list[dict]) -> dict[str, float]:
     return out
 
 
+def _mac_kullanilan(rows: list[dict]) -> dict[str, float]:
+    out: dict[str, float] = {}
+    for r in rows:
+        if r.get("anahtar"):
+            mk = NU.mac_anahtari(str(r["anahtar"]))
+            out[mk] = out.get(mk, 0.0) + float(r.get("miktar_pay") or 0.0)
+    return out
+
+
 def kayit_satiri(row: dict, now: dt.datetime, mid: str | None) -> dict[str, Any]:
     ko = NU._utc(row.get("kickoff_utc"))
     satir: dict[str, Any] = {
@@ -152,7 +161,7 @@ def tur(args, now: dt.datetime, *, clock=None) -> dict[str, Any]:
     dislanan = dislanan_ligler(args.rapor / "lig_karnesi.json")
     rows = NU.adaylar(
         bulten, refs, now, esik=args.esik, pencere_h=args.pencere, dislanan=dislanan,
-        gun_kullanilan=_gun_kullanilan(onceki), haric=sent,
+        gun_kullanilan=_gun_kullanilan(onceki), mac_kullanilan=_mac_kullanilan(onceki), haric=sent,
         coklu_kaynak_zorunlu=coklu_kaynak, onceki_refs=onceki_refs, ek_pazarlar=ek_pazarlar,
     )
     decision = clock() if clock is not None else now

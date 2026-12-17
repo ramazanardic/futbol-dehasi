@@ -94,6 +94,11 @@ def anahtar(row: Mapping[str, Any]) -> str:
     return f"{day}|{mac}|{nd_norm(row.get('selection'))}"
 
 
+def mac_anahtari(key: str) -> str:
+    """``anahtar`` değerinden maç kimliği (gün + maç); seçim kısmı atılır."""
+    return "|".join(str(key).split("|", 2)[:2])
+
+
 def nd_norm(sel: Any) -> str:
     return str(sel or "").replace(",", ".").strip()
 
@@ -320,11 +325,13 @@ def _ek_aday_satirlari(near: list[Mapping[str, Any]], fresh: list[Mapping[str, A
 def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now: dt.datetime, *,
             esik: float = ESIK, pencere_h: float = PENCERE_H, taze_dk: float = TAZE_DK,
             dislanan: Iterable[str] | None = None, gun_kullanilan: Mapping[str, float] | None = None,
-            haric: Iterable[str] | None = None, coklu_kaynak_zorunlu: bool = False,
+            mac_kullanilan: Mapping[str, float] | None = None, haric: Iterable[str] | None = None, coklu_kaynak_zorunlu: bool = False,
             onceki_refs: list[Mapping[str, Any]] | None = None, ek_pazarlar: bool = False) -> list[dict[str, Any]]:
     """Uyarı adayları: eşiği her taze borsaya göre geçen seçimler, EV'ye göre azalan, miktarlı.
 
     ``gun_kullanilan``: TSİ günü → o gün daha önce bildirilen uyarıların toplam payı (gün tavanı %10 için).
+    ``mac_kullanilan``: ``mac_anahtari`` → o maça daha önce bildirilen uyarıların toplam payı (maç tavanı %2 için;
+    yoksa gün içindeki her çalıştırma aynı maça yeniden %2 bağlayabilir).
     ``haric``: daha önce bildirilmiş anahtarlar (``anahtar``); miktar hesabından önce çıkarılır, yoksa payları
     ``gun_kullanilan`` içinde ve aday olarak iki kez sayılır ve yeni uyarıların miktarı gereksiz küçülür.
     ``coklu_kaynak_zorunlu``: True ise yalnız Pinnacle ya da 2+ uyumlu borsa (``coklu_borsa_konsensus``) geçer.
@@ -399,6 +406,17 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
         out.append(item)
     out.sort(key=lambda r: -r["ev"])
     out = bm.miktar_ekle(out)
+    # Maç tavanı o maça daha önce gönderilenlerle birlikte: kalan payı aşan yeni miktarlar küçültülür.
+    mac_used = dict(mac_kullanilan or {})
+    by_match: dict[str, list[dict]] = {}
+    for r in out:
+        by_match.setdefault(mac_anahtari(anahtar(r)), []).append(r)
+    for mk, rs in by_match.items():
+        room = max(0.0, bm.MAC_TAVAN - float(mac_used.get(mk, 0.0)))
+        total = sum(float(r["miktar_pay"]) for r in rs)
+        if total > room + 1e-12:
+            for r in rs:
+                r["miktar_pay"] = round(bm._asagi(float(r["miktar_pay"]) * room / total), 4)
     # Gün tavanı o gün daha önce gönderilenlerle birlikte: kalan bütçeyi aşan yeni miktarlar küçültülür.
     used = dict(gun_kullanilan or {})
     by_day: dict[str, list[dict]] = {}

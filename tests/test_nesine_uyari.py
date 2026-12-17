@@ -348,3 +348,23 @@ def test_alert_ledger_keeps_reference_evidence():
     r = S.kayit_satiri(b, NOW, "m")
     assert r["referans_utc"] == IK.iso(NOW)
     assert r["keskin_kanit"] == b["sharp_evidence"]
+
+
+def test_match_cap_counts_earlier_alerts_on_the_same_match():
+    [r] = NU.adaylar(_bulten(), [_ref()], NOW)
+    assert r["miktar_pay"] > 0
+    mk = NU.mac_anahtari(NU.anahtar(r))
+    # Aynı maça önceki turda başka bir seçimle %2 bağlandıysa yeni seçim maç tavanını aşamaz.
+    [full] = NU.adaylar(_bulten(), [_ref()], NOW, mac_kullanilan={mk: 0.02})
+    assert full["miktar_pay"] == 0.0
+    [part] = NU.adaylar(_bulten(), [_ref()], NOW, mac_kullanilan={mk: 0.015})
+    assert part["miktar_pay"] == min(r["miktar_pay"], 0.005)
+    # Başka maçın payı bu maçı etkilemez.
+    [other] = NU.adaylar(_bulten(), [_ref()], NOW, mac_kullanilan={"2026-12-12|baska": 0.02})
+    assert other["miktar_pay"] == r["miktar_pay"]
+
+
+def test_ledger_match_usage_sums_selections_of_the_same_match():
+    rows = [{"anahtar": "2026-12-12|101|MS 1", "miktar_pay": 0.01}, {"anahtar": "2026-12-12|101|2.5 Üst", "miktar_pay": 0.0075},
+            {"anahtar": "2026-12-12|202|MS 2", "miktar_pay": 0.02}, {"miktar_pay": 0.5}]
+    assert S._mac_kullanilan(rows) == {"2026-12-12|101": 0.0175, "2026-12-12|202": 0.02}
