@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Kapanış Motoru ile tek maç: Pinnacle fiyatından tüm varsayılan pazarlar, en güvenli ve değerli tercih.
+"""Kapanış Motoru ile tek maç: Pinnacle fiyatından tüm varsayılan pazarlar ve beklenen değer
+filtresinden geçen tercih (geçen yoksa Pas). En olası seçenek yalnız bilgi olarak yazılır, öneri değildir.
 
 Örnek:
     python scripts/kapanis_tahmin.py --pinnacle 2.10 3.40 3.60 --pinnacle-ou25 1.95 1.90 \
@@ -47,13 +48,18 @@ def main(argv: list[str] | None = None) -> int:
     if unknown:
         print(f"\nTanınmayan pazar adları atlandı: {', '.join(unknown)}")
     picks = select_picks(probs, offers, min_odds=args.min_oran, min_edge=args.min_avantaj)
-    safest = picks["en_guvenli"]
+    oneri, likeliest = picks["oneri"], picks["en_olasi"]
     print()
-    if safest is None:
-        print(f"En güvenli tercih: Pas (en az {max(MIN_ODDS, args.min_oran):.2f} oranla verilen pazar yok)")
+    if oneri is None:
+        print("Öneri: Pas (beklenen değer eşiğini geçen seçim yok)")
     else:
-        print(f"En güvenli tercih: {safest.market} @ {safest.odds:.2f} — olasılık %{100 * safest.probability:.1f}, "
-              f"beklenen getiri {safest.edge:+.1%}")
+        print(f"Öneri: {oneri.market} @ {oneri.odds:.2f} — olasılık %{100 * oneri.probability:.1f}, "
+              f"beklenen getiri {oneri.edge:+.1%}")
+    if likeliest is None:
+        print(f"Bilgi: en az {max(MIN_ODDS, args.min_oran):.2f} oranla verilen pazar yok")
+    else:
+        print(f"Bilgi (öneri değil): en olası {likeliest.market} @ {likeliest.odds:.2f} — olasılık "
+              f"%{100 * likeliest.probability:.1f}, beklenen getiri {likeliest.edge:+.1%}")
     if picks["degerli"]:
         print("Değerli tercihler (Pinnacle adil fiyatına göre; iki fiyatın da güncel olduğunu kontrol et):")
         for c in picks["degerli"]:

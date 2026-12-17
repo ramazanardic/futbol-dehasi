@@ -1109,7 +1109,7 @@ def _pick_section(picks: Sequence[Mapping[str, Any]]) -> list[str]:
     return lines
 
 
-TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç başına en güvenli tercih (Pas, oynanmaz)",
+TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç başına en olası seçenek (bilgi, oynanmaz)",
            "motor_deger": "Motor değerli seçimi (kayıt anındaki eşik)",
            "yari_deger": "Yarı Motoru değerli seçimi (İY, İY/MS; kayıt anındaki eşik)",
            "uyari": "Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4)"}

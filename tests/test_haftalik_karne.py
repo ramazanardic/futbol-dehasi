@@ -96,7 +96,7 @@ def test_render_week_sections(tmp_path):
     motor = text.split("## Motor dökümü")[1].split("##")[0]
     assert "Kapanış Motoru (değerli seçim): 1 seçim, 1 sonuçlandı" in motor
     pas = text.split("## Pas tercihleri")[1].split("##")[0]
-    assert "Maç başına en güvenli tercih: 1 seçim, 1 sonuçlandı" in pas
+    assert "Maç başına en olası seçenek (bilgi): 1 seçim, 1 sonuçlandı" in pas
     assert "Yarı Motoru (İY, İY/MS değerli seçim): 1 seçim, 1 sonuçlandı (0 tuttu, 1 kaybetti)" in motor
     assert "CLV yok" in motor.split("Yarı Motoru")[1].split("\n")[0]
     assert "İlk motor" in motor and "ölçülmüyor" in motor

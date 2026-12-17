@@ -104,7 +104,7 @@ def test_value_stage_uses_saved_bulletin_and_never_picks_below_min_odds(tmp_path
     G.st_deger(ctx)
     m = ctx.matches[0]
     assert m.nesine["MS 1"] == 1.20
-    picks = [m.tercih.get("en_guvenli")] + list(m.tercih.get("degerli") or [])
+    picks = [m.tercih.get("en_olasi")] + list(m.tercih.get("degerli") or [])
     assert all(p is None or (p["odds"] >= G.MIN_ODDS and p["market"] != "MS 1") for p in picks)
 
 
@@ -126,7 +126,7 @@ def test_match_without_goal_price_gets_no_goal_markets_or_goal_picks(tmp_path):
     path.write_text(json.dumps(bulten), encoding="utf-8")
     ctx.args.bulten = path
     G.st_deger(ctx)
-    picks = [ctx.matches[0].tercih.get("en_guvenli")] + list(ctx.matches[0].tercih.get("degerli") or [])
+    picks = [ctx.matches[0].tercih.get("en_olasi")] + list(ctx.matches[0].tercih.get("degerli") or [])
     assert all(p is None or p["market"].startswith("MS ") for p in picks)
 
 
@@ -271,7 +271,7 @@ def _priced_match(tmp_path, fetched="2026-12-11T13:30:00+00:00"):
     m = ctx.matches[0]
     m.nesine_ad = ["Majadahonda", "Huesca"]
     m.nesine = {"MS 1": 2.40, "MS X": 3.30, "2.5 Alt": 1.70}
-    m.tercih = {"en_guvenli": {"market": "2.5 Alt", "probability": 0.52, "odds": 1.70, "edge": -0.1},
+    m.tercih = {"en_olasi": {"market": "2.5 Alt", "probability": 0.52, "odds": 1.70, "edge": -0.1},
                 "degerli": [{"market": "MS 1", "probability": 0.47, "odds": 2.40, "edge": 0.13}]}
     ctx.value_rows = [{"home": "Majadahonda", "away": "Huesca", "selection": "MS 1", "nesine_odds": 2.4, "ev": 0.13}]
     return ctx, m
@@ -288,7 +288,7 @@ def test_research_contradiction_drops_only_named_picks(tmp_path):
     ctx, m = _priced_match(tmp_path)
     m.arastirma = {"basliklar": {}, "eksik": [], "celisen": G.celisen_secimler({"celisen_secimler": ["ms 1"]})}
     G.st_eleme(ctx)
-    assert m.tercih["degerli"] == [] and m.tercih["en_guvenli"]["market"] == "2.5 Alt"
+    assert m.tercih["degerli"] == [] and m.tercih["en_olasi"]["market"] == "2.5 Alt"
     assert ctx.value_rows == [] and m.elenen == [{"secim": "MS 1", "neden": "araştırma motorla çelişiyor"}]
 
 
@@ -298,7 +298,7 @@ def test_research_contradiction_all_and_text_forms(tmp_path):
     ctx, m = _priced_match(tmp_path)
     m.arastirma = {"celisen": ["hepsi"]}
     G.st_eleme(ctx)
-    assert m.tercih == {"en_guvenli": None, "degerli": []} and ctx.value_rows == []
+    assert m.tercih == {"en_olasi": None, "degerli": []} and ctx.value_rows == []
 
 
 def test_research_template_has_contradiction_field(tmp_path):
@@ -398,7 +398,7 @@ def test_report_excludes_pas_comparisons(tmp_path):
     assert G.report_match(match, ctx.now)["karar"] == "DEĞER"
     match.tercih["degerli"] = []
     row = G.report_match(match, ctx.now)
-    assert row["tercih"]["en_guvenli"] and row["karar"] == "PAS" and not row["onayli_secimler"]
+    assert row["tercih"]["en_olasi"] and row["karar"] == "PAS" and not row["onayli_secimler"]
 
 
 def test_daily_minimum_odds_is_125_without_reopening_excluded_markets(tmp_path):
@@ -623,3 +623,12 @@ def test_baglam_ozeti_pas_ve_onizleme():
     assert o["pas"] and o["onizleme"]["MS 1"] < 0.62 and o["onizleme"]["kullanilan_faktor"] == 1
     assert "gecersiz" in G.baglam_ozeti({"baglam": {"risk": "felaket"}}, m)
     assert G.baglam_ozeti({}, m) is None
+
+
+def test_render_shows_likeliest_only_as_information_not_a_pick(tmp_path):
+    ctx, match = _priced_match(tmp_path)
+    match.tercih["degerli"] = []
+    txt = G.render(ctx, [])
+    assert "En güvenli" not in txt and "en güvenli" not in txt
+    assert "beklenen değer eşiğini geçen seçim yok, Pas. Bilgi (öneri değil), en olası" in txt
+    assert "Tercih (değerli)" not in txt

@@ -466,7 +466,9 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         if not fresh:
             continue
         picks = select_picks(full, offered, min_odds=G.MIN_ODDS)
-        chosen = ([("en_guvenli", picks["en_guvenli"])] if picks["en_guvenli"] else [])
+        # "en_guvenli" kayıt türü artık en olası seçeneği (bilgi, oynanmaz) izler; geçmiş satırlarla süreklilik için
+        # tür adı korunur. Öneri değildir: önerilen seçimler yalnız beklenen değer filtresinden geçen motor_deger'dir.
+        chosen = ([("en_guvenli", picks["en_olasi"])] if picks["en_olasi"] else [])
         chosen += [("motor_deger", p) for p in picks["degerli"]]
         if yari_offered:
             chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered, min_odds=G.MIN_ODDS)["degerli"]]
