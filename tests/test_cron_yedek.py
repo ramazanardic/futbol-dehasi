@@ -71,6 +71,10 @@ def test_odds_loop_starts_lineups_and_backups():
     assert "python scripts/ilk11_guncelle.py --bekleyen" in loop
     assert "gh workflow run ilk11-guncelle.yml --ref main" in loop and 'echo "ilk11-guncelle başlatılamadı"' in loop
     assert loop.index("--bekleyen") < loop.index("gh workflow run ilk11-guncelle.yml")
+    # 16-17 Ara: filelock kurulmadığı için --bekleyen her turda çöktü, çöküş "maç yok" sanıldı ve yedek hiç başlamadı.
+    install = wf.split("name: Install")[1].split("- name:")[0]
+    assert "filelock" in install
+    assert '"$rc" -ne 3' in loop and "::warning::ilk11_guncelle --bekleyen çöktü" in loop
     assert "python scripts/cron_yedek.py" in loop and 'echo "cron yedeği çalışmadı"' in loop
     assert 'sleep "$wait"' in loop and "TUR_DK * 60" in loop
     ik = (ROOT / ".github" / "workflows" / "ilk11-guncelle.yml").read_text(encoding="utf-8")

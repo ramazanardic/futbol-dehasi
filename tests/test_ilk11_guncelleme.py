@@ -231,7 +231,7 @@ def test_bekleyen_counts_without_network(tmp_path, capsys):
     far = dt.datetime(2026, 12, 11, 12, 0, tzinfo=dt.timezone.utc)
     assert mod.main(["--kok", str(led.root), "--bekleyen"], now=near) == 0
     assert capsys.readouterr().out.strip() == "1"
-    assert mod.main(["--kok", str(led.root), "--bekleyen"], now=far) == 1
+    assert mod.main(["--kok", str(led.root), "--bekleyen"], now=far) == mod.BEKLEYEN_YOK
     assert capsys.readouterr().out.strip() == "0"
 
 
