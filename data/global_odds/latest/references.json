@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T20:29:54+00:00",
+ "generated_utc": "2026-12-17T20:59:57+00:00",
  "full_utc": "2026-12-17T18:55:45+00:00",
  "references": [
   {
@@ -2770,52 +2770,61 @@
    "away": "Municipal",
    "kickoff_utc": "2026-12-17T21:00:00.000Z",
    "x12": [
-    2.1303,
-    3.2713,
-    4.4465
+    2.2281,
+    3.197,
+    4.1948
    ],
    "ou": [
     2.5,
     [
-     2.6441,
-     1.6082
+     2.6201,
+     1.6172
     ]
    ],
-   "fetched_utc": "2026-12-17T20:29:27+00:00",
-   "x12_spread": 0.0233,
-   "ou_spread": 0.0314,
+   "fetched_utc": "2026-12-17T20:59:28+00:00",
+   "x12_spread": 0.0121,
+   "ou_spread": 0.035,
    "ah": [
     1.5,
     [
-     1.0799,
-     13.5124
+     1.0808,
+     13.372
     ]
    ],
    "ah_spread": 0.0343,
    "markets": {
     "Over/under 4.5": {
-     "OVER|Over": 0.0759,
-     "UNDER|Under": 0.9241
+     "OVER|Over": 0.0769,
+     "UNDER|Under": 0.9231
     },
     "Over/under 1.5": {
-     "OVER|Over": 0.6433,
-     "UNDER|Under": 0.3567
+     "OVER|Over": 0.6467,
+     "UNDER|Under": 0.3533
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.3782,
-     "UNDER|Under": 0.6218
+     "OVER|Over": 0.3817,
+     "UNDER|Under": 0.6183
+    },
+    "Over/under 3.5": {
+     "OVER|Over": 0.1841,
+     "UNDER|Under": 0.8159
     },
     "First half over/under 0.5": {
-     "OVER|Over": 0.6258,
-     "UNDER|Under": 0.3742
+     "OVER|Over": 0.63,
+     "UNDER|Under": 0.37
     },
     "First half over/under 1.5": {
-     "OVER|Over": 0.256,
-     "UNDER|Under": 0.744
+     "OVER|Over": 0.2589,
+     "UNDER|Under": 0.7411
     },
     "First half over/under 2.5": {
-     "OVER|Over": 0.078,
-     "UNDER|Under": 0.922
+     "OVER|Over": 0.0791,
+     "UNDER|Under": 0.9209
+    },
+    "Half-time result": {
+     "HOME|Xelajú MC": 0.3265,
+     "AWAY|Municipal": 0.2025,
+     "DRAW|Draw": 0.471
     }
    }
   },
@@ -21075,11 +21084,11 @@
    "away": "CSD Municipal",
    "kickoff_utc": "2026-12-17T21:00:00+00:00",
    "x12": [
-    2.1868,
-    3.1587,
-    4.4222
+    2.2444,
+    3.2063,
+    4.1224
    ],
-   "x12_spread": 0.01,
+   "x12_spread": 0.02,
    "ou": [
     2.5,
     [
@@ -21087,30 +21096,30 @@
      1.626
     ]
    ],
-   "fetched_utc": "2026-12-17T20:29:29+00:00",
+   "fetched_utc": "2026-12-17T20:59:29+00:00",
    "polymarket_meta": {
     "event_slug": "gtm-xel-mun-2026-12-17",
     "url": "https://polymarket.com/event/gtm-xel-mun-2026-12-17",
-    "volume_usd": 650.41,
-    "volume_24h_usd": 650.41,
-    "liquidity_usd": 23695.46,
-    "bid_depth_usd": 1311.91,
-    "ask_depth_usd": 2685.39,
+    "volume_usd": 676.16,
+    "volume_24h_usd": 676.16,
+    "liquidity_usd": 12461.11,
+    "bid_depth_usd": 1511.15,
+    "ask_depth_usd": 1229.62,
     "side_depth": {
      "HOME": {
-      "bid_usd": 514.23,
-      "ask_usd": 691.36,
-      "imbalance": -0.147
+      "bid_usd": 422.95,
+      "ask_usd": 465.9,
+      "imbalance": -0.048
      },
      "DRAW": {
-      "bid_usd": 622.28,
-      "ask_usd": 1318.35,
-      "imbalance": -0.359
+      "bid_usd": 911.66,
+      "ask_usd": 426.56,
+      "imbalance": 0.362
      },
      "AWAY": {
-      "bid_usd": 175.4,
-      "ask_usd": 675.68,
-      "imbalance": -0.588
+      "bid_usd": 176.54,
+      "ask_usd": 337.16,
+      "imbalance": -0.313
      }
     },
     "is_live": false,
@@ -21142,49 +21151,49 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 2964.43,
-     "ask_usd": 1039.61
+     "bid_usd": 483.33,
+     "ask_usd": 332.33
     },
     "steam": {
      "HOME": {
-      "delta_1h": 0.0,
-      "delta_6h": 0.005,
-      "delta_24h": 0.06
+      "delta_1h": -0.005,
+      "delta_6h": 0.0,
+      "delta_24h": 0.055
      },
      "DRAW": {
       "delta_1h": 0.0,
-      "delta_6h": 0.005,
-      "delta_24h": -0.06
+      "delta_6h": 0.0,
+      "delta_24h": -0.07
      },
      "AWAY": {
-      "delta_1h": -0.01,
-      "delta_6h": -0.015,
-      "delta_24h": -0.08
+      "delta_1h": 0.01,
+      "delta_6h": 0.005,
+      "delta_24h": -0.04
      }
     }
    },
    "ou_spread": 0.01,
    "markets": {
     "Over/Under 1.5": {
-     "OVER|Over": 0.65,
-     "UNDER|Under": 0.35
+     "OVER|Over": 0.645,
+     "UNDER|Under": 0.355
     },
     "Over/Under 3.5": {
-     "OVER|Over": 0.18,
-     "UNDER|Under": 0.82
+     "OVER|Over": 0.175,
+     "UNDER|Under": 0.825
     },
     "Over/Under 4.5": {
-     "OVER|Over": 0.07,
-     "UNDER|Under": 0.93
+     "OVER|Over": 0.075,
+     "UNDER|Under": 0.925
     },
     "Both Teams to Score": {
-     "YES|Yes": 0.45,
-     "NO|No": 0.55
+     "YES|Yes": 0.455,
+     "NO|No": 0.545
     },
     "Half-Time Result": {
-     "HOME|CSD Xelajú MC": 0.3383,
-     "DRAW|Draw": 0.4627,
-     "AWAY|CSD Municipal": 0.199
+     "HOME|CSD Xelajú MC": 0.3234,
+     "DRAW|Draw": 0.4677,
+     "AWAY|CSD Municipal": 0.209
     }
    }
   },
