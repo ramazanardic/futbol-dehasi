@@ -82,17 +82,19 @@ def kapanis_site_forecast(
     if not np.isfinite(p1x2).all():
         return None
     prm = params if params is not None else ym.load_params()
-    # Tek tablo: skor çarpanları uygulanmış ve 1X2 / 2.5 Üst / KG'ye geri oturtulmuş tablo. Tam maç pazarları
-    # (3.5, 5.5 Üst, skorlar) ile İY ve İY/MS aynı tablodan çıkar; önceden tam maç çarpansız tablodan geliyordu
-    # ve aynı maçta 5.5 Üst iki farklı değer alıyordu.
-    grid = ym.apply_score_factors(score_grid_from_market(p1x2, np.array([p_over]))[0], prm.score_factors)
+    # Skor çarpanları uygulanmış ve 1X2 / 2.5 Üst / KG'ye geri oturtulmuş tablolar. Tam maç pazarları (3.5,
+    # 5.5 Üst, skorlar) maç sonu çarpanlı tablodan, İY ve İY/MS yarı çarpanlı tablodan çıkar; her pazar tek
+    # kaynaktan gelir (1X2, 2.5 Üst ve KG iki tabloda aynı). Ayrı çarpanın ölçümü: reports/research/pazar_karnesi.md.
+    raw = score_grid_from_market(p1x2, np.array([p_over]))[0]
+    grid = ym.apply_score_factors(raw, prm.full_score_factors)  # maç sonu pazarları: kendi skor çarpanı
     n = grid.shape[0]
     lam_h = float((grid.sum(axis=1) * np.arange(n)).sum())
     lam_a = float((grid.sum(axis=0) * np.arange(n)).sum())
     markets = derive_markets_from_matrix(grid.tolist(), lam_h, lam_a, rho=DEFAULT_RHO)
     markets.pop("matrix", None)
 
-    halves = ym.site_half_markets(grid, division=ym.resolve_division(division, prm), params=prm)
+    halves = ym.site_half_markets(ym.apply_score_factors(raw, prm.score_factors),
+                                  division=ym.resolve_division(division, prm), params=prm)
     markets["first_half"] = halves["first_half"]
     markets["ht_ft"] = halves["ht_ft"]
 

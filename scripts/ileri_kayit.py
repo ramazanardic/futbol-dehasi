@@ -151,10 +151,12 @@ def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tu
     joint_fh = ym.joint(grid, params.table(league))
     yari = G._result_only(ym.half_markets(joint_fh), ou25)
     if ou25 is not None:
-        extra_full, extra_half, _, _, _ = G.priced_goal_extensions(x12, ou25, league, params, joint_fh)
+        joint_ms = ym.joint(ym.score_grid(x12, ou25, params, full_time=True), params.table(league))
+        extra_full, extra_half, _, _, _ = G.priced_goal_extensions(x12, ou25, league, params, joint_fh,
+                                                                   joint_ms=joint_ms)
         for k, v in extra_half.items():
             yari.setdefault(k, v)
-        full.update(extra_full)  # maç sonu tek ve kombine pazarlar Yarı'nın skor çarpanlı tablosundan
+        full.update(extra_full)  # maç sonu tek ve kombine pazarlar Yarı'nın maç sonu skor çarpanlı tablosundan
         yari.update({k: extra_full[k] for k in IK.GOAL_RANGE_KEYS if k in extra_full})
     return IK.slim(full, IK.KAPANIS_KEYS), yari, full
 

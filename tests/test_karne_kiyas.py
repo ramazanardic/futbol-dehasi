@@ -64,3 +64,14 @@ def test_mismatched_matches_are_refused(tmp_path):
     _save(tmp_path / "b.npz", p[1:], Y[1:], gun[1:], names, groups)
     with pytest.raises(SystemExit):
         kk.compare(kk.load(tmp_path / "a.npz"), kk.load(tmp_path / "b.npz"))
+
+
+def test_float_residue_on_a_reweighted_market_is_not_a_worsening(tmp_path):
+    """Yeniden tartılan pazarda 1e-12 düzeyi tartım artığı SH≈0 ile 'kötüleşti' sayılmamalı."""
+    p, Y, gun = _data()
+    names, groups = ["MS 1", "MS X", "MS 2"], {"MS": ["MS 1", "MS X", "MS 2"]}
+    q = p * (1 + 1e-12)
+    _save(tmp_path / "a.npz", p, Y, gun, names, groups)
+    _save(tmp_path / "b.npz", q, Y, gun, names, groups)
+    res = kk.compare(kk.load(tmp_path / "a.npz"), kk.load(tmp_path / "b.npz"))
+    assert res["kotulesen"] == [] and res["pazarlar"] == {}

@@ -197,9 +197,12 @@ def test_score_predictions_in_report_full_and_both_halves(tmp_path):
     for rows in (s["ms"], s["iy"], s["2y"]):
         probs = [r["olasilik"] for r in rows]
         assert probs == sorted(probs, reverse=True) and all(0 < p < 1 for p in probs)
-    grid = ym.score_grid([1.40, 5.20, 7.40], [1.70, 2.25])
+    grid = ym.score_grid([1.40, 5.20, 7.40], [1.70, 2.25], full_time=True)  # maç sonu skoru: kendi çarpanı
     best = max(((h, a) for h in range(grid.shape[0]) for a in range(grid.shape[1])), key=lambda c: grid[c])
     assert s["ms"][0]["skor"] == f"{best[0]}-{best[1]}"
+    assert s["ms"][0]["olasilik"] == pytest.approx(round(float(grid[best]), 4))
+    # maç sonu pazarları aynı tablodan
+    assert ctx.matches[0].kapanis["5.5 Üst"] == pytest.approx(float(grid[ym._TOT >= 6].sum()), abs=1e-9)
     text = G.st_rapor(ctx, done).read_text(encoding="utf-8")
     line = next(x for x in text.splitlines() if x.startswith("- Skor tahmini: "))
     assert line.startswith(f"- Skor tahmini: MS {s['ms'][0]['skor']} %") and " · İY " in line and " · 2Y " in line
@@ -648,7 +651,8 @@ def test_render_shows_likeliest_only_as_information_not_a_pick(tmp_path):
 
 
 def test_requested_goal_and_half_markets_come_from_one_distribution(tmp_path):
-    """İY/MS (9), yarı golleri, iki yarıda KG / 1.5 Üst, gol aralığı ve MS skoru Yarı Motoru'nun tek tablosundan."""
+    """İY/MS (9), yarı golleri, iki yarıda KG / 1.5 Üst Yarı Motoru'nun yarı tablosundan; gol aralığı, alt/üst ve MS
+    skoru aynı motorun maç sonu tablosundan (ayrı skor çarpanı)."""
     from quantfoot.models import yari_motoru as ym
 
     x12, ou = (2.10, 3.40, 3.60), [1.95, 1.90]
@@ -657,8 +661,7 @@ def test_requested_goal_and_half_markets_come_from_one_distribution(tmp_path):
                         log=lambda *_: None)
     m = ctx.matches[0]
     params = ym.load_params()
-    j = ym.joint(ym.score_grid(list(x12), ou, params), params.table(m.league))
-    grid = j.sum(axis=(2, 3))
+    grid = ym.score_grid(list(x12), ou, params, full_time=True)
     tot = np.add.outer(np.arange(ym.N), np.arange(ym.N))
     for key, mask in (("0-1 Gol", tot <= 1), ("4-5 Gol", (tot >= 4) & (tot <= 5)), ("6+ Gol", tot >= 6),
                       ("5.5 Üst", tot > 5.5), ("4.5 Üst", tot > 4.5)):
