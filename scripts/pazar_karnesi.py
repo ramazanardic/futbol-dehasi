@@ -40,7 +40,7 @@ import yari_motoru_backtest as yb  # noqa: E402
 from quantfoot.data.archive_quality import valid_half_score_rows  # noqa: E402
 from quantfoot.models import yari_motoru as ym  # noqa: E402
 from quantfoot.evaluation.ileri_kayit import Ledger, outcome  # noqa: E402
-from quantfoot.markets.nesine_deger import MS_KG_SIRASI  # noqa: E402
+from quantfoot.markets.nesine_deger import MS_KG_SIRASI, _eski_okuma, _ms_kg_hatasi  # noqa: E402
 from quantfoot.models.kapanis_motoru import devig_power_batch  # noqa: E402
 
 N = ym.N
@@ -338,22 +338,28 @@ def _ts(s: str) -> dt.datetime:
 
 
 def ms_kg_audit(rows) -> dict:
-    """MS + KG oranları satırın MS 1/X/2 oranıyla tutarlı mı (düzeltici yalnız MS oranı olan satırları onarabilir)."""
-    n = tutarsiz = ms_yok = 0
+    """Okuma anında düzeltilmiş MS + KG oranları satırın MS 1/X/2 oranıyla tutarlı mı.
+
+    ``tutarsiz``: diğer okuma MS ile açıkça (sapma farkı ≥ 0,1) daha uyumlu, yani etiket hâlâ yanlış.
+    ``zamanla_karar``: MS oranı yok ya da ayrışma belirsiz; adlandırmaya kayıt zamanı karar verdi.
+    """
+    n = tutarsiz = zamanla = 0
     for r in rows:
         o = r.get("oranlar") or {}
         if not all(k in o for k in MS_KG_SIRASI):
             continue
         n += 1
         if not all(k in o for k in ("MS 1", "MS X", "MS 2")):
-            ms_yok += 1
+            zamanla += 1
             continue
-        b = {k: 1 / float(o[k]) for k in MS_KG_SIRASI}
-        sb = sum(b.values())
-        ms = [1 / float(o[f"MS {s}"]) for s in "1X2"]
-        err = sum(abs((b[f"MS {s} + KG Var"] + b[f"MS {s} + KG Yok"]) / sb - m / sum(ms)) for s, m in zip("1X2", ms))
-        tutarsiz += err > 0.1
-    return {"mac": n, "ms_orani_olmayan": ms_yok, "ms_ile_tutarsiz": tutarsiz}
+        ms = {k: o[k] for k in ("MS 1", "MS X", "MS 2")}
+        simdi = _ms_kg_hatasi(o, MS_KG_SIRASI)
+        diger = _ms_kg_hatasi({**_eski_okuma(o), **ms}, MS_KG_SIRASI)
+        if simdi is None or diger is None or abs(simdi - diger) < 0.1:
+            zamanla += 1
+        elif diger < simdi:
+            tutarsiz += 1
+    return {"mac": n, "zamanla_karar": zamanla, "tutarsiz": tutarsiz}
 
 
 def load_forward() -> tuple[pd.DataFrame, dict]:
@@ -384,8 +390,6 @@ def load_forward() -> tuple[pd.DataFrame, dict]:
             y = outcome(k, rr.get("ft"), rr.get("ht"))
             if y is None:
                 skipped.add(k)
-                continue
-            if family(k) == "MS + KG":  # bkz. ms_kg_tutarsiz: oran adları satırda karışık olabiliyor
                 continue
             rows.append({"id": mid, "pazar": k, "aile": family(k), "p": float(p), "oran": o, "y": int(y)})
     meta = {"ms_kg_tutarsiz": ms_kg_audit(last.values()), "nesine_kayitli_mac": len(last), "sonuclu_mac": len({x["id"] for x in rows}),
@@ -525,6 +529,10 @@ def render(arch: dict | None, roi: dict | None, fwd: dict) -> str:
           f"Nesine kaydı olan {fwd['nesine_kayitli_mac']} maçın {fwd['sonuclu_mac']}'inde sonuç ve ilk yarı skoru "
           "doğrulanmış. Her maçta başlamadan önceki son Nesine oranı ve aynı kayıttaki motor olasılığı. Az maç var: "
           "aralıklar geniş, sonuçlar yön gösterir, kanıt değildir.", ""]
+    if (mk := fwd.get("ms_kg_tutarsiz")) and mk.get("mac"):
+        L += [f"MS + KG etiket denetimi: {mk['mac']} maç; {mk.get('zamanla_karar', 0)} maçta adlandırmaya kayıt zamanı "
+              f"karar verdi (MS oranı yok ya da ayrışma belirsiz), {mk.get('tutarsiz', 0)} maçta etiket hâlâ MS ile "
+              "çelişiyor.", ""]
     if fwd.get("aileler"):
         L += ["| Pazar ailesi | Maç | Log-loss motor / Nesine | Fark [%95] | Nesine marjı | Değer bahsi | Tutan | ROI | En olası isabet |",
               "|---|---:|---|---|---:|---:|---:|---:|---:|"]

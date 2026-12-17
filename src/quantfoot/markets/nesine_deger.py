@@ -74,22 +74,50 @@ def _ms_kg_hatasi(oranlar: Mapping[str, Any], adlar: tuple[str, ...]) -> float |
     return sum(abs(gercek[f"MS {s} + KG Var"] + gercek[f"MS {s} + KG Yok"] - m / sm) for s, m in zip("1X2", ms))
 
 
-def ms_kg_duzelt(oranlar: Mapping[str, Any]) -> dict[str, Any]:
+# Düzeltilmiş ayrıştırıcının deftere yazdığı ilk satır 2026-12-17T11:15:14Z; son eski satır 11:00:05Z. Bu andan önce
+# yazılan her satır eski adlandırmayla yazıldı (681 satırlık denetimde MS oranı olan 641 satırın hepsi bununla uyumlu).
+MS_KG_DUZELTME_UTC = dt.datetime(2026, 12, 17, 11, 10, tzinfo=dt.timezone.utc)
+
+
+def _eski_okuma(oranlar: Mapping[str, Any]) -> dict[str, Any]:
+    """Eski kayıtta konum i'nin oranı _ESKI_MS_KG[i] adıyla saklandı: konum sırasına geri dizip doğru adı verir."""
+    return {MS_KG_SIRASI[i]: oranlar[ad] for i, ad in enumerate(_ESKI_MS_KG)}
+
+
+def _kayit_zamani(kayit_utc: Any) -> dt.datetime | None:
+    if kayit_utc is None:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(str(kayit_utc).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
+def ms_kg_duzelt(oranlar: Mapping[str, Any], kayit_utc: Any = None) -> dict[str, Any]:
     """Eski kayıtlardaki yanlış adlı MS + KG oranlarını düzeltir; doğru satırı ve yetersiz veriyi değiştirmez.
 
-    Satırın kendi MS 1/X/2 oranlarıyla hangi okumanın tutarlı olduğuna bakar: doğru sırada sapma ~0,01,
-    eski yanlış adlandırmada ~0,5'tir. Ayrışma belirgin değilse dokunmaz.
+    1. Satırda MS 1/X/2 oranı varsa ve iki okumadan biri açıkça tutarlıysa (sapma farkı ≥ 0,1) o okuma seçilir:
+       doğru sırada sapma ~0,01, yanlış adlandırmada ~0,2–0,5'tir.
+    2. Aksi halde (MS oranı yok ya da iki takım denk olduğu için ayrışma belirsiz) kayıt zamanı karar verir:
+       ``MS_KG_DUZELTME_UTC`` öncesi satırlar eski ayrıştırıcıdan çıktı ve yeniden adlandırılır.
+    3. Zaman da yoksa satıra dokunulmaz.
     """
     out = dict(oranlar)
-    dogru = _ms_kg_hatasi({k: oranlar.get(k) for k in (*MS_KG_SIRASI, "MS 1", "MS X", "MS 2")}, MS_KG_SIRASI)
-    if dogru is None:
+    if not all(k in oranlar for k in MS_KG_SIRASI):
         return out
-    # Eski kayıtta konum i'nin oranı _ESKI_MS_KG[i] adıyla saklandı: konum sırasına geri dizip yeniden adlandır
-    konum = {i: oranlar[ad] for i, ad in enumerate(_ESKI_MS_KG)}
-    eski_okuma = {**{MS_KG_SIRASI[i]: v for i, v in konum.items()}, **{k: oranlar[k] for k in ("MS 1", "MS X", "MS 2")}}
-    eski = _ms_kg_hatasi(eski_okuma, MS_KG_SIRASI)
-    if eski is not None and eski + 0.1 < dogru:
-        out.update({k: eski_okuma[k] for k in MS_KG_SIRASI})
+    eski_okuma = _eski_okuma(oranlar)
+    if all(k in oranlar for k in ("MS 1", "MS X", "MS 2")):
+        ms = {k: oranlar[k] for k in ("MS 1", "MS X", "MS 2")}
+        dogru = _ms_kg_hatasi({**{k: oranlar[k] for k in MS_KG_SIRASI}, **ms}, MS_KG_SIRASI)
+        eski = _ms_kg_hatasi({**eski_okuma, **ms}, MS_KG_SIRASI)
+        if dogru is not None and eski is not None and abs(dogru - eski) >= 0.1:
+            if eski < dogru:
+                out.update(eski_okuma)
+            return out
+    t = _kayit_zamani(kayit_utc)
+    if t is not None and t < MS_KG_DUZELTME_UTC:
+        out.update(eski_okuma)
     return out
 
 
