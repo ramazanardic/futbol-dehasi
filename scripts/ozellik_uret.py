@@ -20,6 +20,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.fixture_scope import kadin_disi  # noqa: E402
 from quantfoot.features.ozellik_katmani import KATMANLAR, katman_sutunlari, ozellik_tablosu, t60_sutunlari  # noqa: E402
 
 CACHE = ROOT / "reports" / "research" / "ozellik_cache" / "ozellikler.pkl"
@@ -30,10 +31,11 @@ KIMLIK = ["Division", "MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "
 
 
 def yukle(kisa: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    maclar = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False)
+    maclar = kadin_disi(pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False))
     maclar = maclar.dropna(subset=["FTHome", "FTAway"]).reset_index(drop=True)
     arsiv = pd.read_csv(ROOT / "data" / "arsiv" / "maclar.csv.gz", low_memory=False,
-                        usecols=["tarih", "ev", "dep", "hg", "ag"])
+                        usecols=["tarih", "yarisma", "ev", "dep", "hg", "ag"])
+    arsiv = kadin_disi(arsiv)
     gol = pd.read_csv(ROOT / "data" / "arsiv" / "gol_dakikalari.csv.gz", low_memory=False)
     if kisa:
         maclar = maclar[maclar.MatchDate >= "2023-01-01"].reset_index(drop=True)

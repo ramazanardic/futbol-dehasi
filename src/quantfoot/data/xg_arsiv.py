@@ -29,6 +29,7 @@ import re
 import time
 from typing import Any, Iterable, NamedTuple
 
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.veri_kesimi import VERI_BASLANGIC, min_tarih, satir_tutulur
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -312,7 +313,8 @@ def read_xg(path: Path | None = None) -> list[dict]:
         for r in csv.DictReader(fh):
             r["sezon"], r["hg"], r["ag"] = int(r["sezon"]), int(r["hg"]), int(r["ag"])
             r["ev_xg"], r["dep_xg"] = float(r["ev_xg"]), float(r["dep_xg"])
-            out.append(r)
+            if not excluded({"league": r.get("lig"), "home": r.get("ev"), "away": r.get("dep")}):
+                out.append(r)
         return out
 
 
@@ -324,6 +326,8 @@ def read_fd_xg(path: Path | None = None) -> list[dict]:
     with gzip.open(path, "rt", encoding="utf-8", newline="") as fh:
         out = []
         for r in csv.DictReader(fh):
+            if excluded({"Div": r.get("div"), "home": r.get("ev"), "away": r.get("dep")}):
+                continue
             try:
                 out.append({
                     "tarih": str(r["tarih"]).strip(),
@@ -346,7 +350,8 @@ def write_xg(rows: list[dict], path: Path | None = None) -> None:
     path = path or XG_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
     # Veri başlangıcı öncesi sezon/maç arşive yazılmaz (--hepsi eski sezonları çekse bile).
-    rows = sorted((r for r in rows if satir_tutulur(r.get("tarih"), r.get("sezon"))),
+    rows = sorted((r for r in rows if satir_tutulur(r.get("tarih"), r.get("sezon"))
+                   and not excluded({"league": r.get("lig"), "home": r.get("ev"), "away": r.get("dep")})),
                   key=lambda r: (r["tarih"], r["lig"], r["ev"]))
     # mtime=0: aynı içerik aynı bayt -> gereksiz commit yok
     with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:

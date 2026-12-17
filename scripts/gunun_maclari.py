@@ -755,12 +755,13 @@ def st_korner_kart(ctx: Ctx) -> str:
     import pandas as pd
 
     from quantfoot.data.engine_archive import primary_division
+    from quantfoot.data.fixture_scope import kadin_disi
     from quantfoot.data.oto_arastirma import div_country
     from quantfoot.markets import korner_kart_piyasa as kk
     from quantfoot.markets.market_book import build_market_book_from_joint, summarize_market_book
     from quantfoot.models.kapanis_motoru import select_picks
 
-    df = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False, parse_dates=["MatchDate"])
+    df = kadin_disi(pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False, parse_dates=["MatchDate"]))
     d = kk.prepare(df[df.MatchDate >= "2018-07-01"].dropna(subset=["FTHome"]))
     state = kk.team_state(d)
     last_div = dict(zip(d.HomeTeam, d.Division)) | dict(zip(d.AwayTeam, d.Division))

@@ -9,8 +9,9 @@ Toplananlar (her biri ``kaynak`` + ``zaman`` damgalı, bulunamayan ``"bilinmiyor
 
 İzin/erişim kuralları: yalnız herkese açık uçlar; Wikipedia için robots.txt'in izin verdiği ``/wiki/`` HTML sayfaları
 (``/w/`` ve ``/api/`` kapalı, kullanılmaz); ESPN ve FPL kendi herkese açık JSON uçları. Google Haberler RSS'i
-(robots.txt ``Disallow: /``; akış şartı yalnız kişisel okuyucu) ve GDELT (429 / boş / ~18 sn) KULLANILMAZ; Transfermarkt,
-Sofascore, FBref, Understat bot korumalı/kapalı olduğundan atlanır (docs/WEB_ARASTIRMA.md).
+(robots.txt ``Disallow: /``; akış şartı yalnız kişisel okuyucu) bu adımda okunmaz. Transfermarkt, Sofascore, FBref ve
+Understat bu adımda yok (bot koruması nedeniyle buradan erişilemiyordu); erişilebildikleri yerde başka adımlar ve
+araştırma bu kaynakları kullanabilir — sitenin kullanım koşullarına ve hız sınırına uyulur.
 
 Çıktı ``research["web"]`` altına yazılır; ``research["teams"][taraf]`` içinde eksik alanlar (form, last5, table) doldurulur
 (mevcut ESPN değerlerinin üzerine YAZILMAZ). Sakatlık kalkanı ve kadro veto/uyarı notu ``settings.FREE_ABSENCES_ENABLED`` (varsayılan açık) ile bağlanır; P değişmez.

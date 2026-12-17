@@ -40,7 +40,8 @@ _KADIN_KOD = re.compile(r"(?:^|\.)w(?:\.|$)|wom|wchamp|femen|frauen|reina", re.I
 
 
 def kadin_mi(lig_kodu: str, lig: str, ev: str = "", dep: str = "") -> bool:
-    return bool(_KADIN_KOD.search(lig_kodu or "")) or excluded({"league": lig, "home": ev, "away": dep})
+    return bool(_KADIN_KOD.search(lig_kodu or "")) or excluded(
+        {"league_code": lig_kodu, "league": lig, "home": ev, "away": dep})
 
 
 def _sayi(x: Any) -> float | None:
@@ -110,10 +111,13 @@ def oku(yol: Path = DOSYA) -> list[dict[str, str]]:
     if not yol.is_file():
         return []
     with gzip.open(yol, "rt", encoding="utf-8", newline="") as fh:
-        return list(csv.DictReader(fh))
+        return [r for r in csv.DictReader(fh)
+                if not kadin_mi(r.get("lig_kodu", ""), r.get("lig", ""), r.get("ev", ""), r.get("dep", ""))]
 
 
 def yaz(satirlar: Iterable[Mapping[str, Any]], yol: Path = DOSYA) -> None:
+    satirlar = [r for r in satirlar if not kadin_mi(str(r.get("lig_kodu") or ""), str(r.get("lig") or ""),
+                                                   str(r.get("ev") or ""), str(r.get("dep") or ""))]
     sirali = sorted(satirlar, key=lambda r: (str(r.get("tarih")), str(r.get("saat_utc")), str(r.get("olay"))))
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=SUTUNLAR, lineterminator="\n", extrasaction="ignore")

@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 import requests
 
+from quantfoot.data.fixture_scope import kadin_disi
 from quantfoot.data.veri_kesimi import min_tarih
 
 MATCHES_URL = "https://huggingface.co/datasets/xgabora/club-football-match-data/resolve/main/Matches.csv"
@@ -87,6 +88,7 @@ def load_season_history_overrides(
                 continue
             if "Div" not in raw.columns:
                 raw["Div"] = div_code
+            raw = kadin_disi(raw)
             try:
                 norm = normalize_match_history_df(raw, known_teams=known_teams)
             except ValueError:
@@ -126,6 +128,7 @@ def load_matches(
     df = pd.read_csv(csv_path, encoding="utf-8-sig", encoding_errors="replace", low_memory=False)
     df["MatchDate"] = pd.to_datetime(df["MatchDate"], errors="coerce")
     df = df.dropna(subset=["MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "FTResult"]).copy()
+    df = kadin_disi(df)  # tek kural: kadın futbolu modele hiç girmez
 
     if leagues is not None:
         league_set = set(leagues)
@@ -150,6 +153,7 @@ def load_matches(
         )
         if not extra.empty:
             df = merge_match_history(df, extra)
+            df = kadin_disi(df)
 
     # Şema kapısı (quantfoot.data.sema), sezon CSV'leri birleştikten sonra: bozuk/çelişkili satır modele girmez;
     # mükerrer maçtan ilki kalır.
@@ -181,6 +185,7 @@ def load_tipsaudit(data_dir: Path | None = None, refresh: bool = False) -> pd.Da
     csv_path = ensure_file(target_dir / "tipsaudit.csv", TIPSAUDIT_URL, refresh=refresh)
 
     df = pd.read_csv(csv_path, encoding="utf-8-sig", encoding_errors="replace")
+    df = kadin_disi(df)
     df["kickoff_utc"] = pd.to_datetime(df["kickoff_utc"], errors="coerce")
     df["y"] = df["result"].astype(str).map(_TIPSAUDIT_RES_MAP)
 

@@ -60,7 +60,6 @@ SOCCERDATA_LEAGUES: dict[str, str] = {
     "SC0": "SCO-Premiership",
     "WC": "INT-World Cup",
     "EURO": "INT-European Championship",
-    "WWC": "INT-Women's World Cup",
 }
 
 DIVISION_FROM_SOCCERDATA: dict[str, str] = {v: k for k, v in SOCCERDATA_LEAGUES.items()}

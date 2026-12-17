@@ -31,6 +31,7 @@ import gfi_yari_oranlari as gy
 from quantfoot.markets import league_halves as lh
 
 from quantfoot.data.archive_quality import read_regulation_archive
+from quantfoot.data.fixture_scope import excluded
 
 ARSIV = ROOT / "data" / "arsiv" / "maclar.csv.gz"
 OUT = ROOT / "data" / "lig_yari_oranlari.csv"
@@ -151,7 +152,7 @@ def write(df: pd.DataFrame, keep: set[str]) -> int:
     body = [ln for ln in lines if not ln.startswith("#")]
     rdr = list(csv.DictReader(body))
     fields = body[0].split(",")
-    rows = [x for x in rdr if not x["lig"].startswith("arsiv.")]
+    rows = [x for x in rdr if not x["lig"].startswith("arsiv.") and not excluded({"league_code": x["lig"]})]
     rows += [{"lig": k, **r[k]} for k in sorted(keep) if k in r]
     note = "# arsiv.* = data/arsiv/maclar.csv.gz (openfootball CC0; OpenLigaDB ODbL) — scripts/arsiv_yari_oranlari.py"
     if note not in head:

@@ -1,4 +1,9 @@
-"""Shared eligibility rule for football research, predictions and reporting."""
+"""Projedeki tek sabit kural: kadın futbolu hiçbir zaman tahmin edilmez ve incelenmez.
+
+Veri çekme, arşiv, analiz, tahmin, kupon ve günlük araştırma bu modüldeki filtreyi kullanır.
+``excluded`` tek satırı (sağlayıcı sözlüğü), ``kadin_maskesi`` / ``kadin_disi`` tabloları süzer.
+Belirsizlikte maç dışarıda bırakılır.
+"""
 from collections.abc import Mapping
 from functools import lru_cache
 import re
@@ -8,8 +13,8 @@ _MARKER = re.compile(
     r"\b(?:kadin(?:lar)?|bayan(?:lar)?|women(?:['’]?s)?|woman|ladies|girls?|female|"
     r"frauen(?:liga|bundesliga|fussball)?|damen\w*|vrouwen\w*|femenin\w*|feminin\w*|femminil\w*|femeni|femenil|liga f|fem|"
     r"damallsvenskan|nwsl|wsl2?|uwcl|wwc|wleague|wfc|superligafemenina|"
-    r"copa de la reina|shebelieves|arnold[\s.]+clark|pinatar[\s.]+cup)\b"
-    r"|[\[(]\s*(?:k|w|f|kad|fem)\s*[\])]|\.w\.|\bfc\.w[a-z]+\d+\b"
+    r"copa de la reina|shebelieves|herlens|arnold[\s.]+clark|pinatar[\s.]+cup)\b"
+    r"|[\[(]\s*(?:k|w|f|kad|fem)\s*[\])]|\.w\.(?=[a-z0-9])|\bfc\.w[a-z]+\d+\b"
 )
 _TEAM_SUFFIX = re.compile(r"\s+w(?:\s+u-?\d{2})?$", re.I)
 
@@ -118,3 +123,46 @@ def espn_fixture_excluded(event: Mapping, home: str | None, away: str | None,
                  "home": home, "away": away}):
         return True
     return senior_only and any(_ESPN_AGE.search(str(v or "")) for v in labels)
+
+
+# Tablolarda lig ve takım adı taşıyan sütunlar (arşiv, matches.csv, Nesine kaydı, xG arşivi, sezon CSV'leri).
+_FRAME_LEAGUE_COLS = ("Division", "Div", "League", "league", "league_name", "lig", "lig_adi", "LN", "yarisma",
+                      "competition", "tournament", "sezon_slug", "kaynak_lig")
+_FRAME_TEAM_COLS = ("HomeTeam", "AwayTeam", "home", "away", "home_team", "away_team", "ev", "dep", "HN", "AN",
+                    "Home", "Away", "team_h", "team_a", "fd_home", "fd_away")
+
+
+def kadin_maskesi(df):
+    """``df`` satırlarından kadın futboluna ait olanlar için True maskesi (pandas DataFrame).
+
+    Değerler tekil olarak bir kez denetlenir; 400 bin satırlık arşiv de saniyeler içinde süzülür.
+    """
+    import pandas as pd
+
+    mask = pd.Series(False, index=df.index)
+    for cols, team in ((_FRAME_LEAGUE_COLS, False), (_FRAME_TEAM_COLS, True)):
+        for col in cols:
+            if col not in df.columns:
+                continue
+            values = df[col]
+            uniq = pd.unique(values.dropna())
+            flagged = {v for v in uniq if _marked(str(v), team)}
+            if flagged:
+                mask |= values.isin(flagged)
+    for col in ("isWomen", "women"):
+        if col in df.columns:
+            mask |= df[col].astype(str).str.casefold().isin({"true", "1"})
+    for col in ("gender", "sex"):
+        if col in df.columns:
+            mask |= df[col].astype(str).str.casefold().isin({"f", "w", "female", "women"})
+    if "id" in df.columns:
+        mask |= df["id"].isin(_LEGACY_EXCLUDED_IDS)
+    return mask
+
+
+def kadin_disi(df):
+    """``df`` tablosundan kadın futbolu satırlarını atar (indeks korunur)."""
+    if df is None or len(df) == 0:
+        return df
+    mask = kadin_maskesi(df)
+    return df[~mask].copy() if mask.any() else df
