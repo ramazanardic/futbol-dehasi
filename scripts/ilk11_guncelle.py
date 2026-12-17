@@ -498,6 +498,10 @@ def _load_refs() -> list[dict] | None:
     return list(data.get("references") or []) if isinstance(data, dict) else list(data)
 
 
+# "Bakılacak maç yok" çöküşten (Python: 1) ayrı kod alır; döngü bir çöküşü bir daha "maç yok" sanmasın.
+BEKLEYEN_YOK = 3
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--kok", type=Path, default=ROOT / "data" / "ileri_kayit", help="ileri kayıt defteri")
@@ -507,8 +511,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--dongu", type=float, default=0, help="N dakikada bir tekrarla (0 = bir kez)")
     ap.add_argument("--git-pull", action="store_true", help="her turdan önce git pull (güncel defter ve fiyatlar)")
     ap.add_argument("--bekleyen", action="store_true",
-                    help="ağa çıkmadan yalnız bakılacak maç var mı: sayıyı yazar, varsa 0, yoksa 1 ile çıkar "
-                         "(oran-tazele döngüsü işi boşuna başlatmasın diye)")
+                    help="ağa çıkmadan yalnız bakılacak maç var mı: sayıyı yazar, varsa 0, yoksa "
+                         f"{BEKLEYEN_YOK} ile çıkar (oran-tazele döngüsü işi boşuna başlatmasın diye; 1 = çöküş)")
     return ap
 
 
@@ -517,7 +521,7 @@ def main(argv: list[str] | None = None, now: dt.datetime | None = None) -> int:
     if args.bekleyen:
         n = len(candidates(IK.Ledger(args.kok), now or dt.datetime.now(dt.timezone.utc), args.ufuk))
         print(n)
-        return 0 if n else 1
+        return 0 if n else BEKLEYEN_YOK
     if args.dongu <= 0:
         run_once(args)
         return 0

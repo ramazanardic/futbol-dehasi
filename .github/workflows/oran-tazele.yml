@@ -63,7 +63,7 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - name: Install
-        run: pip install -c requirements-lock.txt requests numpy scipy
+        run: pip install -c requirements-lock.txt requests numpy scipy filelock
       - name: Fiyatları yenile (döngü)
         timeout-minutes: 335
         env:
@@ -133,9 +133,13 @@ jobs:
               git fetch -q --depth=1 origin main && git reset -q --hard origin/main || true
             fi
             # İlk 11: yalnız bakılacak maç varken (en yeni defterle; ağa çıkmaz).
-            if python scripts/ilk11_guncelle.py --bekleyen >/dev/null; then
+            # 0 = bakılacak maç var, 3 = yok; başka her kod bir çöküştür ve görünür uyarı olur.
+            rc=0; PYTHONPATH=src python scripts/ilk11_guncelle.py --bekleyen >/dev/null || rc=$?
+            if [ "$rc" -eq 0 ]; then
               gh workflow run ilk11-guncelle.yml --ref main --repo "$GITHUB_REPOSITORY" \
                 || echo "ilk11-guncelle başlatılamadı"
+            elif [ "$rc" -ne 3 ]; then
+              echo "::warning::ilk11_guncelle --bekleyen çöktü (çıkış $rc); ilk 11 yedeği tetiklenemedi."
             fi
             # The independent radar has its own cadence; never depend on a working price source.
             python scripts/cron_yedek.py --radar-only || echo "Polymarket radar yedeği çalışmadı"
