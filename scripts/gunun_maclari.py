@@ -168,6 +168,7 @@ class Match:
     ou25_fetched_utc: str | None = None
     x12_quotes: list[dict[str, Any]] = field(default_factory=list)
     guven: dict[str, Any] = field(default_factory=dict)  # güven kademesi (değer onayı değildir)
+    beraberlik: dict[str, Any] = field(default_factory=dict)  # beraberlik kademesi (sıralama etiketi)
 
     @property
     def ko(self) -> dt.datetime:
@@ -1131,6 +1132,35 @@ def st_guven(ctx: Ctx) -> str:
     return f"{n} maç (güven etiketi; değer onayı değildir)"
 
 
+BERABERLIK_YOLU = ROOT / "data" / "calibration" / "beraberlik_kademesi.json"
+
+
+def beraberlik_kademesi(p_x: float, cfg: dict) -> dict[str, Any] | None:
+    """MS X olasılığının geçmiş dağılımdaki yeri: en dar (en güçlü) uyan kademe; hiçbirine girmiyorsa None."""
+    uyan = [k for k in cfg.get("kademeler", []) if p_x >= float(k["esik"])]
+    if not uyan:
+        return None
+    k = min(uyan, key=lambda x: float(x["dilim"]))
+    return {"olasilik": round(float(p_x), 4), "kademe": k["ad"], "dilim": k["dilim"],
+            "gecmis_gercek": k["gecmis_gercek"]}
+
+
+def st_beraberlik(ctx: Ctx) -> str:
+    """Beraberlik kademesi: maçın MS X olasılığı geçmiş maçların ilk %40 / %20 / %10'una giriyor mu
+    (scripts/kademe_karnesi.py). Olasılığı değiştirmez, değer onayı değildir."""
+    _need_matches(ctx)
+    if not BERABERLIK_YOLU.exists():
+        raise Skip("data/calibration/beraberlik_kademesi.json yok (scripts/kademe_karnesi.py --esik-kaydet üretir)")
+    cfg = json.loads(BERABERLIK_YOLU.read_text(encoding="utf-8"))
+    n = 0
+    for m in ctx.matches:
+        p_x = (m.kapanis or {}).get("MS X")
+        r = beraberlik_kademesi(float(p_x), cfg) if isinstance(p_x, (int, float)) else None
+        m.beraberlik = r or {}
+        n += r is not None
+    return f"{n} beraberlik adayı (sıralama etiketi; değer onayı değildir)"
+
+
 def celisen_secimler(entry: dict | None) -> list[str]:
     """Araştırma kaydının ``celisen_secimler`` alanı (liste ya da virgüllü metin); boş/eksikse []."""
     raw = (entry or {}).get("celisen_secimler")
@@ -1541,6 +1571,11 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         if m.guven:
             lines.append("- Güven kademesi (değer onayı değildir): " + " · ".join(
                 f"{g['secim']} {_pct(g['olasilik'])} → {g['kademe']}" for g in m.guven.values()))
+        if m.beraberlik:
+            b = m.beraberlik
+            lines.append(f"- Beraberlik kademesi: {b['kademe']} (MS X {_pct(b['olasilik'])}; geçmiş maçlarda en yüksek "
+                         f"%{round(100 * b['dilim'])} dilim, bu dilimde beraberlik {_pct(b['gecmis_gercek'])}; "
+                         "değer onayı değildir)")
         bag = (m.arastirma or {}).get("baglam") or {}
         if bag.get("onizleme"):
             o = bag["onizleme"]
@@ -1689,7 +1724,7 @@ STAGES: list[tuple[str, Callable[[Ctx], str]]] = [
     ("guncelle", st_guncelle), ("mac_listesi", st_mac_listesi), ("sakatlar", st_sakatlar),
     ("kapanis", st_kapanis), ("yari", st_yari), ("deger", st_deger), ("ilk_motor", st_ilk_motor),
     ("oran_kaymasi", st_oran_kaymasi), ("korner_kart", st_korner_kart), ("oto_arastirma", st_oto_arastirma),
-    ("arastirma", st_arastirma), ("guven", st_guven), ("eleme", st_eleme), ("tam_dosya", st_tam_dosya),
+    ("arastirma", st_arastirma), ("guven", st_guven), ("beraberlik", st_beraberlik), ("eleme", st_eleme), ("tam_dosya", st_tam_dosya),
 ]
 
 

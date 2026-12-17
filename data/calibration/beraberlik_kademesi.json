@@ -1,0 +1,30 @@
+{
+ "aciklama": "Beraberlik kademesi eşikleri (MS X olasılığı). Sıralama etiketidir, olasılığı değiştirmez ve değer onayı değildir. scripts/kademe_karnesi.py --esik-kaydet üretir.",
+ "uretim": "2026-12-17",
+ "donem": [
+  "2020-07-01",
+  "2026-12-15"
+ ],
+ "mac": 50193,
+ "taban": 0.2602,
+ "kademeler": [
+  {
+   "ad": "aday",
+   "dilim": 0.4,
+   "esik": 0.2731,
+   "gecmis_gercek": 0.3022
+  },
+  {
+   "ad": "güçlü aday",
+   "dilim": 0.2,
+   "esik": 0.291,
+   "gecmis_gercek": 0.3188
+  },
+  {
+   "ad": "en güçlü aday",
+   "dilim": 0.1,
+   "esik": 0.3043,
+   "gecmis_gercek": 0.3313
+  }
+ ]
+}
