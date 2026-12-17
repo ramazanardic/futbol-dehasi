@@ -37,6 +37,7 @@ def _espn(t, ev, dep, hg, ag, comp="espn/rus.1"):
 
 def test_espn_fill_after_last_football_data_day_and_replaced_later(tmp_path):
     ag = _load("arsiv_guncelle")
+    yok = tmp_path / "espn_son_gunler.jsonl.gz"  # gerçek günlük ESPN önbelleği (git'te yok) teste sızmasın
     arch = tmp_path / "matches.csv"
     base = [{"Division": "RUS", "MatchDate": "2026-08-02", "MatchTime": "18:00", "HomeTeam": "Zenit", "AwayTeam": "Baltika",
              "FTHome": 2, "FTAway": 0, "FTResult": "H", "OddHome": 1.5},
@@ -50,25 +51,25 @@ def test_espn_fill_after_last_football_data_day_and_replaced_later(tmp_path):
     latest = tmp_path / "latest"
     latest.mkdir()
     before = arch.read_text(encoding="utf-8")
-    assert ag.update(arch, latest, maclar=mac) == 1
+    assert ag.update(arch, latest, maclar=mac, son=yok) == 1
     d = pd.read_csv(arch)
     row = d.iloc[-1]
     assert (row.HomeTeam, row.AwayTeam, row.FTResult, row.Source) == ("Zenit", "Orenburg", "H", "espn")
     assert pd.isna(row.OddHome) and pd.isna(row.PSCHome)  # oran uydurulmaz
     assert arch.read_text(encoding="utf-8").startswith(before)
-    assert ag.update(arch, latest, maclar=mac) == 0
+    assert ag.update(arch, latest, maclar=mac, son=yok) == 0
     # football-data aynı maçı bir gün farkla getirir -> ESPN satırı silinir, oranlı satır yazılır
     (latest / "season_2627").mkdir()
     (latest / "season_2627" / "RUS.csv").write_text(
         "Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,AvgH,AvgD,AvgA,PSH,PSD,PSA,PSCH,PSCD,PSCA\n"
         "RUS,10/08/2026,17:00,Zenit,Orenburg,3,1,H,1.4,4.5,7.0,1.42,4.6,7.4,1.40,4.7,7.6\n", encoding="utf-8")
-    assert ag.update(arch, latest, maclar=mac) == 1
+    assert ag.update(arch, latest, maclar=mac, son=yok) == 1
     d = pd.read_csv(arch)
     assert (d.Source == "espn").sum() == 0 and len(d) == 3
     last = d.iloc[-1]
     assert last.MatchDate == "2026-08-10" and last.PSCHome == 1.40 and last.PSHome == 1.42 and last.OddHome == 1.4
     assert arch.read_text(encoding="utf-8").startswith(before)
-    assert ag.update(arch, latest, maclar=mac) == 0
+    assert ag.update(arch, latest, maclar=mac, son=yok) == 0
 
 
 def test_archive_extra_sources_append_only(tmp_path):

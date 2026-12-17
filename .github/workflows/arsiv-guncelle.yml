@@ -1,0 +1,50 @@
+name: arsiv-guncelle
+
+# Oynanan maçları modellerin eğitim arşivine (data/matches.csv) ekler: football-data sezon dosyaları
+# (global-odds tam çekimi indirir) + son 7 günün ESPN skorları. Yeni satırlar şema kapısından geçer; bozuk
+# fiyat boşaltılır, maç korunur. 17 Ara 2026'ya kadar bu betik hiçbir zamanlanmış işte yoktu, arşiv elle güncelleniyordu.
+# Kaynak geçici olarak okunamazsa iş kırmızıya dönmez; uyarı yazar, eski arşiv aynen kalır.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"    # 09:17 TSİ: sabah tam fiyat çekiminden sonra
+    - cron: "41 22 * * *"   # 01:41 TSİ: akşam maçları bittikten sonra
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arsiv-guncelle
+  cancel-in-progress: false
+
+jobs:
+  arsiv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install
+        run: pip install -c requirements-lock.txt -e .
+      - name: Arşivi güncelle
+        id: guncelle
+        run: |
+          if python scripts/arsiv_guncelle.py --espn-gun 7; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=arsiv-guncelle::Kaynak okunamadı; arşiv bu turda değişmedi"
+          fi
+      - name: Commit data
+        if: steps.guncelle.outputs.ok == '1'
+        run: |
+          git config user.name "arsiv-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/matches.csv
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "data(arsiv): $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
+          exit 1

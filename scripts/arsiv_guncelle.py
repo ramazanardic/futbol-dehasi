@@ -509,6 +509,7 @@ def update(archive: Path = ARCHIVE, seasons: Path = SEASONS, *, fill_form_cols: 
         new.append(es[ok])
     new = [x for x in new if len(x)]
     add = pd.concat(new, ignore_index=True) if new else pd.DataFrame(columns=base.columns)
+    add = _sema_kapisi(add)
     if dry_run:
         return len(add)
     if replaced:
@@ -520,6 +521,35 @@ def update(archive: Path = ARCHIVE, seasons: Path = SEASONS, *, fill_form_cols: 
         with archive.open("a", encoding="utf-8", newline="") as fh:
             add.to_csv(fh, index=False, header=False, lineterminator="\n")
     return len(add)
+
+
+def _sema_kapisi(add: pd.DataFrame) -> pd.DataFrame:
+    """Yeni satırları ``quantfoot.data.sema`` kapısından geçirir.
+
+    Kaynağın bozuk 1X2 fiyatı (marj %97–%125 dışı ya da 1,01 altı; ör. ek liglerde 3,80 / 3,50 / 11,88) maçı silmez,
+    yalnız o fiyat hücrelerini boşaltır. Yine şemadan geçmeyen satır (tutarsız skor, şut vb.) eklenmez.
+    """
+    if not len(add):
+        return add
+    from quantfoot.data.sema import MARJ_ARALIGI, MacSatiri, satir_hatasi
+
+    add = add.copy()
+    for ana, en_iyi in ((("OddHome", "OddDraw", "OddAway"), ("MaxHome", "MaxDraw", "MaxAway")),):
+        for grup in (ana, en_iyi):
+            if not set(grup) <= set(add.columns):
+                continue
+            o = add[list(grup)].apply(pd.to_numeric, errors="coerce")
+            tam = o.notna().all(axis=1)
+            marj = (1.0 / o).sum(axis=1)
+            bozuk = tam & ((o.min(axis=1) < 1.01) | (marj < MARJ_ARALIGI[0]) | (marj > MARJ_ARALIGI[1]))
+            if bozuk.any():
+                add.loc[bozuk, list(grup)] = np.nan
+                print(f"şema: {int(bozuk.sum())} satırda bozuk {grup[0][:3]} 1X2 fiyatı boşaltıldı (maç korunur)")
+    hatali = [i for i, r in zip(add.index, add.to_dict("records")) if satir_hatasi(MacSatiri, r)]
+    if hatali:
+        print(f"şema: {len(hatali)} satır şemadan geçmedi, eklenmedi")
+        add = add.drop(index=hatali)
+    return add
 
 
 def main(argv: list[str] | None = None) -> None:
