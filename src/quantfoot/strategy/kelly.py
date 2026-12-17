@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import warnings
 from decimal import Decimal, ROUND_DOWN
 
 import numpy as np
@@ -117,6 +118,10 @@ def optimize_correlated_kelly(
         raise ValueError("probs and odds must have identical shapes.")
 
     if corr_matrix is None:
+        # Bağımsızlık varsayımı aynı maçın bacaklarında payı şişirir (denetim Y4): çağıran korelasyonu vermeli.
+        if n > 1:
+            warnings.warn("optimize_correlated_kelly: korelasyon verilmedi, bahisler bağımsız sayılıyor",
+                          RuntimeWarning, stacklevel=2)
         corr = np.eye(n, dtype=float)
     else:
         corr = np.asarray(corr_matrix, dtype=float)
@@ -150,7 +155,11 @@ def optimize_correlated_kelly(
     init = np.minimum((p_sub * o_sub - 1.0) / (o_sub - 1.0), 0.15) / max(m, 1)
 
     res = minimize(_neg_log_growth, init, method="SLSQP", bounds=bounds, constraints=constraints, options={"ftol": 1e-9, "maxiter": 600})
-    raw_x = res.x if (getattr(res, "success", False) and res.x is not None and np.all(np.isfinite(res.x))) else init
+    solved = bool(getattr(res, "success", False) and res.x is not None and np.all(np.isfinite(res.x)))
+    if not solved:  # denetim O25: sessizce kaba başlangıca düşmek yerine söyle
+        warnings.warn(f"optimize_correlated_kelly: eniyileme yakınsamadı ({getattr(res, 'message', '')}); "
+                      "kaba Kelly başlangıcı kullanılıyor", RuntimeWarning, stacklevel=2)
+    raw_x = res.x if solved else init
     f_full_sub = np.clip(raw_x, 0.0, 1.0)
     f_scaled_sub = np.minimum(multiplier * f_full_sub, max_per_bet)
     if float(np.sum(f_scaled_sub)) > max_total:
@@ -167,7 +176,62 @@ def optimize_correlated_kelly(
         "fractions": fractions,
         "full_kelly": full_kelly,
         "expected_log_growth": growth,
+        "optimizer_converged": solved,
     }
+
+
+def leg_correlation(score_matrix: np.ndarray, payoff_signs: list[np.ndarray]) -> np.ndarray:
+    """Aynı maçtaki bahis bacaklarının sonuç korelasyonu, skor tablosundan (denetim Y4).
+
+    ``payoff_signs[i]`` her skor hücresi için bacağın yönü: +1 kazanır, −1 kaybeder, 0 iade, ±0,5 yarım (çeyrek
+    çizgi). MS 1 ile 2,5 Üst gibi bacaklar sabit bir sayıyla değil, aynı skor dağılımından gelen gerçek ortak
+    hareketleriyle eşlenir.
+    """
+    w = np.asarray(score_matrix, dtype=float)
+    w = w / w.sum()
+    k = len(payoff_signs)
+    corr = np.eye(k)
+    stats = []
+    for g in payoff_signs:
+        g = np.asarray(g, dtype=float)
+        mu = float((w * g).sum())
+        sd = float(np.sqrt(max((w * (g - mu) ** 2).sum(), 0.0)))
+        stats.append((g, mu, sd))
+    for i in range(k):
+        for j in range(i + 1, k):
+            gi, mi, si = stats[i]
+            gj, mj, sj = stats[j]
+            if si > 1e-12 and sj > 1e-12:
+                c = float((w * (gi - mi) * (gj - mj)).sum() / (si * sj))
+                corr[i, j] = corr[j, i] = float(np.clip(c, -0.999, 0.999))
+    return corr
+
+
+def payoff_sign_grid(shape: tuple[int, int], market: str, side: int | bool, line: float | None = None) -> np.ndarray:
+    """Bir bacağın skor tablosu üzerindeki yönü (``leg_correlation`` girdisi).
+
+    market: ``"1x2"`` (side 0/1/2), ``"ou"`` (side True = Üst; tam/yarım/çeyrek çizgi), ``"ah"`` (side True = ev;
+    ev handikabı ``line``)."""
+    h, a = np.indices(shape)
+    if market == "1x2":
+        out = [h > a, h == a, h < a][int(side)]
+        return np.where(out, 1.0, -1.0)
+    if line is None:
+        raise ValueError("ou/ah için çizgi gerekir")
+    frac = round(abs(float(line)) % 1.0, 4)
+    subs = (float(line) - 0.25, float(line) + 0.25) if np.isclose(frac, 0.25) or np.isclose(frac, 0.75) else (float(line),)
+    sign = np.zeros(shape)
+    for sub in subs:
+        if market == "ou":
+            m = (h + a) - sub
+            m = m if side else -m
+        elif market == "ah":
+            m = (h - a) + sub
+            m = m if side else -m
+        else:
+            raise ValueError(market)
+        sign += (np.sign(np.where(np.abs(m) < 1e-9, 0.0, m))) / len(subs)
+    return sign
 
 
 def adaptive_kelly_stake(
