@@ -63,3 +63,6 @@ downloaded_files/
 public/assets/aistudio/
 
 reports/research/ozellik_cache/
+
+# Yarım kalan indirmeler (loader.ensure_file)
+*.part

@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
-
+import os
 from pathlib import Path
 from typing import Iterable
 
@@ -40,13 +41,63 @@ def default_data_dir() -> Path:
     return Path(__file__).resolve().parents[3] / "data"
 
 
-def ensure_file(path: Path, url: str, refresh: bool = False, timeout: int = 60) -> Path:
-    """Download a dataset file if missing or if refresh is requested."""
+class IndirmeHatasi(RuntimeError):
+    """A download was cut short or did not match its checksum; the previous file, if any, is left untouched."""
+
+
+def _sunucu_sha256(headers) -> str | None:
+    """Hugging Face sends the LFS object's sha256 as the (linked) ETag; other hosts send none we can trust."""
+    for key in ("X-Linked-Etag", "ETag"):
+        tag = str(headers.get(key) or "").strip().strip('"').lower()
+        if tag.startswith("w/"):
+            continue
+        if len(tag) == 64 and all(c in "0123456789abcdef" for c in tag):
+            return tag
+    return None
+
+
+def ensure_file(path: Path, url: str, refresh: bool = False, timeout: int = 60,
+                expected_sha256: str | None = None) -> Path:
+    """Download a dataset file if missing or if refresh is requested.
+
+    The file is written to ``<name>.part`` and moved into place only after the whole body arrived (length matches
+    Content-Length when the server sends it) and its sha256 matches ``expected_sha256`` or the hash the server
+    publishes (Hugging Face LFS ETag). A failed or truncated download raises ``IndirmeHatasi`` and never replaces
+    a good file with half of one. The verified hash is kept next to the file as ``<name>.sha256``.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    if refresh or not path.exists():
-        resp = requests.get(url, timeout=timeout)
+    if not (refresh or not path.exists()):
+        return path
+    part = path.with_name(path.name + ".part")
+    resp = requests.get(url, timeout=timeout, stream=True)
+    try:
         resp.raise_for_status()
-        path.write_bytes(resp.content)
+        digest, size = hashlib.sha256(), 0
+        with open(part, "wb") as fh:
+            for chunk in resp.iter_content(chunk_size=1 << 20):
+                if chunk:
+                    fh.write(chunk)
+                    digest.update(chunk)
+                    size += len(chunk)
+        beklenen_boy = resp.headers.get("Content-Length")
+        # Content-Length is the encoded size; only compare it when the body was not compressed in transit.
+        if beklenen_boy and not resp.headers.get("Content-Encoding") and int(beklenen_boy) != size:
+            raise IndirmeHatasi(f"{url}: {size} bayt indi, {beklenen_boy} bekleniyordu")
+        if size == 0:
+            raise IndirmeHatasi(f"{url}: boş cevap")
+        hesap = digest.hexdigest()
+        beklenen = (expected_sha256 or "").lower() or _sunucu_sha256(resp.headers)
+        if beklenen and hesap != beklenen:
+            raise IndirmeHatasi(f"{url}: sha256 {hesap} != beklenen {beklenen}")
+        os.replace(part, path)
+        path.with_name(path.name + ".sha256").write_text(f"{hesap}  {path.name}\n", encoding="utf-8")
+        if not beklenen:
+            logging.getLogger(__name__).info("%s indirildi; sunucu sağlama toplamı vermedi, yalnız boy denetlendi", path.name)
+    except BaseException:
+        part.unlink(missing_ok=True)
+        raise
+    finally:
+        resp.close()
     return path
 
 
