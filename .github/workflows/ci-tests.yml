@@ -7,6 +7,11 @@ on:
     paths-ignore: ['data/nesine_kayit/**', 'data/ev_toplama/**']
   pull_request:
     branches: [main]
+  # Botların GITHUB_TOKEN ile attığı veri commit'leri (arşiv, oranlar, Elo, kayıt) başka iş akışını tetiklemez, yani
+  # push testi hiç çalışmaz. Her gün main bir kez baştan test edilir; kırılan zamanlanmış koşu Actions'ta kırmızı
+  # görünür ve GitHub bildirim gönderir.
+  schedule:
+    - cron: "40 5 * * *"
   workflow_dispatch:
 
 jobs:
