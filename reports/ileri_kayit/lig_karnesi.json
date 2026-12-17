@@ -19,6 +19,18 @@
    "clv_ci": null,
    "clv_n": 0,
    "dislandi": false,
+   "kar": 0,
+   "lig": "UEFA Konferans Ligi",
+   "roi": null,
+   "secim": 1,
+   "sonuclanan": 0,
+   "tutan": 0
+  },
+  {
+   "clv": null,
+   "clv_ci": null,
+   "clv_n": 0,
+   "dislandi": false,
    "kar": -1.0,
    "lig": "Uganda Premier Ligi",
    "roi": -1.0,

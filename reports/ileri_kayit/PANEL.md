@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-17T12:15:02+00:00.
+Son kayıt turu (UTC) 2026-12-17T13:14:49+00:00.
 Maç öncesi tahmin 816, doğrulanmış sonuç 697.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -40,13 +40,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-17 | Al-Hilal Riyadh – Abha | MS X + KG Var | 1.37 | 13.50 | +885.40% |
-| 2026-12-17 | Atalanta BC – Mjällby AIF | MS X + KG Var | 1.79 | 10.20 | +469.83% |
-| 2026-12-17 | Atalanta BC – Mjällby AIF | MS 2 + KG Var | 8.83 | 26.50 | +200.11% |
+| 2026-12-17 | Al-Hilal Riyadh – Abha | MS X + KG Var | 1.37 | 14.40 | +951.09% |
+| 2026-12-17 | Atalanta BC – Mjällby AIF | MS X + KG Var | 1.79 | 9.82 | +448.60% |
+| 2026-12-17 | Atalanta BC – Mjällby AIF | MS 2 + KG Var | 8.83 | 24.45 | +176.90% |
 | 2026-12-17 | Al-Hilal Riyadh – Abha | MS 2 + KG Var | 15.20 | 34.50 | +126.97% |
 | 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + KG Var | 5.37 | 11.80 | +119.74% |
 | 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + 1.5 Üst | 3.97 | 8.70 | +119.14% |
 | 2026-12-17 | Al-Hilal Riyadh – Abha | MS 1 + KG Yok | 34.50 | 1.47 | -95.74% |
-| 2026-12-17 | Atalanta BC – Mjällby AIF | MS 1 + KG Yok | 29.00 | 1.66 | -94.28% |
+| 2026-12-17 | Atalanta BC – Mjällby AIF | MS 1 + KG Yok | 29.00 | 1.73 | -94.03% |
 | 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | 2Y 2 | 3.08 | 5.48 | +77.92% |
 | 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + KG Yok | 7.86 | 13.25 | +68.58% |

@@ -98,7 +98,7 @@
   }
  },
  "toplam": {
-  "secim": 3,
+  "secim": 5,
   "sonuclanan": 3,
   "tutan": 1,
   "kar": -0.95,
@@ -167,7 +167,7 @@
   {
    "boyut": "pazar",
    "deger": "MS",
-   "secim": 3,
+   "secim": 4,
    "sonuclanan": 3,
    "tutan": 1,
    "kar": -0.95,
@@ -180,9 +180,19 @@
    "isaret": []
   },
   {
+   "boyut": "pazar",
+   "deger": "İY",
+   "secim": 1,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
    "boyut": "tur",
    "deger": "deger",
-   "secim": 3,
+   "secim": 4,
    "sonuclanan": 3,
    "tutan": 1,
    "kar": -0.95,
@@ -197,7 +207,7 @@
   {
    "boyut": "tur",
    "deger": "motor_deger",
-   "secim": 3,
+   "secim": 4,
    "sonuclanan": 3,
    "tutan": 1,
    "kar": -0.95,
@@ -206,6 +216,16 @@
    "z": -0.28,
    "clv": -0.2949736182601751,
    "clv_n": 1,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "tur",
+   "deger": "yari_deger",
+   "secim": 1,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
    "durum": "izleniyor",
    "isaret": []
   },
@@ -225,6 +245,16 @@
    "isaret": []
   },
   {
+   "boyut": "lig",
+   "deger": "UEFA Konferans Ligi",
+   "secim": 2,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
    "boyut": "oran_bandi",
    "deger": "2.00–3.00",
    "secim": 3,
@@ -236,6 +266,16 @@
    "z": -0.28,
    "clv": -0.2949736182601751,
    "clv_n": 1,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "oran_bandi",
+   "deger": "5.00+",
+   "secim": 2,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
    "durum": "izleniyor",
    "isaret": []
   },
@@ -257,7 +297,7 @@
   {
    "boyut": "fiyat_yasi",
    "deger": "≤ 2 sa",
-   "secim": 1,
+   "secim": 3,
    "sonuclanan": 1,
    "tutan": 0,
    "kar": -1.0,
@@ -296,9 +336,19 @@
    "isaret": []
   },
   {
+   "boyut": "keskin",
+   "deger": "Pinnacle (TheOddsAPI)",
+   "secim": 2,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
    "boyut": "ev_bandi",
    "deger": "EV ≥ %5",
-   "secim": 3,
+   "secim": 4,
    "sonuclanan": 3,
    "tutan": 1,
    "kar": -0.95,
@@ -307,6 +357,16 @@
    "z": -0.28,
    "clv": -0.2949736182601751,
    "clv_n": 1,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "ev_bandi",
+   "deger": "EV 0–%5",
+   "secim": 1,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
    "durum": "izleniyor",
    "isaret": []
   }
@@ -321,9 +381,9 @@
   "roi": -0.21031595576619272,
   "beklenen_tutan": 325.59,
   "z": -0.62,
-  "clv": -0.18352079447017197,
-  "clv_n": 629,
-  "clv_ust": -0.17866367110888856,
+  "clv": -0.18348057775909687,
+  "clv_n": 643,
+  "clv_ust": -0.17868205111691665,
   "kayip": 315
  }
 }
