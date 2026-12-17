@@ -29,7 +29,7 @@ import math
 import re
 import tempfile
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field as dc_field
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -623,19 +623,27 @@ class Score:
     hits: int = 0
     brier: float = 0.0
     logloss: float = 0.0
+    outcomes: dict[int, int] = dc_field(default_factory=dict)
 
     def add(self, probs: Sequence[float], k: int) -> None:
         self.n += 1
         self.hits += int(max(range(len(probs)), key=lambda i: probs[i]) == k)
         self.brier += sum((p - (i == k)) ** 2 for i, p in enumerate(probs))
         self.logloss += -math.log(max(probs[k], EPS))
+        self.outcomes[k] = self.outcomes.get(k, 0) + 1
 
     def row(self) -> dict[str, Any]:
         if not self.n:
             return {"n": 0}
         acc = self.hits / self.n
+        brier = self.brier / self.n
+        freqs = [c / self.n for c in self.outcomes.values()]
+        # Nadir pazarda isabet "hep en sık sonuç" tabanına eşit olabilir (5.5 Üst'te hep Alt): taban isabet ve
+        # dönemin gerçek frekanslarını sabit tahmin eden ölçüye göre Brier beceri skoru yanında verilir.
+        clim = sum(f * (1 - f) for f in freqs)
         return {"n": self.n, "isabet": acc, "isabet_ci": 1.96 * math.sqrt(acc * (1 - acc) / self.n),
-                "brier": self.brier / self.n, "logloss": self.logloss / self.n}
+                "brier": brier, "logloss": self.logloss / self.n, "taban_isabet": max(freqs),
+                "brier_beceri": 1 - brier / clim if clim > 0 else None}
 
 
 def _vector(probs: Mapping[str, float], keys: Sequence[str]) -> list[float] | None:
@@ -844,8 +852,17 @@ def calibration(rows: Sequence[Joined], keys: Sequence[str], field: str = "kapan
             bands[i][0] += 1
             bands[i][1] += p
             bands[i][2] += int(o)
-    return [{"bant": f"%{int(CAL_BANDS[i] * 100)}-{int(CAL_BANDS[i + 1] * 100)}", "n": n,
-             "tahmin": s / n, "gercek": w / n} for i, (n, s, w) in enumerate(bands) if n]
+    from quantfoot.evaluation.metrics import wilson_interval
+
+    out = []
+    for i, (n, s, w) in enumerate(bands):
+        if not n:
+            continue
+        lo, hi = wilson_interval(w, n)
+        out.append({"bant": f"%{int(CAL_BANDS[i] * 100)}-{int(CAL_BANDS[i + 1] * 100)}", "n": n,
+                    "tahmin": s / n, "gercek": w / n, "gercek_alt": lo, "gercek_ust": hi,
+                    "aralik_disi": not lo <= s / n <= hi})
+    return out
 
 
 def ece(cal: Sequence[Mapping[str, Any]]) -> float | None:
@@ -1182,24 +1199,38 @@ def _market_section(rows: Sequence[Joined]) -> list[str]:
               "İlk kayıtlar kullanılır. "
               "Yarı Motoru, Kapanış Motoru’nun skor dağılımını kullanır. "
               "Son iki sütun yalnızca her iki tarafta da fiyat veya tahmin bulunan aynı maçları karşılaştırır. "
-              "Brier ve log-loss için düşük değer daha iyidir.", "",
-              "| Motor | Pazar | Maç | İsabet | Brier | Log-loss | Ortak maç | Ortak log-loss (motor / piyasa) |",
-              "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+              "Brier ve log-loss için düşük değer daha iyidir. "
+              "Taban: hep en sık sonucu söyleyen tahminin isabeti; nadir pazarlarda (5.5/6.5 Üst gibi) isabet bu "
+              "tabandan ibaret olabilir. Beceri: dönemin gerçek frekanslarını sabit tahmin etmeye göre Brier beceri "
+              "skoru (0 = tabandan iyi değil, pozitif = daha iyi).", "",
+              "| Motor | Pazar | Maç | İsabet | Taban | Beceri | Brier | Log-loss | Ortak maç | "
+              "Ortak log-loss (motor / piyasa) |",
+              "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for s in market_scores(rows):
         m, k, paired = s["motor"], s["kapanis_piyasa"], s["eslesen_motor"]
         source = "Kapanış" if s["kaynak"] == "kapanis" else "Yarı"
         bench = f"{_f(paired['logloss'])} / {_f(k['logloss'])}" if k else "-"
+        skill = m.get("brier_beceri")
         lines.append(f"| {source} | {s['pazar']} | {m['n']} | {_pct(m['isabet'])} ±{_pct(m['isabet_ci'])[1:]} | "
+                     f"{_pct(m.get('taban_isabet'))} | {'-' if skill is None else f'{skill:+.3f}'} | "
                      f"{_f(m['brier'])} | {_f(m['logloss'])} | {k['n'] if k else '-'} | {bench} |")
     lines.append("")
-    for label, keys in (("MS (her seçim ayrı)", ("MS 1", "MS X", "MS 2")), ("2.5 Üst", ("2.5 Üst",)),
-                        ("KG Var", ("KG Var",))):
-        cal = calibration(rows, keys)
+    groups = (("kapanis", "MS (her seçim ayrı)", ("MS 1", "MS X", "MS 2")), ("kapanis", "2.5 Üst", ("2.5 Üst",)),
+              ("kapanis", "KG Var", ("KG Var",)),
+              ("yari", "İY/MS (her seçim ayrı)", tuple(f"İY/MS {x}" for x in HTFT)),
+              ("yari", "İki Yarıda KG Var", ("İki Yarıda KG Var",)), ("yari", "5.5 Üst", ("5.5 Üst",)))
+    lines += ["Kalibrasyon tablolarında gerçekleşenin yanındaki aralık 95% Wilson aralığıdır; tahmin bu aralığın "
+              "dışındaysa bant \"dışında\" diye işaretlenir (ortalama sapma düşük olasılık bantlarındaki hatayı "
+              "gizleyebilir).", ""]
+    for source, label, keys in groups:
+        cal = calibration(rows, keys, source)
         if not cal:
             continue
         lines += [f"### Kalibrasyon: {label} (ortalama sapma {_pct(ece(cal))})", "",
-                  "| Band | n | Tahmin | Gerçekleşen |", "| --- | ---: | ---: | ---: |"]
-        lines += [f"| {c['bant']} | {c['n']} | {_pct(c['tahmin'])} | {_pct(c['gercek'])} |" for c in cal]
+                  "| Band | n | Tahmin | Gerçekleşen (95% aralık) | Uyum |", "| --- | ---: | ---: | ---: | --- |"]
+        lines += [f"| {c['bant']} | {c['n']} | {_pct(c['tahmin'])} | {_pct(c['gercek'])} "
+                  f"({_pct(c['gercek_alt'])}-{_pct(c['gercek_ust'])[1:]}) | "
+                  f"{'dışında' if c['aralik_disi'] else 'aralıkta'} |" for c in cal]
         lines.append("")
     return lines
 
