@@ -417,6 +417,36 @@ def tek_kopya(path: Path):
     return fh
 
 
+KOD_YOLLARI = ("scripts/oran_kaydi.py", "src/quantfoot")
+
+
+def kod_imzasi() -> str | None:
+    """Döngünün belleğe yüklediği kodun git imzası (``oran_kaydi.py`` ve ``src/quantfoot``). Veri commit'leri
+    değiştirmez; okunamazsa ``None`` (o zaman yeniden başlatma denenmez)."""
+    try:
+        r = _git("rev-parse", *(f"HEAD:{y}" for y in KOD_YOLLARI))
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    out = r.stdout.strip()
+    return out if r.returncode == 0 and out else None
+
+
+def yeni_kodla_baslat(argv: list[str]) -> bool:
+    """Aynı argümanlarla yeni bir kopya başlatır (``git pull`` döngünün kodunu değiştirdiyse; elle yeniden
+    başlatmak gerekmesin). Başlatılamazsa ``False``."""
+    flags = 0
+    if os.name == "nt":
+        flags = NO_WINDOW | getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    try:
+        subprocess.Popen([sys.executable, str(Path(__file__).resolve()), *argv], cwd=str(ROOT), creationflags=flags,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         close_fds=True, start_new_session=os.name != "nt")
+    except OSError as exc:
+        print(f"yeni kodla başlatılamadı: {exc}", file=sys.stderr, flush=True)
+        return False
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.log:
@@ -434,6 +464,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Her {args.dongu:g} dakikada bir kaydedilecek"
           + (f", maç başlamasına {args.kapanis_dk:g} dakika kala ek tur" if args.kapanis_dk > 0 else "")
           + "; durdurmak için Ctrl+C.", flush=True)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    imza = kod_imzasi() if (args.git_pull or args.git_push) else None
     try:
         while True:
             baslamalar: list[str] = []
@@ -441,6 +473,18 @@ def main(argv: list[str] | None = None) -> int:
                 baslamalar = run_once(args, rec, ayna=ayna).get("baslamalar", [])
             except Exception as exc:  # noqa: BLE001 - döngü tek hatada durmasın
                 print(f"hata: {exc}", file=sys.stderr, flush=True)
+            if imza and (yeni := kod_imzasi()) and yeni != imza:
+                # git pull döngünün kodunu değiştirdi: kilidi bırak, yeni kodla yeni kopya başlat, bu kopya çıksın.
+                print("Kod güncellendi; yeni kodla yeniden başlıyor.", flush=True)
+                if kilit is not None:
+                    kilit.close()
+                    kilit = None
+                if yeni_kodla_baslat(argv):
+                    return 0
+                kilit = tek_kopya(Path(args.kok) / ".kilit")
+                if kilit is None:  # arada başka kopya kilidi aldı
+                    return 0
+                imza = yeni
             now = dt.datetime.now(dt.timezone.utc)
             time.sleep(bekleme_sn(now, baslamalar, args.dongu, args.kapanis_dk))
     except KeyboardInterrupt:

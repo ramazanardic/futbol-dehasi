@@ -267,6 +267,55 @@ def test_single_instance_lock(tmp_path):
     assert mod.tek_kopya(tmp_path / ".kilit") is not None
 
 
+def test_loop_restarts_itself_when_code_changes(tmp_path, monkeypatch):
+    mod = _mod()
+    imzalar = iter(["a", "a", "b"])  # başlangıç, 1. tur sonrası (aynı), 2. tur sonrası (git pull kodu değiştirdi)
+    monkeypatch.setattr(mod, "kod_imzasi", lambda: next(imzalar))
+    turlar = []
+    monkeypatch.setattr(mod, "run_once", lambda args, rec, ayna=None: turlar.append(1) or {"baslamalar": []})
+    monkeypatch.setattr(mod.time, "sleep", lambda s: None)
+    baslatilan = []
+
+    def baslat(argv):
+        # yeni kopya kilidi alabilmeli: eski kopya bırakmış olmalı
+        k = mod.tek_kopya(tmp_path / "kok" / ".kilit")
+        baslatilan.append((list(argv), k is not None))
+        k.close()
+        return True
+
+    monkeypatch.setattr(mod, "yeni_kodla_baslat", baslat)
+    argv = ["--dongu", "10", "--git-pull", "--kok", str(tmp_path / "kok")]
+    assert mod.main(argv) == 0
+    assert len(turlar) == 2 and baslatilan == [(argv, True)]
+
+
+def test_loop_keeps_running_if_restart_fails(tmp_path, monkeypatch):
+    mod = _mod()
+    imzalar = iter(["a", "b", "b", "c"])
+    monkeypatch.setattr(mod, "kod_imzasi", lambda: next(imzalar))
+    turlar = []
+
+    def tur(args, rec, ayna=None):
+        turlar.append(1)
+        if len(turlar) == 3:
+            raise KeyboardInterrupt
+        return {"baslamalar": []}
+
+    monkeypatch.setattr(mod, "run_once", tur)
+    monkeypatch.setattr(mod.time, "sleep", lambda s: None)
+    monkeypatch.setattr(mod, "yeni_kodla_baslat", lambda argv: False)
+    assert mod.main(["--dongu", "10", "--git-pull", "--kok", str(tmp_path / "kok")]) == 0
+    assert len(turlar) == 3  # başlatılamadı: kilidi geri alıp devam etti, aynı imzada bir daha denemedi
+    assert mod.tek_kopya(tmp_path / "kok" / ".kilit") is not None  # çıkınca kilit bırakıldı
+
+
+def test_kod_imzasi_reads_git_tree():
+    mod = _mod()
+    imza = mod.kod_imzasi()
+    if imza is not None:  # git'siz ortamda (paket kurulumu) None
+        assert len(imza.split()) == 2
+
+
 def test_karne_uses_dense_record_for_nesine_closing(tmp_path):
     led = IK.Ledger(tmp_path / "ileri_kayit")
     ko = "2026-12-10T17:00:00+00:00"
