@@ -1,0 +1,340 @@
+{
+ "oyuncu_satiri": 2220544,
+ "mac_kaydi": 67821,
+ "fiyatla_eslesen": 59169,
+ "lig": 31,
+ "ilk_tarih": "2020-01-28",
+ "son_tarih": "2026-06-28",
+ "ayrim": "2023-07-01",
+ "acilis": {
+  "rotasyon": {
+   "n_egitim": 22603,
+   "n_test": 16110,
+   "rps_fiyat": 0.2032,
+   "rps_fark": -0.00011,
+   "rps_ci95": [
+    -0.00035,
+    0.00011
+   ],
+   "logloss_fark": -0.00035,
+   "logloss_ci95": [
+    -0.00103,
+    0.00035
+   ],
+   "katsayi": [
+    0.0002,
+    0.3437,
+    0.0089
+   ]
+  },
+  "kalite": {
+   "n_egitim": 22603,
+   "n_test": 16110,
+   "rps_fiyat": 0.2032,
+   "rps_fark": -0.0,
+   "rps_ci95": [
+    -0.0,
+    0.0
+   ],
+   "logloss_fark": -0.0,
+   "logloss_ci95": [
+    -0.0,
+    0.0
+   ],
+   "katsayi": [
+    0.0004
+   ]
+  },
+  "rotasyon+kalite": {
+   "n_egitim": 22603,
+   "n_test": 16110,
+   "rps_fiyat": 0.2032,
+   "rps_fark": -9e-05,
+   "rps_ci95": [
+    -0.00033,
+    0.00014
+   ],
+   "logloss_fark": -0.0003,
+   "logloss_ci95": [
+    -0.00096,
+    0.00039
+   ],
+   "katsayi": [
+    0.0005,
+    0.3464,
+    0.0081,
+    -0.0136
+   ]
+  },
+  "xg_formu": {
+   "n_egitim": 5634,
+   "n_test": 3989,
+   "rps_fiyat": 0.19235,
+   "rps_fark": -0.00044,
+   "rps_ci95": [
+    -0.00072,
+    -0.00016
+   ],
+   "logloss_fark": -0.00178,
+   "logloss_ci95": [
+    -0.00273,
+    -0.00084
+   ],
+   "katsayi": [
+    0.0488
+   ]
+  },
+  "goller": {
+   "n_test": 16110,
+   "gol_loglik_fark": 0.00015,
+   "ci95": [
+    -0.00063,
+    0.0009
+   ],
+   "yuzde_etki": {
+    "own_GK": [
+     -2.85,
+     1.49
+    ],
+    "own_DEF": [
+     -1.45,
+     0.61
+    ],
+    "own_MID": [
+     -2.0,
+     0.52
+    ],
+    "own_FWD": [
+     -2.26,
+     0.96
+    ],
+    "own_kalite": [
+     1.54,
+     1.24
+    ],
+    "opp_GK": [
+     3.25,
+     1.44
+    ],
+    "opp_DEF": [
+     1.73,
+     0.6
+    ],
+    "opp_MID": [
+     0.35,
+     0.52
+    ],
+    "opp_FWD": [
+     0.81,
+     0.93
+    ],
+    "opp_kalite": [
+     5.36,
+     1.33
+    ]
+   }
+  }
+ },
+ "kapanis": {
+  "rotasyon": {
+   "n_egitim": 22690,
+   "n_test": 16150,
+   "rps_fiyat": 0.20211,
+   "rps_fark": -0.0,
+   "rps_ci95": [
+    -9e-05,
+    9e-05
+   ],
+   "logloss_fark": -1e-05,
+   "logloss_ci95": [
+    -0.0003,
+    0.00025
+   ],
+   "katsayi": [
+    -0.0027,
+    0.1569,
+    0.0134
+   ]
+  },
+  "kalite": {
+   "n_egitim": 22690,
+   "n_test": 16150,
+   "rps_fiyat": 0.20211,
+   "rps_fark": 2e-05,
+   "rps_ci95": [
+    -2e-05,
+    6e-05
+   ],
+   "logloss_fark": 6e-05,
+   "logloss_ci95": [
+    -6e-05,
+    0.00018
+   ],
+   "katsayi": [
+    -0.026
+   ]
+  },
+  "rotasyon+kalite": {
+   "n_egitim": 22690,
+   "n_test": 16150,
+   "rps_fiyat": 0.20211,
+   "rps_fark": 3e-05,
+   "rps_ci95": [
+    -7e-05,
+    0.00013
+   ],
+   "logloss_fark": 8e-05,
+   "logloss_ci95": [
+    -0.00023,
+    0.00041
+   ],
+   "katsayi": [
+    -0.0021,
+    0.1629,
+    0.0118,
+    -0.0315
+   ]
+  },
+  "xg_formu": {
+   "n_egitim": 5645,
+   "n_test": 3990,
+   "rps_fiyat": 0.19158,
+   "rps_fark": -0.00034,
+   "rps_ci95": [
+    -0.00056,
+    -0.00012
+   ],
+   "logloss_fark": -0.00136,
+   "logloss_ci95": [
+    -0.00216,
+    -0.00059
+   ],
+   "katsayi": [
+    0.0401
+   ]
+  },
+  "goller": {
+   "n_test": 16150,
+   "gol_loglik_fark": -0.00031,
+   "ci95": [
+    -0.00082,
+    0.00018
+   ],
+   "yuzde_etki": {
+    "own_GK": [
+     -2.33,
+     1.49
+    ],
+    "own_DEF": [
+     -0.9,
+     0.61
+    ],
+    "own_MID": [
+     -0.85,
+     0.52
+    ],
+    "own_FWD": [
+     -0.98,
+     0.96
+    ],
+    "own_kalite": [
+     -0.7,
+     1.24
+    ],
+    "opp_GK": [
+     1.5,
+     1.43
+    ],
+    "opp_DEF": [
+     0.29,
+     0.6
+    ],
+    "opp_MID": [
+     -0.41,
+     0.52
+    ],
+    "opp_FWD": [
+     0.31,
+     0.93
+    ],
+    "opp_kalite": [
+     5.38,
+     1.32
+    ]
+   }
+  }
+ },
+ "ilk11_etki_kiyasi": {
+  "n_egitim": 22603,
+  "n_test": 16110,
+  "eski_etki": {
+   "own_GK": 0.0034,
+   "own_DEF": -0.0055,
+   "own_MID": -0.0067,
+   "own_FWD": -0.0034,
+   "opp_GK": 0.0562,
+   "opp_DEF": 0.0307,
+   "opp_MID": -0.0045,
+   "opp_FWD": -0.007
+  },
+  "yeni_etki_kucultulmus": {
+   "own_GK": -0.0233,
+   "own_DEF": -0.0104,
+   "own_MID": -0.0174,
+   "own_FWD": -0.0209,
+   "opp_GK": 0.0286,
+   "opp_DEF": 0.019,
+   "opp_MID": 0.0021,
+   "opp_FWD": 0.0007
+  },
+  "yeni_ham_yuzde_se": {
+   "own_GK": [
+    -2.83,
+    1.31
+   ],
+   "own_DEF": [
+    -1.17,
+    0.41
+   ],
+   "own_MID": [
+    -1.81,
+    0.34
+   ],
+   "own_FWD": [
+    -2.31,
+    0.76
+   ],
+   "opp_GK": [
+    3.31,
+    1.31
+   ],
+   "opp_DEF": [
+    1.98,
+    0.41
+   ],
+   "opp_MID": [
+    0.39,
+    0.34
+   ],
+   "opp_FWD": [
+    0.37,
+    0.74
+   ]
+  },
+  "gol_loglik_eski_fark": -0.0001,
+  "eski_ci95": [
+   -0.00078,
+   0.00058
+  ],
+  "gol_loglik_yeni_fark": 8e-05,
+  "yeni_ci95": [
+   -0.00063,
+   0.0008
+  ],
+  "yeni_eksi_eski": 0.00018,
+  "yeni_eksi_eski_ci95": [
+   -0.00054,
+   0.00093
+  ]
+ }
+}

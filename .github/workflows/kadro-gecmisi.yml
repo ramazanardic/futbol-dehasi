@@ -1,0 +1,74 @@
+name: kadro-gecmisi
+
+# Elle tetiklenen geçmiş doldurma (gün gün skor tablosu + maç özeti): ESPN maç kadroları ve oyuncu istatistikleri, 2020-01-01 → 2026-07-02,
+# data/matches.csv'nin 31 erkek ligi (scripts/espn_kadro_gecmisi.py). Lig başına paralel çeker, sonra
+# data/arsiv/kadro/ altına sezon dosyalarını yazıp çalıştığı dala commit eder. Kadın futbolu alınmaz.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kadro-gecmisi-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        lig: [eng.1, eng.2, eng.3, eng.4, eng.5, esp.1, esp.2, ger.1, ger.2, ita.1, ita.2, fra.1, fra.2, ned.1,
+              bel.1, por.1, tur.1, gre.1, sco.1, sco.2, aut.1, den.1, nor.1, swe.1, rus.1, arg.1, bra.1, chn.1,
+              mex.1, usa.1, jpn.1]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install
+        run: pip install -c requirements-lock.txt -e .
+      - name: Çek
+        timeout-minutes: 290
+        run: python scripts/espn_kadro_gecmisi.py cek --lig ${{ matrix.lig }} --cikti out/${{ matrix.lig }}.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kadro-${{ matrix.lig }}
+          path: out/
+          retention-days: 7
+
+  birlestir:
+    needs: cek
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install
+        run: pip install -c requirements-lock.txt -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kadro-*
+          path: parcalar
+          merge-multiple: true
+      - name: Birleştir
+        run: python scripts/espn_kadro_gecmisi.py birlestir parcalar/*.jsonl.gz
+      - name: Commit
+        run: |
+          git config user.name "kadro-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/arsiv/kadro
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "data(kadro): ESPN kadro geçmişi 2020-2026"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

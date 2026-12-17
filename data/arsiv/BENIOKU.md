@@ -131,4 +131,12 @@ Eksik ilk yarı skoru 0-0 sayılmaz; 90 dakika modeliyle ilk yarı modelinin ör
 | `data/arsiv/keskin_borsa_2527.csv.gz` | 2025/26–2026/27 Betfair Exchange açılış/kapanış keskin borsa oranları (`BFE*`, `BFEC*`) ve hakem | football-data.co.uk (`www.football-data.co.uk`) |
 | `data/arsiv/gol_dakikalari.csv.gz` | 2020–2026 kulüp gol dakikaları, golcü, asist ve yarı bayrağı | ODC-BY 1.0 `schochastics/football-data`; ODbL OpenLigaDB (`Daten: OpenLigaDB`); ESPN `/summary` (olgusal olaylar) |
 | `data/arsiv/oyuncu_mac_2527.csv.gz` | 2025/26–2026/27 oyuncu maç istatistikleri (gol, asist, şut, faul, kart, kurtarış) | ESPN `/summary` herkese açık uç nokta (olgusal istatistik) |
+| `data/arsiv/kadro/oyuncu_mac_<sezon>.csv.gz`, `dizilim.csv.gz`, `ozet.json` | 2019/20–2025/26, 31 erkek ligi, 67.975 maç: maç kadrosu (ilk 11 / yedek, mevki, giriş-çıkış), oyuncu gol, asist, şut, isabetli şut, faul, kart, kurtarış; takım dizilişi. `scripts/espn_kadro_gecmisi.py`, `.github/workflows/kadro-gecmisi.yml` | ESPN `/scoreboard` + `/summary` herkese açık uç noktaları (kimlik doğrulamasız, olgusal istatistik; ham JSON saklanmadı). xG içermez. |
 | `data/matches.csv` & `data/arsiv/maclar.csv.gz` | 2020+ temizlik/İY/Form/Elo/istatistik ekleri (kadın futbolu kesin dışlanır) | CC BY 4.0 Football Charts, ODC-BY `schochastics`, CC0 `martj42` & `openfootball`, MIT `xgabora` (`EloRatings.csv`), OpenLigaDB, ESPN |
+
+## Kadro geçmişi ve xG boşluğu (17 Ara 2026)
+
+* `data/arsiv/kadro/` ESPN maç özetlerinden çekildi; kadın maçları `quantfoot.data.fixture_scope` ile elendi.
+* ESPN kutu istatistiğinde xG yok. 2019/20–Eylül 2025 xG `data/xg/understat_maclar.csv.gz` (6 lig), 2026/27 `data/xg/fd_xg_maclar.csv.gz`. 2025/26'nın kalanı için izinli ücretsiz xG kaynağı bulunamadı.
+* FBref, Sofascore, Transfermarkt ve Understat'a bu ortamdan erişim durduruldu; ayna, önbellek ya da arşiv yoluyla da alınmadı.
+* Ölçüm: `scripts/kadro_gecmisi_testi.py` → `reports/research/kadro_gecmisi.md`.
