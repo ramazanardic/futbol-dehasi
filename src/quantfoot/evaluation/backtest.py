@@ -597,14 +597,14 @@ def run_walk_forward_backtest(
     match_day = pd.to_datetime(test_df["MatchDate"]).dt.strftime("%Y-%m-%d").to_numpy()
     sel = {"min_odds": 1.0, "max_odds": max_odds, "kelly_mult": kelly_mult, "groups": match_day}
     pure_vs_b365 = _evaluate_selection_strategy(comps["calibrated_ensemble"], b365_odds_mat, y_test, min_ev=0.03, **sel)
-    # Tek büroda (Bet365) uygulanabilir getiri; en yüksek oranlı sürüm yalnız üst sınırdır.
-    sharp_vs_b365 = _evaluate_selection_strategy(p_b365_devig, b365_odds_mat, y_test, min_ev=min_ev, **sel)
+    # Tek büroda (Bet365) uygulanabilir getiri; en yüksek oranlı sürüm yalnız üst sınırdır. Piyasa-power
+    # olasılığı Bet365'in kendi oranından geldiği için aynı büroya karşı EV hiçbir zaman pozitif olmaz; o yüzden
+    # yalnız başka bilgi taşıyan stratejiler (temel model, çapraz pazar) Bet365'e karşı ölçülür.
     sharp_vs_max = _evaluate_selection_strategy(p_b365_devig, max_odds_mat, y_test, min_ev=min_ev, **sel)
     cross_mkt_vs_b365 = _evaluate_selection_strategy(p_mkt_blend, b365_odds_mat, y_test, min_ev=min_ev, **sel)
     cross_mkt_vs_max = _evaluate_selection_strategy(p_mkt_blend, max_odds_mat, y_test, min_ev=min_ev, **sel)
     for strat, payout in (
         (pure_vs_b365, PAYOUT_SINGLE),
-        (sharp_vs_b365, PAYOUT_SINGLE),
         (cross_mkt_vs_b365, PAYOUT_SINGLE),
         (sharp_vs_max, PAYOUT_MAX),
         (cross_mkt_vs_max, PAYOUT_MAX),
@@ -623,11 +623,8 @@ def run_walk_forward_backtest(
     y_ou_full = (test_df["FTHome"] + test_df["FTAway"] > 2).to_numpy(dtype=int)
     max_ou_full = test_df[["MaxUnder25", "MaxOver25"]].fillna(1.0).to_numpy(dtype=float)
 
-    b365_ou_full = test_df[["Under25", "Over25"]].fillna(1.0).to_numpy(dtype=float)
     ou_sel = {**sel, "max_odds": 3.00, "groups": match_day[ou_ok]}
-    ou_vs_b365 = _evaluate_selection_strategy(p_ou_full[ou_ok], b365_ou_full[ou_ok], y_ou_full[ou_ok], min_ev=0.01, **ou_sel)
     ou_vs_max = _evaluate_selection_strategy(p_ou_full[ou_ok], max_ou_full[ou_ok], y_ou_full[ou_ok], min_ev=0.01, **ou_sel)
-    ou_vs_b365["payout"] = PAYOUT_SINGLE
     ou_vs_max["payout"] = PAYOUT_MAX
     joint_portfolio = _evaluate_joint_portfolio(
         p_1x2=p_b365_devig,
@@ -656,11 +653,9 @@ def run_walk_forward_backtest(
         "model_scores": model_scores,
         "strategies": {
             "Pure Fundamental vs Bet365 (EV>=3%)": pure_vs_b365,
-            f"Market-{devig_method.title()} vs Bet365 (EV>={min_ev:.1%}, O<={max_odds:.1f})": sharp_vs_b365,
             f"Market-{devig_method.title()} vs MaxBook [üst sınır] (EV>={min_ev:.1%}, O<={max_odds:.1f})": sharp_vs_max,
             f"Cross-Mkt (70% 1X2+30% AH/OU) vs Bet365 (EV>={min_ev:.1%})": cross_mkt_vs_b365,
             f"Cross-Mkt (70% 1X2+30% AH/OU) vs MaxBook [üst sınır] (EV>={min_ev:.1%})": cross_mkt_vs_max,
-            f"O/U 2.5 Market-{devig_method.title()} vs Bet365 (EV>=1%)": ou_vs_b365,
             f"O/U 2.5 Market-{devig_method.title()} vs MaxBook [üst sınır] (EV>=1%)": ou_vs_max,
             "Joint Multi-Market Portfolio (1X2 + O/U 2.5) [üst sınır]": joint_portfolio,
         },
