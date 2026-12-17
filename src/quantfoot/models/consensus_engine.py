@@ -11,7 +11,8 @@ import numpy as np
 from quantfoot.markets.selection_policy import MAX_EDGE, MIN_EDGE, value_threshold
 
 EPS = 1e-9
-SOURCE_WEIGHTS = {"pinnacle": 1.0, "betfair": 0.7, "smarkets": 0.55, "matchbook": 0.5, "polymarket": 0.4}
+SOURCE_WEIGHTS = {"pinnacle": 1.0, "betfair": 0.7, "smarkets": 0.55, "matchbook": 0.5, "polymarket": 0.7}
+# Polymarket = Betfair: maç başındaki fiyatı Betfair borsası kapanışıyla aynı isabette (reports/research/polymarket_olcum.md).
 _EXCHANGES = frozenset(SOURCE_WEIGHTS) - {"pinnacle"}
 
 
