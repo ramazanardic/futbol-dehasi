@@ -560,7 +560,11 @@ def _run_intl_slate(args: argparse.Namespace, dates: list[str], today_utc: dt.da
         glh, rdh = glicko.get_rating(fx.home_canonical, max_d)
         gla, rda = glicko.get_rating(fx.away_canonical, max_d)
         banner = f"Intl v4 (Elo {eh:.0f}/{ea:.0f}, Glicko {glh:.0f}+/-{rdh:.0f}/{gla:.0f}+/-{rda:.0f})"
-        _score_live_fixture(fx, (mat_dc, mat_kal, mat_gas, mat_dibp, mat_wc), (0.30, 0.25, 0.25, 0.10, 0.10), banner, args, portfolio_candidates)
+        # Weights: Dixon-Coles 0.80, Kalman 0.20. The old 0.30/0.25/0.25/0.10/0.10 blend was worse than Dixon-Coles
+        # alone; on 2024+ walk-forward the new weights lower 1X2 log-loss by 0.017 [-0.021, -0.013] with 2.5 and BTTS
+        # no worse, and weights relearned monthly on the last 24 months land near the same split:
+        # scripts/milli_topluluk_agirligi_olcumu.py. GAS, the bivariate Poisson and Weibull stay in the spread.
+        _score_live_fixture(fx, (mat_dc, mat_kal, mat_gas, mat_dibp, mat_wc), (0.80, 0.20, 0.0, 0.0, 0.0), banner, args, portfolio_candidates)
 
 
 def _run_club_slate(args: argparse.Namespace, portfolio_candidates: list[dict]) -> None:
