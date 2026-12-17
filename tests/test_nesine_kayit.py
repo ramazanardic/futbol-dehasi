@@ -320,6 +320,35 @@ def test_watchdog_launch_exits_quietly_when_loop_runs(tmp_path, monkeypatch):
     calisan.close()
 
 
+def test_ek_toplama_reads_child_output_as_utf8(monkeypatch):
+    mod = _mod()
+    seen = {}
+
+    class R:
+        returncode = 0
+        stdout = "20:17 TSİ: ek veri: teyit 0, sonuç 3 satır\n"
+        stderr = ""
+
+    def run(cmd, **kw):
+        seen.update(kw)
+        return R()
+
+    monkeypatch.setattr(mod.subprocess, "run", run)
+    assert mod.ek_toplama(NOW) == "20:17 TSİ: ek veri: teyit 0, sonuç 3 satır"
+    assert seen["env"]["PYTHONIOENCODING"] == "utf-8" and seen["encoding"] == "utf-8"
+
+
+def test_turkish_output_does_not_crash_on_narrow_console(monkeypatch):
+    import io
+
+    mod = _mod()
+    dar = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")  # İ yok
+    monkeypatch.setattr(mod.sys, "stdout", dar)
+    mod.cikti_kodlamasi_guvenli()
+    print("20:52 TSİ: Nesine 690 maç", file=dar, flush=True)
+    assert "TSİ".encode("utf-8") in dar.buffer.getvalue()
+
+
 def test_kod_imzasi_reads_git_tree():
     mod = _mod()
     imza = mod.kod_imzasi()

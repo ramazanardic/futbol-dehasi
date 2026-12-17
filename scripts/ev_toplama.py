@@ -57,6 +57,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--yerel", type=Path, default=ROOT / "tahminler" / "ev_toplama" / "durum.json",
                     help="bilgisayarda kalan durum dosyası (git'e girmez)")
     args = ap.parse_args(argv)
+    for akis in (sys.stdout, sys.stderr):  # Türkçe harf konsol kodlamasında yoksa çökme yerine "?" yaz
+        if akis is not None and hasattr(akis, "reconfigure"):
+            try:
+                akis.reconfigure(errors="replace")
+            except (OSError, ValueError):
+                pass
     now = dt.datetime.now(dt.timezone.utc)
     yerel = yerel_oku(args.yerel)
     # Tur yarıda kesilirse (zaman aşımı) GitHub'da "basladi" olarak kalır.

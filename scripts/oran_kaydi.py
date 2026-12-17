@@ -344,9 +344,11 @@ def ek_toplama(now: dt.datetime) -> str:
     """``scripts/ev_toplama.py``'yi ayrı süreçle çalıştırır (her turda güncel kodla; döngüyü yeniden başlatmak
     gerekmez). Hata ya da zaman aşımı oran kaydını durdurmaz."""
     try:
+        # Alt süreç UTF-8 yazsın: okurken UTF-8 çözülüyor (yoksa Windows'ta "TSİ" günlükte "TS�" olur).
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "ev_toplama.py")], capture_output=True, text=True,
                            timeout=EK_TIMEOUT, cwd=str(ROOT), creationflags=NO_WINDOW, check=False,
-                           encoding="utf-8", errors="replace")
+                           encoding="utf-8", errors="replace", env=env)
     except (OSError, subprocess.TimeoutExpired) as exc:
         return f"ek veri: {type(exc).__name__}"
     lines = (r.stdout or "").strip().splitlines() or (r.stderr or "").strip().splitlines()
@@ -447,7 +449,24 @@ def yeni_kodla_baslat(argv: list[str]) -> bool:
     return True
 
 
+def cikti_kodlamasi_guvenli() -> None:
+    """Türkçe harfler (TSİ, ş, ğ) konsol/boru kodlamasında yoksa betik çökmesin: yazılamayan harf ``?`` olur.
+    Çıktı bir boruya gidiyorsa (başka bir program okuyorsa) UTF-8 yazılır."""
+    for ad in ("stdout", "stderr"):
+        akis = getattr(sys, ad, None)
+        if akis is None or not hasattr(akis, "reconfigure"):
+            continue
+        try:
+            if akis.isatty():
+                akis.reconfigure(errors="replace")
+            else:
+                akis.reconfigure(encoding="utf-8", errors="replace")
+        except (OSError, ValueError):
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    cikti_kodlamasi_guvenli()
     args = build_parser().parse_args(argv)
     kilit = None
     if args.dongu > 0:
