@@ -9,7 +9,10 @@ import pandas as pd
 import pytest
 
 from quantfoot.models.kapanis_motoru import (
+    MS_CALIBRATION,
+    calibrate_1x2,
     devig_power_batch,
+    fit_1x2_calibration,
     implied_over25,
     market_probabilities,
     predict_from_odds,
@@ -29,7 +32,7 @@ def test_devig_rows_sum_to_one_and_bad_rows_are_nan():
 def test_grid_matches_price_exactly():
     p = devig_power_batch(np.array([[2.1, 3.4, 3.6], [1.35, 5.2, 9.0]]))
     over = np.array([0.48, 0.62])
-    mk = market_probabilities(score_grid_from_market(p, over))
+    mk = market_probabilities(score_grid_from_market(p, over, ms_calibration=None))
     assert np.allclose(np.column_stack([mk["MS 1"], mk["MS X"], mk["MS 2"]]), p, atol=1e-6)
     assert np.allclose(mk["2.5 Üst"], over, atol=1e-6)
     assert np.allclose(mk["2.5 Üst"] + mk["2.5 Alt"], 1.0)
@@ -38,10 +41,40 @@ def test_grid_matches_price_exactly():
     assert np.allclose(mk["2.5 Üst + KG Var"] + mk["2.5 Üst + KG Yok"], mk["2.5 Üst"], atol=1e-9)
 
 
+def test_calibrate_1x2_rows_sum_to_one_and_keep_order():
+    p = devig_power_batch(np.array([[2.1, 3.4, 3.6], [1.12, 9.0, 21.0], [6.5, 4.4, 1.5]]))
+    q = calibrate_1x2(p)
+    assert np.allclose(q.sum(1), 1.0)
+    assert (np.argsort(q[:, [0, 2]], axis=1) == np.argsort(p[:, [0, 2]], axis=1)).all()
+    # gamma > 1 pulls the long shot down; the draw shift lifts the draw
+    assert q[1, 2] < p[1, 2] and q[2, 0] < p[2, 0]
+    assert q[0, 1] > p[0, 1]  # a level match gets a dearer draw
+    assert np.allclose(calibrate_1x2(p, None), p)
+    assert np.allclose(calibrate_1x2(p, (1.0, 0.0)), p)
+
+
+def test_fit_1x2_calibration_recovers_known_parameters():
+    rng = np.random.default_rng(7)
+    raw = rng.dirichlet([4.0, 2.5, 3.0], size=40000)
+    truth = calibrate_1x2(raw, (1.08, 0.06))
+    outcome = np.array([rng.choice(3, p=row) for row in truth])
+    gamma, shift = fit_1x2_calibration(raw, outcome)
+    assert gamma == pytest.approx(1.08, abs=0.03)
+    assert shift == pytest.approx(0.06, abs=0.03)
+
+
+def test_default_grid_carries_the_calibrated_1x2():
+    p = devig_power_batch(np.array([[2.1, 3.4, 3.6], [1.35, 5.2, 9.0]]))
+    over = np.array([0.48, 0.62])
+    mk = market_probabilities(score_grid_from_market(p, over))
+    assert np.allclose(np.column_stack([mk["MS 1"], mk["MS X"], mk["MS 2"]]), calibrate_1x2(p, MS_CALIBRATION), atol=1e-5)
+    assert np.allclose(mk["2.5 Üst"], over, atol=1e-6)
+
+
 def test_btts_raise_keeps_goal_lines_and_result():
     p = devig_power_batch(np.array([[2.1, 3.4, 3.6]]))
     over = np.array([0.5])
-    raw = score_grid_from_market(p, over, btts_calibration=None)
+    raw = score_grid_from_market(p, over, btts_calibration=None, ms_calibration=None)
     before = market_probabilities(raw)
     after = market_probabilities(raise_btts(raw, p, over, before["KG Var"] + 0.01))
     assert after["KG Var"][0] == pytest.approx(before["KG Var"][0] + 0.01, abs=1e-5)
@@ -53,13 +86,13 @@ def test_btts_raise_holds_25_line_without_an_over_price():
     # No over/under price: the BTTS calibration must still leave every goal line, 2.5 included, where it was.
     p = devig_power_batch(np.array([[2.0, 3.5, 4.0], [1.3, 5.5, 11.0]]))
     over = np.full(2, np.nan)
-    raw = score_grid_from_market(p, over, btts_calibration=None)
+    raw = score_grid_from_market(p, over, btts_calibration=None, ms_calibration=None)
     before = market_probabilities(raw)
     after = market_probabilities(raise_btts(raw, p, over, before["KG Var"] + 0.02))
     assert np.allclose(after["KG Var"], before["KG Var"] + 0.02, atol=1e-5)
     for market in ("MS 1", "MS X", "MS 2", "1.5 Üst", "2.5 Üst", "3.5 Üst", "4.5 Üst"):
         assert np.allclose(after[market], before[market], atol=1e-5), market
-    cal = market_probabilities(score_grid_from_market(p, None))
+    cal = market_probabilities(score_grid_from_market(p, None, ms_calibration=None))
     assert np.allclose(cal["2.5 Üst"], before["2.5 Üst"], atol=1e-5)
 
 
@@ -154,7 +187,7 @@ def test_no_goal_price_reads_the_total_from_the_draw_price():
     assert over[0] < over[1] < over[2]
     grid = market_probabilities(score_grid_from_market(p, None))
     assert np.allclose(grid["2.5 Üst"], over, atol=1e-4)
-    assert np.allclose(grid["MS X"], p[:, 1], atol=1e-6)
+    assert np.allclose(grid["MS X"], calibrate_1x2(p)[:, 1], atol=1e-6)
     fixed = score_grid_from_market(p, None, implied_total=False)
     goals = np.arange(11)[:, None] + np.arange(11)[None, :]
     assert np.allclose((fixed * goals).sum(axis=(1, 2)), 2.65, atol=0.08)

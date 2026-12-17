@@ -31,7 +31,9 @@ if str(ROOT / "src") not in sys.path:
 
 from quantfoot.data.archive_quality import valid_half_score_rows  # noqa: E402
 from quantfoot.models import yari_motoru as ym  # noqa: E402
-from quantfoot.models.kapanis_motoru import BTTS_CALIBRATION, devig_power_batch, score_grid_from_market  # noqa: E402
+from quantfoot.models.kapanis_motoru import (  # noqa: E402
+    BTTS_CALIBRATION, MS_CALIBRATION, devig_power_batch, score_grid_from_market,
+)
 
 N = ym.N
 _FH, _FA, _H1, _A1 = np.indices((N, N, N, N))
@@ -71,8 +73,9 @@ def load(path: Path | None = None) -> pd.DataFrame:
 
 
 def priced_grids(df: pd.DataFrame, *, use_live_calibration: bool = False) -> tuple[pd.DataFrame, np.ndarray]:
-    """Geçmiş testte tüm sezonlarda öğrenilmiş KG kalibrasyonu kullanılmaz."""
+    """Geçmiş testte tüm sezonlarda öğrenilmiş KG ve MS kalibrasyonu kullanılmaz."""
     calibration = BTTS_CALIBRATION if use_live_calibration else None
+    ms_calibration = MS_CALIBRATION if use_live_calibration else None
     t = df[df.PSHome.notna() & df.PSOver25.notna()]
     p = devig_power_batch(t[["PSHome", "PSDraw", "PSAway"]].to_numpy(float))
     o = devig_power_batch(t[["PSOver25", "PSUnder25"]].to_numpy(float))[:, 0]
@@ -80,7 +83,8 @@ def priced_grids(df: pd.DataFrame, *, use_live_calibration: bool = False) -> tup
     t, p, o = t[ok], p[ok], o[ok]
     if t.empty:
         return t.reset_index(drop=True), np.empty((0, N, N))
-    grids = np.concatenate([score_grid_from_market(p[i:i + 4000], o[i:i + 4000], btts_calibration=calibration)
+    grids = np.concatenate([score_grid_from_market(p[i:i + 4000], o[i:i + 4000], btts_calibration=calibration,
+                                                   ms_calibration=ms_calibration)
                             for i in range(0, len(t), 4000)])
     return t.reset_index(drop=True), grids
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+from quantfoot.models.kapanis_motoru import calibrate_1x2
 from quantfoot.models.ortak_matris import en_olasi_skorlar, ortak_dagilim, tum_pazarlar, tutarlilik_hatasi
 from quantfoot.models.yari_motoru import N
 
@@ -13,8 +14,9 @@ from quantfoot.models.yari_motoru import N
 def test_marjinaller_ve_tutarlilik(p1x2, ust) -> None:
     j = ortak_dagilim(p1x2, ust, division="E0")
     p = tum_pazarlar(j)
-    assert p["MS 1"] == pytest.approx(p1x2[0], abs=1e-6)
-    assert p["MS 2"] == pytest.approx(p1x2[2], abs=1e-6)
+    ms = calibrate_1x2(np.array(p1x2))[0]  # 1X2 the matrix is raked onto (uç olasılık düzeltmesiyle)
+    assert p["MS 1"] == pytest.approx(ms[0], abs=1e-6)
+    assert p["MS 2"] == pytest.approx(ms[2], abs=1e-6)
     if ust is not None:
         assert p["2.5 Üst"] == pytest.approx(ust, abs=1e-6)
     assert tutarlilik_hatasi(p) < 1e-9

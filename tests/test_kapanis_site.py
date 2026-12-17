@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from quantfoot.data import open_matchday as om
-from quantfoot.models.kapanis_motoru import devig_power_batch
+from quantfoot.models.kapanis_motoru import calibrate_1x2, devig_power_batch
 from quantfoot.models.kapanis_site import ENGINE_NAME, kapanis_site_forecast, over25_probability
 from quantfoot.models.xg_dixon_coles import MatchObservation
 
@@ -33,7 +33,7 @@ def test_over_probability_one_or_two_sided():
 def test_forecast_matches_the_price_and_has_coherent_markets():
     out = kapanis_site_forecast((2.10, 3.40, 3.60), 1.95, 1.90)
     assert out["engine"] == ENGINE_NAME
-    fair = devig_power_batch(np.array([[2.10, 3.40, 3.60]]))[0]
+    fair = calibrate_1x2(devig_power_batch(np.array([[2.10, 3.40, 3.60]])))[0]
     assert [out["1x2"][k] for k in ("home", "draw", "away")] == pytest.approx(list(fair), abs=1e-9)
     mk = out["markets"]
     assert mk["1x2"]["home"] == pytest.approx(fair[0], abs=1e-6)
@@ -80,7 +80,7 @@ def test_league_forecast_routes_priced_fixtures_to_kapanis():
     # Fiyatı eksik maçta da İY/MS Yarı Motoru'ndan, İlk Motor'un skor tablosuyla.
     assert by_home["C"]["engine_sources"]["ht_ft"] == "Yarı Motoru"
     assert by_home["C"]["ht_ft"] and by_home["C"]["first_half"]
-    fair = devig_power_batch(np.array([[1.80, 3.70, 4.60]]))[0]
+    fair = calibrate_1x2(devig_power_batch(np.array([[1.80, 3.70, 4.60]])))[0]
     assert kap["1x2"]["home"] == pytest.approx(fair[0], abs=1e-9)
     assert kap["over_under"]["2.5"]["over"] == pytest.approx(1 / 1.85, abs=1e-3)
     assert kap["market_edge_1x2"] is None

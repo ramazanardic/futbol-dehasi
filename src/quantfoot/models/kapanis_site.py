@@ -21,7 +21,7 @@ from typing import Any, Sequence
 import numpy as np
 
 from quantfoot.models import yari_motoru as ym
-from quantfoot.models.kapanis_motoru import DEFAULT_RHO, devig_power_batch, score_grid_from_market
+from quantfoot.models.kapanis_motoru import DEFAULT_RHO, calibrate_1x2, devig_power_batch, score_grid_from_market
 from quantfoot.models.xg_dixon_coles import derive_markets_from_matrix
 
 ENGINE_NAME = "Kapanış Motoru"
@@ -96,7 +96,7 @@ def kapanis_site_forecast(
     markets["first_half"] = halves["first_half"]
     markets["ht_ft"] = halves["ht_ft"]
 
-    p = p1x2[0]
+    p = calibrate_1x2(p1x2)[0]  # the 1X2 the grid was raked onto
     return {
         "engine": ENGINE_NAME,
         "final_xg": {"home": round(lam_h, 4), "away": round(lam_a, 4)},

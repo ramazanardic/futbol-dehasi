@@ -39,6 +39,13 @@ BTTS_CALIBRATION = (0.889, 0.045)
 # Fitted on 2019-2022 and tested on 2023+ (18 thousand matches) it lowers the exact-score log-loss from 2.898
 # (a fixed 2.65 goals) to 2.876; the real 2.5 price reaches 2.869 (reports/research/skor_tahmini.md).
 IMPLIED_OVER25 = (-1.754, -2.0102, -0.4758)
+# Even after the power method a near margin-free 1X2 price overrates long shots and underrates the draw (favourite-
+# longshot bias): on 2019-2025 Pinnacle prices the outcomes priced below 10% came in 6.1% of the time against 7.1%
+# priced, and the draw is about half a point low. q_k ∝ p_k^gamma · exp(draw_shift · [k = draw]), fitted on Pinnacle
+# bet-time 1X2 prices 2019-2025 (44,377 matches). Fitted season by season on earlier seasons only it lowers MS
+# log-loss on every test season since 2023 and on Betfair Exchange closing prices it was never fitted on
+# (reports/research/ms_uc_kalibrasyon.md).
+MS_CALIBRATION = (1.0394, 0.0413)
 
 
 _H = np.arange(GRID_GOALS)[:, None]
@@ -127,27 +134,62 @@ def calibrate_btts(p_grid: np.ndarray, calibration: tuple[float, float] = BTTS_C
     return 1.0 / (1.0 + np.exp(-z))
 
 
+def calibrate_1x2(p1x2: np.ndarray, calibration: tuple[float, float] | None = MS_CALIBRATION) -> np.ndarray:
+    """Fair 1X2 probabilities (rows) with the long-shot / draw correction ``MS_CALIBRATION``; ``None`` returns them
+    unchanged. Rows still sum to 1 and keep their order (a favourite stays the favourite)."""
+    p = np.atleast_2d(np.asarray(p1x2, dtype=float))
+    if calibration is None:
+        return p
+    gamma, draw_shift = calibration
+    z = gamma * np.log(np.clip(p, 1e-12, 1.0))
+    z[:, 1] += draw_shift
+    z -= z.max(axis=1, keepdims=True)
+    q = np.exp(z)
+    return q / q.sum(axis=1, keepdims=True)
+
+
+def fit_1x2_calibration(p1x2: np.ndarray, outcome: np.ndarray) -> tuple[float, float]:
+    """Maximum-likelihood ``(gamma, draw_shift)`` for ``calibrate_1x2`` from fair 1X2 rows and results
+    (0 home, 1 draw, 2 away). This is how ``MS_CALIBRATION`` was fitted."""
+    from scipy.optimize import minimize
+
+    p = np.atleast_2d(np.asarray(p1x2, dtype=float))
+    y = np.asarray(outcome, dtype=int)
+    ok = np.isfinite(p).all(axis=1) & (y >= 0) & (y <= 2)
+    p, y = p[ok], y[ok]
+    rows = np.arange(len(y))
+
+    def loss(w: np.ndarray) -> float:
+        return float(-np.log(calibrate_1x2(p, (float(w[0]), float(w[1])))[rows, y]).mean())
+
+    w = minimize(loss, np.array([1.0, 0.0]), method="L-BFGS-B", bounds=[(0.7, 1.4), (-0.5, 0.5)]).x
+    return float(w[0]), float(w[1])
+
+
 def score_grid_from_market(
     p1x2: np.ndarray,
     p_over25: np.ndarray | None = None,
     *,
     rho: float = DEFAULT_RHO,
     btts_calibration: tuple[float, float] | None = BTTS_CALIBRATION,
+    ms_calibration: tuple[float, float] | None = MS_CALIBRATION,
     outer_iterations: int = 8,
     implied_total: bool = True,
 ) -> np.ndarray:
-    """Score grids (n, 11, 11) whose 1X2 and over 2.5 equal the given fair prices exactly.
+    """Score grids (n, 11, 11) whose 1X2 and over 2.5 equal the given fair prices exactly (the 1X2 after
+    ``calibrate_1x2`` with ``ms_calibration``; ``None`` keeps the price as given).
 
     Goal rates are solved so the home/away ratio matches the price's home/away ratio and the total matches the
     over 2.5 price. Without one the over 2.5 probability comes from the 1X2 price (``implied_over25``), or with
     ``implied_total=False`` the total is a fixed 2.65 goals. The grid is then raked onto the price and, when a
     calibration is given, onto the calibrated both-teams-to-score probability.
     """
-    p = np.atleast_2d(np.asarray(p1x2, dtype=float))
+    raw = np.atleast_2d(np.asarray(p1x2, dtype=float))
+    p = calibrate_1x2(raw, ms_calibration)
     n = len(p)
     over = np.full(n, np.nan) if p_over25 is None else np.asarray(p_over25, dtype=float).reshape(n)
-    if implied_total:
-        over = np.where(np.isfinite(over), over, implied_over25(p))
+    if implied_total:  # IMPLIED_OVER25 was fitted on the uncorrected price
+        over = np.where(np.isfinite(over), over, implied_over25(raw))
     has_over = np.isfinite(over)
     target_sup = np.log(p[:, 0] / p[:, 2])
     total = np.full(n, 2.65)
