@@ -17,6 +17,10 @@ _MARKER = re.compile(
     r"|[\[(]\s*(?:k|w|f|kad|fem)\s*[\])]|\.w\.(?=[a-z0-9])|\bfc\.w[a-z]+\d+\b"
 )
 _TEAM_SUFFIX = re.compile(r"\s+w(?:\s+u-?\d{2})?$", re.I)
+# Nesine marks women's sides "Takım (K)"; once a label or slug loses the brackets only a bare " K" is left.
+# A lone trailing K is too weak (men's clubs exist), so it excludes only when both sides carry it.
+_PAIR_SUFFIX = re.compile(r"\s+[kw]$", re.I)
+_PAIR_ID = re.compile(r"^\d{12}-.+-(?:k|w|women)-.+-(?:k|w|women)$")
 
 
 # Exact IDs of excluded historical fixtures removed from raw ledger files.
@@ -82,16 +86,24 @@ def _marked(value: str, team: bool) -> bool:
     return bool(_MARKER.search(text) or (team and _TEAM_SUFFIX.search(text)))
 
 
+_PAIR_KEYS = (("home", "away"), ("ev", "dep"), ("HN", "AN"), ("HomeTeam", "AwayTeam"), ("home_team", "away_team"))
+
+
+def _pair_marked(home: object, away: object) -> bool:
+    sides = [str(v or "").replace("_", " ").strip() for v in (home, away)]
+    return all(sides) and all(_PAIR_SUFFIX.search(v) for v in sides)
+
+
 def is_women_match(league: str, home: str, away: str) -> bool:
     return (_marked(str(league or ""), False) or _marked(str(home or ""), True)
-            or _marked(str(away or ""), True))
+            or _marked(str(away or ""), True) or _pair_marked(home, away))
 
 
 def excluded(row: Mapping) -> bool:
     """Check provider metadata before names are shortened or detached from a fixture."""
     if not isinstance(row, Mapping):
         return _marked(str(row or ""), False)
-    if isinstance(row.get("id"), str) and row["id"] in _LEGACY_EXCLUDED_IDS:
+    if isinstance(row.get("id"), str) and (row["id"] in _LEGACY_EXCLUDED_IDS or _PAIR_ID.match(row["id"])):
         return True
     if row.get("isWomen") is True or row.get("women") is True:
         return True
@@ -104,6 +116,9 @@ def excluded(row: Mapping) -> bool:
     for key in ("home", "away", "ev", "dep", "HN", "AN", "HomeTeam", "AwayTeam", "home_team", "away_team",
                 "displayName", "shortDisplayName"):
         if row.get(key) and _marked(str(row[key]), True):
+            return True
+    for home_key, away_key in _PAIR_KEYS:
+        if _pair_marked(row.get(home_key), row.get(away_key)):
             return True
     return False
 
@@ -130,6 +145,7 @@ _FRAME_LEAGUE_COLS = ("Division", "Div", "League", "league", "league_name", "lig
                       "competition", "tournament", "sezon_slug", "kaynak_lig")
 _FRAME_TEAM_COLS = ("HomeTeam", "AwayTeam", "home", "away", "home_team", "away_team", "ev", "dep", "HN", "AN",
                     "Home", "Away", "team_h", "team_a", "fd_home", "fd_away")
+_FRAME_PAIR_COLS = _PAIR_KEYS + (("Home", "Away"), ("team_h", "team_a"), ("fd_home", "fd_away"))
 
 
 def kadin_maskesi(df):
@@ -155,8 +171,14 @@ def kadin_maskesi(df):
     for col in ("gender", "sex"):
         if col in df.columns:
             mask |= df[col].astype(str).str.casefold().isin({"f", "w", "female", "women"})
+    for home_col, away_col in _FRAME_PAIR_COLS:
+        if home_col in df.columns and away_col in df.columns:
+            home = df[home_col].astype("string").fillna("").str.replace("_", " ").str.strip()
+            away = df[away_col].astype("string").fillna("").str.replace("_", " ").str.strip()
+            mask |= (home.str.contains(_PAIR_SUFFIX) & away.str.contains(_PAIR_SUFFIX)).fillna(False).astype(bool)
     if "id" in df.columns:
-        mask |= df["id"].isin(_LEGACY_EXCLUDED_IDS)
+        ids = df["id"].astype("string")
+        mask |= df["id"].isin(_LEGACY_EXCLUDED_IDS) | ids.str.match(_PAIR_ID).fillna(False).astype(bool)
     return mask
 
 
