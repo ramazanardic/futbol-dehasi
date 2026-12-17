@@ -422,6 +422,23 @@ def parse_results_csv(
     return observations, profiles, league_avgs
 
 
+# fixtures_*.csv `time` is a fixed UTC+1 clock all year (no summer time), not UTC. Checked 17 Dec 2026 against the
+# repo's own odds_fixtures kickoff_utc: Premier League, La Liga and Süper Lig all 1.0 h ahead; August Premier League
+# 15:00 BST (14:00 UTC) rows read 15:00. Reading it as UTC put every kickoff one hour late.
+FIXTURE_CLOCK_OFFSET = dt.timedelta(hours=1)
+
+
+def fixture_kickoff_utc(date_str: str, time_str: str) -> str | None:
+    """`fixtures_*.csv` date + time (fixed UTC+1) as an ISO UTC string; None when the time is blank or malformed."""
+    if not re.match(r"^\d{2}:\d{2}$", time_str or ""):
+        return None
+    try:
+        local = dt.datetime.fromisoformat(f"{date_str}T{time_str}")
+    except ValueError:
+        return None
+    return (local - FIXTURE_CLOCK_OFFSET).strftime("%Y-%m-%dT%H:%M:00Z")
+
+
 def parse_fixtures_csv(csv_text: str) -> list[OpenMatchdayFixture]:
     """Parse `fixtures_<season>.csv`."""
     reader = csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff")))
@@ -433,7 +450,7 @@ def parse_fixtures_csv(csv_text: str) -> list[OpenMatchdayFixture]:
         if not date_str or not home or not away or excluded(row):
             continue
         time_str = str(row.get("time") or "").strip()
-        kickoff_utc = f"{date_str}T{time_str}:00Z" if re.match(r"^\d{2}:\d{2}$", time_str) else None
+        kickoff_utc = fixture_kickoff_utc(date_str, time_str)
         out.append(
             OpenMatchdayFixture(
                 gw=_opt_int(row.get("gw")),
