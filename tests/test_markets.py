@@ -206,7 +206,8 @@ def test_com_poisson_and_regime_calibration():
 
     club_reg = league_tail_regime("bra.1")
     intl_reg = league_tail_regime("fifa.friendly")
-    assert club_reg == (1.10, 0.0, 0.0)
+    assert club_reg == (1.00, 0.0, 0.0)  # no hand club-league exceptions; every club league uses CLUB_REGIME
+    assert league_tail_regime("conmebol.libertadores") == league_tail_regime(None) == club_reg
     assert intl_reg[0] == 1.00 and intl_reg[1] > 0.0
 
     mat_club = regime_score_matrix(1.6, 1.3, alpha_nb=0.0, shared_kappa=0.0, com_nu=1.10, max_goals=14)
