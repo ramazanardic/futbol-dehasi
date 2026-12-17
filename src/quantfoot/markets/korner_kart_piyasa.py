@@ -132,6 +132,33 @@ def _nb_pmf(mu: np.ndarray, ratio: float) -> np.ndarray:
     return nbinom.pmf(K[None, :], n[:, None], (n / (n + mu))[:, None])
 
 
+# Toplam korner sınıfı (i + j) için tek-sıcak eşleme: (K*K, 2K-1).
+_TOPLAM = (K[:, None] + K[None, :]).ravel()[:, None] == np.arange(2 * len(K) - 1)[None, :]
+ORTAK_TUR, ORTAK_TOL = 200, 1e-6
+
+
+def ortak_korner(ph: np.ndarray, pa: np.ndarray, pt: np.ndarray) -> np.ndarray:
+    """Ev/deplasman korner dağılımlarını ve toplam dağılımını birlikte taşıyan ortak tablo (n, K, K).
+
+    Bağımsız çarpımdan başlar; satır, sütun ve toplam (i + j) marjinallerine dönüşümlü ölçekler (IPF).
+    Toplam yayılımı takım yayılımından dar olduğu için tablo iki takımın kornerlerini ters bağlar
+    (artık korelasyonu 2023-26 testinde −0,18); 1/X/2 bu tablodan gelince toplam ve takım çizgileriyle tutarlı olur."""
+    n, k = len(ph), len(K)
+    hedef = np.zeros((n, 2 * k - 1))
+    hedef[:, :pt.shape[1]] = pt[:, :2 * k - 1]
+    # kesilmiş (0-30) dağılımların kütlesiyle aynı ölçek: satır, sütun ve toplam hedefleri çelişmesin
+    hedef *= (ph.sum(1) * pa.sum(1) / hedef.sum(1))[:, None]
+    m = ph[:, :, None] * pa[:, None, :]
+    for _ in range(ORTAK_TUR):
+        tot = m.reshape(n, -1) @ _TOPLAM
+        m = m * np.where(tot > 0, hedef / np.maximum(tot, 1e-300), 0.0)[:, (K[:, None] + K[None, :])]
+        m *= (ph / np.maximum(m.sum(2), 1e-300))[:, :, None]
+        m *= (pa / np.maximum(m.sum(1), 1e-300))[:, None, :]
+        if np.abs(m.reshape(n, -1) @ _TOPLAM - hedef).max() < ORTAK_TOL:
+            break
+    return m
+
+
 def _convolve(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     out = np.zeros((a.shape[0], 2 * len(K) - 1))
     for i in range(len(K)):
@@ -174,8 +201,11 @@ class KornerKartModel:
         for line in (3.5, 4.5, 5.5):
             out[f"Ev Korner {line} Üst"] = ph[:, int(line) + 1:].sum(1)
             out[f"Dep Korner {line} Üst"] = pa[:, int(line) + 1:].sum(1)
-        out["Korner 1"] = (ph[:, :, None] * pa[:, None, :] * (K[:, None] > K[None, :])).sum((1, 2))
-        out["Korner 2"] = (ph[:, :, None] * pa[:, None, :] * (K[:, None] < K[None, :])).sum((1, 2))
+        # 1/X/2 ortak tablodan: bağımsız çarpım 2023-26 testinde Korner 2'yi 1 puan düşük veriyordu (denetim O31).
+        ortak = ortak_korner(ph, pa, tot)
+        out["Korner 1"] = (ortak * (K[:, None] > K[None, :])).sum((1, 2))
+        out["Korner 2"] = (ortak * (K[:, None] < K[None, :])).sum((1, 2))
+        korner_x = (ortak * (K[:, None] == K[None, :])).sum((1, 2))
         for line in (2.5, 3.5, 4.5, 5.5, 6.5):
             out[f"Kart {line} Üst"] = kt[:, int(line) + 1:].sum(1)
         for line in (0.5, 1.5, 2.5):
@@ -184,7 +214,7 @@ class KornerKartModel:
         # Alt ve eşitlik aynı dağılımdan: ayrı modelden gelirse Alt+Üst 1 etmez, ikisi birden "değerli" görünür.
         for k in [k for k in out if k.endswith(" Üst")]:
             out[k.removesuffix("Üst") + "Alt"] = 1.0 - out[k]
-        out["Korner X"] = np.clip(1.0 - out["Korner 1"] - out["Korner 2"], 0.0, 1.0)
+        out["Korner X"] = korner_x
         return pd.DataFrame(out, index=X.index)
 
     def save(self, directory: Path = MODEL_DIR) -> None:
