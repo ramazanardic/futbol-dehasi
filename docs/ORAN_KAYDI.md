@@ -126,7 +126,7 @@ okur; ek turlarla birlikte saatte en çok 6–10 istek olur.
 `--git-push` açıkken her turun sonunda `scripts/ev_toplama.py` ayrı süreç olarak çalışır; yazdıkları Nesine oran
 kaydıyla aynı commit'te GitHub'a gider. Ayrı süreç olduğu için bu betiğe sonradan eklenen işler bir sonraki
 `git pull`'dan sonra kendiliğinden çalışır; döngüyü yeniden başlatmak gerekmez. (Bu bağlantının kendisi ilk kez
-geldiğinde bir kez `oran_kaydi_arkaplan.ps1 -Yeniden` gerekir.) Bilgisayarda kalan durum: `tahminler/ev_toplama/durum.json`.
+geldiğinde bir kez `oran_kaydi_arkaplan.ps1 -Yeniden` gerekir.) Bilgisayarda kalan durum: `tahminler/ev_toplama/durum.json`. Son turun özeti (sayılar, okunamayan günler, çökme) `data/ev_toplama/son_tur.json` dosyasıyla GitHub'a gider.
 
 - **Nesine sonuçları** (`data/ev_toplama/nesine_sonuc/<YYYY-AA>/<gün>.jsonl`): Nesine canlı skor sayfasının herkese
   açık sonuç akışından (`ls.nesine.com/api/v2/LiveScore/GetUnliveMatches`) biten, ertelenen ya da iptal edilen

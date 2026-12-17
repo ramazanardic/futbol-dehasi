@@ -304,7 +304,7 @@ def tur(kok: Path | str, nesine_kayit_kok: Path | str, yerel: dict, now: dt.date
             try:
                 payload = fetch(d)
             except Exception as exc:  # noqa: BLE001 - ağ hatası turu durdurmaz
-                hatalar.append(f"{d}: {type(exc).__name__}")
+                hatalar.append(f"{d}: {type(exc).__name__}: {str(exc)[:120]}".rstrip(": "))
                 continue
             basarili += 1
             yazilan += sonuc_yaz(kok, sonuc_satirlari(payload, d), now, onceki)

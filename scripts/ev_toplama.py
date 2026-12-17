@@ -42,6 +42,14 @@ def yerel_yaz(path: Path, d: dict) -> None:
     tmp.replace(path)
 
 
+def son_tur_yaz(kok: Path, d: dict) -> None:
+    """Son turun özeti GitHub'a gider: bilgisayardaki kayda bakmadan toplamanın çalıştığı görülür."""
+    try:
+        yerel_yaz(Path(kok) / "son_tur.json", d)
+    except OSError:
+        pass
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--kok", type=Path, default=ET.DEFAULT_KOK, help="yazılacak klasör (data/ev_toplama)")
@@ -51,8 +59,14 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     now = dt.datetime.now(dt.timezone.utc)
     yerel = yerel_oku(args.yerel)
-    out = ET.tur(args.kok, args.nesine_kayit, yerel, now, bekle=time.sleep)
+    try:
+        out = ET.tur(args.kok, args.nesine_kayit, yerel, now, bekle=time.sleep)
+    except Exception as exc:  # noqa: BLE001 - çökme de GitHub'dan görülsün
+        son_tur_yaz(args.kok, {"tur_utc": ET._iso(now), "cokme": f"{type(exc).__name__}: {exc}"[:300]})
+        raise
     yerel_yaz(args.yerel, yerel)
+    son_tur_yaz(args.kok, {"tur_utc": ET._iso(now), **out, "dolduruldu": yerel.get("dolduruldu"),
+                           "son_sonuc": yerel.get("son_sonuc")})
     msg = f"teyit {out['teyit']}, sonuç {out['sonuc']} satır ({out['sonuc_gun']} gün soruldu)"
     if out.get("hata"):
         msg += "; okunamayan: " + ", ".join(out["hata"])

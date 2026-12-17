@@ -99,7 +99,7 @@ def test_tur_ag_hatasi_doldurmayi_tamamlanmis_saymaz(tmp_path):
 
     yerel: dict = {}
     out = ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, dt.datetime(2026, 12, 17, 12, tzinfo=UTC), fetch=fetch)
-    assert out["hata"] == ["2026-12-10: ConnectionError"] and "dolduruldu" not in yerel
+    assert out["hata"] == ["2026-12-10: ConnectionError: x"] and "dolduruldu" not in yerel
 
 
 def test_eski_gunler_sikistirilir(tmp_path):
@@ -131,6 +131,17 @@ def test_betik_yerel_durumu_saklar_ve_oran_kaydi_hatada_durmaz(tmp_path, monkeyp
     assert mod.main(["--kok", str(tmp_path / "ev"), "--nesine-kayit", str(tmp_path / "nk"), "--yerel", str(yerel)]) == 0
     assert json.loads(yerel.read_text(encoding="utf-8"))["dolduruldu"]
     assert len(ET.satirlar(tmp_path / "ev", ET.SONUC)) == 3
+    ozet = json.loads((tmp_path / "ev" / "son_tur.json").read_text(encoding="utf-8"))
+    assert ozet["sonuc"] == 3 and ozet["dolduruldu"] and "hata" not in ozet
+
+    def kopuk(day):
+        raise OSError("ağ yok")
+
+    monkeypatch.setattr(ET, "fetch_results", kopuk)
+    monkeypatch.setattr(ET, "sonuc_gunleri", lambda now, durum: ["2026-12-17"])
+    assert mod.main(["--kok", str(tmp_path / "ev"), "--nesine-kayit", str(tmp_path / "nk"), "--yerel", str(yerel)]) == 0
+    ozet = json.loads((tmp_path / "ev" / "son_tur.json").read_text(encoding="utf-8"))
+    assert ozet["hata"] == ["2026-12-17: OSError: ağ yok"]
 
     spec = importlib.util.spec_from_file_location("oran_kaydi_betik", root / "scripts" / "oran_kaydi.py")
     ok = importlib.util.module_from_spec(spec)
