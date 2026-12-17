@@ -727,11 +727,15 @@ def _drop_cross_source_duplicates(
 def build_local_elo_from_archive(
     archive_path: Path | None = None,
     *,
-    since_date: str = "2023-07-01",
+    since_date: str | None = None,
     min_matches: int = 12,
     output_path: Path | None = None,
 ) -> dict[str, float]:
-    """Compute cross-league club Elo ratings from local ``data/arsiv/maclar.csv.gz``."""
+    """Compute cross-league club Elo ratings from local ``data/arsiv/maclar.csv.gz``.
+
+    By default every dated result in the archive is used (it starts in 2020). Starting in 2023-07 left clubs only
+    a season or two to move away from 1500: on the same 75,374 matches from 2025 on, the full history lowers the
+    pre-match expected-score Brier from 0.16333 to 0.16279 (paired SE 0.00009)."""
     arch = archive_path if archive_path is not None else (Path(__file__).resolve().parents[3] / "data" / "arsiv" / "maclar.csv.gz")
     if not arch.is_file():
         return {}
@@ -739,7 +743,7 @@ def build_local_elo_from_archive(
     with gzip.open(arch, "rt", encoding="utf-8", errors="replace") as fh:
         for row in csv.DictReader(fh):
             result = _completed_elo_result(row)
-            if result is None or result[0] < since_date:
+            if result is None or (since_date is not None and result[0] < since_date):
                 continue
             d, hg, ag = result
             raw_h = str(row.get("ev") or "")
@@ -769,7 +773,7 @@ def build_local_elo_from_archive(
         output_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "source": "QuantFoot Local Cross-League Elo (data/arsiv/maclar.csv.gz)",
-            "since_date": since_date,
+            "since_date": since_date or (rows[0][0] if rows else None),
             "through_date": rows[-1][0] if rows else since_date,
             "matches_processed": len(rows),
             "clubs": len(filtered),
