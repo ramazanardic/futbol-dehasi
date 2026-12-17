@@ -128,3 +128,29 @@ def test_archive_build_counts_a_match_once_across_sources(tmp_path):
     payload = json.loads(out.read_text(encoding="utf-8"))
     assert payload["matches_processed"] == 13
     assert set(ratings) == {_canonical_club_key("FC Cologne"), _canonical_club_key("SC Freiburg")}
+
+
+def test_archive_build_uses_full_history_by_default(tmp_path):
+    import csv
+    import gzip
+
+    from quantfoot.data.elo_context import build_local_elo_from_archive
+
+    cols = ["tarih", "sezon", "yarisma", "tur", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep", "durum", "ham_skor", "kaynak"]
+    arch = tmp_path / "maclar.csv.gz"
+    with gzip.open(arch, "wt", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, cols)
+        w.writeheader()
+        for i in range(12):  # 2021'de oynanan maçlar da hesaba girer
+            d = (dt.date(2021, 8, 1) + dt.timedelta(days=7 * i)).isoformat()
+            w.writerow({c: "" for c in cols} | {"tarih": d, "yarisma": "germany/1-bundesliga", "ev": "SC Freiburg",
+                                                "dep": "1. FC Köln", "hg": 3, "ag": 0, "durum": "FT",
+                                                "kaynak": "openfootball"})
+    out = tmp_path / "elo.json"
+    ratings = build_local_elo_from_archive(arch, output_path=out)
+    payload = json.loads(out.read_text(encoding="utf-8"))
+    assert payload["since_date"] == "2021-08-01"
+    assert payload["matches_processed"] == 12
+    assert ratings[_canonical_club_key("SC Freiburg")] > 1600 > 1400 > ratings[_canonical_club_key("1. FC Köln")]
+    # açık bir başlangıç tarihi hâlâ eski maçları dışarıda bırakır
+    assert build_local_elo_from_archive(arch, since_date="2023-07-01") == {}
