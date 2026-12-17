@@ -21,6 +21,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from quantfoot.evaluation.metrics import bootstrap_means
+
 GRID = np.round(np.linspace(0.0, 1.0, 101), 2)
 
 
@@ -57,8 +59,12 @@ def pooling_test(
     y: np.ndarray,
     n_boot: int = 1000,
     seed: int = 7,
+    groups: np.ndarray | None = None,
 ) -> PoolResult:
-    """Fit the pooling weight and a percentile bootstrap interval (resampling matches)."""
+    """Fit the pooling weight and a percentile bootstrap interval.
+
+    Maçlar yeniden örneklenir; ``groups`` (ör. gün) verilirse aynı gruptaki maçlar birlikte çekilir.
+    """
     p_market = np.asarray(p_market, dtype=float)
     p_model = np.asarray(p_model, dtype=float)
     y = np.asarray(y, dtype=int)
@@ -67,11 +73,19 @@ def pooling_test(
     losses = _pool_losses(p_market, p_model, y)
     mean = losses.mean(axis=1)
     best = int(np.argmin(mean))
+    if groups is None:
+        sums = losses
+    else:
+        g = np.asarray(groups)
+        if len(g) != len(y):
+            raise ValueError("groups ile y aynı uzunlukta olmalı.")
+        _, inv = np.unique(g, return_inverse=True)
+        sums = np.stack([np.bincount(inv, weights=row) for row in losses])
     rng = np.random.default_rng(seed)
     boots = np.empty(n_boot)
     for b in range(n_boot):
-        idx = rng.integers(0, len(y), len(y))
-        boots[b] = GRID[int(np.argmin(losses[:, idx].mean(axis=1)))]
+        idx = rng.integers(0, sums.shape[1], sums.shape[1])
+        boots[b] = GRID[int(np.argmin(sums[:, idx].sum(axis=1)))]
     return PoolResult(
         n=len(y),
         weight=float(GRID[best]),
@@ -91,11 +105,18 @@ def fair_clv(taken_odds: float, p_close_fair: float) -> float:
     return float(taken_odds) * float(p_close_fair) - 1.0
 
 
-def mean_with_ci(values: list[float], n_boot: int = 2000, seed: int = 11) -> tuple[float, float, float] | None:
-    """Mean and 95% bootstrap interval of a list (None when empty)."""
-    v = np.asarray([x for x in values if np.isfinite(x)], dtype=float)
+def mean_with_ci(
+    values: list[float], n_boot: int = 2000, seed: int = 11, groups: list | None = None
+) -> tuple[float, float, float] | None:
+    """Mean and 95% bootstrap interval of a list (None when empty).
+
+    ``groups`` (ör. maç kimliği) verilirse aynı maçın birden çok bahsi birlikte yeniden örneklenir.
+    """
+    raw = np.asarray(values, dtype=float)
+    ok = np.isfinite(raw)
+    v = raw[ok]
     if v.size == 0:
         return None
-    rng = np.random.default_rng(seed)
-    boots = rng.choice(v, size=(n_boot, v.size), replace=True).mean(axis=1)
+    g = None if groups is None else np.asarray(groups)[ok]
+    boots = bootstrap_means(v, groups=g, n_boot=n_boot, seed=seed)
     return float(v.mean()), float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))

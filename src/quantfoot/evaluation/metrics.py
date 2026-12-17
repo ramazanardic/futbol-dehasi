@@ -121,21 +121,71 @@ def binary_ece(p: np.ndarray, y: np.ndarray, bins: int = 10) -> float:
     )
 
 
-def bootstrap_mean_ci(
+def _group_sums(arr: np.ndarray, groups: np.ndarray | None) -> tuple[np.ndarray, np.ndarray]:
+    """Per-group sums and counts; without groups every value is its own group."""
+    if groups is None:
+        return arr, np.ones_like(arr)
+    g = np.asarray(groups)
+    if g.shape[0] != arr.shape[0]:
+        raise ValueError("groups ile values aynı uzunlukta olmalı.")
+    _, inv = np.unique(g, return_inverse=True)
+    return np.bincount(inv, weights=arr), np.bincount(inv).astype(float)
+
+
+def bootstrap_means(
     values: np.ndarray,
-    n_boot: int = 500,
+    groups: np.ndarray | None = None,
+    n_boot: int = 2000,
     seed: int = 7,
-) -> tuple[float, float]:
-    """95% percentile bootstrap confidence interval for the sample mean."""
+) -> np.ndarray:
+    """Bootstrap distribution of the mean, resampling whole groups (cluster/block bootstrap).
+
+    Aynı maçın birden çok pazarı ya da aynı günün maçları birbirinden bağımsız değildir; tek tek satır yeniden
+    örneklemek aralığı yapay olarak daraltır. ``groups`` maç kimliği ya da gün olarak verilirse bütün grup birlikte
+    çekilir. ``groups`` yoksa her değer kendi grubudur (sıradan bootstrap).
+    """
     arr = np.asarray(values, dtype=float)
     if arr.size == 0:
-        return 0.0, 0.0
+        return np.zeros(0)
+    sums, counts = _group_sums(arr, groups)
+    n_groups = sums.size
     rng = np.random.default_rng(seed)
-    n = arr.size
-    means = np.empty(n_boot, dtype=float)
-    for k in range(n_boot):
-        means[k] = arr[rng.integers(0, n, n)].mean()
+    out = np.empty(n_boot, dtype=float)
+    batch = max(1, min(n_boot, 2_000_000 // n_groups))
+    for start in range(0, n_boot, batch):
+        b = min(batch, n_boot - start)
+        idx = rng.integers(0, n_groups, (b, n_groups))
+        out[start : start + b] = sums[idx].sum(axis=1) / counts[idx].sum(axis=1)
+    return out
+
+
+def bootstrap_mean_ci(
+    values: np.ndarray,
+    n_boot: int = 2000,
+    seed: int = 7,
+    groups: np.ndarray | None = None,
+) -> tuple[float, float]:
+    """95% percentile bootstrap confidence interval for the sample mean (grouped when ``groups`` is given)."""
+    means = bootstrap_means(values, groups=groups, n_boot=n_boot, seed=seed)
+    if means.size == 0:
+        return 0.0, 0.0
     return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+
+
+def cluster_mean_se(values: np.ndarray, groups: np.ndarray | None = None) -> float:
+    """Standard error of the mean, robust to correlation inside groups (cluster-robust, CR1).
+
+    Her değer kendi grubundaysa sıradan ``std(ddof=1) / sqrt(n)`` ile aynıdır.
+    """
+    arr = np.asarray(values, dtype=float)
+    if arr.size < 2:
+        return float("nan")
+    sums, counts = _group_sums(arr, groups)
+    n_groups = sums.size
+    if n_groups < 2:
+        return float("nan")
+    resid = sums - counts * (arr.sum() / arr.size)
+    return float(np.sqrt(n_groups / (n_groups - 1) * np.sum(resid**2)) / arr.size)
 
 
 def betting_metrics(returns: np.ndarray, odds_taken: np.ndarray | None = None) -> dict[str, float]:
