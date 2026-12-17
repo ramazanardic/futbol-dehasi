@@ -20,12 +20,22 @@ def _fits_window(base, stamp):
     return fixture_time(base["kayit_utc"]) <= stamp and _pair_decision(base, peer) is not None
 
 
+def league_order(jobs, rows):
+    """Jobs with the fewest recorded control rows first (stable).
+
+    The run stops after ``BUDGET_SECONDS``; in a fixed order the leagues at the end of the list were never reached
+    (audit O49). Starting with the least covered league lets every league get its turn over successive runs."""
+    counts = Counter(row.get("lig") for row in rows)
+    return sorted(jobs, key=lambda job: counts[job[0]])
+
+
 def record(ledger, jobs, clock, version):
     """Keep the existing Pro untouched; fit only a no-xG control on the same history."""
-    existing = {row["id"] for row in ledger.read("pro_xg")}
+    rows_before = ledger.read("pro_xg")
+    existing = {row["id"] for row in rows_before}
     added = 0
     start = time.monotonic()
-    for league, season, matches, fixtures, baseline in jobs:
+    for league, season, matches, fixtures, baseline in league_order(jobs, rows_before):
         if time.monotonic() - start >= BUDGET_SECONDS:
             break
         coverage = Counter(team for m in matches if m.home_xg is not None and m.away_xg is not None
