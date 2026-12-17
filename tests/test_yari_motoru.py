@@ -148,7 +148,7 @@ def test_full_time_score_factors_are_separate_and_round_trip():
     """Maç sonu pazarları ayrı (daha güçlü büzülmüş) skor çarpanıyla; 1X2, 2.5 Üst, KG iki tabloda aynı."""
     prm = _toy_params()
     assert prm.ms_score_factors is not None and prm.ms_score_factors.shape == (ym.N_CELL_GROUPS,)
-    assert np.abs(prm.ms_score_factors - 1).max() < np.abs(prm.score_factors - 1).max()  # 150 > 100 önceli
+    assert np.abs(prm.ms_score_factors - 1).max() < np.abs(prm.score_factors - 1).max()  # 175 > 100 önceli
     back = ym.YariParams.from_json(prm.to_json())
     assert np.allclose(back.ms_score_factors, prm.ms_score_factors, atol=1e-5)
     half = ym.score_grid([1.80, 3.80, 4.50], [1.70, 2.20], prm)

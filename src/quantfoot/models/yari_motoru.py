@@ -9,10 +9,10 @@ Neden bu yapı (reports/research/yari_motoru.md):
   oturtulur; bu üç pazar Kapanış Motoru'yla birebir aynı kalır.
 * **Maç sonu ve yarı pazarlarına ayrı skor çarpanı.** Aynı çarpanlar iki ayrı sözde-maç önceliyle öğrenilir:
   yarı pazarları (İY, 2Y, İY/MS ...) 100 ile, yalnız maç skoruna bağlı pazarlar (MS skoru, alt/üst, gol
-  aralığı, kombine) 150 ile. Arşivde (2020+, 50 bin maç) 150 maç sonu pazarlarında daha iyi (MS skoru grubu
-  log-loss -0,00009, MS + 4.5 grubu -0,00003), ama aynı tablo yarılara verilince 2Y alt/üst ve 2Y skoru
-  kötüleşiyor; ayrı çarpanla iki taraf da en iyi hâlinde kalır. 300 MS skorunda daha da iyi ama MS + 2.5 kombine
-  pazarlarında kötüleşiyor (reports/research/pazar_karnesi.md).
+  aralığı, kombine) 175 ile. Arşivde (2020+, 50 bin maç) 175 maç sonu pazarlarında daha iyi (MS skoru grubu
+  log-loss -0,00012, MS + 4.5 grubu -0,00004), ama aynı tablo yarılara verilince 2Y alt/üst ve 2Y skoru
+  kötüleşiyor; ayrı çarpanla iki taraf da en iyi hâlinde kalır. 150'de toplam kazanç şans payını aşmıyor,
+  300 MS skorunda daha iyi ama MS 2 + 2.5 Alt kötüleşiyor (scripts/karne_kiyas.py).
 * **Yarılar veriden.** Maç skoru (H, A) bilindiğinde İY skorunun dağılımı P(İY=(h1,a1) | MS=(H,A)) doğrudan
   ~190 bin İY'li maçtan sayılır ve binom bölüşüme (iki yarı bağımsız Poisson) doğru büzülür. Bu tablo
   "geride kapatan 2. yarıda daha çok atar" gibi durum etkilerini (Dixon & Robinson 1998; Heuer & Rubner 2012)
@@ -251,7 +251,7 @@ def fit_params(ft_home: np.ndarray, ft_away: np.ndarray, ht_home: np.ndarray, ht
                season: np.ndarray, division: np.ndarray, *, grids: np.ndarray | None = None,
                grid_ft_home: np.ndarray | None = None, grid_ft_away: np.ndarray | None = None,
                kappa: float = 20.0, recent_seasons: int = 3, league_prior_goals: float = 3200.0,
-               htft_prior: float = 50.0, score_prior: float = 100.0, ms_score_prior: float = 150.0) -> YariParams:
+               htft_prior: float = 50.0, score_prior: float = 100.0, ms_score_prior: float = 175.0) -> YariParams:
     """Parametreleri yalnız verilen (geçmiş) maçlardan kurar. Satırlar İY skoru olan, İY <= MS maçlar olmalı.
 
     grids / grid_ft_*: aynı dönemde Pinnacle'dan kurulmuş Kapanış tabloları ve gerçek skorları (skor çarpanı için).

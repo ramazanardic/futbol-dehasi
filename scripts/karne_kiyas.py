@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 Z = 2.0
+NOISE = 1e-9  # maç başına bundan küçük log-loss farkı (yeniden tartım artığı) sıfır sayılır
 
 
 def load(path: Path) -> dict:
@@ -69,6 +70,7 @@ def compare(a: dict, b: dict) -> dict:
     out: dict = {"mac": int(len(gun)), "pazarlar": {}, "gruplar": {}}
     for n, i in col.items():
         d = binary_ll(b["P"][:, i], a["Y"][:, i]) - binary_ll(a["P"][:, i], a["Y"][:, i])
+        d[np.abs(d) < NOISE] = 0.0  # yeniden tartılan pazarlarda 1e-12 düzeyi tartım artığı değişiklik sayılmaz
         if not d.any():
             continue
         m, se = clustered_mean(d, gun)
@@ -77,6 +79,7 @@ def compare(a: dict, b: dict) -> dict:
     for g, members in a["gruplar"].items():
         ix = [col[n] for n in members]
         d = group_ll(b["P"][:, ix], a["Y"][:, ix]) - group_ll(a["P"][:, ix], a["Y"][:, ix])
+        d[np.abs(d) < NOISE] = 0.0
         total += d
         m, se = clustered_mean(d, gun)
         out["gruplar"][g] = {"fark": m, "sh": se, "karar": verdict(m, se)}
