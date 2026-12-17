@@ -8,7 +8,7 @@ permissions:
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 120
     env:
       PYTHONPATH: src
     steps:
@@ -19,8 +19,8 @@ jobs:
       - run: pip install -c requirements-lock.txt requests numpy scipy filelock
       - run: |
           mkdir -p arastirma_cikti
-          python scripts/poly_sonda_gecici.py arastirma_cikti/diger_sonda.json
+          python scripts/poly_sonda_gecici.py arastirma_cikti/kalshi_ornek.jsonl.gz
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f arastirma_cikti/diger_sonda.json; git commit -q -m "arastirma: diğer piyasalar sonda"
+          git add -f arastirma_cikti/kalshi_ornek.jsonl.gz; git commit -q -m "arastirma: kalshi örnek"
           for i in 1 2 3 4 5; do git pull -q --rebase origin arastirma/poly-tarihce && git push -q && exit 0; sleep 5; done
