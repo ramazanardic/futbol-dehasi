@@ -311,7 +311,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         except (KeyError, ValueError, TypeError):
             continue
     existing = ledger.read("tahminler")
-    by_id = {row["id"]: row for row in existing}
+    by_id = IK.first_by_id(existing)
     owners, duplicates = ledger.nesine_identities()
     horizon = now + dt.timedelta(hours=ufuk_h)
     live = [t for t in existing if not excluded(t) and t["id"] not in duplicates

@@ -123,6 +123,7 @@ class Ledger:
 
     def __init__(self, root: Path | str):
         self.root = Path(root)
+        self.bad_lines: dict[str, int] = {}  # tür -> son okumada atlanan bozuk satır sayısı (yarım JSON, nesne değil)
 
     def path(self, kind: str, month: str) -> Path:
         if kind not in KINDS:
@@ -147,6 +148,7 @@ class Ledger:
 
     def read(self, kind: str) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
+        self.bad_lines[kind] = 0
         if not self.root.exists():
             return out
         files = sorted(
@@ -164,8 +166,11 @@ class Ledger:
                         try:
                             row = json.loads(line)
                         except ValueError:
-                            continue  # yarım kalmış satır (yazma kesildi): ölçüme girmez, dosya yine değiştirilmez
-                        if kind == "nesine" and isinstance(row, dict) and isinstance(row.get("oranlar"), dict):
+                            row = None  # yarım kalmış satır (yazma kesildi): ölçüme girmez, dosya yine değiştirilmez
+                        if not isinstance(row, dict):
+                            self.bad_lines[kind] += 1
+                            continue
+                        if kind == "nesine" and isinstance(row.get("oranlar"), dict):
                             # 17 Ara 2026 öncesi MS + KG oranları yanlış sonuç adıyla yazıldı; dosya değişmez, okurken düzelir
                             from quantfoot.markets.nesine_deger import ms_kg_duzelt
 
@@ -180,6 +185,7 @@ class Ledger:
                             row["oranlar"] = duz
                         out.append(row)
             except (OSError, EOFError):
+                self.bad_lines[kind] += 1  # okunamayan dosya (bozuk gzip): sessizce kaybolmasın
                 continue
         return out
 
@@ -218,7 +224,7 @@ class Ledger:
 
     def nesine_identities(self) -> tuple[dict[str, str], dict[str, str]]:
         """Kod -> tekil tahmin ve mükerrer ID -> asıl ID. Ham defter değişmez."""
-        predictions = {r["id"]: r for r in self.read("tahminler")}
+        predictions = first_by_id(self.read("tahminler"))
         by_code: dict[str, set[str]] = defaultdict(set)
         by_id: dict[str, set[str]] = defaultdict(set)
         for row in self.read("nesine") + self.read("secimler"):
@@ -284,8 +290,10 @@ class Ledger:
     def read_canonical(self, *kinds: str) -> list[list[dict[str, Any]]]:
         """Raporlar aynı karşılaşmayı iki kere ölçmez; ham satırlar denetim için kalır."""
         _, duplicates = self.nesine_identities()
-        predictions = {r["id"]: r for r in self.read("tahminler")}
-        blocked = {mid for mid, row in predictions.items() if excluded(row)}
+        raw_predictions = self.read("tahminler")
+        predictions = first_by_id(raw_predictions)
+        # Tek kural (kadın futbolu): kimliğin herhangi bir satırı kapsam dışıysa maç tamamen dışarıda kalır
+        blocked = {row.get("id") for row in raw_predictions if excluded(row)}
 
         def canonical_rows(kind):
             for row in self.read(kind):
@@ -307,6 +315,36 @@ class Ledger:
 
 
 # ------------------------------------------------------------------------------------------------ yardımcılar
+def first_by_id(rows: Iterable[Mapping[str, Any]], duplicates: list[str] | None = None) -> dict[str, dict[str, Any]]:
+    """Yalnız ekleme defterinde bir kimliğin ilk satırı esastır; sonradan eklenen aynı kimlik onu ezemez.
+
+    ``duplicates`` verilirse tekrar eden kimlikler oraya yazılır (rapor bunları hata olarak gösterir)."""
+    out: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        mid = row.get("id")
+        if mid in out:
+            if duplicates is not None:
+                duplicates.append(mid)
+            continue
+        out[mid] = row  # type: ignore[assignment]
+    return out
+
+
+def ledger_health(ledger: Ledger, kinds: Sequence[str] = ("tahminler",)) -> list[str]:
+    """Okunamayan satırlar ve tahmin defterindeki tekrar eden kimlikler için rapor satırları (sorun yoksa boş)."""
+    lines = []
+    for kind in kinds:
+        dups: list[str] = []
+        first_by_id(ledger.read(kind), dups)
+        if dups:
+            lines.append(f"- `{kind}`: {len(set(dups))} kimlik birden çok kez yazılmış; ilk satır esas alındı "
+                         f"(ör. `{sorted(set(dups))[0]}`).")
+    for kind, n in sorted(ledger.bad_lines.items()):
+        if n:
+            lines.append(f"- `{kind}`: {n} satır/dosya okunamadı ve ölçüme girmedi.")
+    return lines
+
+
 def utc(text: Any) -> dt.datetime:
     d = dt.datetime.fromisoformat(str(text).replace("Z", "+00:00"))
     return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
@@ -1329,6 +1367,9 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
             lines.append(f"| {day} | {x['mac']} | {x['pazar']} | {x['ilk']:.2f} | {x['son']:.2f} | {x['yuzde']:+.2f}% |")
     _write(out_dir / "PANEL.md", "\n".join(lines) + "\n")
     body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c, kadro=kd)
+    health = ledger_health(ledger)
+    if health:
+        head += "**Defter sağlığı:**\n" + "\n".join(health) + "\n\n"
     _write(out_dir / "GENEL.md", body.replace("\n\n", "\n\n" + head, 1))
     _write(out_dir / "PIYASA.md", render_piyasa(nes, s))
     _write(out_dir / "YARI_KAPANIS.md", render_yari_kapanis(nes, t, f))

@@ -56,6 +56,26 @@ jobs:
       - name: Verify tests did not modify tracked files
         run: git diff --exit-code HEAD
 
+  defter:
+    # İleri kayıt defteri yalnız büyür. Bot commit'leri [skip ci] taşıdığından günlük koşu son 30 saatteki her
+    # commit'i (bot, elle, hangi iş akışı olursa olsun) ebeveyniyle kıyaslar; PR'da birleşme commit'i tabanla.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 400
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Yalnız ekleme denetimi
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python scripts/defter_ekleme_denetimi.py --ref HEAD^1
+          else
+            python scripts/defter_ekleme_denetimi.py --son-saat 30
+          fi
+
   repo-size:
     runs-on: ubuntu-latest
     timeout-minutes: 3
