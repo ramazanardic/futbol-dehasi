@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Iterable
 from collections import deque
 import re
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -285,19 +286,35 @@ def _available_clocks(row) -> tuple[pd.Timestamp, pd.Timestamp]:
     return kickoff if kickoff is not None else day, available
 
 
+XG_PROXY_MODEL = "box_score_xg"
+XG_PROXY_FALLBACK = "isabetli_sut_x0.30"
+
+
 def _fit_causal_xg_proxies(
     df: pd.DataFrame,
     raw_all: pd.DataFrame,
     start_ts: pd.Timestamp,
-) -> tuple[np.ndarray, np.ndarray]:
-    """Fit BoxScoreXGModel strictly prior to start_ts and return causal xG proxies for df."""
+) -> tuple[np.ndarray, np.ndarray, str]:
+    """Fit BoxScoreXGModel strictly prior to start_ts and return causal xG proxies for df.
+
+    Üçüncü değer hangi kaynağın kullanıldığını söyler. Model kurulamazsa (ör. ``start_ts`` öncesinde yeterli
+    maç yoksa) isabetli şut x 0,30 yedeğine düşülür; bu artık sessiz değildir: uyarı verilir ve backtest sonucu
+    ``xg_proxy_kaynagi`` alanında yedeğin kullanıldığını taşır.
+    """
     try:
         xg_model = BoxScoreXGModel(alpha=1.0).fit(raw_all, max_date=start_ts)
-        return xg_model.transform(df)
-    except ValueError:
+        h, a = xg_model.transform(df)
+        return h, a, XG_PROXY_MODEL
+    except ValueError as exc:
+        warnings.warn(
+            f"xG proxy modeli {start_ts.date()} öncesi veriyle kurulamadı ({exc}); "
+            "isabetli şut x 0,30 yedeği kullanılıyor, backtest sonuçları bu yedeğe göre okunmalı.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
         hsot = df["HomeTarget"].fillna(4.2).to_numpy(dtype=float)
         asot = df["AwayTarget"].fillna(4.2).to_numpy(dtype=float)
-        return np.clip(hsot * 0.30, 0.10, 5.50), np.clip(asot * 0.30, 0.10, 5.50)
+        return np.clip(hsot * 0.30, 0.10, 5.50), np.clip(asot * 0.30, 0.10, 5.50), XG_PROXY_FALLBACK
 
 
 def run_walk_forward_backtest(
@@ -322,7 +339,7 @@ def run_walk_forward_backtest(
 
     raw_all = load_matches(data_dir=data_dir, leagues=all_load_leagues, min_date=xg_train_min, require_odds=True)
     df = order_matches_for_backtest(raw_all[raw_all["MatchDate"] >= start_ts])
-    h_xg_all, a_xg_all = _fit_causal_xg_proxies(df, raw_all, start_ts)
+    h_xg_all, a_xg_all, xg_proxy_kaynagi = _fit_causal_xg_proxies(df, raw_all, start_ts)
     df["h_xg_proxy"] = h_xg_all
     df["a_xg_proxy"] = a_xg_all
 
@@ -614,6 +631,7 @@ def run_walk_forward_backtest(
     return {
         "n_cal": int(len(cal_df)),
         "n_test": int(len(test_df)),
+        "xg_proxy_kaynagi": xg_proxy_kaynagi,
         "test_df": test_df,
         "y_test": y_test,
         "ensemble": ensemble,
