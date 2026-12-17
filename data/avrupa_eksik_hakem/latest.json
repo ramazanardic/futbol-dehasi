@@ -1,5 +1,12 @@
 {
-  "fetched_at": "2026-12-17T11:50:08.570738+00:00",
+  "fetched_at": "2026-12-17T17:57:06.856421+00:00",
+  "veri_durumu": {
+    "mac": 31,
+    "hakemi_bilinen": 0,
+    "eksik_verisi_olan": 0,
+    "defterdeki_hakem": 0,
+    "defterdeki_mac": 0
+  },
   "matches": [
     {
       "event_id": "401879203",
@@ -8,10 +15,11 @@
       "kickoff": "2026-12-19T12:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -22,10 +30,11 @@
       "kickoff": "2026-12-19T15:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -36,10 +45,11 @@
       "kickoff": "2026-12-19T15:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -50,10 +60,11 @@
       "kickoff": "2026-12-19T15:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -64,10 +75,11 @@
       "kickoff": "2026-12-19T17:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -78,10 +90,11 @@
       "kickoff": "2026-12-19T13:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -92,10 +105,11 @@
       "kickoff": "2026-12-19T15:15Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -106,10 +120,11 @@
       "kickoff": "2026-12-19T17:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -120,10 +135,11 @@
       "kickoff": "2026-12-19T20:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -134,10 +150,11 @@
       "kickoff": "2026-12-18T17:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -148,10 +165,11 @@
       "kickoff": "2026-12-18T19:45Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -162,10 +180,11 @@
       "kickoff": "2026-12-19T14:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -176,10 +195,11 @@
       "kickoff": "2026-12-19T17:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -190,10 +210,11 @@
       "kickoff": "2026-12-19T19:45Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -204,10 +225,11 @@
       "kickoff": "2026-12-18T19:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -218,10 +240,11 @@
       "kickoff": "2026-12-19T14:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -232,10 +255,11 @@
       "kickoff": "2026-12-19T14:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -246,10 +270,11 @@
       "kickoff": "2026-12-19T14:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -260,10 +285,11 @@
       "kickoff": "2026-12-19T14:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -274,10 +300,11 @@
       "kickoff": "2026-12-19T17:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -288,10 +315,11 @@
       "kickoff": "2026-12-18T17:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -302,10 +330,11 @@
       "kickoff": "2026-12-18T17:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -316,10 +345,11 @@
       "kickoff": "2026-12-19T10:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -330,10 +360,11 @@
       "kickoff": "2026-12-19T13:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -344,10 +375,11 @@
       "kickoff": "2026-12-19T16:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -358,10 +390,11 @@
       "kickoff": "2026-12-18T19:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -372,10 +405,11 @@
       "kickoff": "2026-12-19T15:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -386,10 +420,11 @@
       "kickoff": "2026-12-19T17:45Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -400,10 +435,11 @@
       "kickoff": "2026-12-19T20:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -414,10 +450,11 @@
       "kickoff": "2026-12-19T18:00Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     },
@@ -428,10 +465,11 @@
       "kickoff": "2026-12-19T20:30Z",
       "referee": null,
       "injuries": {},
+      "injuries_reported": false,
       "signals": {
         "card_signal": "VERI_YOK",
         "ref_avg_cards": null,
-        "injury_signal": "NORMAL",
+        "injury_signal": "VERI_YOK",
         "max_team_absences": 0
       }
     }
