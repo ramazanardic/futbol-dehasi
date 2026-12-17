@@ -30,12 +30,12 @@ def _load_polymarket(path: Path | None) -> list[dict[str, Any]]:
     return []
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Kalshi açık API futbol tarayıcı")
     ap.add_argument("--polymarket-json", type=Path, default=None, help="Çapraz doğrulama için Polymarket JSON yolu")
     ap.add_argument("--max-diff", type=float, default=0.04, help="İki borsa arası en fazla olasılık farkı")
     ap.add_argument("--min-vol", type=float, default=100.0, help="En düşük Kalshi hacmi")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     markets = fetch_kalshi_soccer_markets(strict=True)
     pm_rows = _load_polymarket(args.polymarket_json)
