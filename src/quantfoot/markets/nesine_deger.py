@@ -56,6 +56,43 @@ IYMS_TOL = 0.07   # MS toplamı farkı; yanlış sıra X'te ~0,12+ fark verir
 IY_TOL = 0.05     # İY olasılıkları ile İY/MS ilk yarı toplamı farkı
 
 
+MS_KG_SIRASI = ("MS 1 + KG Var", "MS 1 + KG Yok", "MS X + KG Var", "MS X + KG Yok", "MS 2 + KG Var", "MS 2 + KG Yok")
+# 17 Ara 2026 öncesi ayrıştırıcının Nesine 1..6 konumlarına yanlışlıkla verdiği adlar
+_ESKI_MS_KG = ("MS 1 + KG Var", "MS X + KG Var", "MS 2 + KG Var", "MS 1 + KG Yok", "MS X + KG Yok", "MS 2 + KG Yok")
+
+
+def _ms_kg_hatasi(oranlar: Mapping[str, Any], adlar: tuple[str, ...]) -> float | None:
+    """Konum adları ``adlar`` iken birleşik oranların aynı satırdaki MS oranlarıyla payı ne kadar ayrışıyor."""
+    try:
+        birlesik = [1 / float(oranlar[k]) for k in MS_KG_SIRASI]
+        ms = [1 / float(oranlar[k]) for k in ("MS 1", "MS X", "MS 2")]
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return None
+    sb, sm = sum(birlesik), sum(ms)
+    pay = dict(zip(adlar, (x / sb for x in birlesik)))  # konum i, adlar[i] adıyla saklanmış
+    gercek = dict(zip(MS_KG_SIRASI, (pay[a] for a in adlar)))
+    return sum(abs(gercek[f"MS {s} + KG Var"] + gercek[f"MS {s} + KG Yok"] - m / sm) for s, m in zip("1X2", ms))
+
+
+def ms_kg_duzelt(oranlar: Mapping[str, Any]) -> dict[str, Any]:
+    """Eski kayıtlardaki yanlış adlı MS + KG oranlarını düzeltir; doğru satırı ve yetersiz veriyi değiştirmez.
+
+    Satırın kendi MS 1/X/2 oranlarıyla hangi okumanın tutarlı olduğuna bakar: doğru sırada sapma ~0,01,
+    eski yanlış adlandırmada ~0,5'tir. Ayrışma belirgin değilse dokunmaz.
+    """
+    out = dict(oranlar)
+    dogru = _ms_kg_hatasi({k: oranlar.get(k) for k in (*MS_KG_SIRASI, "MS 1", "MS X", "MS 2")}, MS_KG_SIRASI)
+    if dogru is None:
+        return out
+    # Eski kayıtta konum i'nin oranı _ESKI_MS_KG[i] adıyla saklandı: konum sırasına geri dizip yeniden adlandır
+    konum = {i: oranlar[ad] for i, ad in enumerate(_ESKI_MS_KG)}
+    eski_okuma = {**{MS_KG_SIRASI[i]: v for i, v in konum.items()}, **{k: oranlar[k] for k in ("MS 1", "MS X", "MS 2")}}
+    eski = _ms_kg_hatasi(eski_okuma, MS_KG_SIRASI)
+    if eski is not None and eski + 0.1 < dogru:
+        out.update({k: eski_okuma[k] for k in MS_KG_SIRASI})
+    return out
+
+
 def _odd(x: Any) -> float | None:
     if isinstance(x, bool):
         return None
@@ -273,8 +310,8 @@ def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
                 if oc.get(n):
                     out[label] = float(oc[n])  # type: ignore[arg-type]
         elif mtid == 414:
-            for n, label in ((1, "MS 1 + KG Var"), (2, "MS X + KG Var"), (3, "MS 2 + KG Var"),
-                             (4, "MS 1 + KG Yok"), (5, "MS X + KG Yok"), (6, "MS 2 + KG Yok")):
+            # Nesine sırası sonuç başına Var/Yok çiftidir (17 Ara 2026, 405 maçta MS ve KG oranlarıyla doğrulandı).
+            for n, label in enumerate(MS_KG_SIRASI, start=1):
                 if oc.get(n):
                     out[label] = float(oc[n])  # type: ignore[arg-type]
         elif mtid == 446:

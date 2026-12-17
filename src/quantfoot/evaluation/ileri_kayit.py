@@ -162,9 +162,15 @@ class Ledger:
                         if not line:
                             continue
                         try:
-                            out.append(json.loads(line))
+                            row = json.loads(line)
                         except ValueError:
                             continue  # yarım kalmış satır (yazma kesildi): ölçüme girmez, dosya yine değiştirilmez
+                        if kind == "nesine" and isinstance(row, dict) and isinstance(row.get("oranlar"), dict):
+                            # 17 Ara 2026 öncesi MS + KG oranları yanlış sonuç adıyla yazıldı; dosya değişmez, okurken düzelir
+                            from quantfoot.markets.nesine_deger import ms_kg_duzelt
+
+                            row["oranlar"] = ms_kg_duzelt(row["oranlar"])
+                        out.append(row)
             except (OSError, EOFError):
                 continue
         return out
