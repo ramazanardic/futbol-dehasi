@@ -5,14 +5,14 @@ Yalnız herkese açık, anahtarsız uç noktalar okunur; hesap, cüzdan ya da i�
 
   * Polymarket Gamma ``/events?closed=true`` ile kapanmış maç etkinlikleri, Data API ``/v2/prices-history`` ile
     her YES jetonunun başlama saatinden önceki fiyatları alınır.
-  * Kalshi ``/markets?status=settled`` ile futbol maç serilerinin sonuçlanmış piyasaları, ``candlesticks`` ile
-    saatlik fiyatlar alınır.
+  * Kalshi ``/markets?status=settled`` ile büyük erkek liglerinin maç (GAME) serilerinin sonuçlanmış piyasaları,
+    ``candlesticks`` ile saatlik fiyatlar alınır (kadın serileri alınmaz; API son birkaç ayı veriyor).
 
 Çıktı satır başına bir maç (gzip JSONL). Fiyatlar başlama saatine göre dakika ofsetiyle tutulur; değerlendirme
 (``scripts/poly_tarihce_degerlendir.py``) yalnız başlamadan önceki noktaları kullanır, sonuç sütunu ayrıdır.
 
     python scripts/poly_tarihce_topla.py --baslangic 2025-01-01 --cikti data/arsiv/polymarket_mac_oncesi.jsonl.gz
-    python scripts/poly_tarihce_topla.py --baslangic 2025-01-01 --kalshi-cikti /tmp/kalshi.jsonl.gz
+    python scripts/poly_tarihce_topla.py --baslangic 2025-01-01 --kalshi-cikti data/arsiv/kalshi_mac_oncesi.jsonl.gz
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from quantfoot.data.fixture_scope import excluded  # noqa: E402
 from quantfoot.data.fixture_time import fixture_time  # noqa: E402
 from quantfoot.data.polymarket import (  # noqa: E402
     DATA_API,
@@ -205,10 +206,11 @@ def collect_kalshi(start: dt.date, end: dt.date) -> list[dict[str, Any]]:
     """Kalshi futbol maç (GAME) serilerinin sonuçlanmış piyasaları ve saatlik mum fiyatları."""
     sess = _build_session()
     series = _request_json(sess, "GET", f"{KALSHI}/series", params={"category": "Sports"}, timeout=(6, 30), retries=2)
-    tickers = [s.get("ticker") for s in (series or {}).get("series", []) if isinstance(s, Mapping)]
-    game = [t for t in tickers if t and re.search(r"GAME$", t) and re.search(
-        r"EPL|UCL|UEL|UECL|MLS|LALIGA|BUNDES|LIGUE|SERIEA|SOCCER|EREDIV|LIGAMX|BRASIL|SUPERLIG|FACUP|EFL|SPL|"
-        r"PRIMEIRA|ARG|SAUDI|JLEAGUE|KLEAGUE|CONCACAF|LIBERT|WC|EURO|NATIONS|FRIENDLY", t, re.I)]
+    info = {x.get("ticker"): x.get("title") for x in (series or {}).get("series", []) if isinstance(x, Mapping)}
+    # Büyük erkek ligleri ve Avrupa kupaları; kadın serileri (ör. ...WGAME) hiçbir zaman alınmaz (AGENTS.md).
+    game = [t for t in info if t and re.fullmatch(
+        r"KX(EPL|LALIGA|SERIEA|BUNDESLIGA|LIGUE1|UCL|UEL|UECL|SUPERLIG|EREDIVISIE|EFLCHAMPIONSHIP|UEFA)GAME", t)
+        and not excluded({"name": str(info.get(t) or "")})]
     print(f"Kalshi futbol maç serileri: {game}", flush=True)
     rows: list[dict[str, Any]] = []
     for s in game:
@@ -222,7 +224,7 @@ def collect_kalshi(start: dt.date, end: dt.date) -> list[dict[str, Any]]:
             if not isinstance(data, Mapping):
                 break
             for m in data.get("markets") or []:
-                rows.append({"series": s, **{k: m.get(k) for k in (
+                rows.append({"series": s, "series_title": info.get(s), **{k: m.get(k) for k in (
                     "ticker", "event_ticker", "title", "subtitle", "yes_sub_title", "result", "close_time",
                     "expected_expiration_time", "occurrence_datetime", "volume", "open_time", "rules_primary")}})
             cursor = data.get("cursor")
@@ -237,7 +239,7 @@ def collect_kalshi(start: dt.date, end: dt.date) -> list[dict[str, Any]]:
         row["ref_utc"] = ref.isoformat(timespec="seconds")
         endt = int(ref.timestamp())
         data = _request_json(sess, "GET", f"{KALSHI}/series/{row['series']}/markets/{row['ticker']}/candlesticks",
-                             params={"start_ts": endt - 30 * 3600, "end_ts": endt + 4 * 3600, "period_interval": 60},
+                             params={"start_ts": endt - 36 * 3600, "end_ts": endt + 4 * 3600, "period_interval": 60},
                              timeout=(6, 20), retries=3)
         cs = (data or {}).get("candlesticks") if isinstance(data, Mapping) else None
         row["mum"] = [{"t": c.get("end_period_ts"), "bid": (c.get("yes_bid") or {}).get("close_dollars") or (c.get("yes_bid") or {}).get("close"),

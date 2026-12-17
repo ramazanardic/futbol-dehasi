@@ -146,3 +146,56 @@ Polymarket -1440 dk, 3174 maç: kapanışa uzaklık Betfair erken 0.0567, Polyma
 Polymarket -360 dk, 3539 maç: kapanışa uzaklık Betfair erken 0.0550, Polymarket 0.0431; korelasyon 0.609; ≥2 puan ayrışınca aynı yön %91.9 (1611 taraf); ≥4 puan ayrışınca aynı yön %96.5 (343 taraf).
 Polymarket -60 dk, 1817 maç: kapanışa uzaklık Betfair erken 0.0543, Polymarket 0.0338; korelasyon 0.767; ≥2 puan ayrışınca aynı yön %94.7 (1442 taraf); ≥4 puan ayrışınca aynı yön %98.1 (368 taraf).
 
+## 6. Kalshi
+
+Polymarket kaydıyla eşleşen Kalshi maçı: 784 (fiyatlar saatlik, en çok 60 dk eski).
+
+| Zaman | Maç | Log-loss | Brier |
+|---|---:|---:|---:|
+| 24 saat önce | 729 | 0.9694 | 0.5739 |
+| 6 saat önce | 782 | 0.9692 | 0.5743 |
+| 1 saat önce | 783 | 0.9665 | 0.5729 |
+| son saat | 783 | 0.9645 | 0.5717 |
+
+### Kalshi son saat vs Polymarket 1 saat önce
+
+| Kaynak | Maç | Log-loss | Brier |
+|---|---:|---:|---:|
+| Kalshi (0 dk) | 780 | 0.9616 | 0.5699 |
+| Polymarket (-60 dk) | 780 | 0.9622 | 0.5702 |
+
+Eşli fark (Polymarket − Kalshi log-loss): +0.0005 ± 0.0012 (1 SH).
+Polymarket'e Kalshi karışımı: ilk yarıda seçilen ağırlık 1.00; ikinci yarıda (390 maç) 0.9866 → 0.9876 (fark +0.0010).
+
+### Kalshi 6 saat önce vs Polymarket 6 saat önce
+
+| Kaynak | Maç | Log-loss | Brier |
+|---|---:|---:|---:|
+| Kalshi (-360 dk) | 782 | 0.9692 | 0.5743 |
+| Polymarket (-360 dk) | 782 | 0.9690 | 0.5741 |
+
+Eşli fark (Polymarket − Kalshi log-loss): -0.0002 ± 0.0006 (1 SH).
+Polymarket'e Kalshi karışımı: ilk yarıda seçilen ağırlık 1.00; ikinci yarıda (391 maç) 0.9976 → 0.9982 (fark +0.0006).
+
+### Kalshi son saat, Polymarket 5 dk önce ve Betfair kapanış
+
+| Kaynak | Maç | Log-loss | Brier |
+|---|---:|---:|---:|
+| Betfair kapanış | 617 | 0.9693 | 0.5753 |
+| Kalshi (0 dk) | 617 | 0.9687 | 0.5750 |
+| Polymarket (-5 dk) | 617 | 0.9694 | 0.5754 |
+
+Eşli fark (Polymarket − Kalshi log-loss): +0.0007 ± 0.0011 (1 SH).
+Betfair kapanışına Kalshi karışımı: ilk yarıda seçilen ağırlık 1.00; ikinci yarıda (309 maç) 1.0051 → 1.0059 (fark +0.0008).
+
+### Kalshi 6 saat önce, Polymarket 6 saat önce ve Betfair kapanış
+
+| Kaynak | Maç | Log-loss | Brier |
+|---|---:|---:|---:|
+| Betfair kapanış | 620 | 0.9706 | 0.5763 |
+| Kalshi (-360 dk) | 620 | 0.9733 | 0.5779 |
+| Polymarket (-360 dk) | 620 | 0.9733 | 0.5778 |
+
+Eşli fark (Polymarket − Kalshi log-loss): -0.0001 ± 0.0006 (1 SH).
+Betfair kapanışına Kalshi karışımı: ilk yarıda seçilen ağırlık 0.10; ikinci yarıda (310 maç) 1.0071 → 1.0073 (fark +0.0003).
+
