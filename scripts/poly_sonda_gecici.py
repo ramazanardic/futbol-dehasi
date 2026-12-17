@@ -1,42 +1,56 @@
-"""Geçici: kapanmış Polymarket marketlerinde fiyat geçmişi uç noktalarını dener (salt okunur)."""
-import datetime as dt, json, sys, requests
-C = "https://clob.polymarket.com"; G = "https://gamma-api.polymarket.com"; D = "https://data-api.polymarket.com"
+"""Geçici: futbol listeleyen diğer ücretsiz tahmin piyasası API'lerini salt okunur yoklar."""
+import json, sys, requests
 s = requests.Session(); s.headers["User-Agent"] = "Mozilla/5.0 (QuantFoot research)"
-def get(url, params):
+def get(url, params=None):
     try:
-        r = s.get(url, params=params, timeout=40)
+        r = s.get(url, params=params or {}, timeout=40)
         try:
             js = r.json()
         except ValueError:
             js = r.text[:300]
-        if isinstance(js, dict) and isinstance(js.get("history"), list):
-            h = js["history"]; js = {"n": len(h), "ilk": h[:2], "son": h[-2:]}
-        elif isinstance(js, list):
-            js = {"n": len(js), "ilk": js[:2]}
-        return {"status": r.status_code, "yanit": js}
+        return r.status_code, js
     except Exception as e:
-        return {"hata": repr(e)}
-out = []
-for p in json.load(open("arastirma_cikti/fiyat_sonda_girdi.json")):
-    ko = int(dt.datetime.fromisoformat(p["ko"]).timestamp()); t = p["tok"]
-    rec = {"slug": p["slug"], "ko": p["ko"]}
-    rec["ts_f5"] = get(f"{C}/prices-history", {"market": t, "startTs": ko - 26*3600, "endTs": ko, "fidelity": 5})
-    rec["ts_f60"] = get(f"{C}/prices-history", {"market": t, "startTs": ko - 26*3600, "endTs": ko, "fidelity": 60})
-    rec["ts_f1_6h"] = get(f"{C}/prices-history", {"market": t, "startTs": ko - 6*3600, "endTs": ko, "fidelity": 1})
-    rec["max_f60"] = get(f"{C}/prices-history", {"market": t, "interval": "max", "fidelity": 60})
-    rec["max_f720"] = get(f"{C}/prices-history", {"market": t, "interval": "max", "fidelity": 720})
-    rec["all"] = get(f"{C}/prices-history", {"market": t, "interval": "all"})
-    rec["1w"] = get(f"{C}/prices-history", {"market": t, "interval": "1w", "fidelity": 5})
-    m = get(f"{G}/markets", {"clob_token_ids": t})
-    rec["gamma_market"] = m
-    try:
-        r = s.get(f"{G}/markets", params={"clob_token_ids": t}, timeout=40).json()
-        cid = r[0].get("conditionId")
-        rec["cid"] = cid
-        rec["trades"] = get(f"{D}/trades", {"market": cid, "limit": 500, "takerOnly": "false"})
-        rec["trades_ts"] = get(f"{D}/trades", {"market": cid, "limit": 500, "end": ko, "start": ko - 6*3600})
-    except Exception as e:
-        rec["cid_hata"] = repr(e)
-    out.append(rec)
-json.dump(out, open(sys.argv[1], "w"), indent=1, ensure_ascii=False, default=str)
-print(json.dumps(out, ensure_ascii=False, default=str)[:6000])
+        return None, repr(e)
+out = {}
+# Manifold (oyun parası)
+M = "https://api.manifold.markets/v0"
+man = {}
+for term in ["premier league", "champions league", "la liga", "serie a", "bundesliga", "super lig", "vs"]:
+    st, js = get(f"{M}/search-markets", {"term": term, "limit": 100, "sort": "most-popular"})
+    if isinstance(js, list):
+        rows = [{"q": m.get("question"), "vol": m.get("volume"), "bettors": m.get("uniqueBettorCount"),
+                 "closed": m.get("isResolved"), "type": m.get("outcomeType"), "close": m.get("closeTime")} for m in js]
+        man[term] = {"status": st, "n": len(js), "ornek": rows[:15]}
+    else:
+        man[term] = {"status": st, "yanit": str(js)[:300]}
+for slug in ["soccer", "football-soccer", "premier-league", "english-premier-league"]:
+    man["grup_" + slug] = {"status": get(f"{M}/group/{slug}")[0]}
+out["manifold"] = man
+# SX Bet (borsa; okunur API)
+X = "https://api.sx.bet"
+sx = {}
+for path, p in [("/sports", None), ("/leagues/active", {"sportId": 5}), ("/markets/active", {"sportIds": 5}),
+                ("/trades", {"sportXeventId": "", "pageSize": 5}), ("/summary/sport", None)]:
+    st, js = get(X + path, p)
+    txt = json.dumps(js)[:1500] if not isinstance(js, str) else js[:300]
+    sx[path] = {"status": st, "yanit": txt}
+st, js = get(X + "/markets/active", {"sportIds": 5})
+try:
+    mk = js["data"]["markets"]; sx["futbol_market_sayisi"] = len(mk)
+    sx["ligler"] = sorted({m.get("leagueLabel") for m in mk})[:80]
+    hashes = ",".join(m["marketHash"] for m in mk[:20])
+    st2, js2 = get(X + "/orders", {"marketHashes": hashes})
+    sx["emir_ornek"] = json.dumps(js2)[:1500]
+except Exception as e:
+    sx["hata"] = repr(e)
+out["sxbet"] = sx
+# Kalshi futbol serileri
+K = "https://api.elections.kalshi.com/trade-api/v2"
+st, js = get(f"{K}/series", {"category": "Sports"})
+try:
+    ser = js.get("series") or []
+    socc = [x for x in ser if any(w in (str(x.get("title", "")) + str(x.get("tags", ""))).lower() for w in ["soccer", "football", "premier", "liga", "champions", "serie", "bundesliga", "mls", "uefa"])]
+    out["kalshi"] = {"status": st, "spor_seri": len(ser), "futbol": [[x.get("ticker"), x.get("title")] for x in socc][:150]}
+except Exception as e:
+    out["kalshi"] = {"status": st, "hata": repr(e)}
+json.dump(out, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
