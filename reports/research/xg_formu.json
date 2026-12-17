@@ -1,0 +1,130 @@
+{
+ "120": {
+  "acilis": {
+   "mac": 5932,
+   "logloss_fark": -0.00037,
+   "logloss_ci95": [
+    -0.00081,
+    7e-05
+   ],
+   "rps_fark": -0.0001,
+   "rps_ci95": [
+    -0.00022,
+    3e-05
+   ],
+   "sezonlar": {
+    "2022/23": {
+     "mac": 1784,
+     "katsayi": 0.023,
+     "logloss_fark": 0.00025,
+     "rps_fark": 8e-05
+    },
+    "2023/24": {
+     "mac": 1715,
+     "katsayi": 0.0094,
+     "logloss_fark": -0.0003,
+     "rps_fark": -8e-05
+    },
+    "2024/25": {
+     "mac": 1683,
+     "katsayi": 0.032,
+     "logloss_fark": -0.00093,
+     "rps_fark": -0.00028
+    },
+    "2025/26": {
+     "mac": 750,
+     "katsayi": 0.0442,
+     "logloss_fark": -0.00075,
+     "rps_fark": -0.00012
+    }
+   },
+   "ligler": {
+    "D1": {
+     "mac": 987,
+     "logloss_fark": 0.0002
+    },
+    "E0": {
+     "mac": 1265,
+     "logloss_fark": -0.00043
+    },
+    "F1": {
+     "mac": 1106,
+     "logloss_fark": 4e-05
+    },
+    "I1": {
+     "mac": 1287,
+     "logloss_fark": -0.00061
+    },
+    "SP1": {
+     "mac": 1287,
+     "logloss_fark": -0.00086
+    }
+   }
+  },
+  "kapanis": {
+   "mac": 6726,
+   "logloss_fark": -0.00019,
+   "logloss_ci95": [
+    -0.0004,
+    2e-05
+   ],
+   "rps_fark": -5e-05,
+   "rps_ci95": [
+    -0.00011,
+    1e-05
+   ],
+   "sezonlar": {
+    "2022/23": {
+     "mac": 2013,
+     "katsayi": -0.0011,
+     "logloss_fark": -0.0,
+     "rps_fark": -0.0
+    },
+    "2023/24": {
+     "mac": 1949,
+     "katsayi": -0.0051,
+     "logloss_fark": 0.00015,
+     "rps_fark": 4e-05
+    },
+    "2024/25": {
+     "mac": 1913,
+     "katsayi": 0.0163,
+     "logloss_fark": -0.00055,
+     "rps_fark": -0.00017
+    },
+    "2025/26": {
+     "mac": 851,
+     "katsayi": 0.032,
+     "logloss_fark": -0.00062,
+     "rps_fark": -0.0001
+    }
+   },
+   "ligler": {
+    "D1": {
+     "mac": 987,
+     "logloss_fark": -0.0004
+    },
+    "E0": {
+     "mac": 1265,
+     "logloss_fark": -0.00037
+    },
+    "F1": {
+     "mac": 1106,
+     "logloss_fark": 0.00017
+    },
+    "I1": {
+     "mac": 1287,
+     "logloss_fark": -3e-05
+    },
+    "RUS": {
+     "mac": 795,
+     "logloss_fark": -0.00055
+    },
+    "SP1": {
+     "mac": 1286,
+     "logloss_fark": -0.0001
+    }
+   }
+  }
+ }
+}
