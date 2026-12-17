@@ -11,7 +11,7 @@ from __future__ import annotations
 from quantfoot.data.arsiv import espn_head_referee
 from quantfoot.data.fixture_scope import excluded
 import datetime as dt
-from functools import lru_cache
+from functools import lru_cache, wraps
 import re
 
 import requests
@@ -19,6 +19,36 @@ import requests
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 UA = {"User-Agent": "Mozilla/5.0 (QuantFoot research)"}
 REGULAR_MIN_STARTS = 4  # started >= 4 of the last 5 league games -> regular starter
+
+
+class _GeciciHata(Exception):
+    """A provider call failed (network, non-200, bad JSON); carries the value to return without caching it."""
+
+    def __init__(self, yedek):
+        super().__init__("geçici kaynak hatası")
+        self.yedek = yedek
+
+
+def _basari_onbellegi(maxsize: int):
+    """lru_cache that keeps only answers the provider actually gave.
+
+    A plain lru_cache also kept the empty result of a failed request, so one timeout hid a match's line-ups or a
+    team's injuries until the process restarted. The wrapped function raises ``_GeciciHata(yedek)`` on a failed
+    call; the caller gets ``yedek`` and the next call asks the provider again.
+    """
+    def deco(fn):
+        cached = lru_cache(maxsize=maxsize)(fn)
+
+        @wraps(fn)
+        def wrapper(*args):
+            try:
+                return cached(*args)
+            except _GeciciHata as e:
+                return e.yedek
+        wrapper.cache_clear = cached.cache_clear
+        wrapper.cache_info = cached.cache_info
+        return wrapper
+    return deco
 
 
 def _get(url: str, **params) -> dict | None:
@@ -48,9 +78,12 @@ def espn_events(date_str: str) -> list[dict]:
     return out
 
 
-@lru_cache(maxsize=4096)
+@_basari_onbellegi(maxsize=4096)
 def _summary(event_id: str) -> dict | None:
-    return _get(f"{BASE}/all/summary", event=event_id)  # "all" resolves any competition
+    js = _get(f"{BASE}/all/summary", event=event_id)  # "all" resolves any competition
+    if js is None:
+        raise _GeciciHata(None)
+    return js
 
 
 def _starters(summary: dict, team_id: str) -> list[dict]:
@@ -222,11 +255,13 @@ def _player_stats(athlete: dict) -> dict:
     return out
 
 
-@lru_cache(maxsize=1024)
+@_basari_onbellegi(maxsize=1024)
 def team_profile(slug: str, team_id: str) -> dict | None:
     """Season player data for one team: top scorers, assisters, goalkeepers, cards, and line-by-line (G/D/M/F) units."""
     js = _get(f"{BASE}/{slug}/teams/{team_id}/roster")
-    if not js or not js.get("athletes"):
+    if js is None:
+        raise _GeciciHata(None)
+    if not js.get("athletes"):
         return None
     players = []
     for a in js["athletes"]:
@@ -315,10 +350,12 @@ _NEWS_RE = re.compile(r"injur|ruled out|out for|sidelined|suspen|\bban\b|banned|
                       r"groin|calf|thigh|surgery|absence|absent|miss(?:es|ing)? (?:the|next|out)|red card|sent off", re.I)
 
 
-@lru_cache(maxsize=1024)
+@_basari_onbellegi(maxsize=1024)
 def team_news(slug: str, team_id: str) -> list[str]:
     """Latest ESPN team headlines that mention injuries, suspensions or absences."""
-    js = _get(f"{BASE}/{slug}/news", team=team_id, limit=15) or {}
+    js = _get(f"{BASE}/{slug}/news", team=team_id, limit=15)
+    if js is None:
+        raise _GeciciHata([])
     out = []
     for a in js.get("articles", []):
         text = f"{a.get('headline', '')} {a.get('description', '')}"
@@ -339,10 +376,12 @@ TEAM_STATS = {  # ESPN name -> (Turkish label, per game?)
 }
 
 
-@lru_cache(maxsize=1024)
+@_basari_onbellegi(maxsize=1024)
 def team_stats(slug: str, year: int, team_id: str) -> dict[str, str]:
     """Season team statistics (possession, shots, xG/xGA, big chances, corners, clean sheets, cards...)."""
     js = _get(f"{CORE}/{slug}/seasons/{year}/types/1/teams/{team_id}/statistics")
+    if js is None:
+        raise _GeciciHata({})
     stats: dict[str, float] = {}
     for cat in ((js or {}).get("splits") or {}).get("categories", []):
         for st in cat.get("stats", []):
@@ -581,10 +620,12 @@ FPL_URL = "https://fantasy.premierleague.com/api/bootstrap-static/"
 _FPL_STATUS = {"i": "sakat", "s": "cezalı", "d": "şüpheli", "u": "kadro dışı", "n": "oynayamaz"}
 
 
-@lru_cache(maxsize=1)
+@_basari_onbellegi(maxsize=1)
 def fpl_availability() -> dict[str, list[dict]]:
     """Team name -> unavailable/doubtful players, with a 'key' flag for regular starters (FPL starts share)."""
     js = _get(FPL_URL)
+    if js is None:
+        raise _GeciciHata({})
     if not js:
         return {}
     teams = {t["id"]: t["name"] for t in js.get("teams", [])}
