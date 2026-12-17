@@ -112,6 +112,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `deep_data_audit.py`: yerel 11footy SQLite dosyasında doğrulanmış erkek liglerinin xG, şut, kadro ve devre skoru kapsamını salt okunur denetler (araştırma; üretim entegrasyonu yok).
 - `arsiv_kapsam_denetimi.py`: arşiv kapsam raporu (kaynağı değiştirmez).
 - `arsiv_ozet.py`: ek arşiv özetini üretir veya doğrular.
+- `arsiv_iy_doldur.py`: arşivde boş ilk yarı skorlarını football-data'nın aynı maçından doldurur (`--kontrol` yalnız sayar).
 - `arsiv_tekrar_temizle.py`: arşivdeki aynı maçın tekrarlarını ve çelişen skorlarını ayıklar (`--kontrol` yalnız sayar).
 
 ## Gözden geçirilecekler

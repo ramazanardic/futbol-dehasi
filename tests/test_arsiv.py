@@ -215,3 +215,32 @@ def test_corrupt_row_is_repaired_from_same_day_football_data_match():
     yeni = mod.onar(satir, gunluk)
     assert (yeni["hg"], yeni["ag"], yeni["iy_ev"], yeni["kaynak"]) == ("5", "0", "3", "football-data")
     assert mod.onar({**satir, "tarih": "2025-11-04"}, gunluk) is None
+
+
+def _iy_doldur():
+    import importlib.util
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("arsiv_iy_doldur", root / "scripts" / "arsiv_iy_doldur.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_missing_half_score_is_filled_only_from_one_matching_football_data_game():
+    m = _iy_doldur()
+    gunluk = {"2025-08-16": [{"ev": {"arsenal"}, "dep": {"chelsea"}, "hg": 2, "ag": 1, "iy_ev": 1, "iy_dep": 0}]}
+    satir = {"tarih": "2025-08-17", "ev": "Arsenal FC", "dep": "Chelsea FC", "hg": "2", "ag": "1", "durum": "FT",
+             "iy_ev": "", "iy_dep": ""}
+    assert m.doldur([satir], gunluk) == 1 and (satir["iy_ev"], satir["iy_dep"]) == ("1", "0")
+    farkli_skor = {**satir, "hg": "3", "iy_ev": "", "iy_dep": ""}
+    dolu = {**satir, "iy_ev": "2", "iy_dep": "0"}
+    assert m.doldur([farkli_skor, dolu], gunluk) == 0
+    assert farkli_skor["iy_ev"] == "" and dolu["iy_ev"] == "2"
+    iki_aday = {"2025-08-16": gunluk["2025-08-16"] * 2}
+    assert m.doldur([{**satir, "iy_ev": "", "iy_dep": ""}], iki_aday) == 0
+
+
+def test_committed_archive_has_no_fillable_half_scores():
+    assert _iy_doldur().main(["--kontrol"]) == 0
