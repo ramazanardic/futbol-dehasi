@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-17T16:29:27+00:00",
+ "started_utc": "2026-12-17T16:59:27+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 33,
-  "smarkets_markets": 3960,
+  "smarkets_markets": 3955,
   "smarkets_contracts": 3930,
-  "smarkets_markets_illiquid": 698,
+  "smarkets_markets_illiquid": 712,
   "smarkets_references": 30,
   "smarkets_references_ah": 20,
-  "matchbook_events": 208,
+  "matchbook_events": 213,
   "matchbook_references": 30,
   "matchbook_references_ah": 29,
   "polymarket_events": 986,
   "polymarket_references": 3,
-  "the_odds_api_references": 1,
+  "the_odds_api_references": 0,
   "references_total": 354,
-  "usable_refreshed": 64
+  "usable_refreshed": 63
  },
  "samples": {
   "smarkets_event": {
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45502776",
    "inplay_enabled": true,
-   "modified": "2026-12-17T16:25:06.764748Z",
+   "modified": "2026-12-17T16:46:34.830907Z",
    "name": "Kongsvinger IL vs Hamarkameratene",
    "parent_id": "31945953",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -165,30 +165,26 @@
    "491237937": {
     "bids": [
      {
-      "price": 833,
-      "quantity": 6288279
-     },
-     {
-      "price": 800,
-      "quantity": 19847905
+      "price": 769,
+      "quantity": 13681239
      },
      {
       "price": 714,
-      "quantity": 55042300
+      "quantity": 67621305
      }
     ],
     "offers": [
      {
+      "price": 800,
+      "quantity": 1086957
+     },
+     {
+      "price": 833,
+      "quantity": 32480301
+     },
+     {
       "price": 870,
-      "quantity": 1095290
-     },
-     {
-      "price": 909,
-      "quantity": 38859433
-     },
-     {
-      "price": 952,
-      "quantity": 7857900
+      "quantity": 2548275
      },
      {
       "price": 1000,
@@ -1022,33 +1018,33 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 102.2431,
-   "lay-overround": 97.40259,
+   "back-overround": 101.10111,
+   "lay-overround": 98.63372,
    "number-of-winners": 1,
    "runners": [
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 278.992,
+       "available-amount": 140.87287,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.35,
-       "decimal-odds": 1.35,
+       "odds": 1.34,
+       "decimal-odds": 1.34,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 197.66822,
+       "available-amount": 50.9947,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.4,
-       "decimal-odds": 1.4,
+       "odds": 1.37,
+       "decimal-odds": 1.37,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-17T16:29:29.324Z",
+     "last-price-update-time": "2026-12-17T16:59:18.459Z",
      "event-id": 35136203052100023,
      "id": 35136204134201023,
      "market-id": 35136204132600023,
@@ -1062,25 +1058,25 @@
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 14.02354,
+       "available-amount": 26.51725,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.55,
-       "decimal-odds": 3.55,
+       "odds": 3.7,
+       "decimal-odds": 3.7,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 3.8246,
+       "available-amount": 6.82054,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.85,
-       "decimal-odds": 3.85,
+       "odds": 3.9,
+       "decimal-odds": 3.9,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-17T16:29:29.324Z",
+     "last-price-update-time": "2026-12-17T16:59:18.459Z",
      "event-id": 35136203052100023,
      "id": 35136204134500023,
      "market-id": 35136204132600023,
@@ -1115,19 +1111,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-17T16:29:48+00:00",
+  "last_seen_utc": "2026-12-17T16:59:42+00:00",
   "last_used": 150,
   "last_remaining": 350
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 2,
-  "allowance": 121,
+  "credits_spent": 0,
+  "allowance": 119,
   "remaining": 350,
-  "markets": "h2h,totals,spreads",
-  "leagues_due": 1,
-  "leagues_priced": 1,
-  "matches_priced": 1,
+  "markets": "h2h,totals",
+  "leagues_due": 0,
+  "leagues_priced": 0,
+  "matches_priced": 0,
   "window_min": [
    2.0,
    45.0
@@ -1136,6 +1132,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-17T16:29:48+00:00",
+ "finished_utc": "2026-12-17T16:59:42+00:00",
  "refresh_status": "published"
 }
