@@ -109,6 +109,19 @@ def test_nesine_picks_are_recorded_once_with_taken_odds(tmp_path):
     assert S.kaydet(led, _refs(_ref()), T0 + dt.timedelta(hours=1), _bulten(ms=(2.40, 3.40, 2.90)))["secim"] == 0
 
 
+def test_nesine_row_follows_fresh_sharp_price_with_same_odds(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    later = T0 + dt.timedelta(hours=1)
+    # Nesine oranı ve keskin fiyat aynı: yeni satır yok.
+    assert S.kaydet(led, _refs(_ref(fetched="2026-12-12T08:45:00+00:00")), later, _bulten())["nesine_oran"] == 0
+    # Nesine oranı aynı, keskin fiyat değişti: motor olasılığı yeni fiyatla yeniden yazılır.
+    moved = _ref(x12=(1.95, 3.70, 4.10), fetched="2026-12-12T08:50:00+00:00")
+    assert S.kaydet(led, _refs(moved), later, _bulten())["nesine_oran"] == 1
+    old, new = led.read("nesine")
+    assert old["oranlar"] == new["oranlar"] and new["motor_p"]["MS 1"] > old["motor_p"]["MS 1"]
+
+
 def test_bulten_errors_are_noted_not_fatal(tmp_path, monkeypatch):
     from quantfoot.markets import nesine_deger as nd
 

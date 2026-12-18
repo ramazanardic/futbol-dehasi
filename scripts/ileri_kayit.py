@@ -13,7 +13,7 @@ kaydet  ``references.json``'daki keskin fiyattan (Pinnacle varsa o, yoksa borsa)
         maçların fiyatı değiştiyse yeni fiyat satırı ekler (başlamadan önceki son satır = kapanış). Nesine bülteni
         okunabilirse değer listesini ve maç başına tercihi alınan oranla yazar; okunamazsa nedenini not eder.
         Eşleşen her maçın Nesine oranlarını (MS, 2,5, İY, İY/MS) motorun o anki olasılığı ve adil oranıyla
-        ``nesine.jsonl``'a yazar (yalnız oran değiştiğinde); İY ve İY/MS'te Yarı Motoru'nun değerli bulduğu seçimler
+        ``nesine.jsonl``'a yazar (oran ya da taze fiyatla motor olasılığı değiştiğinde); İY ve İY/MS'te Yarı Motoru'nun değerli bulduğu seçimler
         ``yari_deger`` türüyle seçimlere girer ve ilk yarı skoruyla sonuçlanır.
         2.5 fiyatı olmayan maçta yalnız sonuç pazarları kaydedilir (SISTEM_HARITASI kuralı).
 sonuc   başlamasının üstünden 90 dk geçmiş, sonucu olmayan maçları ESPN'de ad + başlama saatiyle eşler; doğrulanmış
@@ -554,8 +554,12 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                       and (not verified_at(onceki_nes)
                            or IK.utc(kiyas["bulten_gozlem_utc"]) > IK.utc(onceki_nes["bulten_gozlem_utc"])
                            or not onceki_nes.get("model_kickoff_utc") or not onceki_nes.get("bulten_kickoff_utc")))
-        if onceki_nes.get("oranlar") != oranlar or yeni_kanit or (fresh and onceki_nes.get("fiyat_eski")):
-            row = nesine_row({**base, **kiyas, "pazar_durum": board_state}, oranlar, full, yari, b.get("yari_mtid"))
+        row = nesine_row({**base, **kiyas, "pazar_durum": board_state}, oranlar, full, yari, b.get("yari_mtid"))
+        # Nesine oranı aynı kalsa da keskin fiyat değişip motor olasılığı oynadıysa yeni satır: maç öncesi son satır en
+        # taze fiyatla hesaplanmış olur (reports/research/zamanlama.md: MS log-loss anlamlı iyileşiyor).
+        motor_degisti = fresh and bool(onceki_nes.get("motor_p")) and onceki_nes["motor_p"] != row["motor_p"]
+        if (onceki_nes.get("oranlar") != oranlar or yeni_kanit or (fresh and onceki_nes.get("fiyat_eski"))
+                or motor_degisti):
             new_n.append(row)
             last_nes[rec["id"]] = row
         if not fresh:
