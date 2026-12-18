@@ -1,25 +1,7 @@
 {
- "uretim_utc": "2026-12-18T12:20:39+00:00",
+ "uretim_utc": "2026-12-18T13:21:09+00:00",
  "taban": 1.05,
  "secimler": [
-  {
-   "id": "202612181945-lecce-inter-milan",
-   "ev": "Lecce",
-   "dep": "Inter Milan",
-   "lig": "I1",
-   "kickoff_utc": "2026-12-18T19:45:00+00:00",
-   "pazar": "İY 2.5 Alt",
-   "p": 0.8121,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
   {
    "id": "202612181730-frosinone-lazio",
    "ev": "Frosinone",
@@ -27,8 +9,8 @@
    "lig": "I1",
    "kickoff_utc": "2026-12-18T17:30:00+00:00",
    "pazar": "İY 0.5 Üst",
-   "p": 0.8054,
-   "oran": 1.06,
+   "p": 0.8055,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.8,
@@ -45,7 +27,7 @@
    "lig": null,
    "kickoff_utc": "2026-12-18T14:15:00+00:00",
    "pazar": "ÇŞ 1X",
-   "p": 0.8035,
+   "p": 0.8003,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -57,14 +39,14 @@
    }
   },
   {
-   "id": "202612181900-sc-telstar-willem-ii",
-   "ev": "SC Telstar",
-   "dep": "Willem II",
-   "lig": "N1",
-   "kickoff_utc": "2026-12-18T19:00:00+00:00",
-   "pazar": "1.5 Üst",
-   "p": 0.799,
-   "oran": 1.06,
+   "id": "202612181930-bayern-munich-werder-bremen",
+   "ev": "Bayern Munich",
+   "dep": "Werder Bremen",
+   "lig": "D1",
+   "kickoff_utc": "2026-12-18T19:30:00+00:00",
+   "pazar": "Ev 1.5 Üst",
+   "p": 0.7969,
+   "oran": 1.08,
    "gecmis_dilim": {
     "aralik": [
      0.75,
@@ -80,9 +62,27 @@
    "dep": "Cremonese",
    "lig": "I2",
    "kickoff_utc": "2026-12-18T19:30:00+00:00",
-   "pazar": "İY KG Yok",
-   "p": 0.7973,
+   "pazar": "Hnd(+1) 1",
+   "p": 0.796,
    "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612181900-sc-telstar-willem-ii",
+   "ev": "SC Telstar",
+   "dep": "Willem II",
+   "lig": "N1",
+   "kickoff_utc": "2026-12-18T19:00:00+00:00",
+   "pazar": "1.5 Üst",
+   "p": 0.795,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.75,
