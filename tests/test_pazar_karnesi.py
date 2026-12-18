@@ -142,3 +142,17 @@ def test_season_end_shift_is_walk_forward_and_touches_only_single_goal_markets()
     assert (out[season == 2020] == 0.5).all()
     assert (out[(season == 2022) & son, 0] > 0.5).all() and (out[~son] == 0.5).all()
     assert (out[:, 4] == 0.5).all()  # kombine pazar değişmez
+
+
+def test_help_survives_narrow_console_encoding(monkeypatch):
+    # Windows konsolu (cp1254) "−" yazamıyordu; --help UnicodeEncodeError ile çöküyordu.
+    import io
+    import sys
+
+    import pytest
+
+    out = io.TextIOWrapper(io.BytesIO(), encoding="cp1254")
+    monkeypatch.setattr(sys, "stdout", out)
+    with pytest.raises(SystemExit) as exc:
+        pk.main(["--help"])
+    assert exc.value.code == 0
