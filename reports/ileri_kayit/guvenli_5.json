@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-18T07:03:52+00:00",
+ "uretim_utc": "2026-12-18T07:19:12+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -11,6 +11,24 @@
    "pazar": "MS 1",
    "p": 0.7931,
    "oran": 1.06,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612180830-pss-sleman-persijap-jepara",
+   "ev": "PSS Sleman",
+   "dep": "Persijap Jepara",
+   "lig": "IDN",
+   "kickoff_utc": "2026-12-18T08:30:00+00:00",
+   "pazar": "İY KG Yok",
+   "p": 0.7831,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.75,
@@ -46,7 +64,7 @@
    "kickoff_utc": "2026-12-18T14:45:00+00:00",
    "pazar": "İY ÇŞ 1X",
    "p": 0.7759,
-   "oran": 1.05,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.75,
@@ -65,24 +83,6 @@
    "pazar": "İY ÇŞ 1X",
    "p": 0.7635,
    "oran": 1.08,
-   "gecmis_dilim": {
-    "aralik": [
-     0.75,
-     0.8
-    ],
-    "n": 154752,
-    "gercek": 0.7761
-   }
-  },
-  {
-   "id": "202612181230-el-mansoura-proxy-work-club",
-   "ev": "El Mansoura",
-   "dep": "Proxy Work Club",
-   "lig": null,
-   "kickoff_utc": "2026-12-18T12:30:00+00:00",
-   "pazar": "ÇŞ 1X",
-   "p": 0.7599,
-   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.75,
