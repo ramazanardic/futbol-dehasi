@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T07:01:50+00:00",
+ "generated_utc": "2026-12-18T07:31:55+00:00",
  "full_utc": "2026-12-18T01:48:39+00:00",
  "references": [
   {
@@ -585,47 +585,21 @@
    "away": "Java United FC",
    "kickoff_utc": "2026-12-18T08:30:00.000Z",
    "x12": [
-    2.5011,
-    3.9514,
-    2.8809
+    2.5336,
+    3.9044,
+    2.8639
    ],
-   "ou": [
-    2.5,
-    [
-     1.5776,
-     2.7314
-    ]
-   ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0096,
-   "ou_spread": 0.0296,
+   "ou": null,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0156,
    "ah": [
     -0.5,
     [
-     2.5012,
-     1.6661
+     2.5177,
+     1.6589
     ]
    ],
-   "ah_spread": 0.0128,
-   "markets": {
-    "Over/under 3.5": {
-     "OVER|Over": 0.4136,
-     "UNDER|Under": 0.5864
-    },
-    "Over/under 2.5": {
-     "OVER|Over": 0.6339,
-     "UNDER|Under": 0.3661
-    },
-    "First half over/under 1.5": {
-     "OVER|Over": 0.4238,
-     "UNDER|Under": 0.5762
-    },
-    "Half-time result": {
-     "HOME|Persik Kediri": 0.3254,
-     "AWAY|Java United FC": 0.2949,
-     "DRAW|Draw": 0.3796
-    }
-   }
+   "ah_spread": 0.0218
   },
   {
    "source": "Matchbook (borsa)",
@@ -633,40 +607,40 @@
    "away": "Persijap Jepara",
    "kickoff_utc": "2026-12-18T08:30:00.000Z",
    "x12": [
-    1.6805,
-    4.4509,
-    5.5477
+    1.7019,
+    4.4416,
+    5.3401
    ],
    "ou": [
     2.5,
     [
-     1.7072,
-     2.414
+     1.7181,
+     2.3926
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0097,
-   "ou_spread": 0.0342,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0103,
+   "ou_spread": 0.0316,
    "ah": [
-    -1.0,
+    -0.5,
     [
-     2.1206,
-     1.8924
+     1.7047,
+     2.4191
     ]
    ],
-   "ah_spread": 0.0397,
+   "ah_spread": 0.0137,
    "markets": {
     "Over/under 1.5": {
      "OVER|Over": 0.8047,
      "UNDER|Under": 0.1953
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.5857,
-     "UNDER|Under": 0.4143
+     "OVER|Over": 0.582,
+     "UNDER|Under": 0.418
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.359,
-     "UNDER|Under": 0.641
+     "OVER|Over": 0.3597,
+     "UNDER|Under": 0.6403
     },
     "Over/under 5.5": {
      "OVER|Over": 0.087,
@@ -680,18 +654,10 @@
      "OVER|Over": 0.3924,
      "UNDER|Under": 0.6076
     },
-    "First half over/under 0.5": {
-     "OVER|Over": 0.744,
-     "UNDER|Under": 0.256
-    },
-    "Both teams to score": {
-     "YES|Yes": 0.5685,
-     "NO|No": 0.4315
-    },
     "Half-time result": {
-     "HOME|PSS Sleman": 0.4462,
-     "AWAY|Persijap Jepara": 0.1755,
-     "DRAW|Draw": 0.3784
+     "HOME|PSS Sleman": 0.439,
+     "AWAY|Persijap Jepara": 0.1775,
+     "DRAW|Draw": 0.3835
     }
    }
   },
@@ -701,77 +667,77 @@
    "away": "Perth Glory",
    "kickoff_utc": "2026-12-18T08:40:00.000Z",
    "x12": [
-    1.685,
-    4.3373,
-    5.6823
+    1.6634,
+    4.3937,
+    5.8408
    ],
    "ou": [
     2.5,
     [
-     1.8487,
-     2.1783
+     1.8105,
+     2.2337
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.014,
-   "ou_spread": 0.0175,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0108,
+   "ou_spread": 0.0239,
    "ah": [
     -1.0,
     [
-     2.2042,
-     1.8304
+     2.1609,
+     1.8614
     ]
    ],
-   "ah_spread": 0.0208,
+   "ah_spread": 0.0257,
    "markets": {
     "Over/under 4.5": {
-     "OVER|Over": 0.1527,
-     "UNDER|Under": 0.8473
+     "OVER|Over": 0.1569,
+     "UNDER|Under": 0.8431
     },
     "Over/under 5.5": {
-     "OVER|Over": 0.0648,
-     "UNDER|Under": 0.9352
+     "OVER|Over": 0.0678,
+     "UNDER|Under": 0.9322
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.5409,
-     "UNDER|Under": 0.4591
+     "OVER|Over": 0.5523,
+     "UNDER|Under": 0.4477
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.3102,
-     "UNDER|Under": 0.6898
+     "OVER|Over": 0.32,
+     "UNDER|Under": 0.68
     },
     "Over/under 1.5": {
-     "OVER|Over": 0.7769,
-     "UNDER|Under": 0.2231
+     "OVER|Over": 0.784,
+     "UNDER|Under": 0.216
     },
     "First half over/under 1.5": {
-     "OVER|Over": 0.3565,
-     "UNDER|Under": 0.6435
+     "OVER|Over": 0.3627,
+     "UNDER|Under": 0.6373
     },
     "First half over/under 0.5": {
-     "OVER|Over": 0.7196,
-     "UNDER|Under": 0.2804
+     "OVER|Over": 0.7248,
+     "UNDER|Under": 0.2752
     },
     "Over/under 0.5": {
      "OVER|Over": 0.9476,
      "UNDER|Under": 0.0524
     },
     "Over/under 6.5": {
-     "OVER|Over": 0.0328,
-     "UNDER|Under": 0.9672
+     "OVER|Over": 0.0351,
+     "UNDER|Under": 0.9649
     },
     "First half over/under 2.5": {
      "OVER|Over": 0.1344,
      "UNDER|Under": 0.8656
     },
     "Both teams to score": {
-     "YES|Yes": 0.5341,
-     "NO|No": 0.4659
+     "YES|Yes": 0.5372,
+     "NO|No": 0.4628
     },
     "Half-time result": {
-     "HOME|Sydney FC": 0.435,
-     "AWAY|Perth Glory": 0.1698,
-     "DRAW|Draw": 0.3952
+     "HOME|Sydney FC": 0.4412,
+     "AWAY|Perth Glory": 0.1659,
+     "DRAW|Draw": 0.3929
     }
    }
   },
@@ -781,29 +747,25 @@
    "away": "Sabah FA",
    "kickoff_utc": "2026-12-18T09:30:00.000Z",
    "x12": [
-    1.0378,
-    34.2394,
-    139.1078
+    1.038,
+    34.0793,
+    138.4572
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0185,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0107,
    "ah": [
     -0.5,
     [
-     1.0383,
-     27.1349
+     1.0394,
+     26.3846
     ]
    ],
-   "ah_spread": 0.0177,
+   "ah_spread": 0.0198,
    "markets": {
-    "Over/under 3.5": {
-     "OVER|Over": 0.6845,
-     "UNDER|Under": 0.3155
-    },
     "Over/under 1.5": {
-     "OVER|Over": 0.9442,
-     "UNDER|Under": 0.0558
+     "OVER|Over": 0.9449,
+     "UNDER|Under": 0.0551
     }
    }
   },
@@ -824,22 +786,18 @@
      2.9165
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
    "x12_spread": 0.0126,
    "ou_spread": 0.0397,
    "ah": [
     -1.5,
     [
-     2.2894,
-     1.7756
+     2.2989,
+     1.7699
     ]
    ],
-   "ah_spread": 0.0349,
+   "ah_spread": 0.0319,
    "markets": {
-    "First half over/under 0.5": {
-     "OVER|Over": 0.7782,
-     "UNDER|Under": 0.2218
-    },
     "Over/under 1.5": {
      "OVER|Over": 0.8473,
      "UNDER|Under": 0.1527
@@ -849,25 +807,25 @@
      "UNDER|Under": 0.3429
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.4333,
-     "UNDER|Under": 0.5667
+     "OVER|Over": 0.4375,
+     "UNDER|Under": 0.5625
     },
     "Over/under 4.5": {
      "OVER|Over": 0.2478,
      "UNDER|Under": 0.7522
     },
     "First half over/under 1.5": {
-     "OVER|Over": 0.4435,
-     "UNDER|Under": 0.5565
+     "OVER|Over": 0.4446,
+     "UNDER|Under": 0.5554
     },
     "Over/under 6.5": {
-     "OVER|Over": 0.0558,
-     "UNDER|Under": 0.9442
+     "OVER|Over": 0.0548,
+     "UNDER|Under": 0.9452
     },
     "Half-time result": {
-     "HOME|Bali United": 0.5029,
-     "AWAY|PSIM Yogyakarta": 0.1547,
-     "DRAW|Draw": 0.3424
+     "HOME|Bali United": 0.5036,
+     "AWAY|PSIM Yogyakarta": 0.1545,
+     "DRAW|Draw": 0.3419
     }
    }
   },
@@ -888,7 +846,7 @@
      1.8281
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
    "x12_spread": 0.0162,
    "ou_spread": 0.0239,
    "ah": [
@@ -917,8 +875,8 @@
      "UNDER|Under": 0.547
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.2331,
-     "UNDER|Under": 0.7669
+     "OVER|Over": 0.2358,
+     "UNDER|Under": 0.7642
     },
     "First half over/under 0.5": {
      "OVER|Over": 0.6698,
@@ -948,9 +906,9 @@
      "AWAY_AWAY|HAPOEL PETAH TIKVA/HAPOEL PETAH TIKVA": 0.1393
     },
     "Half-time result": {
-     "HOME|Hapoel Jerusalem": 0.3357,
-     "AWAY|Hapoel Petah Tikva": 0.2239,
-     "DRAW|Draw": 0.4404
+     "HOME|Hapoel Jerusalem": 0.3367,
+     "AWAY|Hapoel Petah Tikva": 0.225,
+     "DRAW|Draw": 0.4383
     }
    }
   },
@@ -960,9 +918,9 @@
    "away": "Persebaya Surabaya",
    "kickoff_utc": "2026-12-18T12:00:00.000Z",
    "x12": [
-    2.1776,
-    3.7626,
-    3.6363
+    2.1979,
+    3.7461,
+    3.5962
    ],
    "ou": [
     2.5,
@@ -971,17 +929,17 @@
      2.0513
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0114,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0083,
    "ou_spread": 0.0263,
    "ah": [
     -0.5,
     [
-     2.1783,
-     1.8487
+     2.2019,
+     1.832
     ]
    ],
-   "ah_spread": 0.0084,
+   "ah_spread": 0.0165,
    "markets": {
     "Over/under 0.5": {
      "OVER|Over": 0.9303,
@@ -1012,9 +970,9 @@
      "UNDER|Under": 0.2949
     },
     "Half-time result": {
-     "HOME|Persita Tangerang": 0.3463,
-     "AWAY|Persebaya Surabaya": 0.2386,
-     "DRAW|Draw": 0.4152
+     "HOME|Persita Tangerang": 0.3471,
+     "AWAY|Persebaya Surabaya": 0.2383,
+     "DRAW|Draw": 0.4146
     }
    }
   },
@@ -1024,20 +982,13 @@
    "away": "Hoang Anh Gia Lai",
    "kickoff_utc": "2026-12-18T12:15:00.000Z",
    "x12": [
-    1.6946,
-    4.1692,
-    5.8808
+    1.6793,
+    4.1315,
+    6.1547
    ],
-   "ou": [
-    2.5,
-    [
-     2.0,
-     2.0
-    ]
-   ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0176,
-   "ou_spread": 0.0374,
+   "ou": null,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0209,
    "ah": [
     -0.5,
     [
@@ -1047,25 +998,29 @@
    ],
    "ah_spread": 0.0198,
    "markets": {
+    "Over/under 1.5": {
+     "OVER|Over": 0.7432,
+     "UNDER|Under": 0.2568
+    },
     "Over/under 5.5": {
-     "OVER|Over": 0.0584,
-     "UNDER|Under": 0.9416
+     "OVER|Over": 0.0562,
+     "UNDER|Under": 0.9438
     },
     "First half over/under 2.5": {
-     "OVER|Over": 0.1121,
-     "UNDER|Under": 0.8879
-    },
-    "Over/under 2.5": {
-     "OVER|Over": 0.5,
-     "UNDER|Under": 0.5
+     "OVER|Over": 0.1102,
+     "UNDER|Under": 0.8898
     },
     "Over/under 4.5": {
      "OVER|Over": 0.1303,
      "UNDER|Under": 0.8697
     },
     "Over/under 0.5": {
-     "OVER|Over": 0.9294,
-     "UNDER|Under": 0.0706
+     "OVER|Over": 0.9261,
+     "UNDER|Under": 0.0739
+    },
+    "Both teams to score": {
+     "YES|Yes": 0.4963,
+     "NO|No": 0.5037
     }
    }
   },
@@ -1082,29 +1037,29 @@
    "ou": [
     2.5,
     [
-     2.9084,
-     1.524
+     2.9298,
+     1.5182
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
    "x12_spread": 0.0208,
-   "ou_spread": 0.0318,
+   "ou_spread": 0.0371,
    "ah": [
     -0.5,
     [
-     2.2769,
-     1.7831
+     2.2676,
+     1.7889
     ]
    ],
-   "ah_spread": 0.0231,
+   "ah_spread": 0.0272,
    "markets": {
     "Over/under 0.5": {
      "OVER|Over": 0.8637,
      "UNDER|Under": 0.1363
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.3438,
-     "UNDER|Under": 0.6562
+     "OVER|Over": 0.3413,
+     "UNDER|Under": 0.6587
     },
     "Over/under 3.5": {
      "OVER|Over": 0.1592,
@@ -1119,8 +1074,8 @@
      "UNDER|Under": 0.4023
     },
     "First half over/under 2.5": {
-     "OVER|Over": 0.0644,
-     "UNDER|Under": 0.9356
+     "OVER|Over": 0.0651,
+     "UNDER|Under": 0.9349
     }
    }
   },
@@ -1130,20 +1085,20 @@
    "away": "Delta United",
    "kickoff_utc": "2026-12-18T12:30:00.000Z",
    "x12": [
-    1.5153,
-    4.3321,
-    9.1557
+    1.517,
+    4.3369,
+    9.0735
    ],
    "ou": [
     2.5,
     [
-     2.1865,
-     1.8428
+     2.195,
+     1.8369
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
    "x12_spread": 0.0173,
-   "ou_spread": 0.0292,
+   "ou_spread": 0.0331,
    "ah": [
     -1.5,
     [
@@ -1158,8 +1113,8 @@
      "UNDER|Under": 0.0848
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.4574,
-     "UNDER|Under": 0.5426
+     "OVER|Over": 0.4556,
+     "UNDER|Under": 0.5444
     },
     "Over/under 3.5": {
      "OVER|Over": 0.2412,
@@ -1170,12 +1125,8 @@
      "UNDER|Under": 0.8945
     },
     "First half over/under 2.5": {
-     "OVER|Over": 0.1023,
-     "UNDER|Under": 0.8977
-    },
-    "Both teams to score": {
-     "YES|Yes": 0.4287,
-     "NO|No": 0.5713
+     "OVER|Over": 0.1012,
+     "UNDER|Under": 0.8988
     }
    }
   },
@@ -1185,21 +1136,21 @@
    "away": "Ismaily",
    "kickoff_utc": "2026-12-18T12:30:00.000Z",
    "x12": [
-    1.9787,
-    3.1402,
-    5.6766
+    1.9335,
+    3.2543,
+    5.6971
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0178,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0215,
    "ah": [
     -0.5,
     [
-     1.9828,
-     2.0175
+     1.9283,
+     2.0773
     ]
    ],
-   "ah_spread": 0.0268,
+   "ah_spread": 0.0278,
    "markets": {
     "Over/under 0.5": {
      "OVER|Over": 0.8489,
@@ -1225,73 +1176,65 @@
    "away": "Al Diriyah",
    "kickoff_utc": "2026-12-18T13:00:00.000Z",
    "x12": [
-    3.0076,
-    3.8516,
-    2.4517
+    2.9744,
+    3.9589,
+    2.4319
    ],
    "ou": [
     2.5,
     [
-     1.7101,
-     2.4082
+     1.6458,
+     2.5484
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0167,
-   "ou_spread": 0.031,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0158,
+   "ou_spread": 0.0339,
    "ah": [
     0.0,
     [
-     2.262,
-     1.7924
+     2.2587,
+     1.7945
     ]
    ],
-   "ah_spread": 0.0314,
+   "ah_spread": 0.0342,
    "markets": {
-    "First half over/under 0.5": {
-     "OVER|Over": 0.7418,
-     "UNDER|Under": 0.2582
-    },
     "First half over/under 2.5": {
-     "OVER|Over": 0.1544,
-     "UNDER|Under": 0.8456
+     "OVER|Over": 0.1597,
+     "UNDER|Under": 0.8403
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.3573,
-     "UNDER|Under": 0.6427
+     "OVER|Over": 0.3814,
+     "UNDER|Under": 0.6186
     },
     "Over/under 4.5": {
-     "OVER|Over": 0.1863,
-     "UNDER|Under": 0.8137
+     "OVER|Over": 0.1991,
+     "UNDER|Under": 0.8009
     },
     "First half over/under 1.5": {
-     "OVER|Over": 0.3881,
-     "UNDER|Under": 0.6119
+     "OVER|Over": 0.4023,
+     "UNDER|Under": 0.5977
     },
     "Over/under 1.5": {
-     "OVER|Over": 0.8017,
-     "UNDER|Under": 0.1983
+     "OVER|Over": 0.8137,
+     "UNDER|Under": 0.1863
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.5847,
-     "UNDER|Under": 0.4153
+     "OVER|Over": 0.6076,
+     "UNDER|Under": 0.3924
     },
     "Over/under 5.5": {
-     "OVER|Over": 0.0883,
-     "UNDER|Under": 0.9117
-    },
-    "Over/under 0.5": {
-     "OVER|Over": 0.9454,
-     "UNDER|Under": 0.0546
+     "OVER|Over": 0.0901,
+     "UNDER|Under": 0.9099
     },
     "Both teams to score": {
-     "YES|Yes": 0.6118,
-     "NO|No": 0.3882
+     "YES|Yes": 0.6232,
+     "NO|No": 0.3768
     },
     "Half-time result": {
-     "HOME|Al-Khaleej Saihat": 0.2806,
-     "AWAY|Al Diriyah": 0.3265,
-     "DRAW|Draw": 0.3929
+     "HOME|Al-Khaleej Saihat": 0.2831,
+     "AWAY|Al Diriyah": 0.3288,
+     "DRAW|Draw": 0.3881
     }
    }
   },
@@ -1301,21 +1244,21 @@
    "away": "FC Kafr Qasim",
    "kickoff_utc": "2026-12-18T13:00:00.000Z",
    "x12": [
-    2.9672,
-    3.4789,
-    2.6628
+    2.9713,
+    3.4836,
+    2.6569
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
    "x12_spread": 0.0194,
    "ah": [
     0.5,
     [
-     1.6059,
-     2.6503
+     1.6035,
+     2.6569
     ]
    ],
-   "ah_spread": 0.0199
+   "ah_spread": 0.0194
   },
   {
    "source": "Matchbook (borsa)",
@@ -1323,21 +1266,21 @@
    "away": "Maccabi Ahi Nazareth",
    "kickoff_utc": "2026-12-18T13:00:00.000Z",
    "x12": [
-    2.0817,
-    3.7541,
-    3.9488
+    2.0888,
+    3.7538,
+    3.9237
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0286,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0193,
    "ah": [
     -0.5,
     [
-     2.0776,
-     1.928
+     2.0996,
+     1.9095
     ]
    ],
-   "ah_spread": 0.0327
+   "ah_spread": 0.0219
   },
   {
    "source": "Matchbook (borsa)",
@@ -1345,36 +1288,25 @@
    "away": "Kiryat Yam SC",
    "kickoff_utc": "2026-12-18T13:00:00.000Z",
    "x12": [
-    2.1493,
-    4.0183,
-    3.498
+    2.1353,
+    4.1021,
+    3.4733
    ],
-   "ou": [
-    2.5,
-    [
-     1.6082,
-     2.6441
-    ]
-   ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0216,
-   "ou_spread": 0.0314,
+   "ou": null,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0178,
    "ah": [
     -0.5,
     [
-     2.1461,
-     1.8725
+     2.1269,
+     1.8874
     ]
    ],
-   "ah_spread": 0.0303,
+   "ah_spread": 0.0224,
    "markets": {
-    "Over/under 2.5": {
-     "OVER|Over": 0.6218,
-     "UNDER|Under": 0.3782
-    },
     "Over/under 3.5": {
-     "OVER|Over": 0.3957,
-     "UNDER|Under": 0.6043
+     "OVER|Over": 0.3975,
+     "UNDER|Under": 0.6025
     }
    }
   },
@@ -1384,28 +1316,28 @@
    "away": "Al-Faisaly Harmah",
    "kickoff_utc": "2026-12-18T14:45:00.000Z",
    "x12": [
-    2.1245,
-    3.7031,
-    3.857
+    2.1608,
+    3.6965,
+    3.7499
    ],
    "ou": [
     2.5,
     [
-     1.9374,
-     2.0668
+     1.9468,
+     2.0562
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
    "x12_spread": 0.0219,
-   "ou_spread": 0.0327,
+   "ou_spread": 0.0378,
    "ah": [
     -0.5,
     [
-     2.0936,
-     1.9144
+     2.183,
+     1.8453
     ]
    ],
-   "ah_spread": 0.038,
+   "ah_spread": 0.0376,
    "markets": {
     "Over/under 0.5": {
      "OVER|Over": 0.9235,
@@ -1416,8 +1348,8 @@
      "UNDER|Under": 0.2472
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.5162,
-     "UNDER|Under": 0.4838
+     "OVER|Over": 0.5137,
+     "UNDER|Under": 0.4863
     },
     "Over/under 3.5": {
      "OVER|Over": 0.2907,
@@ -1432,8 +1364,8 @@
      "UNDER|Under": 0.2952
     },
     "First half over/under 1.5": {
-     "OVER|Over": 0.3413,
-     "UNDER|Under": 0.6587
+     "OVER|Over": 0.3438,
+     "UNDER|Under": 0.6562
     },
     "First half over/under 2.5": {
      "OVER|Over": 0.1226,
@@ -1448,9 +1380,9 @@
      "NO|No": 0.4452
     },
     "Half-time result": {
-     "HOME|Al-Taawoun Buraidah": 0.3584,
-     "AWAY|Al-Faisaly Harmah": 0.2229,
-     "DRAW|Draw": 0.4187
+     "HOME|Al-Taawoun Buraidah": 0.3512,
+     "AWAY|Al-Faisaly Harmah": 0.2302,
+     "DRAW|Draw": 0.4185
     }
    }
   },
@@ -1471,7 +1403,7 @@
      1.9144
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
    "x12_spread": 0.0171,
    "ou_spread": 0.038,
    "ah": [
@@ -9345,30 +9277,30 @@
      2.1978
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "aus-syd-per-2026-12-18",
     "url": "https://polymarket.com/event/aus-syd-per-2026-12-18",
-    "volume_usd": 19370.43,
-    "volume_24h_usd": 19304.76,
-    "liquidity_usd": 316336.1,
-    "bid_depth_usd": 29851.73,
-    "ask_depth_usd": 64291.18,
+    "volume_usd": 21552.03,
+    "volume_24h_usd": 21486.36,
+    "liquidity_usd": 309843.88,
+    "bid_depth_usd": 27102.0,
+    "ask_depth_usd": 62087.24,
     "side_depth": {
      "HOME": {
-      "bid_usd": 18244.63,
-      "ask_usd": 37849.02,
-      "imbalance": -0.349
+      "bid_usd": 14001.42,
+      "ask_usd": 34091.11,
+      "imbalance": -0.418
      },
      "DRAW": {
-      "bid_usd": 6716.2,
-      "ask_usd": 8665.07,
-      "imbalance": -0.127
+      "bid_usd": 7454.75,
+      "ask_usd": 10034.08,
+      "imbalance": -0.147
      },
      "AWAY": {
-      "bid_usd": 4890.9,
-      "ask_usd": 17777.09,
-      "imbalance": -0.568
+      "bid_usd": 5645.83,
+      "ask_usd": 17962.05,
+      "imbalance": -0.522
      }
     },
     "is_live": false,
@@ -9400,19 +9332,18 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 8075.3,
-     "ask_usd": 28394.68
+     "bid_usd": 9471.85,
+     "ask_usd": 20483.89
     },
     "steam": {
      "HOME": {
       "delta_1h": 0.01,
-      "delta_6h": 0.01,
+      "delta_6h": 0.015,
       "delta_24h": 0.025
      },
      "DRAW": {
       "delta_1h": 0.0,
-      "delta_6h": -0.005,
-      "delta_24h": 0.0
+      "delta_6h": -0.005
      },
      "AWAY": {
       "delta_1h": -0.01,
@@ -9444,17 +9375,17 @@
      "UNDER|Under": 0.285
     },
     "First Half Over/Under 1.5": {
-     "OVER|Over": 0.35,
-     "UNDER|Under": 0.65
+     "OVER|Over": 0.36,
+     "UNDER|Under": 0.64
     },
     "First Half Over/Under 2.5": {
-     "OVER|Over": 0.13,
-     "UNDER|Under": 0.87
+     "OVER|Over": 0.135,
+     "UNDER|Under": 0.865
     },
     "Half-Time Result": {
-     "HOME|Sydney FC": 0.44,
-     "DRAW|Draw": 0.39,
-     "AWAY|Perth Glory FC": 0.17
+     "HOME|Sydney FC": 0.4428,
+     "DRAW|Draw": 0.3881,
+     "AWAY|Perth Glory FC": 0.1692
     }
    }
   },
@@ -11711,30 +11642,30 @@
      1.8018
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "isr-hap-pet-2026-12-18",
     "url": "https://polymarket.com/event/isr-hap-pet-2026-12-18",
     "volume_usd": 778.72,
     "volume_24h_usd": 768.72,
-    "liquidity_usd": 25842.5,
-    "bid_depth_usd": 1838.33,
-    "ask_depth_usd": 5410.67,
+    "liquidity_usd": 25179.06,
+    "bid_depth_usd": 1857.54,
+    "ask_depth_usd": 5398.73,
     "side_depth": {
      "HOME": {
-      "bid_usd": 504.64,
+      "bid_usd": 500.71,
       "ask_usd": 2357.54,
-      "imbalance": -0.647
+      "imbalance": -0.65
      },
      "DRAW": {
-      "bid_usd": 1037.27,
+      "bid_usd": 1064.41,
       "ask_usd": 555.96,
-      "imbalance": 0.302
+      "imbalance": 0.314
      },
      "AWAY": {
-      "bid_usd": 296.42,
-      "ask_usd": 2497.17,
-      "imbalance": -0.788
+      "bid_usd": 292.42,
+      "ask_usd": 2485.23,
+      "imbalance": -0.789
      }
     },
     "is_live": false,
@@ -11766,12 +11697,12 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 1065.14,
+     "bid_usd": 1067.29,
      "ask_usd": 1109.23
     },
     "steam": {
      "HOME": {
-      "delta_1h": 0.005,
+      "delta_1h": 0.0,
       "delta_6h": 0.005,
       "delta_24h": 0.0
      },
@@ -30100,42 +30031,42 @@
    "away": "Al Diraiyah Saudi Club",
    "kickoff_utc": "2026-12-18T13:00:00+00:00",
    "x12": [
-    2.9275,
-    3.8846,
-    2.4938
+    2.913,
+    3.9412,
+    2.4815
    ],
-   "x12_spread": 0.02,
+   "x12_spread": 0.01,
    "ou": [
     2.5,
     [
-     1.7094,
-     2.4096
+     1.6529,
+     2.5316
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "spl-kha-dir-2026-12-18",
     "url": "https://polymarket.com/event/spl-kha-dir-2026-12-18",
-    "volume_usd": 1162.19,
-    "volume_24h_usd": 1150.19,
-    "liquidity_usd": 59984.63,
-    "bid_depth_usd": 10237.8,
-    "ask_depth_usd": 15446.0,
+    "volume_usd": 1167.19,
+    "volume_24h_usd": 1155.19,
+    "liquidity_usd": 74578.86,
+    "bid_depth_usd": 15318.75,
+    "ask_depth_usd": 17851.9,
     "side_depth": {
      "HOME": {
-      "bid_usd": 4818.6,
-      "ask_usd": 6729.85,
-      "imbalance": -0.165
+      "bid_usd": 5886.36,
+      "ask_usd": 6964.14,
+      "imbalance": -0.084
      },
      "DRAW": {
-      "bid_usd": 1741.43,
-      "ask_usd": 3038.19,
-      "imbalance": -0.271
+      "bid_usd": 3311.1,
+      "ask_usd": 3818.84,
+      "imbalance": -0.071
      },
      "AWAY": {
-      "bid_usd": 3677.77,
-      "ask_usd": 5677.96,
-      "imbalance": -0.214
+      "bid_usd": 6121.29,
+      "ask_usd": 7068.92,
+      "imbalance": -0.072
      }
     },
     "is_live": false,
@@ -30167,23 +30098,23 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 1783.26,
-     "ask_usd": 5086.76
+     "bid_usd": 6220.61,
+     "ask_usd": 6703.61
     },
     "steam": {
      "HOME": {
       "delta_1h": 0.0,
-      "delta_6h": 0.005,
+      "delta_6h": 0.01,
       "delta_24h": -0.005
      },
      "DRAW": {
-      "delta_1h": 0.0,
+      "delta_1h": -0.01,
       "delta_6h": -0.01,
-      "delta_24h": 0.0
+      "delta_24h": -0.005
      },
      "AWAY": {
       "delta_1h": 0.0,
-      "delta_6h": 0.005,
+      "delta_6h": 0.0,
       "delta_24h": 0.005
      }
     }
@@ -30191,29 +30122,33 @@
    "ou_spread": 0.01,
    "markets": {
     "Over/Under 1.5": {
-     "OVER|Over": 0.81,
-     "UNDER|Under": 0.19
+     "OVER|Over": 0.825,
+     "UNDER|Under": 0.175
     },
     "Over/Under 3.5": {
-     "OVER|Over": 0.36,
-     "UNDER|Under": 0.64
+     "OVER|Over": 0.39,
+     "UNDER|Under": 0.61
     },
     "Over/Under 4.5": {
-     "OVER|Over": 0.185,
-     "UNDER|Under": 0.815
+     "OVER|Over": 0.205,
+     "UNDER|Under": 0.795
     },
     "Both Teams to Score": {
-     "YES|Yes": 0.62,
-     "NO|No": 0.38
+     "YES|Yes": 0.64,
+     "NO|No": 0.36
+    },
+    "Both Teams to Score in First Half": {
+     "YES|Yes": 0.255,
+     "NO|No": 0.745
     },
     "First Half Over/Under 1.5": {
-     "OVER|Over": 0.385,
-     "UNDER|Under": 0.615
+     "OVER|Over": 0.4,
+     "UNDER|Under": 0.6
     },
     "Half-Time Result": {
-     "HOME|Al Khaleej Saudi Club": 0.28,
-     "DRAW|Draw": 0.39,
-     "AWAY|Al Diraiyah Saudi Club": 0.33
+     "HOME|Al Khaleej Saudi Club": 0.2814,
+     "DRAW|Draw": 0.3869,
+     "AWAY|Al Diraiyah Saudi Club": 0.3317
     }
    }
   },
@@ -30236,15 +30171,15 @@
      1.8692
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "rou1-ffc-fap-2026-12-18",
     "url": "https://polymarket.com/event/rou1-ffc-fap-2026-12-18",
     "volume_usd": 101.94,
     "volume_24h_usd": 101.94,
-    "liquidity_usd": 29187.75,
-    "bid_depth_usd": 4614.99,
-    "ask_depth_usd": 4847.51,
+    "liquidity_usd": 30429.78,
+    "bid_depth_usd": 4577.4,
+    "ask_depth_usd": 4797.76,
     "side_depth": {
      "HOME": {
       "bid_usd": 2248.08,
@@ -30252,14 +30187,14 @@
       "imbalance": -0.267
      },
      "DRAW": {
-      "bid_usd": 2041.73,
-      "ask_usd": 455.33,
-      "imbalance": 0.635
+      "bid_usd": 1975.77,
+      "ask_usd": 381.35,
+      "imbalance": 0.676
      },
      "AWAY": {
-      "bid_usd": 325.18,
-      "ask_usd": 504.47,
-      "imbalance": -0.216
+      "bid_usd": 353.55,
+      "ask_usd": 528.7,
+      "imbalance": -0.199
      }
     },
     "is_live": false,
@@ -30680,9 +30615,9 @@
    "away": "Al Faisaly Saudi Club",
    "kickoff_utc": "2026-12-18T14:45:00+00:00",
    "x12": [
-    2.0947,
-    3.7547,
-    3.902
+    2.2088,
+    3.6545,
+    3.6545
    ],
    "x12_spread": 0.01,
    "ou": [
@@ -30692,30 +30627,30 @@
      2.0619
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "spl-taa-fai-2026-12-18",
     "url": "https://polymarket.com/event/spl-taa-fai-2026-12-18",
-    "volume_usd": 111.76,
-    "volume_24h_usd": 111.76,
-    "liquidity_usd": 61579.45,
-    "bid_depth_usd": 8196.7,
-    "ask_depth_usd": 13054.0,
+    "volume_usd": 1547.47,
+    "volume_24h_usd": 1547.47,
+    "liquidity_usd": 64239.61,
+    "bid_depth_usd": 4310.83,
+    "ask_depth_usd": 13687.87,
     "side_depth": {
      "HOME": {
-      "bid_usd": 3115.81,
-      "ask_usd": 7607.41,
-      "imbalance": -0.419
+      "bid_usd": 2318.76,
+      "ask_usd": 8460.3,
+      "imbalance": -0.57
      },
      "DRAW": {
-      "bid_usd": 2904.37,
-      "ask_usd": 1530.08,
-      "imbalance": 0.31
+      "bid_usd": 844.37,
+      "ask_usd": 1198.93,
+      "imbalance": -0.174
      },
      "AWAY": {
-      "bid_usd": 2176.52,
-      "ask_usd": 3916.51,
-      "imbalance": -0.286
+      "bid_usd": 1147.7,
+      "ask_usd": 4028.64,
+      "imbalance": -0.557
      }
     },
     "is_live": false,
@@ -30747,26 +30682,22 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 3390.21,
-     "ask_usd": 4099.0
+     "bid_usd": 2498.27,
+     "ask_usd": 4764.68
     },
     "steam": {
      "HOME": {
-      "delta_1h": 0.0,
-      "delta_6h": 0.0,
-      "delta_24h": -0.005,
-      "stale_history": 1.0
+      "delta_6h": -0.02,
+      "delta_24h": -0.02
      },
      "DRAW": {
-      "delta_1h": 0.0,
-      "delta_6h": 0.0,
-      "delta_24h": 0.0,
-      "stale_history": 1.0
+      "delta_6h": 0.01,
+      "delta_24h": 0.01
      },
      "AWAY": {
-      "delta_1h": -0.005,
-      "delta_6h": -0.005,
-      "delta_24h": -0.005
+      "delta_1h": 0.015,
+      "delta_6h": 0.015,
+      "delta_24h": 0.015
      }
     }
    },
@@ -30785,12 +30716,12 @@
      "UNDER|Under": 0.865
     },
     "Both Teams to Score": {
-     "YES|Yes": 0.555,
-     "NO|No": 0.445
+     "YES|Yes": 0.56,
+     "NO|No": 0.44
     },
     "Both Teams to Score in First Half": {
-     "YES|Yes": 0.205,
-     "NO|No": 0.795
+     "YES|Yes": 0.21,
+     "NO|No": 0.79
     },
     "First Half Over/Under 0.5": {
      "OVER|Over": 0.71,
@@ -30801,13 +30732,13 @@
      "UNDER|Under": 0.66
     },
     "First Half Over/Under 2.5": {
-     "OVER|Over": 0.125,
-     "UNDER|Under": 0.875
+     "OVER|Over": 0.13,
+     "UNDER|Under": 0.87
     },
     "Half-Time Result": {
-     "HOME|Al Taawoun Saudi Club": 0.3618,
-     "DRAW|Draw": 0.4121,
-     "AWAY|Al Faisaly Saudi Club": 0.2261
+     "HOME|Al Taawoun Saudi Club": 0.355,
+     "DRAW|Draw": 0.41,
+     "AWAY|Al Faisaly Saudi Club": 0.235
     }
    }
   },
@@ -31411,42 +31342,42 @@
    "away": "Java United FC",
    "kickoff_utc": "2026-12-18T08:30:00+00:00",
    "x12": [
-    2.5316,
-    3.9216,
-    2.8571
+    2.557,
+    3.8113,
+    2.8857
    ],
    "x12_spread": 0.02,
    "ou": [
     2.5,
     [
-     1.5748,
-     2.7397
+     1.6,
+     2.6667
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "idn1-pke-mal-2026-12-18",
     "url": "https://polymarket.com/event/idn1-pke-mal-2026-12-18",
-    "volume_usd": 598.64,
-    "volume_24h_usd": 598.64,
-    "liquidity_usd": 30916.7,
-    "bid_depth_usd": 3121.7,
-    "ask_depth_usd": 7386.91,
+    "volume_usd": 607.19,
+    "volume_24h_usd": 607.19,
+    "liquidity_usd": 32104.26,
+    "bid_depth_usd": 3790.8,
+    "ask_depth_usd": 8582.87,
     "side_depth": {
      "HOME": {
-      "bid_usd": 925.64,
-      "ask_usd": 3284.46,
-      "imbalance": -0.56
+      "bid_usd": 1216.58,
+      "ask_usd": 3790.0,
+      "imbalance": -0.514
      },
      "DRAW": {
-      "bid_usd": 1387.65,
-      "ask_usd": 780.6,
-      "imbalance": 0.28
+      "bid_usd": 1501.38,
+      "ask_usd": 985.4,
+      "imbalance": 0.207
      },
      "AWAY": {
-      "bid_usd": 808.41,
-      "ask_usd": 3321.85,
-      "imbalance": -0.609
+      "bid_usd": 1072.84,
+      "ask_usd": 3807.47,
+      "imbalance": -0.56
      }
     },
     "is_live": false,
@@ -31478,19 +31409,19 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 1813.11,
-     "ask_usd": 3705.91
+     "bid_usd": 1918.58,
+     "ask_usd": 5566.58
     },
     "steam": {
      "HOME": {
-      "delta_1h": 0.0,
+      "delta_1h": -0.005,
       "delta_6h": -0.005,
       "delta_24h": -0.01
      },
      "DRAW": {
-      "delta_1h": 0.0,
-      "delta_6h": 0.0,
-      "delta_24h": -0.01
+      "delta_1h": 0.01,
+      "delta_6h": 0.01,
+      "delta_24h": 0.015
      },
      "AWAY": {
       "delta_1h": 0.0,
@@ -31506,29 +31437,25 @@
      "UNDER|Under": 0.165
     },
     "Over/Under 3.5": {
-     "OVER|Over": 0.415,
-     "UNDER|Under": 0.585
+     "OVER|Over": 0.395,
+     "UNDER|Under": 0.605
     },
     "Over/Under 4.5": {
      "OVER|Over": 0.225,
      "UNDER|Under": 0.775
     },
     "Both Teams to Score": {
-     "YES|Yes": 0.655,
-     "NO|No": 0.345
+     "YES|Yes": 0.65,
+     "NO|No": 0.35
     },
-    "First Half Over/Under 0.5": {
-     "OVER|Over": 0.765,
-     "UNDER|Under": 0.235
-    },
-    "First Half Over/Under 2.5": {
-     "OVER|Over": 0.175,
-     "UNDER|Under": 0.825
+    "First Half Over/Under 1.5": {
+     "OVER|Over": 0.42,
+     "UNDER|Under": 0.58
     },
     "Half-Time Result": {
-     "HOME|Persik Kediri": 0.3267,
-     "DRAW|Draw": 0.3762,
-     "AWAY|Java United FC": 0.297
+     "HOME|Persik Kediri": 0.3184,
+     "DRAW|Draw": 0.3831,
+     "AWAY|Java United FC": 0.2985
     }
    }
   },
@@ -31539,11 +31466,11 @@
    "away": "Persijap Jepara",
    "kickoff_utc": "2026-12-18T08:30:00+00:00",
    "x12": [
-    1.6585,
-    4.3404,
-    6.0
+    1.7179,
+    4.2766,
+    5.4324
    ],
-   "x12_spread": 0.02,
+   "x12_spread": 0.01,
    "ou": [
     2.5,
     [
@@ -31551,30 +31478,30 @@
      2.4096
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "idn1-sle-pje-2026-12-18",
     "url": "https://polymarket.com/event/idn1-sle-pje-2026-12-18",
-    "volume_usd": 507.55,
-    "volume_24h_usd": 507.55,
-    "liquidity_usd": 62140.22,
-    "bid_depth_usd": 3743.32,
-    "ask_depth_usd": 14382.05,
+    "volume_usd": 734.13,
+    "volume_24h_usd": 734.13,
+    "liquidity_usd": 61040.35,
+    "bid_depth_usd": 5041.99,
+    "ask_depth_usd": 11699.72,
     "side_depth": {
      "HOME": {
-      "bid_usd": 2057.46,
-      "ask_usd": 8769.89,
-      "imbalance": -0.62
+      "bid_usd": 3043.72,
+      "ask_usd": 6935.59,
+      "imbalance": -0.39
      },
      "DRAW": {
-      "bid_usd": 620.33,
-      "ask_usd": 1268.48,
-      "imbalance": -0.343
+      "bid_usd": 1145.79,
+      "ask_usd": 1577.34,
+      "imbalance": -0.158
      },
      "AWAY": {
-      "bid_usd": 1065.53,
-      "ask_usd": 4343.68,
-      "imbalance": -0.606
+      "bid_usd": 852.48,
+      "ask_usd": 3186.79,
+      "imbalance": -0.578
      }
     },
     "is_live": false,
@@ -31606,14 +31533,14 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 1437.47,
-     "ask_usd": 4410.24
+     "bid_usd": 1207.29,
+     "ask_usd": 6929.49
     },
     "steam": {
      "HOME": {
-      "delta_1h": 0.01,
-      "delta_6h": 0.035,
-      "delta_24h": 0.05
+      "delta_1h": 0.0,
+      "delta_6h": 0.025,
+      "delta_24h": 0.04
      },
      "DRAW": {
       "delta_1h": 0.0,
@@ -31621,9 +31548,9 @@
       "delta_24h": -0.02
      },
      "AWAY": {
-      "delta_1h": -0.01,
-      "delta_6h": -0.03,
-      "delta_24h": -0.035
+      "delta_1h": 0.0,
+      "delta_6h": -0.02,
+      "delta_24h": -0.025
      }
     }
    },
@@ -31634,8 +31561,8 @@
      "UNDER|Under": 0.195
     },
     "Over/Under 3.5": {
-     "OVER|Over": 0.365,
-     "UNDER|Under": 0.635
+     "OVER|Over": 0.355,
+     "UNDER|Under": 0.645
     },
     "Over/Under 4.5": {
      "OVER|Over": 0.195,
@@ -31646,21 +31573,21 @@
      "NO|No": 0.435
     },
     "First Half Over/Under 0.5": {
-     "OVER|Over": 0.74,
-     "UNDER|Under": 0.26
+     "OVER|Over": 0.715,
+     "UNDER|Under": 0.285
     },
     "First Half Over/Under 1.5": {
-     "OVER|Over": 0.395,
-     "UNDER|Under": 0.605
+     "OVER|Over": 0.39,
+     "UNDER|Under": 0.61
     },
     "First Half Over/Under 2.5": {
      "OVER|Over": 0.155,
      "UNDER|Under": 0.845
     },
     "Half-Time Result": {
-     "HOME|PSS Sleman": 0.4455,
-     "DRAW|Draw": 0.3762,
-     "AWAY|Persijap Jepara": 0.1782
+     "HOME|PSS Sleman": 0.44,
+     "DRAW|Draw": 0.38,
+     "AWAY|Persijap Jepara": 0.18
     }
    }
   },
@@ -31671,11 +31598,11 @@
    "away": "Persebaya Surabaya",
    "kickoff_utc": "2026-12-18T12:00:00+00:00",
    "x12": [
-    2.1978,
-    3.7736,
-    3.5714
+    2.1868,
+    3.7547,
+    3.6182
    ],
-   "x12_spread": 0.02,
+   "x12_spread": 0.01,
    "ou": [
     2.5,
     [
@@ -31683,30 +31610,30 @@
      2.0408
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "idn1-per-ps-2026-12-18",
     "url": "https://polymarket.com/event/idn1-per-ps-2026-12-18",
     "volume_usd": 275.41,
     "volume_24h_usd": 275.41,
-    "liquidity_usd": 43017.96,
-    "bid_depth_usd": 3703.89,
-    "ask_depth_usd": 4833.33,
+    "liquidity_usd": 43496.69,
+    "bid_depth_usd": 3763.36,
+    "ask_depth_usd": 4929.09,
     "side_depth": {
      "HOME": {
-      "bid_usd": 643.5,
-      "ask_usd": 2280.7,
-      "imbalance": -0.56
+      "bid_usd": 662.53,
+      "ask_usd": 2066.16,
+      "imbalance": -0.514
      },
      "DRAW": {
-      "bid_usd": 2598.68,
-      "ask_usd": 642.44,
-      "imbalance": 0.604
+      "bid_usd": 2588.68,
+      "ask_usd": 646.02,
+      "imbalance": 0.601
      },
      "AWAY": {
-      "bid_usd": 461.71,
-      "ask_usd": 1910.19,
-      "imbalance": -0.611
+      "bid_usd": 512.15,
+      "ask_usd": 2216.91,
+      "imbalance": -0.625
      }
     },
     "is_live": false,
@@ -31738,7 +31665,7 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 2151.87,
+     "bid_usd": 2143.5,
      "ask_usd": 3560.22
     },
     "steam": {
@@ -31753,9 +31680,9 @@
       "delta_24h": -0.01
      },
      "AWAY": {
-      "delta_1h": 0.0,
-      "delta_6h": 0.0,
-      "delta_24h": -0.005
+      "delta_1h": -0.005,
+      "delta_6h": -0.005,
+      "delta_24h": -0.01
      }
     }
    },
@@ -31811,30 +31738,30 @@
      2.9412
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "idn1-bau-yog-2026-12-18",
     "url": "https://polymarket.com/event/idn1-bau-yog-2026-12-18",
     "volume_usd": 230.46,
     "volume_24h_usd": 184.04,
-    "liquidity_usd": 37844.9,
-    "bid_depth_usd": 2629.59,
-    "ask_depth_usd": 5546.39,
+    "liquidity_usd": 41200.19,
+    "bid_depth_usd": 3247.9,
+    "ask_depth_usd": 5412.0,
     "side_depth": {
      "HOME": {
-      "bid_usd": 745.81,
-      "ask_usd": 2972.19,
+      "bid_usd": 743.12,
+      "ask_usd": 2967.76,
       "imbalance": -0.599
      },
      "DRAW": {
-      "bid_usd": 1699.77,
+      "bid_usd": 2229.77,
       "ask_usd": 527.05,
-      "imbalance": 0.527
+      "imbalance": 0.618
      },
      "AWAY": {
-      "bid_usd": 184.01,
-      "ask_usd": 2047.15,
-      "imbalance": -0.835
+      "bid_usd": 275.01,
+      "ask_usd": 1917.19,
+      "imbalance": -0.749
      }
     },
     "is_live": false,
@@ -31866,24 +31793,24 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 957.88,
-     "ask_usd": 2833.33
+     "bid_usd": 937.74,
+     "ask_usd": 6002.33
     },
     "steam": {
      "HOME": {
       "delta_1h": 0.0,
       "delta_6h": -0.015,
-      "delta_24h": -0.06
+      "delta_24h": -0.04
      },
      "DRAW": {
-      "delta_1h": -0.005,
+      "delta_1h": 0.0,
       "delta_6h": 0.0,
-      "delta_24h": 0.015
+      "delta_24h": 0.01
      },
      "AWAY": {
       "delta_1h": 0.0,
       "delta_6h": 0.01,
-      "delta_24h": 0.04
+      "delta_24h": 0.045
      }
     }
    },
@@ -38973,42 +38900,42 @@
    "away": "Persis Solo",
    "kickoff_utc": "2026-12-18T08:30:00+00:00",
    "x12": [
-    1.8182,
+    1.8349,
     4.3478,
-    4.5455
+    4.4444
    ],
    "x12_spread": 0.02,
    "ou": [
     2.5,
     [
-     1.5385,
-     2.8571
+     1.5504,
+     2.8169
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "idn2-ran-pso-2026-12-18",
     "url": "https://polymarket.com/event/idn2-ran-pso-2026-12-18",
-    "volume_usd": 884.31,
-    "volume_24h_usd": 884.31,
-    "liquidity_usd": 10564.87,
-    "bid_depth_usd": 819.22,
-    "ask_depth_usd": 1215.45,
+    "volume_usd": 1005.13,
+    "volume_24h_usd": 1005.13,
+    "liquidity_usd": 12014.75,
+    "bid_depth_usd": 832.41,
+    "ask_depth_usd": 990.13,
     "side_depth": {
      "HOME": {
-      "bid_usd": 278.3,
-      "ask_usd": 616.97,
-      "imbalance": -0.378
+      "bid_usd": 375.68,
+      "ask_usd": 470.2,
+      "imbalance": -0.112
      },
      "DRAW": {
-      "bid_usd": 262.09,
-      "ask_usd": 231.51,
-      "imbalance": 0.062
+      "bid_usd": 235.97,
+      "ask_usd": 230.21,
+      "imbalance": 0.012
      },
      "AWAY": {
-      "bid_usd": 278.83,
-      "ask_usd": 366.97,
-      "imbalance": -0.136
+      "bid_usd": 220.76,
+      "ask_usd": 289.72,
+      "imbalance": -0.135
      }
     },
     "is_live": false,
@@ -39040,14 +38967,14 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 691.11,
-     "ask_usd": 630.41
+     "bid_usd": 564.88,
+     "ask_usd": 613.45
     },
     "steam": {
      "HOME": {
-      "delta_1h": 0.005,
-      "delta_6h": 0.045,
-      "delta_24h": 0.05
+      "delta_1h": 0.0,
+      "delta_6h": 0.05,
+      "delta_24h": 0.045
      },
      "DRAW": {
       "delta_1h": -0.005,
@@ -39055,25 +38982,25 @@
       "delta_24h": -0.275
      },
      "AWAY": {
-      "delta_1h": -0.01,
+      "delta_1h": 0.0,
       "delta_6h": -0.07,
-      "delta_24h": -0.28
+      "delta_24h": -0.275
      }
     }
    },
-   "ou_spread": 0.02,
+   "ou_spread": 0.03,
    "markets": {
     "Over/Under 1.5": {
      "OVER|Over": 0.85,
      "UNDER|Under": 0.15
     },
     "Over/Under 3.5": {
-     "OVER|Over": 0.43,
-     "UNDER|Under": 0.57
+     "OVER|Over": 0.425,
+     "UNDER|Under": 0.575
     },
     "Over/Under 4.5": {
-     "OVER|Over": 0.24,
-     "UNDER|Under": 0.76
+     "OVER|Over": 0.23,
+     "UNDER|Under": 0.77
     },
     "Both Teams to Score": {
      "YES|Yes": 0.625,
@@ -39546,134 +39473,148 @@
    "away": "Perth Glory",
    "kickoff_utc": "2026-12-18T08:40:00Z",
    "x12": [
-    1.6908,
-    4.387,
-    5.5361
+    1.6724,
+    4.3909,
+    5.7369
    ],
    "ou": [
     2.5,
     [
-     1.8464,
-     2.1815
+     1.8307,
+     2.2039
     ]
    ],
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
-   "x12_spread": 0.0104,
-   "ou_spread": 0.0206,
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0107,
+   "ou_spread": 0.0205,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5305,
-     "NO|No": 0.4695
+     "YES|Yes": 0.5318,
+     "NO|No": 0.4682
     },
     "Half-time/full-time": {
-     "HOME_HOME|Sydney / Sydney": 0.371,
-     "HOME_AWAY|Sydney FC / Perth Glory": 0.0161,
-     "HOME_DRAW|Sydney / Draw": 0.0515,
-     "AWAY_HOME|Perth Glory / Sydney FC": 0.0341,
-     "AWAY_AWAY|Perth Glory / Perth Glory": 0.0907,
+     "HOME_HOME|Sydney / Sydney": 0.3742,
+     "HOME_AWAY|Sydney FC / Perth Glory": 0.0154,
+     "HOME_DRAW|Sydney / Draw": 0.0516,
+     "AWAY_HOME|Perth Glory / Sydney FC": 0.0336,
+     "AWAY_AWAY|Perth Glory / Perth Glory": 0.0908,
      "AWAY_DRAW|Perth Glory / Draw": 0.0473,
-     "DRAW_HOME|Draw / Sydney": 0.1887,
-     "DRAW_AWAY|Draw / Perth Glory": 0.0711,
-     "DRAW_DRAW|Draw / Draw": 0.1296
+     "DRAW_HOME|Draw / Sydney": 0.1872,
+     "DRAW_AWAY|Draw / Perth Glory": 0.0687,
+     "DRAW_DRAW|Draw / Draw": 0.1312
     },
     "Half-time result": {
-     "HOME|Sydney": 0.4366,
-     "DRAW|Draw": 0.3918,
-     "AWAY|Perth Glory": 0.1716
+     "HOME|Sydney": 0.442,
+     "DRAW|Draw": 0.3883,
+     "AWAY|Perth Glory": 0.1697
+    },
+    "Both teams to score in first half / second half": {
+     "NO_NO|No / No": 0.5871,
+     "NO_YES|No / Yes": 0.2138,
+     "YES_NO|Yes / No": 0.147,
+     "YES_YES|Yes / Yes": 0.0521
     },
     "Winner and both teams to score": {
-     "HOME_YES|Sydney / Yes": 0.2707,
-     "DRAW_YES|Draw / Yes": 0.1687,
-     "AWAY_YES|Perth Glory / Yes": 0.092,
-     "HOME_NO|Sydney / No": 0.3217,
-     "DRAW_NO|Draw / No": 0.06,
-     "AWAY_NO|Perth Glory / No": 0.087
+     "HOME_YES|Sydney / Yes": 0.2731,
+     "DRAW_YES|Draw / Yes": 0.1693,
+     "AWAY_YES|Perth Glory / Yes": 0.0913,
+     "HOME_NO|Sydney / No": 0.3275,
+     "DRAW_NO|Draw / No": 0.0573,
+     "AWAY_NO|Perth Glory / No": 0.0816
     },
     "Odd or even score": {
-     "ODD|Odd": 0.4975,
-     "EVEN|Even": 0.5025
+     "ODD|Odd": 0.4981,
+     "EVEN|Even": 0.5019
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.2233,
-     "RANGE|2 - 3": 0.4615,
-     "RANGE|4 - 6": 0.291,
-     "RANGE|7 or more goals": 0.0243
+     "RANGE|0 - 1": 0.2176,
+     "RANGE|2 - 3": 0.4608,
+     "RANGE|4 - 6": 0.2964,
+     "RANGE|7 or more goals": 0.0252
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Sydney / over 1.5 goals": 0.4803,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1696,
-     "AWAY_OVER|Perth Glory / over 1.5 goals": 0.1229,
-     "HOME_UNDER|Sydney / under 1.5 goals": 0.1129,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0597,
-     "AWAY_UNDER|Perth Glory / under 1.5 goals": 0.0547
+     "HOME_OVER|Sydney / over 1.5 goals": 0.4873,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1705,
+     "AWAY_OVER|Perth Glory / over 1.5 goals": 0.1201,
+     "HOME_UNDER|Sydney / under 1.5 goals": 0.1124,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0559,
+     "AWAY_UNDER|Perth Glory / under 1.5 goals": 0.0538
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Sydney / over 2.5 goals": 0.3774,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0652,
-     "AWAY_OVER|Perth Glory / over 2.5 goals": 0.1007,
-     "HOME_UNDER|Sydney / under 2.5 goals": 0.2131,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1654,
-     "AWAY_UNDER|Perth Glory / under 2.5 goals": 0.0782
+     "HOME_OVER|Sydney / over 2.5 goals": 0.3846,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.064,
+     "AWAY_OVER|Perth Glory / over 2.5 goals": 0.0985,
+     "HOME_UNDER|Sydney / under 2.5 goals": 0.2151,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1653,
+     "AWAY_UNDER|Perth Glory / under 2.5 goals": 0.0724
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Sydney / over 3.5 goals": 0.2071,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0647,
-     "AWAY_OVER|Perth Glory / over 3.5 goals": 0.0461,
-     "HOME_UNDER|Sydney / under 3.5 goals": 0.3849,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1658,
-     "AWAY_UNDER|Perth Glory / under 3.5 goals": 0.1314
+     "HOME_OVER|Sydney / over 3.5 goals": 0.2146,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0638,
+     "AWAY_OVER|Perth Glory / over 3.5 goals": 0.0421,
+     "HOME_UNDER|Sydney / under 3.5 goals": 0.3865,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1649,
+     "AWAY_UNDER|Perth Glory / under 3.5 goals": 0.1281
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Sydney / over 4.5 goals": 0.1136,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0123,
-     "AWAY_OVER|Perth Glory / over 4.5 goals": 0.0296,
-     "HOME_UNDER|Sydney / under 4.5 goals": 0.4761,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2192,
-     "AWAY_UNDER|Perth Glory / under 4.5 goals": 0.1493
+     "HOME_OVER|Sydney / over 4.5 goals": 0.1211,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0125,
+     "AWAY_OVER|Perth Glory / over 4.5 goals": 0.0294,
+     "HOME_UNDER|Sydney / under 4.5 goals": 0.4752,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2178,
+     "AWAY_UNDER|Perth Glory / under 4.5 goals": 0.1439
     },
     "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.4189,
+     "YES_OVER|Yes / Over": 0.4186,
      "YES_UNDER|Yes / Under": 0.1096,
-     "NO_OVER|No / Over": 0.1191,
-     "NO_UNDER|No / Under": 0.3524
+     "NO_OVER|No / Over": 0.1232,
+     "NO_UNDER|No / Under": 0.3486
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0592,
-     "OVER|Over 0.5 goals": 0.9408
+     "UNDER|Under 0.5 goals": 0.0576,
+     "OVER|Over 0.5 goals": 0.9424
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2256,
-     "OVER|Over 1.5 goals": 0.7744
+     "UNDER|Under 1.5 goals": 0.218,
+     "OVER|Over 1.5 goals": 0.782
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6898,
-     "OVER|Over 3.5 goals": 0.3102
+     "UNDER|Under 3.5 goals": 0.68,
+     "OVER|Over 3.5 goals": 0.32
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8461,
-     "OVER|Over 4.5 goals": 0.1539
+     "UNDER|Under 4.5 goals": 0.8437,
+     "OVER|Over 4.5 goals": 0.1563
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9352,
-     "OVER|Over 5.5 goals": 0.0648
+     "UNDER|Under 5.5 goals": 0.931,
+     "OVER|Over 5.5 goals": 0.069
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9757,
-     "OVER|Over 6.5 goals": 0.0243
+     "UNDER|Under 6.5 goals": 0.9756,
+     "OVER|Over 6.5 goals": 0.0244
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2829,
-     "OVER|Over 0.5 goals": 0.7171
+     "UNDER|Under 0.5 goals": 0.2816,
+     "OVER|Over 0.5 goals": 0.7184
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6483,
-     "OVER|Over 1.5 goals": 0.3517
+     "UNDER|Under 1.5 goals": 0.642,
+     "OVER|Over 1.5 goals": 0.358
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8714,
-     "OVER|Over 2.5 goals": 0.1286
+     "UNDER|Under 2.5 goals": 0.8669,
+     "OVER|Over 2.5 goals": 0.1331
     }
-   }
+   },
+   "ah": [
+    0.0,
+    [
+     1.2878,
+     4.4751
+    ]
+   ],
+   "ah_spread": 0.0361
   },
   {
    "source": "Smarkets (borsa)",
@@ -40673,17 +40614,40 @@
    "away": "FC Arges Pitesti",
    "kickoff_utc": "2026-12-18T15:00:00Z",
    "x12": [
-    2.1333,
-    3.7297,
-    3.8005
+    2.129,
+    3.7467,
+    3.7965
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-18T01:47:20+00:00",
-   "x12_spread": 0.0208,
+   "ou": [
+    2.5,
+    [
+     2.11,
+     1.9009
+    ]
+   ],
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0143,
+   "ou_spread": 0.0315,
    "markets": {
+    "Winner and both teams to score": {
+     "HOME_YES|FC Farul Constanta / Yes": 0.2072,
+     "DRAW_YES|Draw / Yes": 0.1917,
+     "AWAY_YES|FC Arges Pitesti / Yes": 0.1247,
+     "HOME_NO|FC Farul Constanta / No": 0.2577,
+     "DRAW_NO|Draw / No": 0.0782,
+     "AWAY_NO|FC Arges Pitesti / No": 0.1405
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|FC Farul Constanta / over 2.5 goals": 0.2676,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.065,
+     "AWAY_OVER|FC Arges Pitesti / over 2.5 goals": 0.1435,
+     "HOME_UNDER|FC Farul Constanta / under 2.5 goals": 0.1979,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.208,
+     "AWAY_UNDER|FC Arges Pitesti / under 2.5 goals": 0.118
+    },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0773,
-     "OVER|Over 0.5 goals": 0.9227
+     "UNDER|Under 0.5 goals": 0.0794,
+     "OVER|Over 0.5 goals": 0.9206
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8769,
@@ -40794,105 +40758,65 @@
    "away": "Al Diriyah",
    "kickoff_utc": "2026-12-18T13:00:00Z",
    "x12": [
-    2.9789,
-    3.8607,
-    2.4674
+    2.9355,
+    3.9916,
+    2.4461
    ],
    "ou": [
     2.5,
     [
-     1.7148,
-     2.399
+     1.6343,
+     2.5765
     ]
    ],
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
-   "x12_spread": 0.0068,
-   "ou_spread": 0.0238,
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0125,
+   "ou_spread": 0.0301,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6168,
-     "NO|No": 0.3832
+     "YES|Yes": 0.6279,
+     "NO|No": 0.3721
     },
     "Half-time/full-time": {
-     "HOME_HOME|Al-Khaleej Saihat / Al-Khaleej Saihat": 0.1906,
-     "HOME_AWAY|Al-Khaleej Saihat / Al Diriyah": 0.0299,
-     "HOME_DRAW|Al-Khaleej Saihat / Draw": 0.0565,
-     "AWAY_HOME|Al Diriyah / Al-Khaleej Saihat": 0.0248,
-     "AWAY_AWAY|Al Diriyah / Al Diriyah": 0.2435,
-     "AWAY_DRAW|Al Diriyah / Draw": 0.0586,
-     "DRAW_HOME|Draw / Al-Khaleej Saihat": 0.1169,
-     "DRAW_AWAY|Draw / Al Diriyah": 0.1397,
-     "DRAW_DRAW|Draw / Draw": 0.1397
+     "HOME_HOME|Al-Khaleej Saihat / Al-Khaleej Saihat": 0.1931,
+     "HOME_AWAY|Al-Khaleej Saihat / Al Diriyah": 0.0298,
+     "HOME_DRAW|Al-Khaleej Saihat / Draw": 0.0563,
+     "AWAY_HOME|Al Diriyah / Al-Khaleej Saihat": 0.0247,
+     "AWAY_AWAY|Al Diriyah / Al Diriyah": 0.2444,
+     "AWAY_DRAW|Al Diriyah / Draw": 0.0584,
+     "DRAW_HOME|Draw / Al-Khaleej Saihat": 0.1165,
+     "DRAW_AWAY|Draw / Al Diriyah": 0.1392,
+     "DRAW_DRAW|Draw / Draw": 0.1376
     },
-    "Winner and both teams to score": {
-     "HOME_YES|Al-Khaleej Saihat / Yes": 0.1795,
-     "DRAW_YES|Draw / Yes": 0.2085,
-     "AWAY_YES|Al Diriyah / Yes": 0.2218,
-     "HOME_NO|Al-Khaleej Saihat / No": 0.1499,
-     "DRAW_NO|Draw / No": 0.0538,
-     "AWAY_NO|Al Diriyah / No": 0.1865
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Al-Khaleej Saihat / over 1.5 goals": 0.2629,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2075,
-     "AWAY_OVER|Al Diriyah / over 1.5 goals": 0.3274,
-     "HOME_UNDER|Al-Khaleej Saihat / under 1.5 goals": 0.0705,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0535,
-     "AWAY_UNDER|Al Diriyah / under 1.5 goals": 0.0783
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Al-Khaleej Saihat / over 2.5 goals": 0.2146,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0898,
-     "AWAY_OVER|Al Diriyah / over 2.5 goals": 0.2735,
-     "HOME_UNDER|Al-Khaleej Saihat / under 2.5 goals": 0.1155,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1673,
-     "AWAY_UNDER|Al Diriyah / under 2.5 goals": 0.1393
-    },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Al-Khaleej Saihat / over 3.5 goals": 0.1182,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.091,
-     "AWAY_OVER|Al Diriyah / over 3.5 goals": 0.1491,
-     "HOME_UNDER|Al-Khaleej Saihat / under 3.5 goals": 0.2149,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1696,
-     "AWAY_UNDER|Al Diriyah / under 3.5 goals": 0.2572
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0545,
-     "OVER|Over 0.5 goals": 0.9455
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1959,
-     "OVER|Over 1.5 goals": 0.8041
+    "Odd or even score": {
+     "ODD|Odd": 0.4957,
+     "EVEN|Even": 0.5043
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6442,
-     "OVER|Over 3.5 goals": 0.3558
+     "UNDER|Under 3.5 goals": 0.6193,
+     "OVER|Over 3.5 goals": 0.3807
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8159,
-     "OVER|Over 4.5 goals": 0.1841
+     "UNDER|Under 4.5 goals": 0.8023,
+     "OVER|Over 4.5 goals": 0.1977
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9168,
-     "OVER|Over 5.5 goals": 0.0832
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2603,
-     "OVER|Over 0.5 goals": 0.7397
+     "UNDER|Under 5.5 goals": 0.9088,
+     "OVER|Over 5.5 goals": 0.0912
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8489,
-     "OVER|Over 2.5 goals": 0.1511
+     "UNDER|Under 2.5 goals": 0.8439,
+     "OVER|Over 2.5 goals": 0.1561
     }
    },
    "ah": [
     0.0,
     [
-     2.2286,
-     1.814
+     2.2399,
+     1.8065
     ]
    ],
-   "ah_spread": 0.0399
+   "ah_spread": 0.0393
   },
   {
    "source": "Smarkets (borsa)",
@@ -41235,9 +41159,9 @@
    "away": "Al-Faisaly Harmah",
    "kickoff_utc": "2026-12-18T14:45:00Z",
    "x12": [
-    2.1258,
-    3.7029,
-    3.853
+    2.1965,
+    3.635,
+    3.7089
    ],
    "ou": [
     2.5,
@@ -41246,18 +41170,10 @@
      2.0486
     ]
    ],
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
-   "x12_spread": 0.0135,
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0146,
    "ou_spread": 0.0238,
    "markets": {
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Al-Taawoun Buraidah / over 1.5 goals": 0.3706,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2003,
-     "AWAY_OVER|Al-Faisaly Harmah / over 1.5 goals": 0.1805,
-     "HOME_UNDER|Al-Taawoun Buraidah / under 1.5 goals": 0.1076,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.069,
-     "AWAY_UNDER|Al-Faisaly Harmah / under 1.5 goals": 0.0719
-    },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0721,
      "OVER|Over 0.5 goals": 0.9279
@@ -41267,42 +41183,18 @@
      "OVER|Over 1.5 goals": 0.7573
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7112,
-     "OVER|Over 3.5 goals": 0.2888
+     "UNDER|Under 3.5 goals": 0.7103,
+     "OVER|Over 3.5 goals": 0.2897
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8574,
      "OVER|Over 4.5 goals": 0.1426
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9403,
-     "OVER|Over 5.5 goals": 0.0597
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Al-Taawoun Buraidah / over 2.5 goals": 0.2904,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0761,
-     "AWAY_OVER|Al-Faisaly Harmah / over 2.5 goals": 0.1467,
-     "HOME_UNDER|Al-Taawoun Buraidah / under 2.5 goals": 0.1844,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1954,
-     "AWAY_UNDER|Al-Faisaly Harmah / under 2.5 goals": 0.1071
-    },
-    "Winner and over/under 4.5": {
-     "HOME_OVER|Al-Taawoun Buraidah / over 4.5 goals": 0.0868,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0138,
-     "AWAY_OVER|Al-Faisaly Harmah / over 4.5 goals": 0.0399,
-     "HOME_UNDER|Al-Taawoun Buraidah / under 4.5 goals": 0.3911,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2567,
-     "AWAY_UNDER|Al-Faisaly Harmah / under 4.5 goals": 0.2118
+     "UNDER|Under 5.5 goals": 0.9423,
+     "OVER|Over 5.5 goals": 0.0577
     }
-   },
-   "ah": [
-    0.0,
-    [
-     1.5218,
-     2.9165
-    ]
-   ],
-   "ah_spread": 0.0397
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -41333,35 +41225,31 @@
    "ou": [
     2.5,
     [
-     2.2108,
-     1.8259
+     2.2171,
+     1.8216
     ]
    ],
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
    "x12_spread": 0.0162,
-   "ou_spread": 0.0331,
+   "ou_spread": 0.0287,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5099,
+     "NO|No": 0.4901
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2858,
+     "OVER|Over 1.5 goals": 0.7142
+    }
+   },
    "ah": [
     0.0,
     [
-     1.5914,
-     2.6909
+     1.5931,
+     2.6859
     ]
    ],
-   "ah_spread": 0.0354,
-   "markets": {
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2841,
-     "OVER|Over 1.5 goals": 0.7159
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3186,
-     "OVER|Over 0.5 goals": 0.6814
-    },
-    "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6981,
-     "OVER|Over 1.5 goals": 0.3019
-    }
-   }
+   "ah_spread": 0.0391
   },
   {
    "source": "Smarkets (borsa)",
@@ -41498,46 +41386,87 @@
    "away": "Persijap Jepara",
    "kickoff_utc": "2026-12-18T08:30:00Z",
    "x12": [
-    1.6967,
-    4.4022,
-    5.4509
+    1.7066,
+    4.4019,
+    5.3515
    ],
    "ou": [
     2.5,
     [
-     1.7071,
-     2.4143
+     1.7406,
+     2.3503
     ]
    ],
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
-   "x12_spread": 0.0104,
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0105,
    "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5626,
+     "NO|No": 0.4374
+    },
+    "Half-time result": {
+     "HOME|PSS Sleman": 0.4396,
+     "DRAW|Draw": 0.3752,
+     "AWAY|Persijap Jepara": 0.1852
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|PSS Sleman / Yes": 0.2887,
+     "DRAW_YES|Draw / Yes": 0.1723,
+     "AWAY_YES|Persijap Jepara / Yes": 0.1035,
+     "HOME_NO|PSS Sleman / No": 0.3013,
+     "DRAW_NO|Draw / No": 0.0486,
+     "AWAY_NO|Persijap Jepara / No": 0.0856
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|PSS Sleman / over 2.5 goals": 0.3972,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0712,
+     "AWAY_OVER|Persijap Jepara / over 2.5 goals": 0.1099,
+     "HOME_UNDER|PSS Sleman / under 2.5 goals": 0.1954,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1526,
+     "AWAY_UNDER|Persijap Jepara / under 2.5 goals": 0.0737
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|PSS Sleman / over 3.5 goals": 0.2254,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.071,
+     "AWAY_OVER|Persijap Jepara / over 3.5 goals": 0.0539,
+     "HOME_UNDER|PSS Sleman / under 3.5 goals": 0.3675,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1523,
+     "AWAY_UNDER|Persijap Jepara / under 3.5 goals": 0.1299
+    },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0479,
-     "OVER|Over 0.5 goals": 0.9521
+     "UNDER|Under 0.5 goals": 0.0497,
+     "OVER|Over 0.5 goals": 0.9503
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1947,
-     "OVER|Over 1.5 goals": 0.8053
+     "UNDER|Under 1.5 goals": 0.1974,
+     "OVER|Over 1.5 goals": 0.8026
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6428,
-     "OVER|Over 3.5 goals": 0.3572
+     "UNDER|Under 3.5 goals": 0.6492,
+     "OVER|Over 3.5 goals": 0.3508
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8225,
+     "OVER|Over 4.5 goals": 0.1775
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9146,
-     "OVER|Over 5.5 goals": 0.0854
+     "UNDER|Under 5.5 goals": 0.9188,
+     "OVER|Over 5.5 goals": 0.0812
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.2519,
+     "OVER|Over 0.5 goals": 0.7481
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6058,
-     "OVER|Over 1.5 goals": 0.3942
+     "UNDER|Under 1.5 goals": 0.6109,
+     "OVER|Over 1.5 goals": 0.3891
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8506,
-     "OVER|Over 2.5 goals": 0.1494
+     "UNDER|Under 2.5 goals": 0.8489,
+     "OVER|Over 2.5 goals": 0.1511
     }
    },
-   "ou_spread": 0.0274
+   "ou_spread": 0.0198
   },
   {
    "source": "Smarkets (borsa)",
@@ -41546,42 +41475,30 @@
    "away": "Java United FC",
    "kickoff_utc": "2026-12-18T08:30:00Z",
    "x12": [
-    2.5013,
-    3.9514,
-    2.8808
+    2.5258,
+    3.8817,
+    2.8863
    ],
    "ou": [
     2.5,
     [
-     1.5908,
-     2.6928
+     1.6097,
+     2.6402
     ]
    ],
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
-   "x12_spread": 0.0096,
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0193,
+   "ou_spread": 0.0345,
    "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.6526,
-     "NO|No": 0.3474
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1628,
-     "OVER|Over 1.5 goals": 0.8372
-    },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.5952,
-     "OVER|Over 3.5 goals": 0.4048
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.7773,
-     "OVER|Over 4.5 goals": 0.2227
+     "UNDER|Under 3.5 goals": 0.5999,
+     "OVER|Over 3.5 goals": 0.4001
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2355,
-     "OVER|Over 0.5 goals": 0.7645
+     "UNDER|Under 0.5 goals": 0.2393,
+     "OVER|Over 0.5 goals": 0.7607
     }
-   },
-   "ou_spread": 0.0275
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -41619,9 +41536,9 @@
    "away": "Persebaya Surabaya",
    "kickoff_utc": "2026-12-18T12:00:00Z",
    "x12": [
-    2.1777,
-    3.7623,
-    3.6362
+    2.2024,
+    3.7533,
+    3.5776
    ],
    "ou": [
     2.5,
@@ -41630,8 +41547,8 @@
      2.025
     ]
    ],
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
-   "x12_spread": 0.0114,
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0117,
    "ou_spread": 0.0243
   },
   {
@@ -41645,17 +41562,16 @@
     5.3528,
     7.0017
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
-   "x12_spread": 0.0105,
-   "ah": [
-    0.0,
+   "ou": [
+    2.5,
     [
-     1.2157,
-     5.6361
+     1.5143,
+     2.9443
     ]
    ],
-   "ah_spread": 0.0399,
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0105,
+   "ou_spread": 0.0347,
    "markets": {
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.1511,
@@ -41678,17 +41594,36 @@
    "away": "Sabah FA",
    "kickoff_utc": "2026-12-18T09:30:00Z",
    "x12": [
-    1.0404,
-    32.1268,
-    129.9675
+    1.0377,
+    34.2436,
+    139.6084
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
+   "ou": [
+    2.5,
+    [
+     1.17,
+     6.8822
+    ]
+   ],
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
    "x12_spread": 0.037,
+   "ou_spread": 0.0363,
    "markets": {
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0118,
-     "OVER|Over 0.5 goals": 0.9882
+     "UNDER|Under 0.5 goals": 0.0113,
+     "OVER|Over 0.5 goals": 0.9887
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.4775,
+     "OVER|Over 4.5 goals": 0.5225
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.6568,
+     "OVER|Over 5.5 goals": 0.3432
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.356,
+     "OVER|Over 1.5 goals": 0.644
     }
    }
   },
@@ -44693,30 +44628,30 @@
      2.4691
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:07+00:00",
+   "fetched_utc": "2026-12-18T07:31:08+00:00",
    "polymarket_meta": {
     "event_slug": "idn2-spf-cia-2026-12-18",
     "url": "https://polymarket.com/event/idn2-spf-cia-2026-12-18",
     "volume_usd": 117.42,
     "volume_24h_usd": 117.42,
-    "liquidity_usd": 6847.13,
-    "bid_depth_usd": 591.32,
-    "ask_depth_usd": 731.8,
+    "liquidity_usd": 8899.83,
+    "bid_depth_usd": 580.72,
+    "ask_depth_usd": 763.7,
     "side_depth": {
      "HOME": {
       "bid_usd": 424.58,
-      "ask_usd": 478.32,
-      "imbalance": -0.06
+      "ask_usd": 539.04,
+      "imbalance": -0.119
      },
      "DRAW": {
-      "bid_usd": 121.39,
+      "bid_usd": 113.19,
       "ask_usd": 112.57,
-      "imbalance": 0.038
+      "imbalance": 0.003
      },
      "AWAY": {
-      "bid_usd": 45.35,
-      "ask_usd": 140.91,
-      "imbalance": -0.513
+      "bid_usd": 42.95,
+      "ask_usd": 112.09,
+      "imbalance": -0.446
      }
     },
     "is_live": false,
@@ -44748,8 +44683,8 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 318.79,
-     "ask_usd": 589.16
+     "bid_usd": 349.28,
+     "ask_usd": 583.84
     },
     "steam": {
      "HOME": {
@@ -44758,8 +44693,8 @@
       "delta_24h": 0.22
      },
      "DRAW": {
-      "delta_1h": 0.015,
-      "delta_6h": 0.015,
+      "delta_1h": 0.01,
+      "delta_6h": 0.01,
       "delta_24h": -0.32
      },
      "AWAY": {
@@ -44772,20 +44707,24 @@
    "ou_spread": 0.01,
    "markets": {
     "Over/Under 1.5": {
-     "OVER|Over": 0.815,
-     "UNDER|Under": 0.185
+     "OVER|Over": 0.81,
+     "UNDER|Under": 0.19
     },
     "Over/Under 3.5": {
      "OVER|Over": 0.355,
      "UNDER|Under": 0.645
     },
     "Over/Under 4.5": {
-     "OVER|Over": 0.185,
-     "UNDER|Under": 0.815
+     "OVER|Over": 0.18,
+     "UNDER|Under": 0.82
     },
     "Both Teams to Score": {
      "YES|Yes": 0.495,
      "NO|No": 0.505
+    },
+    "First Half Over/Under 1.5": {
+     "OVER|Over": 0.39,
+     "UNDER|Under": 0.61
     }
    }
   },
@@ -44796,13 +44735,13 @@
    "away": "Hoàng Anh Gia Lai",
    "kickoff_utc": "2026-12-18T12:15:00Z",
    "x12": [
-    1.6904,
-    4.1842,
-    5.9027
+    1.6755,
+    4.1604,
+    6.1419
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
-   "x12_spread": 0.025
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0287
   },
   {
    "source": "Smarkets (borsa)",
@@ -44811,13 +44750,19 @@
    "away": "PSGC Ciamis",
    "kickoff_utc": "2026-12-18T12:00:00Z",
    "x12": [
-    1.373,
-    5.7406,
-    10.2595
+    1.3875,
+    5.5048,
+    10.2417
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
-   "x12_spread": 0.0325
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0261,
+   "markets": {
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.1841,
+     "OVER|Over 1.5 goals": 0.8159
+    }
+   }
   },
   {
    "source": "Matchbook (borsa)",
@@ -44825,36 +44770,36 @@
    "away": "El Seka Elhadeed",
    "kickoff_utc": "2026-12-18T12:30:00.000Z",
    "x12": [
-    2.6537,
-    2.9794,
-    3.4778
+    2.6596,
+    2.9649,
+    3.4875
    ],
    "ou": [
     2.5,
     [
-     3.1389,
-     1.4675
+     3.1233,
+     1.471
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0207,
-   "ou_spread": 0.0303,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0253,
+   "ou_spread": 0.0278,
    "ah": [
     -0.5,
     [
-     2.6446,
-     1.608
+     2.6612,
+     1.602
     ]
    ],
-   "ah_spread": 0.0257,
+   "ah_spread": 0.0313,
    "markets": {
     "Over/under 0.5": {
      "OVER|Over": 0.8593,
      "UNDER|Under": 0.1407
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.3186,
-     "UNDER|Under": 0.6814
+     "OVER|Over": 0.3202,
+     "UNDER|Under": 0.6798
     },
     "Over/under 3.5": {
      "OVER|Over": 0.1476,
@@ -44868,6 +44813,10 @@
      "OVER|Over": 0.5857,
      "UNDER|Under": 0.4143
     },
+    "First half over/under 1.5": {
+     "OVER|Over": 0.2241,
+     "UNDER|Under": 0.7759
+    },
     "First half over/under 2.5": {
      "OVER|Over": 0.0585,
      "UNDER|Under": 0.9415
@@ -44880,36 +44829,36 @@
    "away": "Al Nasr Egypt",
    "kickoff_utc": "2026-12-18T12:30:00.000Z",
    "x12": [
-    1.8114,
-    3.4834,
-    6.2166
+    1.7896,
+    3.5276,
+    6.3399
    ],
    "ou": [
     2.5,
     [
-     2.7986,
-     1.556
+     2.7791,
+     1.5621
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0207,
-   "ou_spread": 0.033,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0196,
+   "ou_spread": 0.0387,
    "ah": [
     -0.5,
     [
-     1.8084,
-     2.237
+     1.7945,
+     2.2586
     ]
    ],
-   "ah_spread": 0.0239,
+   "ah_spread": 0.0235,
    "markets": {
     "Over/under 0.5": {
      "OVER|Over": 0.8753,
      "UNDER|Under": 0.1247
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.3573,
-     "UNDER|Under": 0.6427
+     "OVER|Over": 0.3598,
+     "UNDER|Under": 0.6402
     },
     "Over/under 3.5": {
      "OVER|Over": 0.1611,
@@ -44920,8 +44869,8 @@
      "UNDER|Under": 0.9385
     },
     "First half over/under 2.5": {
-     "OVER|Over": 0.0632,
-     "UNDER|Under": 0.9368
+     "OVER|Over": 0.0648,
+     "UNDER|Under": 0.9352
     }
    }
   },
@@ -44931,21 +44880,21 @@
    "away": "FC Maccabi Kiryat Gat Dudu",
    "kickoff_utc": "2026-12-18T13:00:00.000Z",
    "x12": [
-    1.8134,
-    4.3074,
-    4.6211
+    1.7935,
+    4.3756,
+    4.6752
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0372,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0207,
    "ah": [
     -0.5,
     [
-     1.8224,
-     2.216
+     1.8003,
+     2.2495
     ]
    ],
-   "ah_spread": 0.0244
+   "ah_spread": 0.0198
   },
   {
    "source": "Matchbook (borsa)",
@@ -44953,32 +44902,32 @@
    "away": "DPMM FC",
    "kickoff_utc": "2026-12-18T13:00:00.000Z",
    "x12": [
-    2.9738,
-    3.9669,
-    2.4293
+    3.0657,
+    3.9878,
+    2.3638
    ],
    "ou": [
     2.5,
     [
-     1.6172,
-     2.6201
+     1.6079,
+     2.6451
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0233,
-   "ou_spread": 0.035,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0159,
+   "ou_spread": 0.0309,
    "ah": [
     0.5,
     [
-     1.6921,
-     2.4449
+     1.727,
+     2.3755
     ]
    ],
-   "ah_spread": 0.0244,
+   "ah_spread": 0.0141,
    "markets": {
     "Over/under 2.5": {
-     "OVER|Over": 0.6183,
-     "UNDER|Under": 0.3817
+     "OVER|Over": 0.6219,
+     "UNDER|Under": 0.3781
     },
     "Over/under 3.5": {
      "OVER|Over": 0.3957,
@@ -45000,21 +44949,21 @@
    "away": "Mbarara City",
    "kickoff_utc": "2026-12-18T13:00:00.000Z",
    "x12": [
-    1.6359,
-    4.0869,
-    6.9436
+    1.6553,
+    4.0198,
+    6.7982
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T05:01:05+00:00",
-   "x12_spread": 0.0333,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0256,
    "ah": [
     -0.5,
     [
-     1.6505,
-     2.5374
+     1.6594,
+     2.5166
     ]
    ],
-   "ah_spread": 0.0373
+   "ah_spread": 0.0315
   },
   {
    "source": "Matchbook (borsa)",
@@ -45022,17 +44971,25 @@
    "away": "Maccabi Herzliya",
    "kickoff_utc": "2026-12-18T13:00:00.000Z",
    "x12": [
-    2.1846,
-    3.8842,
-    3.5113
+    2.1646,
+    3.9258,
+    3.5299
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0292,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0196,
+   "ah": [
+    -0.5,
+    [
+     2.1847,
+     1.8441
+    ]
+   ],
+   "ah_spread": 0.0177,
    "markets": {
     "Over/under 0.5": {
-     "OVER|Over": 0.9414,
-     "UNDER|Under": 0.0586
+     "OVER|Over": 0.938,
+     "UNDER|Under": 0.062
     },
     "Over/under 4.5": {
      "OVER|Over": 0.17,
@@ -45051,16 +45008,16 @@
     2.8929
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
    "x12_spread": 0.0251,
    "ah": [
     -0.5,
     [
-     2.225,
-     1.8163
+     2.2286,
+     1.814
     ]
    ],
-   "ah_spread": 0.0302
+   "ah_spread": 0.0334
   },
   {
    "source": "Smarkets (borsa)",
@@ -45069,13 +45026,26 @@
    "away": "ES Sétif",
    "kickoff_utc": "2026-12-18T14:15:00Z",
    "x12": [
-    2.188,
-    2.9719,
-    4.843
+    2.1855,
+    2.9787,
+    4.8375
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-18T07:00:59+00:00",
-   "x12_spread": 0.0209
+   "ou": [
+    2.5,
+    [
+     3.5724,
+     1.3887
+    ]
+   ],
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0209,
+   "ou_spread": 0.0365,
+   "markets": {
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.4499,
+     "OVER|Over 1.5 goals": 0.5501
+    }
+   }
   },
   {
    "source": "Matchbook (borsa)",
@@ -45083,21 +45053,21 @@
    "away": "ES Sétif",
    "kickoff_utc": "2026-12-18T14:15:00.000Z",
    "x12": [
-    2.1809,
-    2.9718,
-    4.8786
+    2.191,
+    2.9724,
+    4.8272
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0146,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0165,
    "ah": [
     -0.5,
     [
-     2.1729,
-     1.8526
+     2.178,
+     1.8489
     ]
    ],
-   "ah_spread": 0.0234,
+   "ah_spread": 0.0253,
    "markets": {
     "Over/under 3.5": {
      "OVER|Over": 0.1202,
@@ -45139,7 +45109,7 @@
      2.5269
     ]
    ],
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
    "x12_spread": 0.0211,
    "ou_spread": 0.0344,
    "ah": [
@@ -45181,13 +45151,13 @@
    "away": "Budaiya",
    "kickoff_utc": "2026-12-18T15:00:00.000Z",
    "x12": [
-    2.4375,
-    3.5983,
-    3.2068
+    2.4212,
+    3.6289,
+    3.2112
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0361,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0301,
    "markets": {
     "Over/under 5.5": {
      "OVER|Over": 0.0608,
@@ -45200,10 +45170,6 @@
     "Over/under 0.5": {
      "OVER|Over": 0.9286,
      "UNDER|Under": 0.0714
-    },
-    "First half over/under 2.5": {
-     "OVER|Over": 0.1226,
-     "UNDER|Under": 0.8774
     }
    }
   },
@@ -45213,13 +45179,13 @@
    "away": "Bahrain SC",
    "kickoff_utc": "2026-12-18T15:00:00.000Z",
    "x12": [
-    1.6305,
-    4.4413,
-    6.19
+    1.6294,
+    4.4953,
+    6.1042
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T07:01:05+00:00",
-   "x12_spread": 0.0398,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.034,
    "ah": [
     -3.5,
     [
@@ -45242,8 +45208,83 @@
      "UNDER|Under": 0.0608
     },
     "First half over/under 2.5": {
-     "OVER|Over": 0.1363,
-     "UNDER|Under": 0.8637
+     "OVER|Over": 0.1351,
+     "UNDER|Under": 0.8649
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "45507775",
+   "home": "Aali Club",
+   "away": "Budaiya",
+   "kickoff_utc": "2026-12-18T15:00:00Z",
+   "x12": [
+    2.4586,
+    3.4943,
+    3.2565
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-18T07:31:00+00:00",
+   "x12_spread": 0.0392
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Kataka FC",
+   "away": "Kigezi Homeboys FC",
+   "kickoff_utc": "2026-12-18T13:00:00.000Z",
+   "x12": [
+    2.3299,
+    3.7933,
+    3.2554
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0378,
+   "ah": [
+    -0.5,
+    [
+     2.3456,
+     1.7431
+    ]
+   ],
+   "ah_spread": 0.0326,
+   "markets": {
+    "Over/under 0.5": {
+     "OVER|Over": 0.9345,
+     "UNDER|Under": 0.0655
+    }
+   }
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "NEC FC",
+   "away": "Entebbe UPPC",
+   "kickoff_utc": "2026-12-18T13:00:00.000Z",
+   "x12": [
+    2.3875,
+    3.1479,
+    3.7954
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-18T07:31:06+00:00",
+   "x12_spread": 0.0316,
+   "ah": [
+    -0.5,
+    [
+     2.384,
+     1.7226
+    ]
+   ],
+   "ah_spread": 0.0386,
+   "markets": {
+    "Over/under 4.5": {
+     "OVER|Over": 0.071,
+     "UNDER|Under": 0.929
+    },
+    "First half over/under 2.5": {
+     "OVER|Over": 0.0727,
+     "UNDER|Under": 0.9273
     }
    }
   }
