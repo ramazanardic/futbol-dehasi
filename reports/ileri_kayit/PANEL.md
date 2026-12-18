@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-18T01:02:17+00:00.
-Maç öncesi tahmin 821, doğrulanmış sonuç 772.
+Son kayıt turu (UTC) 2026-12-18T01:46:35+00:00.
+Maç öncesi tahmin 822, doğrulanmış sonuç 772.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0089, gün kümeli bootstrap 95% aralığı -0.1325 / +0.0444, 67 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 651; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 652; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -44,11 +44,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 |---|---|---|---:|---:|---:|
 | 2026-12-18 | Xelajú MC – Municipal | Dep 0.5 Alt | 2.02 | 1.88 | -6.93% |
 | 2026-12-18 | Xelajú MC – Municipal | 2Y 2 | 3.32 | 3.53 | +6.33% |
+| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 4.5 Üst | 24.00 | 25.50 | +6.25% |
 | 2026-12-18 | Xelajú MC – Municipal | MS 2 | 3.15 | 3.34 | +6.03% |
 | 2026-12-18 | Xelajú MC – Municipal | KG Var | 1.74 | 1.84 | +5.75% |
+| 2026-12-18 | Sydney FC – Perth Glory | Skor 0-2 | 23.15 | 24.45 | +5.62% |
 | 2026-12-18 | Xelajú MC – Municipal | Dep 0.5 Üst | 1.33 | 1.40 | +5.26% |
 | 2026-12-18 | Xelajú MC – Municipal | 2.5 Üst | 2.02 | 2.12 | +4.95% |
 | 2026-12-18 | Xelajú MC – Municipal | MS 1 | 1.84 | 1.75 | -4.89% |
-| 2026-12-18 | Xelajú MC – Municipal | Hnd(-1) 1 | 3.57 | 3.40 | -4.76% |
-| 2026-12-18 | Xelajú MC – Municipal | Hnd(-1) X | 3.19 | 3.05 | -4.39% |
-| 2026-12-18 | Xelajú MC – Municipal | KG Yok | 1.48 | 1.42 | -4.05% |
+| 2026-12-18 | Sydney FC – Perth Glory | Skor 5-0 | 63.00 | 60.00 | -4.76% |
