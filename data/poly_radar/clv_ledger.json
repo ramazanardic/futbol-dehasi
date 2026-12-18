@@ -479,5 +479,20 @@
     "clv": null,
     "closed_at": null,
     "closing_status": "unverified"
+  },
+  {
+    "id": "7827415",
+    "question": "Al Khaleej Saudi Club vs. Al Diraiyah Saudi Club: O/U 2.5",
+    "horizon": "MAC",
+    "signal_prob": 0.585,
+    "direction": -1,
+    "confidence": 66,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-18T13:00:00+00:00",
+    "recorded_at": "2026-12-18T12:19:15.541888+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
