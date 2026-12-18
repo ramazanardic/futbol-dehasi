@@ -477,6 +477,7 @@
     "recorded_at": "2026-12-18T04:02:15.386500+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   }
 ]
