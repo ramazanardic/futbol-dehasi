@@ -1,33 +1,33 @@
 {
- "uretim_utc": "2026-12-18T07:19:12+00:00",
+ "uretim_utc": "2026-12-18T08:04:11+00:00",
  "taban": 1.05,
  "secimler": [
   {
-   "id": "202612181425-qadsia-sc-al-sahel",
-   "ev": "Qadsia SC",
-   "dep": "Al Sahel",
-   "lig": null,
-   "kickoff_utc": "2026-12-18T14:25:00+00:00",
-   "pazar": "MS 1",
-   "p": 0.7931,
-   "oran": 1.06,
+   "id": "202612181945-lecce-inter-milan",
+   "ev": "Lecce",
+   "dep": "Inter Milan",
+   "lig": "I1",
+   "kickoff_utc": "2026-12-18T19:45:00+00:00",
+   "pazar": "İY 2.5 Alt",
+   "p": 0.8091,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
-     0.75,
-     0.8
+     0.8,
+     0.85
     ],
-    "n": 154752,
-    "gercek": 0.7761
+    "n": 107677,
+    "gercek": 0.8202
    }
   },
   {
-   "id": "202612180830-pss-sleman-persijap-jepara",
-   "ev": "PSS Sleman",
-   "dep": "Persijap Jepara",
-   "lig": "IDN",
-   "kickoff_utc": "2026-12-18T08:30:00+00:00",
-   "pazar": "İY KG Yok",
-   "p": 0.7831,
+   "id": "202612181730-1-fc-nurnberg-vfl-osnabruck",
+   "ev": "1. FC Nürnberg",
+   "dep": "VfL Osnabrück",
+   "lig": "D2",
+   "kickoff_utc": "2026-12-18T17:30:00+00:00",
+   "pazar": "4.5 Alt",
+   "p": 0.7994,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -39,31 +39,13 @@
    }
   },
   {
-   "id": "202612180840-sydney-fc-perth-glory",
-   "ev": "Sydney FC",
-   "dep": "Perth Glory",
-   "lig": null,
-   "kickoff_utc": "2026-12-18T08:40:00+00:00",
+   "id": "202612181900-sc-telstar-willem-ii",
+   "ev": "SC Telstar",
+   "dep": "Willem II",
+   "lig": "N1",
+   "kickoff_utc": "2026-12-18T19:00:00+00:00",
    "pazar": "1.5 Üst",
-   "p": 0.7812,
-   "oran": 1.09,
-   "gecmis_dilim": {
-    "aralik": [
-     0.75,
-     0.8
-    ],
-    "n": 154752,
-    "gercek": 0.7761
-   }
-  },
-  {
-   "id": "202612181445-al-taawoun-saudi-club-al-faisaly-saudi-club",
-   "ev": "Al Taawoun Saudi Club",
-   "dep": "Al Faisaly Saudi Club",
-   "lig": null,
-   "kickoff_utc": "2026-12-18T14:45:00+00:00",
-   "pazar": "İY ÇŞ 1X",
-   "p": 0.7759,
+   "p": 0.7953,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -75,14 +57,32 @@
    }
   },
   {
-   "id": "202612181200-persita-tangerang-persebaya-surabaya",
-   "ev": "Persita Tangerang",
-   "dep": "Persebaya Surabaya",
-   "lig": "IDN",
-   "kickoff_utc": "2026-12-18T12:00:00+00:00",
-   "pazar": "İY ÇŞ 1X",
-   "p": 0.7635,
-   "oran": 1.08,
+   "id": "202612181425-qadsia-sc-al-sahel",
+   "ev": "Qadsia SC",
+   "dep": "Al Sahel",
+   "lig": null,
+   "kickoff_utc": "2026-12-18T14:25:00+00:00",
+   "pazar": "MS 1",
+   "p": 0.7952,
+   "oran": 1.06,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612181415-olympique-akbou-es-setif",
+   "ev": "Olympique Akbou",
+   "dep": "ES Sétif",
+   "lig": null,
+   "kickoff_utc": "2026-12-18T14:15:00+00:00",
+   "pazar": "ÇŞ 1X",
+   "p": 0.7933,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.75,
