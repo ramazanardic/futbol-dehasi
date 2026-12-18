@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-18T11:20:02+00:00",
+ "uretim_utc": "2026-12-18T12:20:39+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -9,7 +9,7 @@
    "lig": "I1",
    "kickoff_utc": "2026-12-18T19:45:00+00:00",
    "pazar": "İY 2.5 Alt",
-   "p": 0.8091,
+   "p": 0.8121,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -45,7 +45,7 @@
    "lig": null,
    "kickoff_utc": "2026-12-18T14:15:00+00:00",
    "pazar": "ÇŞ 1X",
-   "p": 0.803,
+   "p": 0.8035,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -63,7 +63,7 @@
    "lig": "N1",
    "kickoff_utc": "2026-12-18T19:00:00+00:00",
    "pazar": "1.5 Üst",
-   "p": 0.7991,
+   "p": 0.799,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -80,8 +80,8 @@
    "dep": "Cremonese",
    "lig": "I2",
    "kickoff_utc": "2026-12-18T19:30:00+00:00",
-   "pazar": "İY ÇŞ 1X",
-   "p": 0.7957,
+   "pazar": "İY KG Yok",
+   "p": 0.7973,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
