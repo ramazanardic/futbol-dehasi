@@ -37,7 +37,8 @@ TSI = dt.timezone(dt.timedelta(hours=3))
 RESULT_WAIT_MINUTES = 90
 RESULT_LOOKBACK_DAYS = 10
 KINDS = ("meta_golge", "pro", "pro_golge", "pro_xg", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
-         "nesine", "uyari", "mac_onu", "kor_pazar", "faz6_golge")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
+         "nesine", "uyari", "mac_onu", "kor_pazar", "faz6_golge",
+         "global_secim")  # global_secim: global fiyat kuralının maç öncesi seçimleri (quantfoot.markets.global_fiyat)  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
 DAILY_KINDS = frozenset({"kor_pazar"})  # günlük klasöre yazılabilen tek tür; diğerleri yalnız YYYY-AA
 FOLDER_MONTH = re.compile(r"\d{4}-\d{2}")
 FOLDER_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
