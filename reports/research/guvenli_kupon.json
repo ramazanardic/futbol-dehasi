@@ -1,0 +1,1270 @@
+{
+ "nesine_egrisi": {
+  "a": 0.4851,
+  "b": 1.4925,
+  "n": 3698,
+  "kaynak": "ileri kayıt"
+ },
+ "arsiv": {
+  "mac": 50193,
+  "gun": 1754,
+  "donem": [
+   "2020-07-01",
+   "2026-12-15"
+  ],
+  "tabanlar": {
+   "1.05": {
+    "ilk": {
+     "1": {
+      "secim": 1754,
+      "tahmin": 0.8395,
+      "gercek": 0.8284,
+      "aralik": [
+       0.81,
+       0.8453
+      ],
+      "ort_oran": 1.052,
+      "tekli_getiri": -0.1284,
+      "kupon_gun": 1754,
+      "kupon_tuttu": 1453,
+      "kupon_oran": 0.8284,
+      "kupon_aralik": [
+       0.81,
+       0.8453
+      ],
+      "kupon_beklenen": 0.8395,
+      "kupon_oran_medyan": 1.05,
+      "kupon_getiri": -0.1284,
+      "kupon_getiri_sh": 0.0095
+     },
+     "3": {
+      "secim": 4869,
+      "tahmin": 0.8384,
+      "gercek": 0.831,
+      "aralik": [
+       0.8202,
+       0.8412
+      ],
+      "ort_oran": 1.053,
+      "tekli_getiri": -0.1251,
+      "kupon_gun": 1515,
+      "kupon_tuttu": 877,
+      "kupon_oran": 0.5789,
+      "kupon_aralik": [
+       0.5538,
+       0.6035
+      ],
+      "kupon_beklenen": 0.5914,
+      "kupon_oran_medyan": 1.16,
+      "kupon_getiri": -0.3253,
+      "kupon_getiri_sh": 0.0148
+     },
+     "5": {
+      "secim": 7717,
+      "tahmin": 0.8373,
+      "gercek": 0.8366,
+      "aralik": [
+       0.8282,
+       0.8447
+      ],
+      "ort_oran": 1.053,
+      "tekli_getiri": -0.1187,
+      "kupon_gun": 1393,
+      "kupon_tuttu": 569,
+      "kupon_oran": 0.4085,
+      "kupon_aralik": [
+       0.3829,
+       0.4345
+      ],
+      "kupon_beklenen": 0.4146,
+      "kupon_oran_medyan": 1.29,
+      "kupon_getiri": -0.4719,
+      "kupon_getiri_sh": 0.017
+     }
+    },
+    "pazarlar": {
+     "İY KG Yok": 14909,
+     "Ev 2.5 Alt": 5235,
+     "4.5 Alt": 4522,
+     "Ev 0.5 Üst": 3960,
+     "3.5 Alt": 3714,
+     "Dep 2.5 Alt": 3296
+    }
+   },
+   "1.10": {
+    "ilk": {
+     "1": {
+      "secim": 1754,
+      "tahmin": 0.769,
+      "gercek": 0.7765,
+      "aralik": [
+       0.7564,
+       0.7954
+      ],
+      "ort_oran": 1.102,
+      "tekli_getiri": -0.1442,
+      "kupon_gun": 1754,
+      "kupon_tuttu": 1362,
+      "kupon_oran": 0.7765,
+      "kupon_aralik": [
+       0.7564,
+       0.7954
+      ],
+      "kupon_beklenen": 0.769,
+      "kupon_oran_medyan": 1.1,
+      "kupon_getiri": -0.1442,
+      "kupon_getiri_sh": 0.011
+     },
+     "3": {
+      "secim": 4869,
+      "tahmin": 0.768,
+      "gercek": 0.7776,
+      "aralik": [
+       0.7657,
+       0.789
+      ],
+      "ort_oran": 1.103,
+      "tekli_getiri": -0.1422,
+      "kupon_gun": 1515,
+      "kupon_tuttu": 714,
+      "kupon_oran": 0.4713,
+      "kupon_aralik": [
+       0.4463,
+       0.4965
+      ],
+      "kupon_beklenen": 0.4542,
+      "kupon_oran_medyan": 1.34,
+      "kupon_getiri": -0.3681,
+      "kupon_getiri_sh": 0.0172
+     },
+     "5": {
+      "secim": 7717,
+      "tahmin": 0.7671,
+      "gercek": 0.7778,
+      "aralik": [
+       0.7684,
+       0.7869
+      ],
+      "ort_oran": 1.104,
+      "tekli_getiri": -0.1414,
+      "kupon_gun": 1393,
+      "kupon_tuttu": 379,
+      "kupon_oran": 0.2721,
+      "kupon_aralik": [
+       0.2494,
+       0.296
+      ],
+      "kupon_beklenen": 0.2675,
+      "kupon_oran_medyan": 1.62,
+      "kupon_getiri": -0.5554,
+      "kupon_getiri_sh": 0.0195
+     }
+    },
+    "pazarlar": {
+     "2Y KG Yok": 6730,
+     "ÇŞ 12": 4617,
+     "1.5 Üst": 4539,
+     "3.5 Alt": 4318,
+     "İY ÇŞ 1X": 4019,
+     "Ev 0.5 Üst": 3523
+    }
+   },
+   "1.20": {
+    "ilk": {
+     "1": {
+      "secim": 1754,
+      "tahmin": 0.6771,
+      "gercek": 0.675,
+      "aralik": [
+       0.6527,
+       0.6965
+      ],
+      "ort_oran": 1.204,
+      "tekli_getiri": -0.1873,
+      "kupon_gun": 1754,
+      "kupon_tuttu": 1184,
+      "kupon_oran": 0.675,
+      "kupon_aralik": [
+       0.6527,
+       0.6965
+      ],
+      "kupon_beklenen": 0.6771,
+      "kupon_oran_medyan": 1.2,
+      "kupon_getiri": -0.1873,
+      "kupon_getiri_sh": 0.0135
+     },
+     "3": {
+      "secim": 4869,
+      "tahmin": 0.6761,
+      "gercek": 0.6821,
+      "aralik": [
+       0.6689,
+       0.695
+      ],
+      "ort_oran": 1.205,
+      "tekli_getiri": -0.1779,
+      "kupon_gun": 1515,
+      "kupon_tuttu": 483,
+      "kupon_oran": 0.3188,
+      "kupon_aralik": [
+       0.2958,
+       0.3427
+      ],
+      "kupon_beklenen": 0.3102,
+      "kupon_oran_medyan": 1.74,
+      "kupon_getiri": -0.4434,
+      "kupon_getiri_sh": 0.0209
+     },
+     "5": {
+      "secim": 7717,
+      "tahmin": 0.6751,
+      "gercek": 0.6815,
+      "aralik": [
+       0.671,
+       0.6918
+      ],
+      "ort_oran": 1.207,
+      "tekli_getiri": -0.1777,
+      "kupon_gun": 1393,
+      "kupon_tuttu": 211,
+      "kupon_oran": 0.1515,
+      "kupon_aralik": [
+       0.1336,
+       0.1713
+      ],
+      "kupon_beklenen": 0.1413,
+      "kupon_oran_medyan": 2.52,
+      "kupon_getiri": -0.6153,
+      "kupon_getiri_sh": 0.0244
+     }
+    },
+    "pazarlar": {
+     "İY 1.5 Alt": 7601,
+     "İY 0.5 Üst": 6745,
+     "İY ÇŞ X2": 3652,
+     "Dep 0.5 Üst": 3641,
+     "3.5 Alt": 3594,
+     "1.5 Üst": 2995
+    }
+   },
+   "1.30": {
+    "ilk": {
+     "1": {
+      "secim": 1754,
+      "tahmin": 0.6146,
+      "gercek": 0.5992,
+      "aralik": [
+       0.5761,
+       0.6219
+      ],
+      "ort_oran": 1.307,
+      "tekli_getiri": -0.2167,
+      "kupon_gun": 1754,
+      "kupon_tuttu": 1051,
+      "kupon_oran": 0.5992,
+      "kupon_aralik": [
+       0.5761,
+       0.6219
+      ],
+      "kupon_beklenen": 0.6146,
+      "kupon_oran_medyan": 1.3,
+      "kupon_getiri": -0.2167,
+      "kupon_getiri_sh": 0.0153
+     },
+     "3": {
+      "secim": 4869,
+      "tahmin": 0.6133,
+      "gercek": 0.6166,
+      "aralik": [
+       0.6028,
+       0.6301
+      ],
+      "ort_oran": 1.31,
+      "tekli_getiri": -0.1926,
+      "kupon_gun": 1515,
+      "kupon_tuttu": 364,
+      "kupon_oran": 0.2403,
+      "kupon_aralik": [
+       0.2194,
+       0.2624
+      ],
+      "kupon_beklenen": 0.2318,
+      "kupon_oran_medyan": 2.22,
+      "kupon_getiri": -0.4633,
+      "kupon_getiri_sh": 0.0245
+     },
+     "5": {
+      "secim": 7717,
+      "tahmin": 0.6119,
+      "gercek": 0.6114,
+      "aralik": [
+       0.6004,
+       0.6222
+      ],
+      "ort_oran": 1.313,
+      "tekli_getiri": -0.1976,
+      "kupon_gun": 1393,
+      "kupon_tuttu": 129,
+      "kupon_oran": 0.0926,
+      "kupon_aralik": [
+       0.0785,
+       0.109
+      ],
+      "kupon_beklenen": 0.0867,
+      "kupon_oran_medyan": 3.79,
+      "kupon_getiri": -0.6438,
+      "kupon_getiri_sh": 0.0299
+     }
+    },
+    "pazarlar": {
+     "İY ÇŞ 12": 13502,
+     "Ev 1.5 Alt": 4355,
+     "2.5 Alt": 3875,
+     "ÇŞ X2": 2839,
+     "Dep 0.5 Üst": 2765,
+     "İY ÇŞ X2": 2606
+    }
+   },
+   "1.50": {
+    "ilk": {
+     "1": {
+      "secim": 1754,
+      "tahmin": 0.5311,
+      "gercek": 0.5091,
+      "aralik": [
+       0.4857,
+       0.5325
+      ],
+      "ort_oran": 1.512,
+      "tekli_getiri": -0.2305,
+      "kupon_gun": 1754,
+      "kupon_tuttu": 893,
+      "kupon_oran": 0.5091,
+      "kupon_aralik": [
+       0.4857,
+       0.5325
+      ],
+      "kupon_beklenen": 0.5311,
+      "kupon_oran_medyan": 1.5,
+      "kupon_getiri": -0.2305,
+      "kupon_getiri_sh": 0.0181
+     },
+     "3": {
+      "secim": 4869,
+      "tahmin": 0.5298,
+      "gercek": 0.5223,
+      "aralik": [
+       0.5082,
+       0.5363
+      ],
+      "ort_oran": 1.516,
+      "tekli_getiri": -0.2088,
+      "kupon_gun": 1515,
+      "kupon_tuttu": 232,
+      "kupon_oran": 0.1531,
+      "kupon_aralik": [
+       0.1359,
+       0.1721
+      ],
+      "kupon_beklenen": 0.1496,
+      "kupon_oran_medyan": 3.42,
+      "kupon_getiri": -0.4699,
+      "kupon_getiri_sh": 0.0321
+     },
+     "5": {
+      "secim": 7717,
+      "tahmin": 0.5285,
+      "gercek": 0.524,
+      "aralik": [
+       0.5129,
+       0.5352
+      ],
+      "ort_oran": 1.52,
+      "tekli_getiri": -0.204,
+      "kupon_gun": 1393,
+      "kupon_tuttu": 62,
+      "kupon_oran": 0.0445,
+      "kupon_aralik": [
+       0.0349,
+       0.0566
+      ],
+      "kupon_beklenen": 0.0418,
+      "kupon_oran_medyan": 7.82,
+      "kupon_getiri": -0.6453,
+      "kupon_getiri_sh": 0.0441
+     }
+    },
+    "pazarlar": {
+     "KG Var": 7285,
+     "KG Yok": 5612,
+     "2.5 Üst": 4721,
+     "2.5 Alt": 4562,
+     "İY ÇŞ 12": 3574,
+     "Ev 1.5 Alt": 2307
+    }
+   }
+  },
+  "nesine_listelemez": {
+   "ilk_1": {
+    "secim": 1754,
+    "tahmin": 0.964,
+    "gercek": 0.9584,
+    "aralik": [
+     0.948,
+     0.9668
+    ],
+    "ort_oran": NaN,
+    "tekli_getiri": NaN,
+    "kupon_gun": 1754,
+    "kupon_tuttu": 1681,
+    "kupon_oran": 0.9584,
+    "kupon_aralik": [
+     0.948,
+     0.9668
+    ],
+    "kupon_beklenen": 0.964,
+    "kupon_oran_medyan": 1.0,
+    "kupon_getiri": -0.0416,
+    "kupon_getiri_sh": 0.0048
+   },
+   "ilk_3": {
+    "secim": 4869,
+    "tahmin": 0.9572,
+    "gercek": 0.9587,
+    "aralik": [
+     0.9528,
+     0.964
+    ],
+    "ort_oran": NaN,
+    "tekli_getiri": NaN,
+    "kupon_gun": 1515,
+    "kupon_tuttu": 1354,
+    "kupon_oran": 0.8937,
+    "kupon_aralik": [
+     0.8772,
+     0.9083
+    ],
+    "kupon_beklenen": 0.8856,
+    "kupon_oran_medyan": 1.0,
+    "kupon_getiri": -0.1063,
+    "kupon_getiri_sh": 0.0079
+   },
+   "ilk_5": {
+    "secim": 7717,
+    "tahmin": 0.9521,
+    "gercek": 0.9521,
+    "aralik": [
+     0.9471,
+     0.9566
+    ],
+    "ort_oran": NaN,
+    "tekli_getiri": NaN,
+    "kupon_gun": 1393,
+    "kupon_tuttu": 1113,
+    "kupon_oran": 0.799,
+    "kupon_aralik": [
+     0.7771,
+     0.8192
+    ],
+    "kupon_beklenen": 0.7993,
+    "kupon_oran_medyan": 1.0,
+    "kupon_getiri": -0.201,
+    "kupon_getiri_sh": 0.0107
+   }
+  },
+  "dilimler": [
+   {
+    "alt": 0.5,
+    "ust": 0.55,
+    "n": 121076,
+    "tahmin": 0.5248,
+    "gercek": 0.5239,
+    "aralik": [
+     0.5211,
+     0.5267
+    ]
+   },
+   {
+    "alt": 0.55,
+    "ust": 0.6,
+    "n": 122635,
+    "tahmin": 0.5748,
+    "gercek": 0.5765,
+    "aralik": [
+     0.5737,
+     0.5793
+    ]
+   },
+   {
+    "alt": 0.6,
+    "ust": 0.65,
+    "n": 116823,
+    "tahmin": 0.6252,
+    "gercek": 0.6266,
+    "aralik": [
+     0.6238,
+     0.6294
+    ]
+   },
+   {
+    "alt": 0.65,
+    "ust": 0.7,
+    "n": 144420,
+    "tahmin": 0.6763,
+    "gercek": 0.6784,
+    "aralik": [
+     0.676,
+     0.6808
+    ]
+   },
+   {
+    "alt": 0.7,
+    "ust": 0.75,
+    "n": 181726,
+    "tahmin": 0.7251,
+    "gercek": 0.7248,
+    "aralik": [
+     0.7227,
+     0.7268
+    ]
+   },
+   {
+    "alt": 0.75,
+    "ust": 0.8,
+    "n": 154752,
+    "tahmin": 0.774,
+    "gercek": 0.7761,
+    "aralik": [
+     0.774,
+     0.7782
+    ]
+   },
+   {
+    "alt": 0.8,
+    "ust": 0.85,
+    "n": 107677,
+    "tahmin": 0.821,
+    "gercek": 0.8202,
+    "aralik": [
+     0.8179,
+     0.8225
+    ]
+   }
+  ]
+ },
+ "tutmayanlar": {
+  "secim": 50193,
+  "testler": {
+   "pazar türü": {
+    "secim": 42003,
+    "log_loss_farki": 0.00026,
+    "sh": 0.00016,
+    "ilk5_tek_motor": 0.8369,
+    "ilk5_tek_yeni": 0.8331,
+    "kupon_motor": 0.4185,
+    "kupon_yeni": 0.4115
+   },
+   "lig": {
+    "secim": 42003,
+    "log_loss_farki": 0.00079,
+    "sh": 0.00017,
+    "ilk5_tek_motor": 0.8369,
+    "ilk5_tek_yeni": 0.8308,
+    "kupon_motor": 0.4185,
+    "kupon_yeni": 0.4054
+   },
+   "oran hareketi ve Bet365 farkı": {
+    "secim": 42003,
+    "log_loss_farki": -0.00016,
+    "sh": 0.00015,
+    "ilk5_tek_motor": 0.8369,
+    "ilk5_tek_yeni": 0.8386,
+    "kupon_motor": 0.4185,
+    "kupon_yeni": 0.4289
+   },
+   "favori gücü": {
+    "secim": 42003,
+    "log_loss_farki": 6e-05,
+    "sh": 3e-05,
+    "ilk5_tek_motor": 0.8369,
+    "ilk5_tek_yeni": 0.8363,
+    "kupon_motor": 0.4185,
+    "kupon_yeni": 0.4115
+   },
+   "hepsi": {
+    "secim": 42003,
+    "log_loss_farki": 0.001,
+    "sh": 0.00026,
+    "ilk5_tek_motor": 0.8369,
+    "ilk5_tek_yeni": 0.8317,
+    "kupon_motor": 0.4185,
+    "kupon_yeni": 0.4063
+   }
+  },
+  "tutmayan_pazarlar": {
+   "İY KG Yok": 0.304,
+   "L Alt": 0.166,
+   "Ev L Alt": 0.103,
+   "Dep L Alt": 0.087,
+   "Ev L Üst": 0.082,
+   "İY L Alt": 0.049
+  },
+  "tum_pazarlar": {
+   "İY KG Yok": 0.297,
+   "L Alt": 0.164,
+   "Ev L Alt": 0.109,
+   "Dep L Alt": 0.084,
+   "Ev L Üst": 0.081,
+   "İY L Alt": 0.051
+  }
+ },
+ "ileri_kayit": {
+  "sonuclu_mac": 569,
+  "tabanlar": {
+   "1.05": {
+    "1": {
+     "secim": 7,
+     "tahmin": 0.8048,
+     "gercek": 0.8571,
+     "aralik": [
+      0.4869,
+      0.9743
+     ],
+     "ort_oran": 1.051,
+     "tekli_getiri": -0.0986,
+     "kupon_gun": 7,
+     "kupon_tuttu": 6,
+     "kupon_oran": 0.8571,
+     "kupon_aralik": [
+      0.4869,
+      0.9743
+     ],
+     "kupon_beklenen": 0.8048,
+     "kupon_oran_medyan": 1.05,
+     "kupon_getiri": -0.0986,
+     "kupon_getiri_sh": 0.1502
+    },
+    "3": {
+     "secim": 21,
+     "tahmin": 0.7935,
+     "gercek": 0.8571,
+     "aralik": [
+      0.6536,
+      0.9502
+     ],
+     "ort_oran": 1.064,
+     "tekli_getiri": -0.0881,
+     "kupon_gun": 7,
+     "kupon_tuttu": 4,
+     "kupon_oran": 0.5714,
+     "kupon_aralik": [
+      0.2505,
+      0.8418
+     ],
+     "kupon_beklenen": 0.4998,
+     "kupon_oran_medyan": 1.2,
+     "kupon_getiri": -0.3162,
+     "kupon_getiri_sh": 0.2419
+    },
+    "5": {
+     "secim": 35,
+     "tahmin": 0.788,
+     "gercek": 0.7429,
+     "aralik": [
+      0.5793,
+      0.8584
+     ],
+     "ort_oran": 1.07,
+     "tekli_getiri": -0.2074,
+     "kupon_gun": 7,
+     "kupon_tuttu": 1,
+     "kupon_oran": 0.1429,
+     "kupon_aralik": [
+      0.0257,
+      0.5131
+     ],
+     "kupon_beklenen": 0.3048,
+     "kupon_oran_medyan": 1.38,
+     "kupon_getiri": -0.8124,
+     "kupon_getiri_sh": 0.1876
+    }
+   },
+   "1.10": {
+    "1": {
+     "secim": 7,
+     "tahmin": 0.7734,
+     "gercek": 0.5714,
+     "aralik": [
+      0.2505,
+      0.8418
+     ],
+     "ort_oran": 1.107,
+     "tekli_getiri": -0.3671,
+     "kupon_gun": 7,
+     "kupon_tuttu": 4,
+     "kupon_oran": 0.5714,
+     "kupon_aralik": [
+      0.2505,
+      0.8418
+     ],
+     "kupon_beklenen": 0.7734,
+     "kupon_oran_medyan": 1.11,
+     "kupon_getiri": -0.3671,
+     "kupon_getiri_sh": 0.2238
+    },
+    "3": {
+     "secim": 21,
+     "tahmin": 0.7673,
+     "gercek": 0.7143,
+     "aralik": [
+      0.5004,
+      0.8619
+     ],
+     "ort_oran": 1.113,
+     "tekli_getiri": -0.2057,
+     "kupon_gun": 7,
+     "kupon_tuttu": 2,
+     "kupon_oran": 0.2857,
+     "kupon_aralik": [
+      0.0822,
+      0.6411
+     ],
+     "kupon_beklenen": 0.4523,
+     "kupon_oran_medyan": 1.37,
+     "kupon_getiri": -0.6145,
+     "kupon_getiri_sh": 0.2488
+    },
+    "5": {
+     "secim": 35,
+     "tahmin": 0.7627,
+     "gercek": 0.7714,
+     "aralik": [
+      0.6098,
+      0.8793
+     ],
+     "ort_oran": 1.115,
+     "tekli_getiri": -0.1394,
+     "kupon_gun": 7,
+     "kupon_tuttu": 2,
+     "kupon_oran": 0.2857,
+     "kupon_aralik": [
+      0.0822,
+      0.6411
+     ],
+     "kupon_beklenen": 0.2593,
+     "kupon_oran_medyan": 1.68,
+     "kupon_getiri": -0.5272,
+     "kupon_getiri_sh": 0.3052
+    }
+   },
+   "1.20": {
+    "1": {
+     "secim": 7,
+     "tahmin": 0.7106,
+     "gercek": 0.8571,
+     "aralik": [
+      0.4869,
+      0.9743
+     ],
+     "ort_oran": 1.209,
+     "tekli_getiri": 0.0357,
+     "kupon_gun": 7,
+     "kupon_tuttu": 6,
+     "kupon_oran": 0.8571,
+     "kupon_aralik": [
+      0.4869,
+      0.9743
+     ],
+     "kupon_beklenen": 0.7106,
+     "kupon_oran_medyan": 1.21,
+     "kupon_getiri": 0.0357,
+     "kupon_getiri_sh": 0.1727
+    },
+    "3": {
+     "secim": 21,
+     "tahmin": 0.7035,
+     "gercek": 0.619,
+     "aralik": [
+      0.4088,
+      0.7925
+     ],
+     "ort_oran": 1.209,
+     "tekli_getiri": -0.2519,
+     "kupon_gun": 7,
+     "kupon_tuttu": 1,
+     "kupon_oran": 0.1429,
+     "kupon_aralik": [
+      0.0257,
+      0.5131
+     ],
+     "kupon_beklenen": 0.3483,
+     "kupon_oran_medyan": 1.76,
+     "kupon_getiri": -0.749,
+     "kupon_getiri_sh": 0.251
+    },
+    "5": {
+     "secim": 35,
+     "tahmin": 0.6998,
+     "gercek": 0.7143,
+     "aralik": [
+      0.5494,
+      0.8367
+     ],
+     "ort_oran": 1.211,
+     "tekli_getiri": -0.134,
+     "kupon_gun": 7,
+     "kupon_tuttu": 0,
+     "kupon_oran": 0.0,
+     "kupon_aralik": [
+      0.0,
+      0.3543
+     ],
+     "kupon_beklenen": 0.1681,
+     "kupon_oran_medyan": 2.64,
+     "kupon_getiri": -1.0,
+     "kupon_getiri_sh": 0.0
+    }
+   },
+   "1.30": {
+    "1": {
+     "secim": 7,
+     "tahmin": 0.6534,
+     "gercek": 0.7143,
+     "aralik": [
+      0.3589,
+      0.9178
+     ],
+     "ort_oran": 1.306,
+     "tekli_getiri": -0.0671,
+     "kupon_gun": 7,
+     "kupon_tuttu": 5,
+     "kupon_oran": 0.7143,
+     "kupon_aralik": [
+      0.3589,
+      0.9178
+     ],
+     "kupon_beklenen": 0.6534,
+     "kupon_oran_medyan": 1.3,
+     "kupon_getiri": -0.0671,
+     "kupon_getiri_sh": 0.2409
+    },
+    "3": {
+     "secim": 21,
+     "tahmin": 0.6491,
+     "gercek": 0.6667,
+     "aralik": [
+      0.4537,
+      0.8281
+     ],
+     "ort_oran": 1.319,
+     "tekli_getiri": -0.1233,
+     "kupon_gun": 7,
+     "kupon_tuttu": 2,
+     "kupon_oran": 0.2857,
+     "kupon_aralik": [
+      0.0822,
+      0.6411
+     ],
+     "kupon_beklenen": 0.2736,
+     "kupon_oran_medyan": 2.26,
+     "kupon_getiri": -0.3626,
+     "kupon_getiri_sh": 0.4115
+    },
+    "5": {
+     "secim": 35,
+     "tahmin": 0.6452,
+     "gercek": 0.6857,
+     "aralik": [
+      0.5202,
+      0.8145
+     ],
+     "ort_oran": 1.324,
+     "tekli_getiri": -0.0943,
+     "kupon_gun": 7,
+     "kupon_tuttu": 1,
+     "kupon_oran": 0.1429,
+     "kupon_aralik": [
+      0.0257,
+      0.5131
+     ],
+     "kupon_beklenen": 0.1121,
+     "kupon_oran_medyan": 4.07,
+     "kupon_getiri": -0.4531,
+     "kupon_getiri_sh": 0.5469
+    }
+   },
+   "1.50": {
+    "1": {
+     "secim": 7,
+     "tahmin": 0.5701,
+     "gercek": 0.4286,
+     "aralik": [
+      0.1582,
+      0.7495
+     ],
+     "ort_oran": 1.516,
+     "tekli_getiri": -0.35,
+     "kupon_gun": 7,
+     "kupon_tuttu": 3,
+     "kupon_oran": 0.4286,
+     "kupon_aralik": [
+      0.1582,
+      0.7495
+     ],
+     "kupon_beklenen": 0.5701,
+     "kupon_oran_medyan": 1.52,
+     "kupon_getiri": -0.35,
+     "kupon_getiri_sh": 0.3064
+    },
+    "3": {
+     "secim": 21,
+     "tahmin": 0.5662,
+     "gercek": 0.4762,
+     "aralik": [
+      0.2834,
+      0.6763
+     ],
+     "ort_oran": 1.536,
+     "tekli_getiri": -0.2629,
+     "kupon_gun": 7,
+     "kupon_tuttu": 1,
+     "kupon_oran": 0.1429,
+     "kupon_aralik": [
+      0.0257,
+      0.5131
+     ],
+     "kupon_beklenen": 0.1816,
+     "kupon_oran_medyan": 3.53,
+     "kupon_getiri": -0.4286,
+     "kupon_getiri_sh": 0.5714
+    },
+    "5": {
+     "secim": 35,
+     "tahmin": 0.5623,
+     "gercek": 0.5714,
+     "aralik": [
+      0.4086,
+      0.7202
+     ],
+     "ort_oran": 1.531,
+     "tekli_getiri": -0.1231,
+     "kupon_gun": 7,
+     "kupon_tuttu": 1,
+     "kupon_oran": 0.1429,
+     "kupon_aralik": [
+      0.0257,
+      0.5131
+     ],
+     "kupon_beklenen": 0.0562,
+     "kupon_oran_medyan": 8.38,
+     "kupon_getiri": 0.3114,
+     "kupon_getiri_sh": 1.3114
+    }
+   }
+  },
+  "gunler": [
+   {
+    "gun": "2026-12-11",
+    "secim": [
+     {
+      "id": "202612112230-club-aurora-blooming-santa-cruz",
+      "pazar": "MS 1",
+      "p": 0.7817,
+      "oran": 1.05,
+      "tuttu": 1
+     },
+     {
+      "id": "202612112230-the-strongest-guabira",
+      "pazar": "MS 1",
+      "p": 0.7737,
+      "oran": 1.07,
+      "tuttu": 0
+     },
+     {
+      "id": "202612111900-almere-city-vvv-venlo",
+      "pazar": "2.5 Üst",
+      "p": 0.7452,
+      "oran": 1.11,
+      "tuttu": 1
+     },
+     {
+      "id": "202612111945-bangor-fc-linfield",
+      "pazar": "MS 2",
+      "p": 0.7365,
+      "oran": 1.14,
+      "tuttu": 0
+     },
+     {
+      "id": "202612111900-jong-az-alkmaar-nac-breda",
+      "pazar": "2.5 Üst",
+      "p": 0.7213,
+      "oran": 1.15,
+      "tuttu": 1
+     }
+    ],
+    "tuttu": 3,
+    "kupon_oran": 1.63,
+    "kupon_tuttu": false
+   },
+   {
+    "gun": "2026-12-12",
+    "secim": [
+     {
+      "id": "202612120900-csm-satu-mare-csl-stefanestii-de-jos",
+      "pazar": "MS 1",
+      "p": 0.7955,
+      "oran": 1.06,
+      "tuttu": 1
+     },
+     {
+      "id": "202612121730-malaga-barcelona",
+      "pazar": "2.5 Üst",
+      "p": 0.7897,
+      "oran": 1.08,
+      "tuttu": 1
+     },
+     {
+      "id": "202612121830-rapid-wien-sv-guntamatic-ried",
+      "pazar": "MS 1",
+      "p": 0.7838,
+      "oran": 1.08,
+      "tuttu": 1
+     },
+     {
+      "id": "202612121500-brndby-if-nykbing-fc",
+      "pazar": "MS 1",
+      "p": 0.7836,
+      "oran": 1.07,
+      "tuttu": 1
+     },
+     {
+      "id": "202612122000-real-betis-racing-santander",
+      "pazar": "2.5 Üst",
+      "p": 0.7725,
+      "oran": 1.11,
+      "tuttu": 0
+     }
+    ],
+    "tuttu": 4,
+    "kupon_oran": 1.47,
+    "kupon_tuttu": false
+   },
+   {
+    "gun": "2026-12-13",
+    "secim": [
+     {
+      "id": "202612131500-club-brugge-westerlo",
+      "pazar": "2.5 Üst",
+      "p": 0.8064,
+      "oran": 1.05,
+      "tuttu": 1
+     },
+     {
+      "id": "202612131600-brann-aalesunds-fk",
+      "pazar": "2.5 Üst",
+      "p": 0.7954,
+      "oran": 1.07,
+      "tuttu": 0
+     },
+     {
+      "id": "202612131115-psv-eindhoven-sc-telstar",
+      "pazar": "2.5 Üst",
+      "p": 0.7936,
+      "oran": 1.07,
+      "tuttu": 1
+     },
+     {
+      "id": "202612131330-red-bull-salzburg-rz-pellets-wac",
+      "pazar": "MS 1",
+      "p": 0.7907,
+      "oran": 1.05,
+      "tuttu": 0
+     },
+     {
+      "id": "202612131600-rosenborg-bk-kfum-oslo",
+      "pazar": "2.5 Üst",
+      "p": 0.7897,
+      "oran": 1.06,
+      "tuttu": 1
+     }
+    ],
+    "tuttu": 3,
+    "kupon_oran": 1.34,
+    "kupon_tuttu": false
+   },
+   {
+    "gun": "2026-12-14",
+    "secim": [
+     {
+      "id": "202612141945-juventus-monza",
+      "pazar": "1.5 Üst",
+      "p": 0.8113,
+      "oran": 1.05,
+      "tuttu": 1
+     },
+     {
+      "id": "202612141700-kifisia-fc-ofi-crete",
+      "pazar": "Ev 0.5 Üst",
+      "p": 0.7906,
+      "oran": 1.06,
+      "tuttu": 1
+     },
+     {
+      "id": "202612141730-atalanta-bc-genoa",
+      "pazar": "Hnd(+1) 1",
+      "p": 0.7893,
+      "oran": 1.05,
+      "tuttu": 1
+     },
+     {
+      "id": "202612142000-hull-city-tottenham-hotspur",
+      "pazar": "Dep 2.5 Alt",
+      "p": 0.7866,
+      "oran": 1.09,
+      "tuttu": 1
+     },
+     {
+      "id": "202612141945-sochaux-montbeliard-montpellier-hsc",
+      "pazar": "Dep 0.5 Üst",
+      "p": 0.7861,
+      "oran": 1.08,
+      "tuttu": 0
+     }
+    ],
+    "tuttu": 4,
+    "kupon_oran": 1.38,
+    "kupon_tuttu": false
+   },
+   {
+    "gun": "2026-12-15",
+    "secim": [
+     {
+      "id": "202612150830-adelaide-united-brisbane-roar",
+      "pazar": "Ev 0.5 Üst",
+      "p": 0.8117,
+      "oran": 1.05,
+      "tuttu": 0
+     },
+     {
+      "id": "202612151945-spartans-dumbarton",
+      "pazar": "İY 0.5 Üst",
+      "p": 0.7898,
+      "oran": 1.08,
+      "tuttu": 1
+     },
+     {
+      "id": "202612151730-kruger-united-fc-siwelele-fc",
+      "pazar": "3.5 Alt",
+      "p": 0.7882,
+      "oran": 1.05,
+      "tuttu": 1
+     },
+     {
+      "id": "202612151945-barnsley-mk-dons",
+      "pazar": "4.5 Alt",
+      "p": 0.7881,
+      "oran": 1.05,
+      "tuttu": 1
+     },
+     {
+      "id": "202612151945-doncaster-oxford-utd",
+      "pazar": "Dep 0.5 Üst",
+      "p": 0.7833,
+      "oran": 1.05,
+      "tuttu": 0
+     }
+    ],
+    "tuttu": 3,
+    "kupon_oran": 1.31,
+    "kupon_tuttu": false
+   },
+   {
+    "gun": "2026-12-16",
+    "secim": [
+     {
+      "id": "202612162000-psv-vitesse",
+      "pazar": "2.5 Üst",
+      "p": 0.8204,
+      "oran": 1.05,
+      "tuttu": 1
+     },
+     {
+      "id": "202612161000-gamba-osaka-kashiwa-reysol",
+      "pazar": "İY KG Yok",
+      "p": 0.7962,
+      "oran": 1.07,
+      "tuttu": 1
+     },
+     {
+      "id": "202612161930-crystal-palace-sunderland",
+      "pazar": "Ev 0.5 Üst",
+      "p": 0.7932,
+      "oran": 1.07,
+      "tuttu": 1
+     },
+     {
+      "id": "202612161600-psg-mamelodi-sundowns",
+      "pazar": "2.5 Üst",
+      "p": 0.792,
+      "oran": 1.08,
+      "tuttu": 0
+     },
+     {
+      "id": "202612162000-napoli-fiorentina",
+      "pazar": "İY KG Yok",
+      "p": 0.7904,
+      "oran": 1.06,
+      "tuttu": 1
+     }
+    ],
+    "tuttu": 4,
+    "kupon_oran": 1.38,
+    "kupon_tuttu": false
+   },
+   {
+    "gun": "2026-12-17",
+    "secim": [
+     {
+      "id": "202612172000-braga-ks-egnatia-rrogozhine",
+      "pazar": "İY 0.5 Üst",
+      "p": 0.8067,
+      "oran": 1.05,
+      "tuttu": 1
+     },
+     {
+      "id": "202612172000-fk-kauno-zalgiris-sc-freiburg",
+      "pazar": "1.5 Üst",
+      "p": 0.8016,
+      "oran": 1.05,
+      "tuttu": 1
+     },
+     {
+      "id": "202612172000-fc-twente-enschede-fc-kairat",
+      "pazar": "İY KG Yok",
+      "p": 0.7993,
+      "oran": 1.07,
+      "tuttu": 1
+     },
+     {
+      "id": "202612172000-gent-sk-brann",
+      "pazar": "4.5 Alt",
+      "p": 0.7984,
+      "oran": 1.06,
+      "tuttu": 1
+     },
+     {
+      "id": "202612172000-universitatea-craiova-fc-copenhagen",
+      "pazar": "İY KG Yok",
+      "p": 0.7968,
+      "oran": 1.05,
+      "tuttu": 1
+     }
+    ],
+    "tuttu": 5,
+    "kupon_oran": 1.31,
+    "kupon_tuttu": true
+   }
+  ],
+  "en_yuksek_listelenen_p": 0.8204
+ }
+}

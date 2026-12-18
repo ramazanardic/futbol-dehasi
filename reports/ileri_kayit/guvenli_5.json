@@ -1,0 +1,96 @@
+{
+ "uretim_utc": "2026-12-18T05:30:02+00:00",
+ "taban": 1.05,
+ "secimler": [
+  {
+   "id": "202612180840-sydney-fc-perth-glory",
+   "ev": "Sydney FC",
+   "dep": "Perth Glory",
+   "lig": null,
+   "kickoff_utc": "2026-12-18T08:40:00+00:00",
+   "pazar": "İY KG Yok",
+   "p": 0.7979,
+   "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612181445-al-taawoun-saudi-club-al-faisaly-saudi-club",
+   "ev": "Al Taawoun Saudi Club",
+   "dep": "Al Faisaly Saudi Club",
+   "lig": null,
+   "kickoff_utc": "2026-12-18T14:45:00+00:00",
+   "pazar": "İY ÇŞ 1X",
+   "p": 0.774,
+   "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612181200-persita-tangerang-persebaya-surabaya",
+   "ev": "Persita Tangerang",
+   "dep": "Persebaya Surabaya",
+   "lig": "IDN",
+   "kickoff_utc": "2026-12-18T12:00:00+00:00",
+   "pazar": "İY ÇŞ 1X",
+   "p": 0.7644,
+   "oran": 1.08,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612181200-bali-united-psim-yogyakarta",
+   "ev": "Bali United",
+   "dep": "Psim Yogyakarta",
+   "lig": "IDN",
+   "kickoff_utc": "2026-12-18T12:00:00+00:00",
+   "pazar": "İY KG Yok",
+   "p": 0.7588,
+   "oran": 1.08,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612180830-pss-sleman-persijap-jepara",
+   "ev": "PSS Sleman",
+   "dep": "Persijap Jepara",
+   "lig": "IDN",
+   "kickoff_utc": "2026-12-18T08:30:00+00:00",
+   "pazar": "2Y KG Yok",
+   "p": 0.7045,
+   "oran": 1.14,
+   "gecmis_dilim": {
+    "aralik": [
+     0.7,
+     0.75
+    ],
+    "n": 181726,
+    "gercek": 0.7248
+   }
+  }
+ ]
+}
