@@ -1,16 +1,16 @@
 {
- "uretim_utc": "2026-12-18T06:03:10+00:00",
+ "uretim_utc": "2026-12-18T07:03:52+00:00",
  "taban": 1.05,
  "secimler": [
   {
-   "id": "202612181445-al-taawoun-saudi-club-al-faisaly-saudi-club",
-   "ev": "Al Taawoun Saudi Club",
-   "dep": "Al Faisaly Saudi Club",
+   "id": "202612181425-qadsia-sc-al-sahel",
+   "ev": "Qadsia SC",
+   "dep": "Al Sahel",
    "lig": null,
-   "kickoff_utc": "2026-12-18T14:45:00+00:00",
-   "pazar": "İY ÇŞ 1X",
-   "p": 0.774,
-   "oran": 1.05,
+   "kickoff_utc": "2026-12-18T14:25:00+00:00",
+   "pazar": "MS 1",
+   "p": 0.7931,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.75,
@@ -27,8 +27,26 @@
    "lig": null,
    "kickoff_utc": "2026-12-18T08:40:00+00:00",
    "pazar": "1.5 Üst",
-   "p": 0.7735,
-   "oran": 1.1,
+   "p": 0.7812,
+   "oran": 1.09,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612181445-al-taawoun-saudi-club-al-faisaly-saudi-club",
+   "ev": "Al Taawoun Saudi Club",
+   "dep": "Al Faisaly Saudi Club",
+   "lig": null,
+   "kickoff_utc": "2026-12-18T14:45:00+00:00",
+   "pazar": "İY ÇŞ 1X",
+   "p": 0.7759,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.75,
@@ -45,7 +63,7 @@
    "lig": "IDN",
    "kickoff_utc": "2026-12-18T12:00:00+00:00",
    "pazar": "İY ÇŞ 1X",
-   "p": 0.7643,
+   "p": 0.7635,
    "oran": 1.08,
    "gecmis_dilim": {
     "aralik": [
@@ -57,39 +75,21 @@
    }
   },
   {
-   "id": "202612181200-bali-united-psim-yogyakarta",
-   "ev": "Bali United",
-   "dep": "Psim Yogyakarta",
-   "lig": "IDN",
-   "kickoff_utc": "2026-12-18T12:00:00+00:00",
-   "pazar": "İY KG Yok",
-   "p": 0.7582,
-   "oran": 1.08,
-   "gecmis_dilim": {
-    "aralik": [
-     0.75,
-     0.8
-    ],
-    "n": 154752,
-    "gercek": 0.7761
-   }
-  },
-  {
-   "id": "202612181400-bristol-city-u21-cardiff-city-u21",
-   "ev": "Bristol City U21",
-   "dep": "Cardiff City U21",
+   "id": "202612181230-el-mansoura-proxy-work-club",
+   "ev": "El Mansoura",
+   "dep": "Proxy Work Club",
    "lig": null,
-   "kickoff_utc": "2026-12-18T14:00:00+00:00",
-   "pazar": "İY ÇŞ 1X",
-   "p": 0.7094,
-   "oran": 1.15,
+   "kickoff_utc": "2026-12-18T12:30:00+00:00",
+   "pazar": "ÇŞ 1X",
+   "p": 0.7599,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
-     0.7,
-     0.75
+     0.75,
+     0.8
     ],
-    "n": 181726,
-    "gercek": 0.7248
+    "n": 154752,
+    "gercek": 0.7761
    }
   }
  ]
