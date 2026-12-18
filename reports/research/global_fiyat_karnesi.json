@@ -1,0 +1,489 @@
+{
+ "taban": 1.3,
+ "donem": [
+  "2020-01-01",
+  "2026-12-15"
+ ],
+ "test_basi": "2023-07-01",
+ "hepsi": {
+  "egitim": {
+   "secim": 130033,
+   "isabet": 0.3967,
+   "oran": 3.026,
+   "getiri": -0.0196,
+   "getiri_aralik": 0.0076,
+   "kapanis": -0.0165,
+   "kapanis_n": 129925
+  },
+  "test": {
+   "secim": 130673,
+   "isabet": 0.3958,
+   "oran": 2.992,
+   "getiri": -0.0364,
+   "getiri_aralik": 0.0075,
+   "kapanis": -0.0282,
+   "kapanis_n": 91130
+  }
+ },
+ "esikler": {
+  "0.00": {
+   "egitim": {
+    "secim": 32622,
+    "isabet": 0.4383,
+    "oran": 2.785,
+    "getiri": 0.0079,
+    "getiri_aralik": 0.0144,
+    "kapanis": 0.014,
+    "kapanis_n": 32599
+   },
+   "test": {
+    "secim": 15500,
+    "isabet": 0.4394,
+    "oran": 2.888,
+    "getiri": 0.0162,
+    "getiri_aralik": 0.0214,
+    "kapanis": 0.0109,
+    "kapanis_n": 12646
+   }
+  },
+  "0.01": {
+   "egitim": {
+    "secim": 18539,
+    "isabet": 0.4228,
+    "oran": 3.003,
+    "getiri": 0.0161,
+    "getiri_aralik": 0.0201,
+    "kapanis": 0.0212,
+    "kapanis_n": 18528
+   },
+   "test": {
+    "secim": 8190,
+    "isabet": 0.4099,
+    "oran": 3.233,
+    "getiri": 0.0256,
+    "getiri_aralik": 0.0322,
+    "kapanis": 0.0184,
+    "kapanis_n": 6536
+   }
+  },
+  "0.02": {
+   "egitim": {
+    "secim": 9977,
+    "isabet": 0.397,
+    "oran": 3.35,
+    "getiri": 0.0316,
+    "getiri_aralik": 0.0299,
+    "kapanis": 0.0283,
+    "kapanis_n": 9970
+   },
+   "test": {
+    "secim": 4362,
+    "isabet": 0.3707,
+    "oran": 3.671,
+    "getiri": 0.0164,
+    "getiri_aralik": 0.0482,
+    "kapanis": 0.0231,
+    "kapanis_n": 3387
+   }
+  },
+  "0.03": {
+   "egitim": {
+    "secim": 5355,
+    "isabet": 0.3653,
+    "oran": 3.819,
+    "getiri": 0.0399,
+    "getiri_aralik": 0.0446,
+    "kapanis": 0.0344,
+    "kapanis_n": 5352
+   },
+   "test": {
+    "secim": 2436,
+    "isabet": 0.3378,
+    "oran": 4.172,
+    "getiri": 0.016,
+    "getiri_aralik": 0.071,
+    "kapanis": 0.0294,
+    "kapanis_n": 1872
+   }
+  }
+ },
+ "isabetli": {
+  "0.00": {
+   "egitim": {
+    "secim": 9031,
+    "isabet": 0.6251,
+    "oran": 1.646,
+    "getiri": 0.0209,
+    "getiri_aralik": 0.0165,
+    "kapanis": 0.0151,
+    "kapanis_n": 9020
+   },
+   "test": {
+    "secim": 4414,
+    "isabet": 0.6411,
+    "oran": 1.624,
+    "getiri": 0.0309,
+    "getiri_aralik": 0.0231,
+    "kapanis": 0.0108,
+    "kapanis_n": 3461
+   }
+  },
+  "0.01": {
+   "egitim": {
+    "secim": 4690,
+    "isabet": 0.6292,
+    "oran": 1.658,
+    "getiri": 0.0345,
+    "getiri_aralik": 0.023,
+    "kapanis": 0.0226,
+    "kapanis_n": 4688
+   },
+   "test": {
+    "secim": 1908,
+    "isabet": 0.6336,
+    "oran": 1.64,
+    "getiri": 0.027,
+    "getiri_aralik": 0.0356,
+    "kapanis": 0.0187,
+    "kapanis_n": 1426
+   }
+  },
+  "0.02": {
+   "egitim": {
+    "secim": 2093,
+    "isabet": 0.6211,
+    "oran": 1.678,
+    "getiri": 0.0339,
+    "getiri_aralik": 0.035,
+    "kapanis": 0.0313,
+    "kapanis_n": 2091
+   },
+   "test": {
+    "secim": 758,
+    "isabet": 0.6253,
+    "oran": 1.671,
+    "getiri": 0.0337,
+    "getiri_aralik": 0.0579,
+    "kapanis": 0.0258,
+    "kapanis_n": 498
+   }
+  },
+  "0.03": {
+   "egitim": {
+    "secim": 820,
+    "isabet": 0.6305,
+    "oran": 1.702,
+    "getiri": 0.0658,
+    "getiri_aralik": 0.0565,
+    "kapanis": 0.041,
+    "kapanis_n": 819
+   },
+   "test": {
+    "secim": 327,
+    "isabet": 0.6177,
+    "oran": 1.707,
+    "getiri": 0.0462,
+    "getiri_aralik": 0.0909,
+    "kapanis": 0.0371,
+    "kapanis_n": 200
+   }
+  }
+ },
+ "dilimler": [
+  {
+   "alt": 0.0,
+   "ust": 0.3,
+   "secim": 4128,
+   "isabet": 0.2326,
+   "oran": 4.993,
+   "getiri": -0.0078,
+   "getiri_aralik": 0.0598,
+   "kapanis": 0.0118,
+   "kapanis_n": 3596
+  },
+  {
+   "alt": 0.3,
+   "ust": 0.45,
+   "secim": 3405,
+   "isabet": 0.3668,
+   "oran": 2.878,
+   "getiri": 0.0386,
+   "getiri_aralik": 0.0466,
+   "kapanis": 0.0131,
+   "kapanis_n": 2707
+  },
+  {
+   "alt": 0.45,
+   "ust": 0.55,
+   "secim": 3553,
+   "isabet": 0.4987,
+   "oran": 2.021,
+   "getiri": 0.0044,
+   "getiri_aralik": 0.0332,
+   "kapanis": 0.0076,
+   "kapanis_n": 2882
+  },
+  {
+   "alt": 0.55,
+   "ust": 0.65,
+   "secim": 2923,
+   "isabet": 0.6008,
+   "oran": 1.721,
+   "getiri": 0.0317,
+   "getiri_aralik": 0.0306,
+   "kapanis": 0.0101,
+   "kapanis_n": 2359
+  },
+  {
+   "alt": 0.65,
+   "ust": 0.8,
+   "secim": 1487,
+   "isabet": 0.7202,
+   "oran": 1.434,
+   "getiri": 0.0294,
+   "getiri_aralik": 0.0328,
+   "kapanis": 0.0123,
+   "kapanis_n": 1099
+  }
+ ],
+ "ilk5": {
+  "0.00": {
+   "secim": 3433,
+   "isabet": 0.5832,
+   "oran": 1.967,
+   "getiri": 0.0155,
+   "getiri_aralik": 0.0327,
+   "kapanis": 0.0103,
+   "kapanis_n": 2517
+  },
+  "0.01": {
+   "secim": 2883,
+   "isabet": 0.5196,
+   "oran": 2.346,
+   "getiri": 0.0296,
+   "getiri_aralik": 0.0448,
+   "kapanis": 0.0171,
+   "kapanis_n": 2137
+  },
+  "0.02": {
+   "secim": 2290,
+   "isabet": 0.4533,
+   "oran": 2.837,
+   "getiri": 0.0375,
+   "getiri_aralik": 0.0571,
+   "kapanis": 0.0208,
+   "kapanis_n": 1720
+  },
+  "0.03": {
+   "secim": 1754,
+   "isabet": 0.3803,
+   "oran": 3.573,
+   "getiri": 0.0278,
+   "getiri_aralik": 0.0753,
+   "kapanis": 0.0272,
+   "kapanis_n": 1339
+  }
+ },
+ "yillar": {
+  "2023": {
+   "secim": 893,
+   "isabet": 0.6517,
+   "oran": 1.631,
+   "getiri": 0.0508,
+   "getiri_aralik": 0.0511,
+   "kapanis": 0.0127,
+   "kapanis_n": 892
+  },
+  "2024": {
+   "secim": 1616,
+   "isabet": 0.6355,
+   "oran": 1.626,
+   "getiri": 0.0254,
+   "getiri_aralik": 0.0384,
+   "kapanis": 0.0109,
+   "kapanis_n": 1615
+  },
+  "2025": {
+   "secim": 1068,
+   "isabet": 0.6339,
+   "oran": 1.626,
+   "getiri": 0.0211,
+   "getiri_aralik": 0.0472,
+   "kapanis": 0.0092,
+   "kapanis_n": 935
+  },
+  "2026": {
+   "secim": 837,
+   "isabet": 0.6499,
+   "oran": 1.609,
+   "getiri": 0.0327,
+   "getiri_aralik": 0.0523,
+   "kapanis": -0.0053,
+   "kapanis_n": 19
+  }
+ },
+ "ligler": {
+  "B1": {
+   "secim": 143,
+   "isabet": 0.6713,
+   "oran": 1.605,
+   "getiri": 0.0657,
+   "getiri_aralik": 0.1246,
+   "kapanis": 0.0104,
+   "kapanis_n": 124
+  },
+  "D1": {
+   "secim": 265,
+   "isabet": 0.6566,
+   "oran": 1.575,
+   "getiri": 0.0271,
+   "getiri_aralik": 0.091,
+   "kapanis": 0.0047,
+   "kapanis_n": 237
+  },
+  "E0": {
+   "secim": 346,
+   "isabet": 0.6416,
+   "oran": 1.585,
+   "getiri": 0.0074,
+   "getiri_aralik": 0.081,
+   "kapanis": 0.0045,
+   "kapanis_n": 309
+  },
+  "E1": {
+   "secim": 272,
+   "isabet": 0.5846,
+   "oran": 1.648,
+   "getiri": -0.0464,
+   "getiri_aralik": 0.0968,
+   "kapanis": 0.0094,
+   "kapanis_n": 178
+  },
+  "E2": {
+   "secim": 226,
+   "isabet": 0.5973,
+   "oran": 1.693,
+   "getiri": 0.0033,
+   "getiri_aralik": 0.1087,
+   "kapanis": 0.0054,
+   "kapanis_n": 135
+  },
+  "E3": {
+   "secim": 221,
+   "isabet": 0.6425,
+   "oran": 1.702,
+   "getiri": 0.0917,
+   "getiri_aralik": 0.1085,
+   "kapanis": 0.0056,
+   "kapanis_n": 117
+  },
+  "EC": {
+   "secim": 155,
+   "isabet": 0.6,
+   "oran": 1.679,
+   "getiri": -0.007,
+   "getiri_aralik": 0.1296,
+   "kapanis": 0.0153,
+   "kapanis_n": 114
+  },
+  "F1": {
+   "secim": 291,
+   "isabet": 0.5945,
+   "oran": 1.62,
+   "getiri": -0.0493,
+   "getiri_aralik": 0.0913,
+   "kapanis": 0.015,
+   "kapanis_n": 265
+  },
+  "F2": {
+   "secim": 107,
+   "isabet": 0.5607,
+   "oran": 1.683,
+   "getiri": -0.0711,
+   "getiri_aralik": 0.1576,
+   "kapanis": 0.0187,
+   "kapanis_n": 81
+  },
+  "G1": {
+   "secim": 177,
+   "isabet": 0.5819,
+   "oran": 1.591,
+   "getiri": -0.086,
+   "getiri_aralik": 0.1158,
+   "kapanis": 0.0019,
+   "kapanis_n": 125
+  },
+  "I1": {
+   "secim": 473,
+   "isabet": 0.6342,
+   "oran": 1.631,
+   "getiri": 0.0269,
+   "getiri_aralik": 0.0712,
+   "kapanis": 0.0106,
+   "kapanis_n": 443
+  },
+  "I2": {
+   "secim": 136,
+   "isabet": 0.6103,
+   "oran": 1.683,
+   "getiri": 0.0186,
+   "getiri_aralik": 0.1385,
+   "kapanis": 0.0293,
+   "kapanis_n": 83
+  },
+  "N1": {
+   "secim": 159,
+   "isabet": 0.6478,
+   "oran": 1.544,
+   "getiri": 0.0009,
+   "getiri_aralik": 0.117,
+   "kapanis": 0.0158,
+   "kapanis_n": 120
+  },
+  "P1": {
+   "secim": 200,
+   "isabet": 0.695,
+   "oran": 1.574,
+   "getiri": 0.0846,
+   "getiri_aralik": 0.1017,
+   "kapanis": 0.0083,
+   "kapanis_n": 154
+  },
+  "SC0": {
+   "secim": 120,
+   "isabet": 0.6583,
+   "oran": 1.574,
+   "getiri": 0.0252,
+   "getiri_aralik": 0.1352,
+   "kapanis": 0.0079,
+   "kapanis_n": 62
+  },
+  "SP1": {
+   "secim": 437,
+   "isabet": 0.7071,
+   "oran": 1.606,
+   "getiri": 0.1259,
+   "getiri_aralik": 0.069,
+   "kapanis": 0.0195,
+   "kapanis_n": 396
+  },
+  "SP2": {
+   "secim": 193,
+   "isabet": 0.6891,
+   "oran": 1.666,
+   "getiri": 0.1435,
+   "getiri_aralik": 0.1099,
+   "kapanis": -0.0007,
+   "kapanis_n": 137
+  },
+  "T1": {
+   "secim": 240,
+   "isabet": 0.7167,
+   "oran": 1.586,
+   "getiri": 0.1242,
+   "getiri_aralik": 0.0912,
+   "kapanis": 0.0078,
+   "kapanis_n": 191
+  }
+ }
+}
