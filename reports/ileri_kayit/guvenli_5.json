@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-18T19:23:12+00:00",
+ "uretim_utc": "2026-12-18T20:20:51+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -39,13 +39,13 @@
    }
   },
   {
-   "id": "202612181930-verona-cremonese",
-   "ev": "Verona",
-   "dep": "Cremonese",
-   "lig": "I2",
-   "kickoff_utc": "2026-12-18T19:30:00+00:00",
-   "pazar": "İY ÇŞ 1X",
-   "p": 0.8085,
+   "id": "202612190400-wellington-phoenix-auckland-fc",
+   "ev": "Wellington Phoenix",
+   "dep": "Auckland FC",
+   "lig": null,
+   "kickoff_utc": "2026-12-19T04:00:00+00:00",
+   "pazar": "İY KG Yok",
+   "p": 0.804,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -75,21 +75,21 @@
    }
   },
   {
-   "id": "202612190400-wellington-phoenix-auckland-fc",
-   "ev": "Wellington Phoenix",
-   "dep": "Auckland FC",
-   "lig": null,
+   "id": "202612190400-jef-united-ichihara-chiba-cerezo-osaka",
+   "ev": "JEF United Ichihara Chiba",
+   "dep": "Cerezo Ōsaka",
+   "lig": "JAP",
    "kickoff_utc": "2026-12-19T04:00:00+00:00",
    "pazar": "İY KG Yok",
-   "p": 0.8014,
-   "oran": 1.05,
+   "p": 0.7938,
+   "oran": 1.07,
    "gecmis_dilim": {
     "aralik": [
-     0.8,
-     0.85
+     0.75,
+     0.8
     ],
-    "n": 107677,
-    "gercek": 0.8202
+    "n": 154752,
+    "gercek": 0.7761
    }
   }
  ]

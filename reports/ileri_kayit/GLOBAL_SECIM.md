@@ -1,6 +1,6 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 18.12 22:23 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 18.12 23:20 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
@@ -12,8 +12,7 @@ Güncelleme: 18.12 22:23 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 
 ## Önümüzdeki 24 saat
 
-- 18.12 22:30 Bayern Munich - Werder Bremen: MS 1, en yüksek oran 1,30 (onexbet), Pinnacle 1,28, ihtimal %77,3
-- 18.12 22:45 Lecce - Inter Milan: MS 2, en yüksek oran 1,30 (onexbet), Pinnacle 1,27, ihtimal %78,0
+- Şu an kayıtlı seçim yok. Fiyatlar maçtan en çok 45 dakika önce alınır, liste yalnız yaklaşan maçları gösterir.
 
 ## Son sonuçlananlar
 
