@@ -19,6 +19,9 @@ olduğunu kısaca anlatır. Ayrıntı her maddedeki rapor dosyasındadır.
   yok (`reports/research/guvenli_kupon.md`).
 - En güvenilir seçimler (`scripts/guvenli_kupon.py`): arşivde günün ilk 5 seçimi tek tek %84 tuttu, 5'i birden
   günlerin %41'inde. Oranlar düşük olduğu için getiri eksi. Günlük liste: `reports/ileri_kayit/GUVENLI_5.md`.
+- 1,20-1,25 oran kuralı ölçüldü, komşu aralıklardan iyi değil; birleşik pazarlar (MS + Alt/Üst, MS + KG,
+  handikap, İY/MS) tek MS'den biraz daha kötü. "MS + 1,5 marjı %6" bir kayıt eksikliğiydi
+  (`reports/research/nesine_bant_ve_kombine.md`).
 - Sonuç: Nesine'de uzun vadede kâr eden bir seçim kuralı bulunmadı.
 
 ## Global fiyat kuralı (Nesine dışında)
