@@ -113,3 +113,24 @@ seçimle de iyileşmiyor; kuyruk (6+ gol) ve devig zaten en iyi durumda. Arşivd
 zamanlamadır (toplanma anı fiyatı) ve geçmiş veride kapatılamaz. Kalan fikirler: ileri kayıt büyüdükçe (özellikle kesin
 skor, 49 maç) Nesine karşılaştırmasını yinelemek; fiyatı olmayan maçların İlk Motor yolunu (`fiyatsiz_tablo.md`) ayrı
 ölçmek; `ileri-kayit` çalışmasını maç başlangıcına daha yakın tetiklemek (zamanlama kazancını büyütür).
+
+## Piyasa verimsizliği araştırması (18 Aralık 2026, olumsuz)
+
+Soru: motorun Pinnacle kapanışından ölçülebilir biçimde daha iyi olduğu bir lig ya da segment var mı?
+
+* Arşiv (`scripts/piyasa_verimsizligi.py`, ayrıntı `piyasa_verimsizligi.md`), geniş kapsam: 2020-07 – 2026-12, 38 lig,
+  81.042 maç; MS'te 79.612 maç keskin referanslı (Pinnacle kapanışı 67.934, Betfair borsa kapanışı 11.792; Betfair
+  dosyasının %99,99'u eşlendi), 2.5'te 49.662 (yalnız 22 ana lig). Lig grupları (Avrupa dışı ve takvim-yılı ligleri
+  dahil), Pinnacle marj dilimleri. Doğrulamada genel fark MS +0,0022 [+0,0016, +0,0029], 2.5 +0,0023 [+0,0015, +0,0030].
+  MS'te tek geçen NOR (−0,0023 [−0,0039, −0,0006], Holm p 0,023; tüm dönem BH q 0,059), ama orada motor girdisi
+  ortalama kapanıştır (16 ek ligde açılış oranı yok), yani bu motorun bilgisi değil iki kapanış fiyatının farkı; ayrıca
+  tamamen 2025 yazından sonraki Pinnacle kapanışlarından geliyor (o dönem çıkarılınca −0,0005 [−0,0019, +0,0007]),
+  ve o dönemde arşivdeki Pinnacle kapanışı ortalama kapanıştan iki kat fazla ayrışıyor (veri kalitesi şüphesi).
+  Açılış fiyatlı ana liglerde hiçbir segment geçmedi; ClubElo sinyali de kapanış hareketini göstermiyor.
+* İleri kayıt, ilk 11 zamanlaması (`scripts/ilk11_zamanlama_olcum.py`, `reports/ileri_kayit/ILK11_ZAMANLAMA.md`,
+  haftalık yenilenir): 230 maç. Güncellemenin yönü kapanış hareketiyle uyuşuyor (MS 1 korelasyon +0,28 [+0,17, +0,39])
+  ama büyüklüğü yaklaşık iki kat fazla (eğim 0,49 [0,28, 0,71]); kapanışa uzaklık MS'te değişmiyor
+  (+0,00006 [−0,00010, +0,00022]), 2.5'te kötüleşiyor (+0,00025 [+0,00009, +0,00043]). Sonuca göre log-loss farkı
+  anlamsız (MS +0,0008 [−0,0028, +0,0045], n = 198). Örneklem küçük; canlı kural değiştirilmedi.
+
+Sonuç: motorun bilgisiyle başarı ölçütünü geçen segment yok (NOR biçimsel olarak geçti ama motor girdisi kapanış ve sonuç tek döneme dayanıyor); ileri kayda ek izleme satırı eklenmedi.
