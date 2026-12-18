@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-18T13:36:35+00:00",
+ "uretim_utc": "2026-12-18T14:28:19+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -21,31 +21,13 @@
    }
   },
   {
-   "id": "202612181415-olympique-akbou-es-setif",
-   "ev": "Olympique Akbou",
-   "dep": "ES Sétif",
-   "lig": null,
-   "kickoff_utc": "2026-12-18T14:15:00+00:00",
-   "pazar": "ÇŞ 1X",
-   "p": 0.7999,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.75,
-     0.8
-    ],
-    "n": 154752,
-    "gercek": 0.7761
-   }
-  },
-  {
    "id": "202612181900-sc-telstar-willem-ii",
    "ev": "SC Telstar",
    "dep": "Willem II",
    "lig": "N1",
    "kickoff_utc": "2026-12-18T19:00:00+00:00",
    "pazar": "1.5 Üst",
-   "p": 0.7962,
+   "p": 0.7985,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -65,6 +47,24 @@
    "pazar": "Hnd(+1) 1",
    "p": 0.796,
    "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612181945-cambridge-utd-stevenage",
+   "ev": "Cambridge Utd",
+   "dep": "Stevenage",
+   "lig": "E2",
+   "kickoff_utc": "2026-12-18T19:45:00+00:00",
+   "pazar": "3.5 Alt",
+   "p": 0.7949,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.75,
