@@ -56,6 +56,9 @@ jobs:
       - name: Hata analizi (tutmayan seçimlerin nedenleri)
         # reports/ileri_kayit/HATALAR.md + hata_analizi.json; yalnız defteri okur, kural değiştirmez.
         run: python scripts/hata_analizi.py || echo "::warning::hata analizi üretilemedi"
+      - name: Günün en güvenilir 5 seçimi
+        # reports/ileri_kayit/GUVENLI_5.md + guvenli_5.json; yalnız defteri okur, olasılık değiştirmez.
+        run: python scripts/guvenli_kupon.py --gunluk || echo "::warning::güvenli 5 listesi üretilemedi"
       - name: Nesine gün içi oran hareketleri
         run: python scripts/nesine_hareket_ozeti.py
       - name: Geçmiş günlerin kör pazar kaydını sıkıştır

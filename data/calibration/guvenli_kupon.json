@@ -1,0 +1,87 @@
+{
+ "aciklama": "Nesine'nin listeleyeceği seçimlerin (tahmini oran ≥ 1,05) olasılık dilimlerine göre arşiv isabeti. Günlük güvenli 5 listesi (scripts/guvenli_kupon.py --gunluk) gösterim için okur; olasılığı değiştirmez.",
+ "uretim": "2026-12-18",
+ "donem": [
+  "2020-07-01",
+  "2026-12-15"
+ ],
+ "dilimler": [
+  {
+   "alt": 0.5,
+   "ust": 0.55,
+   "n": 121076,
+   "tahmin": 0.5248,
+   "gercek": 0.5239,
+   "aralik": [
+    0.5211,
+    0.5267
+   ]
+  },
+  {
+   "alt": 0.55,
+   "ust": 0.6,
+   "n": 122635,
+   "tahmin": 0.5748,
+   "gercek": 0.5765,
+   "aralik": [
+    0.5737,
+    0.5793
+   ]
+  },
+  {
+   "alt": 0.6,
+   "ust": 0.65,
+   "n": 116823,
+   "tahmin": 0.6252,
+   "gercek": 0.6266,
+   "aralik": [
+    0.6238,
+    0.6294
+   ]
+  },
+  {
+   "alt": 0.65,
+   "ust": 0.7,
+   "n": 144420,
+   "tahmin": 0.6763,
+   "gercek": 0.6784,
+   "aralik": [
+    0.676,
+    0.6808
+   ]
+  },
+  {
+   "alt": 0.7,
+   "ust": 0.75,
+   "n": 181726,
+   "tahmin": 0.7251,
+   "gercek": 0.7248,
+   "aralik": [
+    0.7227,
+    0.7268
+   ]
+  },
+  {
+   "alt": 0.75,
+   "ust": 0.8,
+   "n": 154752,
+   "tahmin": 0.774,
+   "gercek": 0.7761,
+   "aralik": [
+    0.774,
+    0.7782
+   ]
+  },
+  {
+   "alt": 0.8,
+   "ust": 0.85,
+   "n": 107677,
+   "tahmin": 0.821,
+   "gercek": 0.8202,
+   "aralik": [
+    0.8179,
+    0.8225
+   ]
+  }
+ ]
+}
