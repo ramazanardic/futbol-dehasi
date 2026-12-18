@@ -95,3 +95,21 @@ log-loss farkı −0,0016 [−0,0059, +0,0038], fark yok. 6+ gol için mevcut mo
 
 MS'te log-doğrusal karışım, ağırlık yalnız önceki sezonlardan: 2022'den sonra ağırlık hep 0 (yalnız Pinnacle);
 fark +0,00005 [−0,00002, +0,00011]. Aday değil.
+
+## Tur 3 (aday geçmedi, durma kuralı)
+
+### Aday — yalnız maç skoru tablosunun çarpan öncülü (`skor_oncul_olcum.py --secenek ms_oncul_x2 ms_oncul_x4`, reddedildi)
+
+Tur 2'de öncül × 2 MS skorunu iyileştirip 2Y skorunu bozduğu için yalnız maç sonu pazarlarının öncülü büyütüldü
+(yarı çarpanı aynı). İç içe seçim (2022/23'ten sonra hep × 4): toplam −8,2 ± 22,1 (anlamsız), MS skoru −4,5 ± 8,0
+(anlamsız), MS + 2.5 grubu +2,0 ± 1,6 ve 8 pazar anlamlı kötü. Sabit × 2: MS skoru −12,7 ± 9,0 iyi ama MS + 2.5 grubu
+anlamlı kötü. Kural geçmedi. (Tur 2'deki Pinnacle × diğer bürolar karışımı da bu turun ikinci olumsuz adayı sayılır.)
+
+## Sonuç
+
+Tur 2 ve tur 3'te hiçbir aday kuralı geçmediği için durduruldu. Tek canlı değişiklik tur 1'deki veri tazeliği
+(Nesine satırı taze keskin fiyatla yenilenir, MS −0,0020). Arşivde motorun çarpanları ve büzülme ayarları iç içe
+seçimle de iyileşmiyor; kuyruk (6+ gol) ve devig zaten en iyi durumda. Arşivde Pinnacle kapanışına kalan ~+0,0025 fark
+zamanlamadır (toplanma anı fiyatı) ve geçmiş veride kapatılamaz. Kalan fikirler: ileri kayıt büyüdükçe (özellikle kesin
+skor, 49 maç) Nesine karşılaştırmasını yinelemek; fiyatı olmayan maçların İlk Motor yolunu (`fiyatsiz_tablo.md`) ayrı
+ölçmek; `ileri-kayit` çalışmasını maç başlangıcına daha yakın tetiklemek (zamanlama kazancını büyütür).
