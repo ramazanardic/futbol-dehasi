@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-18T05:01:00+00:00",
+ "started_utc": "2026-12-18T05:30:59+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 17,
   "smarkets_markets": 1464,
   "smarkets_contracts": 1880,
-  "smarkets_markets_illiquid": 442,
-  "smarkets_references": 10,
+  "smarkets_markets_illiquid": 464,
+  "smarkets_references": 8,
   "smarkets_references_ah": 3,
-  "matchbook_events": 243,
-  "matchbook_references": 20,
-  "matchbook_references_ah": 20,
+  "matchbook_events": 246,
+  "matchbook_references": 17,
+  "matchbook_references_ah": 17,
   "polymarket_events": 37,
   "polymarket_references": 9,
   "the_odds_api_references": 0,
   "references_total": 648,
-  "usable_refreshed": 39
+  "usable_refreshed": 34
  },
  "samples": {
   "smarkets_event": {
@@ -162,8 +162,12 @@
    "502240356": {
     "bids": [
      {
+      "price": 5814,
+      "quantity": 390436
+     },
+     {
       "price": 5780,
-      "quantity": 1857437
+      "quantity": 392733
      },
      {
       "price": 5714,
@@ -171,11 +175,7 @@
      },
      {
       "price": 5618,
-      "quantity": 1363116
-     },
-     {
-      "price": 5587,
-      "quantity": 12714300
+      "quantity": 5157800
      },
      {
       "price": 5525,
@@ -184,16 +184,12 @@
     ],
     "offers": [
      {
-      "price": 5848,
-      "quantity": 429330
-     },
-     {
       "price": 5917,
-      "quantity": 31496767
+      "quantity": 20838383
      },
      {
       "price": 5952,
-      "quantity": 2470356
+      "quantity": 9596156
      }
     ]
    }
@@ -1113,7 +1109,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-18T05:01:50+00:00",
+  "last_seen_utc": "2026-12-18T05:31:46+00:00",
   "last_used": 165,
   "last_remaining": 335
  },
@@ -1134,6 +1130,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-18T05:01:54+00:00",
+ "finished_utc": "2026-12-18T05:31:46+00:00",
  "refresh_status": "published"
 }
