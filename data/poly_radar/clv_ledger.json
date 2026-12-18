@@ -430,11 +430,12 @@
     "kalshi_confirmed": false,
     "kickoff_utc": "2026-12-18T19:30:00+00:00",
     "recorded_at": "2026-12-17T19:31:04.363781+00:00",
-    "closing_prob": null,
-    "clv": null,
-    "closed_at": null,
+    "closing_prob": 0.785,
+    "clv": 0.07,
+    "closed_at": "2026-12-18T20:03:50.978934+00:00",
     "closing_candidate": 0.785,
-    "closing_observed_utc": "2026-12-18T19:19:45.812666+00:00"
+    "closing_observed_utc": "2026-12-18T19:19:45.812666+00:00",
+    "closing_status": "prematch_snapshot"
   },
   {
     "id": "7664813",
@@ -590,11 +591,12 @@
     "kalshi_confirmed": false,
     "kickoff_utc": "2026-12-18T19:30:00+00:00",
     "recorded_at": "2026-12-18T18:34:19.687723+00:00",
-    "closing_prob": null,
-    "clv": null,
-    "closed_at": null,
+    "closing_prob": 0.595,
+    "clv": 0.02,
+    "closed_at": "2026-12-18T20:03:50.978934+00:00",
     "closing_candidate": 0.595,
-    "closing_observed_utc": "2026-12-18T19:19:45.812666+00:00"
+    "closing_observed_utc": "2026-12-18T19:19:45.812666+00:00",
+    "closing_status": "prematch_snapshot"
   },
   {
     "id": "7766485",
