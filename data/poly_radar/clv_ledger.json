@@ -463,5 +463,20 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7587027",
+    "question": "Will Sydney FC win on 2026-12-18?",
+    "horizon": "MAC",
+    "signal_prob": 0.545,
+    "direction": -1,
+    "confidence": 61,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-18T08:40:00+00:00",
+    "recorded_at": "2026-12-18T04:02:15.386500+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
