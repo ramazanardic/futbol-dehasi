@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-18T03:02:43+00:00.
-Maç öncesi tahmin 836, doğrulanmış sonuç 772.
+Son kayıt turu (UTC) 2026-12-18T04:02:52+00:00.
+Maç öncesi tahmin 837, doğrulanmış sonuç 772.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0089, gün kümeli bootstrap 95% aralığı -0.1325 / +0.0444, 67 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 666; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 667; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-18 | Sydney FC – Perth Glory | Skor 0-2 | 23.15 | 25.50 | +10.15% |
-| 2026-12-18 | Sydney FC – Perth Glory | Skor 0-3 | 69.00 | 76.00 | +10.14% |
-| 2026-12-18 | Sydney FC – Perth Glory | Skor 1-3 | 36.50 | 40.00 | +9.59% |
-| 2026-12-18 | Sydney FC – Perth Glory | Skor 5-0 | 63.00 | 57.00 | -9.52% |
-| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 3.5 Üst | 14.90 | 16.30 | +9.40% |
-| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 4.5 Üst | 24.00 | 26.00 | +8.33% |
-| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 2.5 Üst | 6.86 | 7.39 | +7.73% |
-| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 1.5 Üst | 5.50 | 5.92 | +7.64% |
-| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + KG Var | 7.71 | 8.27 | +7.26% |
-| 2026-12-18 | Sydney FC – Perth Glory | İY/MS 2/2 | 7.17 | 7.69 | +7.25% |
+| 2026-12-18 | Sydney FC – Perth Glory | Skor 5-0 | 63.00 | 71.00 | +12.70% |
+| 2026-12-18 | Sydney FC – Perth Glory | Skor 0-3 | 69.00 | 61.00 | -11.59% |
+| 2026-12-18 | Sydney FC – Perth Glory | Skor 4-0 | 23.60 | 26.00 | +10.17% |
+| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 3.5 Üst | 14.90 | 13.45 | -9.73% |
+| 2026-12-18 | Sydney FC – Perth Glory | Skor 1-3 | 36.50 | 33.00 | -9.59% |
+| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 4.5 Üst | 24.00 | 21.85 | -8.96% |
+| 2026-12-18 | Sydney FC – Perth Glory | İY Skor 0-2 | 28.50 | 26.00 | -8.77% |
+| 2026-12-18 | Sydney FC – Perth Glory | Skor 5-1 | 62.00 | 67.00 | +8.06% |
+| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 2.5 Üst | 6.86 | 6.33 | -7.73% |
+| 2026-12-18 | Sydney FC – Perth Glory | Skor 2-3 | 39.00 | 36.00 | -7.69% |
