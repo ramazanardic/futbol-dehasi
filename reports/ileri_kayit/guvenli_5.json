@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-18T08:04:11+00:00",
+ "uretim_utc": "2026-12-18T08:20:11+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -57,14 +57,14 @@
    }
   },
   {
-   "id": "202612181425-qadsia-sc-al-sahel",
-   "ev": "Qadsia SC",
-   "dep": "Al Sahel",
+   "id": "202612181415-olympique-akbou-es-setif",
+   "ev": "Olympique Akbou",
+   "dep": "ES Sétif",
    "lig": null,
-   "kickoff_utc": "2026-12-18T14:25:00+00:00",
-   "pazar": "MS 1",
-   "p": 0.7952,
-   "oran": 1.06,
+   "kickoff_utc": "2026-12-18T14:15:00+00:00",
+   "pazar": "ÇŞ 1X",
+   "p": 0.7946,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.75,
@@ -75,14 +75,14 @@
    }
   },
   {
-   "id": "202612181415-olympique-akbou-es-setif",
-   "ev": "Olympique Akbou",
-   "dep": "ES Sétif",
+   "id": "202612181425-qadsia-sc-al-sahel",
+   "ev": "Qadsia SC",
+   "dep": "Al Sahel",
    "lig": null,
-   "kickoff_utc": "2026-12-18T14:15:00+00:00",
-   "pazar": "ÇŞ 1X",
-   "p": 0.7933,
-   "oran": 1.05,
+   "kickoff_utc": "2026-12-18T14:25:00+00:00",
+   "pazar": "MS 1",
+   "p": 0.7931,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.75,
