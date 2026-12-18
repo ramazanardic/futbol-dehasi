@@ -1,6 +1,6 @@
 # Günün en güvenilir 5 seçimi (Nesine)
 
-Üretim: 19.12.2026 01:20 TSİ. Önümüzdeki 24 saatte başlayacak maçlar; her maçtan motorun en yüksek olasılık verdiği tek seçim, Nesine oranı ≥ 1,05. Sıralama motor olasılığıdır; olasılık değişmez, değer onayı değildir. Ölçüm: reports/research/guvenli_kupon.md.
+Üretim: 19.12.2026 02:09 TSİ. Önümüzdeki 24 saatte başlayacak maçlar; her maçtan motorun en yüksek olasılık verdiği tek seçim, Nesine oranı ≥ 1,05. Sıralama motor olasılığıdır; olasılık değişmez, değer onayı değildir. Ölçüm: reports/research/guvenli_kupon.md.
 
 1. V-Varen Nagasaki - Urawa Red Diamonds (19.12 08:30, JAP): 1.5 Üst, olasılık %81,2, Nesine 1,06; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
 2. Gamba Ōsaka - FC Machida Zelvia (19.12 10:00, JAP): İY KG Yok, olasılık %81,0, Nesine 1,05; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
