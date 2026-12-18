@@ -182,6 +182,7 @@ def _git(cwd, *a):
         check=True,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         env=env,
     ).stdout.strip()
 
@@ -433,7 +434,7 @@ def test_mirror_writes_only_changed_markets_and_closes(tmp_path):
     assert a.ekle([{**_row(NOW + dt.timedelta(minutes=10)), "p": p1}]) == 0    # hiçbir şey değişmedi
     p2 = NK.tum_pazarlar({"sg": {"EA": [_ea(skor_o=10.0, ms="0")]}})[101]          # skor değişti, korner kapandı
     assert a.ekle([{**_row(NOW + dt.timedelta(minutes=20)), "p": p2}]) == 1     # MS aynı: yalnız pazar farkı
-    raw = [json.loads(x) for x in (tmp_path / "2026-12" / "2026-12-12.jsonl").read_text().splitlines()]
+    raw = [json.loads(x) for x in (tmp_path / "2026-12" / "2026-12-12.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len(raw[0]["p"]) == 5 and raw[1]["p"] == {"205": [7.0, None, 10.0], "216|9.5": None}
     # Yeniden başlayınca son durum dosyadan kurulur.
     b = NK.Ayna(tmp_path, NOW + dt.timedelta(hours=1))
@@ -467,7 +468,7 @@ def test_run_once_records_all_markets_unless_main_only(tmp_path, monkeypatch):
             assert rows[0]["ad"] == {"701": {"b": "Golü Atacak Oyuncu", "s": ["E. Haaland"]}}
             assert NK.adlandir(rows[0]["p"], rows[0]["ad"])["Golü Atacak Oyuncu: E. Haaland"] == 2.5
         # Yerel kayıt dosyası tüm pazarları taşımaz (boyut).
-        assert '"p"' not in "".join(p.read_text() for p in (tmp_path / f"k{ana}").rglob("*.jsonl"))
+        assert '"p"' not in "".join(p.read_text(encoding="utf-8") for p in (tmp_path / f"k{ana}").rglob("*.jsonl"))
     d = NK.durum_oku(tmp_path / "gitFalse")
     assert d["bugun_kb"] >= 0
 
@@ -504,10 +505,10 @@ def test_names_are_recorded_once_per_day_and_learned(tmp_path):
     p, ad = NK.tum_pazarlar(payload)[101], NK.pazar_etiketleri(payload)[101]
     assert a.ekle([{**_row(NOW), "p": p, "ad": ad}]) == 1
     assert a.ekle([{**_row(NOW + dt.timedelta(minutes=10)), "p": p, "ad": ad}]) == 0   # değişmeyen ad yazılmaz
-    assert json.loads((tmp_path / NK.PAZAR_ADLARI).read_text()) == {"701": "Golü Atacak Oyuncu"}
+    assert json.loads((tmp_path / NK.PAZAR_ADLARI).read_text(encoding="utf-8")) == {"701": "Golü Atacak Oyuncu"}
     ad2 = {**ad, "701": {"b": "Golü Atacak Oyuncu", "s": ["E. Haaland", "C. Palmer", "P. Foden"]}}
     assert a.ekle([{**_row(NOW + dt.timedelta(minutes=20)), "p": p, "ad": ad2}]) == 1
-    raw = [json.loads(x) for x in (tmp_path / "2026-12" / "2026-12-12.jsonl").read_text().splitlines()]
+    raw = [json.loads(x) for x in (tmp_path / "2026-12" / "2026-12-12.jsonl").read_text(encoding="utf-8").splitlines()]
     assert set(raw[0]["ad"]) == {"701", "777"} and set(raw[1]["ad"]) == {"701"}
     by_kod, _ = NK.kapanis(NK.oku(tmp_path))
     assert by_kod[101]["ad"]["701"]["s"][2] == "P. Foden"
@@ -516,7 +517,7 @@ def test_names_are_recorded_once_per_day_and_learned(tmp_path):
     ertesi = NOW + dt.timedelta(days=1)
     b = NK.Ayna(tmp_path, ertesi)
     assert b.ekle([{**_row(ertesi), "p": p, "ad": ad2}]) == 1
-    son = [json.loads(x) for x in (tmp_path / "2026-12" / "2026-12-13.jsonl").read_text().splitlines()]
+    son = [json.loads(x) for x in (tmp_path / "2026-12" / "2026-12-13.jsonl").read_text(encoding="utf-8").splitlines()]
     assert set(son[0]["ad"]) == {"701", "777"}
     assert b.ekle([{**_row(ertesi + dt.timedelta(minutes=10)), "p": p, "ad": ad2}]) == 0
 

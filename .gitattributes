@@ -13,3 +13,4 @@ reports/research/psl-pro-paired-2026-12-16.json text eol=lf
 
 # Tamamlama betikleri CRLF yazar; depoda LF kalsın (aksi halde her koşu tüm dosyayı değişmiş gösterir).
 data/matches.csv text eol=lf
+reports/research/*.json text eol=lf

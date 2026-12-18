@@ -189,7 +189,7 @@ class Recorder:
 # ------------------------------------------------------------------------------------------------ git
 def _git(*args: str, timeout: int = GIT_TIMEOUT, env: dict | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=timeout,
-                          env=env, creationflags=NO_WINDOW, check=False)
+                          encoding="utf-8", errors="replace", env=env, creationflags=NO_WINDOW, check=False)
 
 
 def _git_env() -> dict:
