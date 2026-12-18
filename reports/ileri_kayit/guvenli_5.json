@@ -1,7 +1,25 @@
 {
- "uretim_utc": "2026-12-18T08:20:11+00:00",
+ "uretim_utc": "2026-12-18T09:19:51+00:00",
  "taban": 1.05,
  "secimler": [
+  {
+   "id": "202612181730-frosinone-lazio",
+   "ev": "Frosinone",
+   "dep": "Lazio",
+   "lig": "I1",
+   "kickoff_utc": "2026-12-18T17:30:00+00:00",
+   "pazar": "İY 0.5 Üst",
+   "p": 0.8148,
+   "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
   {
    "id": "202612181945-lecce-inter-milan",
    "ev": "Lecce",
@@ -47,24 +65,6 @@
    "pazar": "1.5 Üst",
    "p": 0.7953,
    "oran": 1.06,
-   "gecmis_dilim": {
-    "aralik": [
-     0.75,
-     0.8
-    ],
-    "n": 154752,
-    "gercek": 0.7761
-   }
-  },
-  {
-   "id": "202612181415-olympique-akbou-es-setif",
-   "ev": "Olympique Akbou",
-   "dep": "ES Sétif",
-   "lig": null,
-   "kickoff_utc": "2026-12-18T14:15:00+00:00",
-   "pazar": "ÇŞ 1X",
-   "p": 0.7946,
-   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.75,
