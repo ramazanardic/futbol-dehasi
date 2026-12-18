@@ -44,12 +44,14 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
         run: python scripts/motor_kor_test.py --kanit
+      - name: İlk 11 zamanlaması ölçümünü yenile
+        run: python scripts/ilk11_zamanlama_olcum.py > /dev/null
       - name: Commit
         timeout-minutes: 3
         run: |
           git config user.name "haftalik-karne-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/ileri_kayit/HAFTALIK.md reports/research/sezon_2627_oran_karnesi.md
+          git add reports/ileri_kayit/HAFTALIK.md reports/research/sezon_2627_oran_karnesi.md reports/ileri_kayit/ILK11_ZAMANLAMA.md reports/ileri_kayit/ilk11_zamanlama.json
           git add reports/research/motor_kor_test/{hata,pazar,yari,kanit,nesine_[0-9]*,detay_metrikler,oran_gruplari_af,hata_korelasyonu}.csv reports/research/motor_kor_test/nesine_hatalar.json
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "data(haftalik-karne): $(date -u +%Y-%m-%dT%H:%MZ)"

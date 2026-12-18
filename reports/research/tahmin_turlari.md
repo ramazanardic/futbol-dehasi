@@ -113,3 +113,22 @@ seçimle de iyileşmiyor; kuyruk (6+ gol) ve devig zaten en iyi durumda. Arşivd
 zamanlamadır (toplanma anı fiyatı) ve geçmiş veride kapatılamaz. Kalan fikirler: ileri kayıt büyüdükçe (özellikle kesin
 skor, 49 maç) Nesine karşılaştırmasını yinelemek; fiyatı olmayan maçların İlk Motor yolunu (`fiyatsiz_tablo.md`) ayrı
 ölçmek; `ileri-kayit` çalışmasını maç başlangıcına daha yakın tetiklemek (zamanlama kazancını büyütür).
+
+## Piyasa verimsizliği araştırması (18 Aralık 2026, olumsuz)
+
+Soru: motorun Pinnacle kapanışından ölçülebilir biçimde daha iyi olduğu bir lig ya da segment var mı?
+
+* Arşiv (`scripts/piyasa_verimsizligi.py`, ayrıntı `piyasa_verimsizligi.md`): 22 lig, 4 lig grubu, kapanış marjının
+  beş dilimi (düşük likidite vekili); MS ve 2.5. Keşif 2020/21–2022/23 (23.676 maç), doğrulama 2023/24 ve sonrası
+  (18.301 maç). Genel fark motor − kapanış: MS +0,0032 [+0,0020, +0,0044], 2.5 +0,0025 [+0,0016, +0,0033] (doğrulama).
+  Keşifte ortalaması sıfırın altında kalan segment MS'te 2 (E1, SC2), 2.5'te 3 (E0, SC2, SC3); doğrulamada hepsinin
+  farkı pozitif, Holm p = 1,00. Tüm dönem BH q en küçük 1,00. Hiçbir segment geçmedi. Arşivde motorun MS/2.5'i Pinnacle
+  açılışının kendisidir (sapma ~1e-12), yani fark açılış ile kapanış arasındaki bilgidir. Fiyat dışı bağımsız sinyal
+  (ClubElo farkı) da kapanış hareketini önceden göstermiyor: doğrulamada korelasyon −0,022 [−0,039, −0,006].
+* İleri kayıt, ilk 11 zamanlaması (`scripts/ilk11_zamanlama_olcum.py`, `reports/ileri_kayit/ILK11_ZAMANLAMA.md`,
+  haftalık yenilenir): 230 maç. Güncellemenin yönü kapanış hareketiyle uyuşuyor (MS 1 korelasyon +0,28 [+0,17, +0,39])
+  ama büyüklüğü yaklaşık iki kat fazla (eğim 0,49 [0,28, 0,71]); kapanışa uzaklık MS'te değişmiyor
+  (+0,00006 [−0,00010, +0,00022]), 2.5'te kötüleşiyor (+0,00025 [+0,00009, +0,00043]). Sonuca göre log-loss farkı
+  anlamsız (MS +0,0008 [−0,0028, +0,0045], n = 198). Örneklem küçük; canlı kural değiştirilmedi.
+
+Sonuç: başarı ölçütünü geçen segment yok; ileri kayda ek izleme satırı eklenmedi.
