@@ -575,5 +575,35 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7733678",
+    "question": "Spread: FC Bayern München (-1.5)",
+    "horizon": "MAC",
+    "signal_prob": 0.575,
+    "direction": 1,
+    "confidence": 82,
+    "confidence_label": "Yuksek",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-18T19:30:00+00:00",
+    "recorded_at": "2026-12-18T18:34:19.687723+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7766485",
+    "question": "Will Woking FC win on 2026-12-19?",
+    "horizon": "MAC",
+    "signal_prob": 0.345,
+    "direction": -1,
+    "confidence": 69,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-19T12:30:00+00:00",
+    "recorded_at": "2026-12-18T18:34:19.687723+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
