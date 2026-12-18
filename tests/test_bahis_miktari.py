@@ -32,8 +32,8 @@ def test_match_and_day_caps_and_rounding():
     assert sum(r["miktar_pay"] for r in other_day) == pytest.approx(10 * B.SECIM_TAVAN)
 
 
-def test_small_edge_is_pass_and_text():
+def test_small_edge_is_pass():
     r = B.miktar_ekle([_row("A", "B", 0.5, 2.005)])[0]
-    assert r["miktar_pay"] == 0 and "Pas" in B.metin(r)
+    assert r["miktar_pay"] == 0
     r = B.miktar_ekle([_row("A", "B", 0.5, 2.2)], kasa=2000)[0]
-    assert "%2.00" in B.metin(r) and "40 TL" in B.metin(r)
+    assert r["miktar_pay"] == pytest.approx(0.02) and r["miktar_tl"] == 40

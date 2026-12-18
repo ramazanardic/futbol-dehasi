@@ -80,8 +80,9 @@ def test_message_has_all_fields_and_no_mention():
     [r] = NU.adaylar(_bulten(), [_ref()], NOW)
     text = NU.mesaj(r, NOW)
     for part in ("Galatasaray - Fenerbahçe", "Süper Lig", "MS 1", "Nesine oranı: 2,40",
-                 "Adil oran", "Fark: %", "Önerilen miktar: kasanın %", "20:00 TSİ"):
+                 "Adil oran", "Fark: %", "20:00 TSİ"):
         assert part in text, part
+    assert "miktar" not in text.lower() and "kasa" not in text.lower() and "Kelly" not in text
     assert "@" not in text and "<!--" not in text
 
 

@@ -587,7 +587,7 @@ def test_report_match_recognizes_two_exchange_consensus_from_grouped_quotes(tmp_
     assert report_missing["konsensus_kapisi"]["yalniz_tani"] is True
 
 
-def test_report_markdown_shows_quarter_kelly_and_single_exchange_warning(tmp_path):
+def test_report_markdown_hides_stake_and_shows_single_exchange_warning(tmp_path):
     bulten = {"sg": {"EA": [{"TYPE": 1, "C": 1, "HN": "Elche CF", "AN": "Sevilla", "LN": "İspanya",
                              "ESD": "2026-12-11T23:00:00+03:00",
                              "MA": [{"MTID": 1, "MS": 1, "OCA": [{"N": 1, "O": 2.40}, {"N": 2, "O": 3.40},
@@ -600,7 +600,7 @@ def test_report_markdown_shows_quarter_kelly_and_single_exchange_warning(tmp_pat
                         log=lambda *_: None)
     assert ctx.value_rows and ctx.value_rows[0]["kaynak_kalite"] == "tek_borsa_fiyati"
     md = G.st_rapor(ctx, done).read_text(encoding="utf-8")
-    assert "çeyrek Kelly %" in md
+    assert "Kelly" not in md and "kasanın" not in md and "miktar:" not in md
     assert "Kaynak kapısı: tek borsa kaynağı" in md
     assert "⚠ tek borsa" in md
 

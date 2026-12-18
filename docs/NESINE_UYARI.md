@@ -11,8 +11,8 @@ Nesine oranları borsalara göre geç değişir. İş, 8 saat içinde başlayaca
    keskin fiyatla asla uyarı vermez.
 3. Nesine oranı, adil oranı en az **%4** geçiyorsa (EV = Nesine oranı × adil olasılık − 1 ≥ 0,04) ve maç eşleşen
    **her** taze borsada bu eşiği geçiyorsa deftere yazar. Başlamasına 5 dakikadan az kalan maç atlanır.
-4. Miktar çeyrek Kelly'dir (`strategy/bahis_miktari.py`): seçim/maç kasanın en çok %2'si, gün toplamı %10.
-   Gün içinde daha önce kaydedilen uyarılar günlük tavandan düşülür.
+4. Uyarı metni miktar önermez (Aralık 2026'dan beri). Defterdeki `miktar_pay` alanı (çeyrek Kelly,
+   `strategy/bahis_miktari.py`) geriye uyumluluk ve ölçüm için hesaplanmaya devam eder; kullanıcıya gösterilmez.
 
 Nesine bülteni ya da iki borsanın fiyatı okunamayan tur başarısız sayılır. Bir
 çalıştırmada (yaklaşık 5 saat, 32 tur) 3 tur başarısız olursa iş GitHub'da kırmızı biter; döngü yine sonuna kadar sürer
