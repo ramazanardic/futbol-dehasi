@@ -1,7 +1,25 @@
 {
- "uretim_utc": "2026-12-18T15:36:46+00:00",
+ "uretim_utc": "2026-12-18T16:36:26+00:00",
  "taban": 1.05,
  "secimler": [
+  {
+   "id": "202612181700-amed-sportif-faaliyetler-goztepe",
+   "ev": "Amed Sportif Faaliyetler",
+   "dep": "Göztepe",
+   "lig": "T1",
+   "kickoff_utc": "2026-12-18T17:00:00+00:00",
+   "pazar": "Ev 2.5 Alt",
+   "p": 0.8071,
+   "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
   {
    "id": "202612181730-frosinone-lazio",
    "ev": "Frosinone",
@@ -9,7 +27,25 @@
    "lig": "I1",
    "kickoff_utc": "2026-12-18T17:30:00+00:00",
    "pazar": "İY 0.5 Üst",
-   "p": 0.8055,
+   "p": 0.8056,
+   "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
+  {
+   "id": "202612190400-wellington-phoenix-auckland-fc",
+   "ev": "Wellington Phoenix",
+   "dep": "Auckland FC",
+   "lig": null,
+   "kickoff_utc": "2026-12-19T04:00:00+00:00",
+   "pazar": "Ev 2.5 Alt",
+   "p": 0.8047,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -27,15 +63,15 @@
    "lig": "D1",
    "kickoff_utc": "2026-12-18T19:30:00+00:00",
    "pazar": "Ev 1.5 Üst",
-   "p": 0.8004,
+   "p": 0.7994,
    "oran": 1.07,
    "gecmis_dilim": {
     "aralik": [
-     0.8,
-     0.85
+     0.75,
+     0.8
     ],
-    "n": 107677,
-    "gercek": 0.8202
+    "n": 154752,
+    "gercek": 0.7761
    }
   },
   {
@@ -45,44 +81,8 @@
    "lig": "I1",
    "kickoff_utc": "2026-12-18T19:45:00+00:00",
    "pazar": "İY KG Yok",
-   "p": 0.799,
+   "p": 0.7981,
    "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.75,
-     0.8
-    ],
-    "n": 154752,
-    "gercek": 0.7761
-   }
-  },
-  {
-   "id": "202612181930-verona-cremonese",
-   "ev": "Verona",
-   "dep": "Cremonese",
-   "lig": "I2",
-   "kickoff_utc": "2026-12-18T19:30:00+00:00",
-   "pazar": "Hnd(+1) 1",
-   "p": 0.796,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.75,
-     0.8
-    ],
-    "n": 154752,
-    "gercek": 0.7761
-   }
-  },
-  {
-   "id": "202612181900-sc-telstar-willem-ii",
-   "ev": "SC Telstar",
-   "dep": "Willem II",
-   "lig": "N1",
-   "kickoff_utc": "2026-12-18T19:00:00+00:00",
-   "pazar": "1.5 Üst",
-   "p": 0.7959,
-   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.75,
