@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-18T05:30:59+00:00",
+ "started_utc": "2026-12-18T06:00:59+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 17,
-  "smarkets_markets": 1464,
+  "smarkets_markets": 1462,
   "smarkets_contracts": 1880,
-  "smarkets_markets_illiquid": 464,
-  "smarkets_references": 8,
-  "smarkets_references_ah": 3,
-  "matchbook_events": 246,
-  "matchbook_references": 17,
-  "matchbook_references_ah": 17,
-  "polymarket_events": 37,
+  "smarkets_markets_illiquid": 462,
+  "smarkets_references": 9,
+  "smarkets_references_ah": 4,
+  "matchbook_events": 247,
+  "matchbook_references": 20,
+  "matchbook_references_ah": 20,
+  "polymarket_events": 46,
   "polymarket_references": 9,
   "the_odds_api_references": 0,
-  "references_total": 648,
-  "usable_refreshed": 34
+  "references_total": 650,
+  "usable_refreshed": 38
  },
  "samples": {
   "smarkets_event": {
@@ -163,33 +163,37 @@
     "bids": [
      {
       "price": 5814,
-      "quantity": 390436
+      "quantity": 2531267
      },
      {
-      "price": 5780,
-      "quantity": 392733
-     },
-     {
-      "price": 5714,
-      "quantity": 1750088
+      "price": 5747,
+      "quantity": 1740038
      },
      {
       "price": 5618,
-      "quantity": 5157800
+      "quantity": 5176700
      },
      {
       "price": 5525,
       "quantity": 1852486
+     },
+     {
+      "price": 5208,
+      "quantity": 8017246
      }
     ],
     "offers": [
      {
+      "price": 5848,
+      "quantity": 429330
+     },
+     {
       "price": 5917,
-      "quantity": 20838383
+      "quantity": 33535137
      },
      {
       "price": 5952,
-      "quantity": 9596156
+      "quantity": 2470356
      }
     ]
    }
@@ -1088,16 +1092,16 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 350,
-   "total | Total": 187,
-   "total | 1st Half Total": 71,
-   "one_x_two | Match Odds": 26,
-   "both_to_score | Both Teams To Score": 26,
-   "correct_score | Correct Score": 26,
-   "other | Draw No Bet": 26,
-   "other | Double Chance": 26,
-   "other | Half-time Result": 17,
-   "half_time_full_time | Half Time/Full Time": 13,
+   "handicap | Handicap": 376,
+   "total | Total": 201,
+   "total | 1st Half Total": 76,
+   "one_x_two | Match Odds": 27,
+   "both_to_score | Both Teams To Score": 27,
+   "correct_score | Correct Score": 27,
+   "other | Draw No Bet": 27,
+   "other | Double Chance": 27,
+   "other | Half-time Result": 18,
+   "half_time_full_time | Half Time/Full Time": 14,
    "other | Half Time Result": 9,
    "total | Away Team Total Goals": 3,
    "total | Home Team Total Goals": 3,
@@ -1109,14 +1113,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-18T05:31:46+00:00",
+  "last_seen_utc": "2026-12-18T06:01:49+00:00",
   "last_used": 165,
   "last_remaining": 335
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 112,
+  "allowance": 113,
   "remaining": 335,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -1130,6 +1134,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-18T05:31:46+00:00",
+ "finished_utc": "2026-12-18T06:01:49+00:00",
  "refresh_status": "published"
 }
