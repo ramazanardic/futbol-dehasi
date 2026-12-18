@@ -1,53 +1,53 @@
 {
- "started_utc": "2026-12-18T18:02:34+00:00",
+ "started_utc": "2026-12-18T18:32:34+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 55,
-  "smarkets_markets": 4968,
-  "smarkets_contracts": 5846,
-  "smarkets_markets_illiquid": 1295,
-  "smarkets_references": 40,
-  "smarkets_references_ah": 14,
-  "matchbook_events": 292,
-  "matchbook_references": 44,
-  "matchbook_references_ah": 39,
-  "polymarket_events": 180,
-  "polymarket_references": 34,
-  "the_odds_api_references": 0,
-  "references_total": 984,
-  "usable_refreshed": 118
+  "smarkets_events": 52,
+  "smarkets_markets": 4702,
+  "smarkets_contracts": 5507,
+  "smarkets_markets_illiquid": 1218,
+  "smarkets_references": 38,
+  "smarkets_references_ah": 13,
+  "matchbook_events": 291,
+  "matchbook_references": 43,
+  "matchbook_references_ah": 34,
+  "polymarket_events": 178,
+  "polymarket_references": 33,
+  "the_odds_api_references": 1,
+  "references_total": 989,
+  "usable_refreshed": 115
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-13T13:16:12.872491Z",
-   "description": "",
-   "display_order": 10,
+   "created": "2026-12-07T11:42:19.965552Z",
+   "description": null,
+   "display_order": -9,
    "end_date": null,
-   "full_slug": "/sport/football/switzerland-challenge-league/2026/12/18/18-30/fc-wil-1900-vs-stade-lausanne-ouchy",
+   "full_slug": "/sport/football/netherlands-eredivisie/2026/12/18/19-00/sc-telstar-vs-willem-ii",
    "hidden": false,
-   "id": "45500469",
+   "id": "45489002",
    "inplay_enabled": true,
-   "modified": "2026-12-18T17:46:36.069507Z",
-   "name": "FC Wil 1900 vs Stade Lausanne-Ouchy",
-   "parent_id": "30092788",
+   "modified": "2026-12-18T18:32:33.564748Z",
+   "name": "SC Telstar vs Willem II",
+   "parent_id": "28959543",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "WIL vs. STA",
-   "slug": "fc-wil-1900-vs-stade-lausanne-ouchy",
-   "special_rules": "",
+   "short_name": "SCT vs. WIL",
+   "slug": "sc-telstar-vs-willem-ii",
+   "special_rules": null,
    "start_date": "2026-12-18",
-   "start_datetime": "2026-12-18T18:30:00Z",
+   "start_datetime": "2026-12-18T19:00:00Z",
    "state": "upcoming",
-   "super_sub_enabled": false,
+   "super_sub_enabled": true,
    "type": "football_match",
    "venue": {
-    "capacity": 5850,
-    "city": "Switzerland",
-    "country_code": "CHE",
-    "country_name": "Switzerland",
-    "name": "Sportpark Bergholz",
+    "capacity": 2039,
+    "city": "Netherlands",
+    "country_code": "NLD",
+    "country_name": "Netherlands",
+    "name": "Schoonenberg Stadion",
     "neutral": false
    }
   },
@@ -72,59 +72,59 @@
    "info": {
     "reason": ""
    },
-   "inplay_enabled": false,
+   "inplay_enabled": true,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-08T19:31:36.918Z",
+   "modified": "2026-12-18T18:29:58.225Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 53,
-   "CORRECT_SCORE | Correct score": 53,
-   "BTTS | Both teams to score": 53,
-   "OVER_UNDER | Over/under 0.5": 53,
-   "OVER_UNDER | Over/under 1.5": 53,
-   "OVER_UNDER | Over/under 2.5": 53,
-   "OVER_UNDER | Over/under 3.5": 53,
-   "OVER_UNDER | Over/under 4.5": 53,
-   "OVER_UNDER | Over/under 5.5": 53,
-   "OVER_UNDER | Over/under 6.5": 53,
-   "WINNER_AND_BTTS | Winner and both teams to score": 53,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 53,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 53,
-   "DOUBLE_CHANCE | Double chance": 53,
-   "WINNER_DNB | Draw No Bet": 53,
-   "SCORE_RANGE | Goal range": 52,
-   "EXACT_GOALS | Exact goals": 52,
-   "ODD_EVEN | Odd or even score": 52,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 51,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 51,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 51,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 48,
-   "HALF_FULL | Half-time/full-time": 47,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 47,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 47,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 47,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 47,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 47,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 47,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 47,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 47,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 47,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 47,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 47,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 47,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 47,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 46,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 46,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 46,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 46,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 46,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 43,
+   "WINNER_3_WAY | Full-time result": 50,
+   "CORRECT_SCORE | Correct score": 50,
+   "BTTS | Both teams to score": 50,
+   "OVER_UNDER | Over/under 0.5": 50,
+   "OVER_UNDER | Over/under 1.5": 50,
+   "OVER_UNDER | Over/under 2.5": 50,
+   "OVER_UNDER | Over/under 3.5": 50,
+   "OVER_UNDER | Over/under 4.5": 50,
+   "OVER_UNDER | Over/under 5.5": 50,
+   "OVER_UNDER | Over/under 6.5": 50,
+   "WINNER_AND_BTTS | Winner and both teams to score": 50,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 50,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 50,
+   "DOUBLE_CHANCE | Double chance": 50,
+   "WINNER_DNB | Draw No Bet": 50,
+   "SCORE_RANGE | Goal range": 49,
+   "EXACT_GOALS | Exact goals": 49,
+   "ODD_EVEN | Odd or even score": 49,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 49,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 48,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 48,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 48,
+   "HALF_FULL | Half-time/full-time": 44,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 44,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 44,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 44,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 44,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 44,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 44,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 44,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 44,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 44,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 44,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 44,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 44,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 44,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 43,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 43,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 43,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 43,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 43,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 40,
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 13,
    "BTTS_AND_OVER | Both teams to score and over/under 4.5": 13,
    "WIN_MARGIN | Winning margin": 13,
@@ -165,42 +165,38 @@
    "497913134": {
     "bids": [
      {
-      "price": 5208,
-      "quantity": 3326963
+      "price": 5236,
+      "quantity": 7984
      },
      {
       "price": 5181,
-      "quantity": 5616077
+      "quantity": 2035512
      },
      {
       "price": 5155,
-      "quantity": 2908462
+      "quantity": 2790943
      },
      {
       "price": 5128,
-      "quantity": 2445984
+      "quantity": 476406
      },
      {
       "price": 5025,
-      "quantity": 5396000
+      "quantity": 6488600
      }
     ],
     "offers": [
      {
-      "price": 5263,
-      "quantity": 476448
-     },
-     {
       "price": 5291,
-      "quantity": 7553425
+      "quantity": 8849
      },
      {
       "price": 5319,
-      "quantity": 471772
+      "quantity": 4468750
      },
      {
-      "price": 5348,
-      "quantity": 2149613
+      "price": 5376,
+      "quantity": 2162630
      },
      {
       "price": 5495,
@@ -1022,98 +1018,98 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35122014769600002,
-   "id": 35122015102600002,
+   "event-id": 35113152530400002,
+   "id": 35113152779800002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-18T18:30:00.000Z",
+   "start": "2026-12-18T19:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": 1,
+   "handicap": 0.5,
    "in-running-flag": false,
-   "allow-live-betting": false,
+   "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 108.15193,
-   "lay-overround": 91.69912,
+   "back-overround": 100.48736,
+   "lay-overround": 99.56355,
    "number-of-winners": 1,
    "runners": [
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 605.78739,
+       "available-amount": 2.5563,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.27,
-       "decimal-odds": 1.27,
+       "odds": 1.55,
+       "decimal-odds": 1.55,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 163.63675,
+       "available-amount": 30.67556,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.42,
-       "decimal-odds": 1.42,
+       "odds": 1.56,
+       "decimal-odds": 1.56,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-18T18:02:26.670Z",
-     "event-id": 35122014769600002,
-     "id": 35122015104600002,
-     "market-id": 35122015102600002,
-     "name": "FC Rapperswil Jona +1.0",
+     "last-price-update-time": "2026-12-18T18:32:41.745Z",
+     "event-id": 35113152530400002,
+     "id": 35113152782500002,
+     "market-id": 35113152779800002,
+     "name": "Anderlecht B +0.5",
      "status": "open",
-     "handicap": 1,
+     "handicap": 0.5,
      "volume": 0.0,
-     "event-participant-id": 35122014772000002
+     "event-participant-id": 35113152534700002
     },
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 34.08939,
+       "available-amount": 17.17831,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.4,
-       "decimal-odds": 3.4,
+       "odds": 2.78,
+       "decimal-odds": 2.78,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 81.82221,
+       "available-amount": 17.89408,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.7,
-       "decimal-odds": 4.7,
+       "odds": 2.84,
+       "decimal-odds": 2.84,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-18T18:02:26.670Z",
-     "event-id": 35122014769600002,
-     "id": 35122015104801002,
-     "market-id": 35122015102600002,
-     "name": "Etoile-Carouge FC -1.0",
+     "last-price-update-time": "2026-12-18T18:32:41.745Z",
+     "event-id": 35113152530400002,
+     "id": 35113152782701002,
+     "market-id": 35113152779800002,
+     "name": "RFC Seraing -0.5",
      "status": "open",
-     "handicap": -1,
+     "handicap": -0.5,
      "volume": 0.0,
-     "event-participant-id": 35122014772400002
+     "event-participant-id": 35113152535000002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 805,
-   "total | Total": 415,
-   "total | 1st Half Total": 159,
-   "one_x_two | Match Odds": 52,
-   "both_to_score | Both Teams To Score": 52,
-   "correct_score | Correct Score": 52,
-   "other | Draw No Bet": 52,
-   "other | Double Chance": 52,
-   "other | Half-time Result": 52,
+   "handicap | Handicap": 756,
+   "total | Total": 391,
+   "total | 1st Half Total": 150,
+   "one_x_two | Match Odds": 49,
+   "both_to_score | Both Teams To Score": 49,
+   "correct_score | Correct Score": 49,
+   "other | Draw No Bet": 49,
+   "other | Double Chance": 49,
+   "other | Half-time Result": 49,
    "total | Home Team Total Goals": 34,
    "total | Away Team Total Goals": 30,
    "other | Match Result and Total Goals": 30,
@@ -1128,19 +1124,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-18T18:03:36+00:00",
-  "last_used": 183,
-  "last_remaining": 317
+  "last_seen_utc": "2026-12-18T18:33:39+00:00",
+  "last_used": 186,
+  "last_remaining": 314
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 0,
+  "credits_spent": 3,
   "allowance": 103,
-  "remaining": 317,
-  "markets": "h2h,totals",
-  "leagues_due": 0,
-  "leagues_priced": 0,
-  "matches_priced": 0,
+  "remaining": 314,
+  "markets": "h2h,totals,spreads",
+  "leagues_due": 1,
+  "leagues_priced": 1,
+  "matches_priced": 1,
   "window_min": [
    2.0,
    45.0
@@ -1149,6 +1145,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-18T18:03:36+00:00",
+ "finished_utc": "2026-12-18T18:33:39+00:00",
  "refresh_status": "published"
 }
