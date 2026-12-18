@@ -1,0 +1,58 @@
+# Kurallar ve bulgular (sade özet)
+
+Son güncelleme: 18 Aralık 2026. Bu dosya Ramazan'ın verdiği kuralları, ölçüm sonuçlarını ve günlük listelerin nerede
+olduğunu kısaca anlatır. Ayrıntı her maddedeki rapor dosyasındadır.
+
+## Değişmez kurallar
+
+1. Kadın futboluna asla tahmin yapılmaz ve incelenmez (`AGENTS.md`, `src/quantfoot/data/fixture_scope.py`).
+2. Hiçbir şeye para verilmez: yalnız ücretsiz kaynaklar ve ücretsiz planlar kullanılır.
+3. 2020 öncesi veri depoya girmez.
+4. Depo hep açık kalır, kaynaklar çıkarılmaz.
+5. Her iyileştirme ayrı PR'dır. Testler geçer ve hiçbir pazar şans payını (~2 standart hata) aşacak kadar kötüleşmezse
+   birleştirilir (`scripts/pazar_karnesi.py`, `scripts/karne_kiyas.py`).
+
+## Nesine ile ilgili bulgular
+
+- Nesine her seçimde adil oranın yaklaşık %80'ini ödüyor (`reports/research/nesine_marj.md`).
+- 11-17 Aralık canlı kaydında 569 maçta 13.551 seçenek ölçüldü: ortalama beklenen getiri -%24,6, artıda kalan seçenek
+  yok (`reports/research/guvenli_kupon.md`).
+- En güvenilir seçimler (`scripts/guvenli_kupon.py`): arşivde günün ilk 5 seçimi tek tek %84 tuttu, 5'i birden
+  günlerin %41'inde. Oranlar düşük olduğu için getiri eksi. Günlük liste: `reports/ileri_kayit/GUVENLI_5.md`.
+- Sonuç: Nesine'de uzun vadede kâr eden bir seçim kuralı bulunmadı.
+
+## Global fiyat kuralı (Nesine dışında)
+
+Kural (`src/quantfoot/markets/global_fiyat.py`):
+
+1. Pinnacle'ın oranından marjı çıkarıp adil ihtimali bul.
+2. Tutma ihtimali en az %55 olsun.
+3. Piyasadaki en yüksek büro oranı en az 1,30 olsun ve Pinnacle'ın adil oranından yüksek olsun.
+
+Arşiv ölçümü (`scripts/global_fiyat_karnesi.py`, rapor `reports/research/global_fiyat_karnesi.md`): kural 2020-2023
+verisiyle kuruldu, 2023-2026 hiç bakılmamış dönemde denendi.
+
+- 4.414 seçim, %64 tuttu, ortalama oran 1,62.
+- Her 100 birimde ortalama 3 birim kâr (şans payı ±2,3).
+- Kural olmadan 1,30 üstü her seçim: 100 birimde 3,6 birim zarar.
+- Kâr her yıl artıda ama küçük, ancak yüzlerce seçimde görünür. Lig bazında örnek az.
+
+Bu kâr Nesine'ye taşınmaz. En yüksek oranlar yabancı bürolardan gelir; Türkiye'de bu bürolarda oynamak yasal değildir
+ve kazanan hesaplar sınırlanır. Bu yüzden kural yalnız ölçüm içindir.
+
+## Canlı ölçüm (her gün kendiliğinden)
+
+- Fiyatlar: ücretsiz The Odds API planı, maçtan 2-45 dakika önce Pinnacle ve beş büro (`williamhill`, `onexbet`,
+  `betsson`, `sport888`, `nordicbet`). Aynı istekte 10 büroya kadar ek kredi harcanmaz (aylık 500 kredi).
+- Kayıt: `scripts/ileri_kayit.py` her saat çalışır (`.github/workflows/ileri-kayit.yml`, `oran-tazele.yml` döngüsü).
+  Kurala uyan seçimler maç başlamadan `data/ileri_kayit/<AY>/global_secim.jsonl` dosyasına yazılır; dosyaya yalnız
+  eklenir, eski satır değişmez.
+- Karne: `scripts/global_secim_karnesi.py` sonuçlarla birleştirir, `reports/ileri_kayit/GLOBAL_SECIM.md` dosyasını yazar.
+
+Karne nasıl okunur:
+
+- "isabet": tutan seçimlerin payı. Arşivde %64.
+- "ortalama oran": kaydedilen en yüksek oranların ortalaması. Arşivde 1,62.
+- "getiri": her seçime 1 birim yatırılmış gibi ortalama kâr ya da zarar. Arşivde +%3.
+- "± puan": şans payı. Getiri bu aralığın içinde sıfıra değiyorsa sonuç henüz şanstan ayrılmıyor.
+- Birkaç yüz seçim birikmeden karar verilmez.

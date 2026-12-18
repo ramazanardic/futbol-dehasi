@@ -341,6 +341,40 @@ def load_bulten(args, catalog: dict | None = None, every: list | None = None,
         return None, f"hata: {str(exc)[:200]}"
 
 
+def global_secim_satirlari(rec: dict, group: list[dict], now: dt.datetime) -> list[dict[str, Any]]:
+    """Global fiyat kuralına (``quantfoot.markets.global_fiyat``) uyan seçimler, maç başlamadan.
+
+    Pinnacle fiyatı ve en yüksek büro oranı aynı The Odds API yanıtından (``en_iyi``) gelir; en taze yanıt alınır,
+    en çok ``MAX_SHARP_AGE_H`` saat eski ve maçın başlama saati 5 dakikadan fazla oynamamış olmalı.
+    Nesine seçimlerine karışmaz; yalnız ölçüm içindir (``data/ileri_kayit/*/global_secim.jsonl``).
+    """
+    from quantfoot.markets import global_fiyat as GF
+
+    if excluded(rec):
+        return []
+    ko = IK.utc(rec["kickoff_utc"])
+    if ko <= now:
+        return []
+    cands = []
+    for r in group:
+        best = r.get("en_iyi")
+        if not isinstance(best, dict) or excluded(r):
+            continue
+        try:
+            seen, rko = IK.utc(best["fetched_utc"]), IK.utc(r["kickoff_utc"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if (abs(rko - ko) <= dt.timedelta(minutes=5) and seen < ko
+                and dt.timedelta(0) <= now - seen <= dt.timedelta(hours=IK.MAX_SHARP_AGE_H)):
+            cands.append((seen, best))
+    if not cands:
+        return []
+    seen, best = max(cands, key=lambda x: x[0])
+    return [{"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": IK.iso(now), "home": rec.get("home"),
+             "away": rec.get("away"), "lig": rec.get("lig"), "fetched_utc": IK.iso(seen), "kural": "p>=0.55, oran>=1.30, oran>adil",
+             **row} for row in GF.secimler(best)]
+
+
 def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[dict] | None,
            ufuk_h: float = UFUK_H, version: str | None = None, dislanan: set[str] | None = None,
            *, clock=None, bulten_gozlem: dt.datetime | None = None, stat_forecast=None,
@@ -372,7 +406,8 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         last_nes[r["id"]] = r
     stamp = IK.iso(now)
 
-    new_t, new_p, new_s, new_n, new_broad = [], [], [], [], []
+    new_t, new_p, new_s, new_n, new_broad, new_g = [], [], [], [], [], []
+    have_global = {(r["id"], r["secim"]) for r in ledger.read("global_secim")}
     ids = {t["id"] for t in existing}
     broad_ids = {r["id"] for r in ledger.read("kor_pazar")} if clock is not None else set()
     for group, b in _nesine_groups(refs, bulten, now):
@@ -413,6 +448,10 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             by_id[mid] = rec
         if IK.utc(rec["kickoff_utc"]) <= now:
             continue
+        for row in global_secim_satirlari(rec, group, now):
+            if (row["id"], row["secim"]) not in have_global:
+                have_global.add((row["id"], row["secim"]))
+                new_g.append(row)
         # A fixture already in the old report can enter the new ledger only while still upcoming,
         # with the current (not reconstructed) input prices and a real observation clock.
         if (clock is not None and fresh and rec["id"] not in broad_ids
@@ -539,7 +578,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                           **({"dusuk_esik": DUSUK_ESIK} if tur == "dusuk_esik" else {})})
     if clock is not None:
         finished = clock()
-        for batch in (new_t, new_p, new_s, new_n, new_broad):
+        for batch in (new_t, new_p, new_s, new_n, new_broad, new_g):
             batch[:] = [row for row in batch
                         if finished < min(IK.utc(row["kickoff_utc"]),
                                           IK.utc(row.get("model_kickoff_utc", row["kickoff_utc"])))]
@@ -550,6 +589,8 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             for k in ("fetched_utc", "ou25_fetched_utc") if r.get(k))}
         for batch in (new_t, new_s, new_n, new_p, new_broad):
             batch[:] = [r for r in batch if r["id"] not in expired]
+        new_g[:] = [r for r in new_g
+                    if dt.timedelta(0) <= finished - IK.utc(r["fetched_utc"]) <= dt.timedelta(hours=IK.MAX_SHARP_AGE_H)]
         for batch in (new_t, new_s):
             batch[:] = [r for r in batch if all(
                 dt.timedelta(0) <= finished - IK.utc(r[key]) <= dt.timedelta(hours=G.TAZE_FIYAT_SA)
@@ -570,9 +611,10 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
     new_s = [row for row in new_s if IK.pick_matches_fixture(row, row["kickoff_utc"])]
     ledger.append("secimler", new_s)
     ledger.append("nesine", new_n)
+    ledger.append("global_secim", new_g)
     ledger.append("kor_pazar", new_broad, month_of=lambda r: IK.utc(r["kickoff_utc"]).astimezone(IK.TSI).date().isoformat())
 
-    return {"yeni_tahmin": len(new_t), "fiyat": len(new_p), "secim": len(new_s), "nesine_oran": len(new_n), "kor_pazar": len(new_broad),
+    return {"global_secim": len(new_g), "yeni_tahmin": len(new_t), "fiyat": len(new_p), "secim": len(new_s), "nesine_oran": len(new_n), "kor_pazar": len(new_broad),
             "nesine_yari": sum(1 for r in new_n if any(k.startswith("İY") for k in r["oranlar"]))}
 
 

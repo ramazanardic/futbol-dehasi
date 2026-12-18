@@ -1,0 +1,28 @@
+{
+ "uretim_utc": "2026-12-18T05:48:53+00:00",
+ "kural": {
+  "min_olasilik": 0.55,
+  "taban_oran": 1.3
+ },
+ "toplam": {
+  "secim": 0
+ },
+ "pazar": {
+  "MS": {
+   "secim": 0
+  },
+  "2.5": {
+   "secim": 0
+  }
+ },
+ "sonuc_bekleyen": 0,
+ "yakin": [],
+ "son": [],
+ "arsiv": {
+  "secim": 4414,
+  "isabet": 0.641,
+  "oran": 1.62,
+  "getiri": 0.031,
+  "aralik": 0.023
+ }
+}

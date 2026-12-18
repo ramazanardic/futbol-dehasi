@@ -114,6 +114,67 @@ def _book_quote_time(receipt: str, book_update: Any, market_update: Any = None) 
 
 
 
+def best_bookmaker_prices(ev: Mapping[str, Any], *, fetched_utc: str) -> dict[str, Any] | None:
+    """Highest bookmaker price per outcome (1X2 and Over/Under 2.5) beside Pinnacle's own price.
+
+    Exchanges are left out (their back price carries a commission). Each book's market must be stamped no later
+    than the receipt and no older than ``MAX_SHARP_AGE_H``, as for the sharp references. Returns None without a
+    Pinnacle 1X2 price. Used only by the global price ledger; it never changes a probability.
+    """
+    home, away = str(ev.get("home_team") or ""), str(ev.get("away_team") or "")
+    best_x12: list[tuple[float, str] | None] = [None, None, None]
+    best_ou: list[tuple[float, str] | None] = [None, None]
+    pin_x12 = pin_ou = None
+    for bk in ev.get("bookmakers") or []:
+        key = str(bk.get("key") or "").lower()
+        if not key or key in _EXCHANGE_KEYS:
+            continue
+        for mkt in bk.get("markets") or []:
+            raw = mkt["last_update"] if "last_update" in mkt else bk.get("last_update")
+            if _book_quote_time(fetched_utc, raw) is None:
+                continue
+            outcomes = mkt.get("outcomes") or []
+            mkey = str(mkt.get("key") or "").lower()
+            if mkey == "h2h":
+                mp = {str(o.get("name")): o.get("price") for o in outcomes}
+                try:
+                    o3 = [float(mp[home]), float(mp["Draw"]), float(mp[away])]
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if min(o3) <= 1.01 or not -0.02 <= sum(1 / x for x in o3) - 1 <= 0.14:
+                    continue
+                if key == "pinnacle":
+                    pin_x12 = o3
+                for i, o in enumerate(o3):
+                    if best_x12[i] is None or o > best_x12[i][0]:
+                        best_x12[i] = (o, key)
+            elif mkey == "totals":
+                sides = {}
+                for o in outcomes:
+                    try:
+                        if abs(float(o.get("point")) - 2.5) < 1e-6:
+                            sides[str(o.get("name") or "").lower()] = float(o.get("price"))
+                    except (TypeError, ValueError):
+                        continue
+                pair = _clean_2way_odds(sides.get("over"), sides.get("under"))
+                if pair is None:
+                    continue
+                if key == "pinnacle":
+                    pin_ou = pair
+                for i, o in enumerate(pair):
+                    if best_ou[i] is None or o > best_ou[i][0]:
+                        best_ou[i] = (o, key)
+    if pin_x12 is None:
+        return None
+    out: dict[str, Any] = {"pinnacle_x12": [round(x, 4) for x in pin_x12],
+                           "x12": [round(b[0], 4) for b in best_x12], "x12_buro": [b[1] for b in best_x12],
+                           "fetched_utc": fetched_utc}
+    if pin_ou is not None and all(best_ou):
+        out.update({"pinnacle_ou25": pin_ou, "ou25": [round(b[0], 4) for b in best_ou],
+                    "ou25_buro": [b[1] for b in best_ou]})
+    return out
+
+
 def parse_the_odds_api_events(
     events: Iterable[dict[str, Any]],
     *,
@@ -268,6 +329,7 @@ def parse_the_odds_api_events(
                 "ou_quote_members": ou_members,
                 "ah_quote_members": ah_members,
                 "market_quote_members": market_members,
+                **({"en_iyi": best} if (best := best_bookmaker_prices(ev, fetched_utc=ts)) else {}),
             }
         )
     return refs
@@ -277,7 +339,13 @@ def parse_the_odds_api_events(
 ODDS_API_MARKETS = "h2h,totals"
 #: With room in the run's budget for every due league, Pinnacle's Asian handicap line (``spreads``) is added too.
 ODDS_API_WIDE_MARKETS = "h2h,totals,spreads"
-_ODDS_API_BOOKMAKERS = "pinnacle,betfair_ex_eu,betfair_ex_uk,matchbook,smarkets"
+#: Bookmakers (not exchanges) whose highest price is recorded beside Pinnacle for the global price ledger
+#: (``global_secim``). Up to ten bookmakers cost the same single region credit, so these add no credit.
+#: They never enter a sharp reference: none of them is in ``_ODDS_API_SHARP_ORDER``.
+_ODDS_API_SOFT_BOOKS = "williamhill,onexbet,betsson,sport888,nordicbet"
+_ODDS_API_BOOKMAKERS = "pinnacle,betfair_ex_eu,betfair_ex_uk,matchbook,smarkets," + _ODDS_API_SOFT_BOOKS
+#: Exchange prices carry a commission and are left out of the highest bookmaker price.
+_EXCHANGE_KEYS = frozenset({"betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "matchbook", "smarkets"})
 #: Runs per day assumed by ``odds_api_run_budget`` (the horizon fetcher below). The scheduled jobs buy closing
 #: prices with ``fetch_the_odds_api_closing`` instead, paced by ``odds_api_allowance``.
 ODDS_API_RUNS_PER_DAY = 4
