@@ -50,3 +50,9 @@ yarım saatte bir yenilenir (`gh workflow run oran-tazele.yml --repo ramazanardi
 
 Tek maç incelemesinde aynı başlıklar kullanılır; motor kısmı için `gunun_maclari.py` raporundaki maç ya da
 `scripts/tam_analiz.py`.
+
+## Son maçlar ve sıralama
+
+Son maçlardaki skorları bağlam olarak göster. Bir serinin tekrarlanacağını veya biteceğini varsayarak olasılığı ya da sırayı elle değiştirme. Yeni bir özellik için önce aynı maçlarda, zaman sırasını koruyarak temel modelle karşılaştırma yap. [Son beş maçın katkı testi](../reports/research/son_bes_katkisi.md) bu karşılaştırmaya örnektir.
+
+[18 Aralık örneğindeki](../reports/daily/2026-12-18/maclar.json) gibi `reports/daily/YYYY-MM-DD/maclar.json` hazırsa `python scripts/arastirma_sirala.py --an 2026-12-18T10:52:00+03:00` komutuna güncel kesim anını ver. Komut yalnızca programda olan, Nesine kodu, lig, rakip ve saat bilgileri uyuşan maçları karşılaştırır. MS X, toplam gol ve İY 1,5 Üst listelerini fiyat zamanlarıyla verir. Motor seçimlerini ve PAS kararlarını ayrı göster. Kısa liste verirken sıralamayı koru. Çelişen bilgilerde uyarıyı açıkça yaz.
