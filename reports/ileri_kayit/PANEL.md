@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-18T14:27:30+00:00.
-Maç öncesi tahmin 925, doğrulanmış sonuç 778.
+Son kayıt turu (UTC) 2026-12-18T14:35:26+00:00.
+Maç öncesi tahmin 927, doğrulanmış sonuç 778.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0089, gün kümeli bootstrap 95% aralığı -0.1325 / +0.0444, 67 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 752; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 3.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 754; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 3.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -47,8 +47,8 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 3.5 Üst | 14.90 | 20.80 | +39.60% |
 | 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 4.5 Üst | 24.00 | 33.50 | +39.58% |
 | 2026-12-18 | Aviron Bayonnais – Angers SCO | 2.5 Üst + KG Yok | 6.00 | 8.25 | +37.50% |
-| 2026-12-18 | FC Dordrecht – Den Bosch | 6+ Gol | 6.10 | 8.30 | +36.07% |
-| 2026-12-18 | FC Dordrecht – Den Bosch | MS X + 4.5 Üst | 25.50 | 34.50 | +35.29% |
 | 2026-12-18 | Sydney FC – Perth Glory | Skor 0-2 | 23.15 | 31.00 | +33.91% |
 | 2026-12-18 | Aviron Bayonnais – Angers SCO | Hnd(+1) 2 | 2.19 | 2.93 | +33.79% |
 | 2026-12-18 | Aviron Bayonnais – Angers SCO | MS 1 + 1.5 Üst | 6.72 | 4.48 | -33.33% |
+| 2026-12-18 | Sydney FC – Perth Glory | İY Skor 0-2 | 28.50 | 37.50 | +31.58% |
+| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 2.5 Üst | 6.86 | 9.00 | +31.20% |
