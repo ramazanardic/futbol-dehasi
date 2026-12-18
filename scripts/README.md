@@ -12,6 +12,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 
 - `gunun_maclari.py`: günün tüm maçları tek komutla; fiyat, Kapanış ve Yarı motorları, değer, oran kayması, korner/kart, kadro haberi + yapay zekânın doldurduğu web araştırması (`arastirma.json`) → `tahminler/gunluk/<tarih>/rapor.md` (AGENTS.md, `make gunun-maclari`). Bir adım düşerse rapor yine yazılır ama komut 1 koduyla çıkar.
 - `gunluk_arastirma_kaydet.py`: araştırma bitince `tahminler/gunluk/<tarih>/` içindeki rapor ve araştırmayı `reports/daily/<tarih>/` altına kalıcı kopyalar, `kapsam.json` ile hangi başlığın kaç maçta bulunamadığını sayar (docs/GUNLUK_ARASTIRMA.md 6. adım). Kadın futbolu girdisi kaydedilmez.
+- `arastirma_sirala.py`: araştırılmış maçlar için fiyata dayalı, yeniden üretilebilir üç sıralama.
 - `mac_tahmin.py`: tek maç Pro tahmini (CLI).
 - `kapanis_tahmin.py`: Kapanış Motoru ile tek maç; Pinnacle fiyatından tüm varsayılan pazarlar.
 - `yari_tahmin.py`: Yarı Motoru; İY/MS, iki yarıda KG, 5.5 Üst, İY ve 2. yarı skoru (tek maç ya da bülten).
@@ -106,6 +107,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `xg_etki_olcum.py`: gerçek xG, şut tahminine göre ilk motoru iyileştiriyor mu (walk-forward) → `reports/research/xg_etki.md`.
 - `evaluate_corner_card_models.py`: takım korner/kart reytingleri lig ortalamasını geçiyor mu.
 - `pazar_kapsami_denetimi.py`: 20 bahis ailesi için `data/nesine_kayit` ve `MarketBook` sistem geneli pazar kapsamı denetimi (`docs/PAZAR_KAPSAMI_20_AILE.md`).
+- `son_bes_katkisi.py`: son beş maçın ek tahmin gücünü yıllık ileri testle ölçer; üretim ağırlıklarını değiştirmez.
 
 ## 5. Kalibrasyon ve türetilmiş tablo üretenler (`data/` altına yazar)
 

@@ -24,6 +24,36 @@ olduğunu kısaca anlatır. Ayrıntı her maddedeki rapor dosyasındadır.
   (`reports/research/nesine_bant_ve_kombine.md`).
 - Sonuç: Nesine'de uzun vadede kâr eden bir seçim kuralı bulunmadı.
 
+## Zayıf pazarlar: denenip tutmayanlar (18 Aralık 2026)
+
+Amaç: beraberlik (MS X, İY X, 2Y X), yarı gol pazarları (İY 0,5/1,5 Üst, İY KG, en çok gol olan yarı, her iki yarıda
+gol), gol aralığı, KG Var, kesin skor ve seyrek İY/MS sonuçlarını (2/1, 1/2, 1/0, 2/0) daha isabetli yapmak.
+
+Ölçüm: 2020-2026 arası 50.193 maç, her sezon yalnız önceki sezonlarla eğitilerek (`scripts/pazar_karnesi.py`), eşli
+karşılaştırma `scripts/karne_kiyas.py` ile. Kural: hiçbir pazar şans payını aşacak kadar kötüleşmeyecek, toplam kazanç
+anlamlı olacak. Aşağıdakilerin hiçbiri bu kuralı geçmedi, motorda değişiklik yapılmadı.
+
+- Her pazarı ayrı ayrı geçmişe göre düzeltmek: çoğu pazarı kötüleştirdi. Tek tutarlı sapma "MS X + 2.5 Üst" ve "2-2"
+  skorunun 2023'ten beri yarım puan kadar az tahmin edilmesi; tek başına düzeltildiğinde başka pazarlar bozuluyor.
+- Beraberlik payını yakın sezonlara daha çok ağırlık vererek ayarlamak (5 farklı ağırlık): kazanç yok.
+- İlk yarı gol payını maçın toplam gol beklentisine, güç farkına, aya ya da sezona göre değiştirmek: bu pay her
+  durumda %44-45 civarında sabit, değiştirmek bir şey kazandırmıyor.
+- Takıma özgü beraberlik/KG/İY eğilimi: bir sezondaki fazlalık sonraki sezona taşınmıyor (ilişki sıfıra yakın).
+- Pinnacle fiyatını Bet365 ya da en yüksek fiyatla karıştırmak: kazanç yok. Yalnız maç başlarkenki son Pinnacle fiyatı
+  daha iyi, ama o fiyat tahmin anında elde yok.
+- Skor düzeltmelerini maç tipine (çok gollü/az gollü, favorili/dengeli) ya da lige göre ayırmak: kötüleştirdi ya da
+  değiştirmedi.
+- İY/MS tablosunu lige göre ayırmak, ev ve deplasman için ayrı ilk yarı payı, güç farkına göre İY/MS düzeltmesi:
+  bazı tek pazarlar (İY/MS 2/2, İY skoru 0-1) iyileşti ama grup olarak kötüleşti.
+- Birden çok özellikle birlikte düzeltme (KG, alt/üst, İY gol, 2Y beraberlik): hiçbiri anlamlı değil.
+- İY/MS düzeltmesinin kaç sezona bakacağı ve ne kadar temkinli olacağı: şu anki ayar (son 3 sezon, temkin 50) en iyisi.
+- Gol sayısının daha dağınık ve iki takımın gollerinin birlikte artıp azaldığı model ("ortak şok"): hafif hali
+  değişiklik getirmedi, güçlü hali gol aralığı, kesin skor ve İY/MS pazarlarını kötüleştirdi.
+
+Sonuç: ücretsiz fiyat verisiyle bu pazarlar piyasanın bildiğinin sınırında. Motorun şu anki ayarları ölçülen
+seçenekler arasında en iyisi. Daha ileri gitmek için fiyattan bağımsız yeni bilgi gerekir (örneğin maç başlarken
+kesinleşen ilk 11); bu bilgi ücretsiz ve zamanında bulunursa yeniden denenir.
+
 ## Global fiyat kuralı (Nesine dışında)
 
 Kural (`src/quantfoot/markets/global_fiyat.py`):
