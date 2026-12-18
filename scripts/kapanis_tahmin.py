@@ -63,8 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     if picks["degerli"]:
         print("Değerli tercihler (Pinnacle adil fiyatına göre; iki fiyatın da güncel olduğunu kontrol et):")
         for c in picks["degerli"]:
-            print(f"  {c.market} @ {c.odds:.2f} — olasılık %{100 * c.probability:.1f}, avantaj {c.edge:+.1%}, "
-                  f"çeyrek Kelly: kasanın %{100 * c.kelly_fraction:.1f} kadarı")
+            print(f"  {c.market} @ {c.odds:.2f} — olasılık %{100 * c.probability:.1f}, avantaj {c.edge:+.1%}")
     else:
         print("Değerli tercih: yok")
     print(f"\n{picks['not']}")

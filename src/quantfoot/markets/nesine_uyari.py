@@ -452,9 +452,6 @@ def mesaj(row: Mapping[str, Any], now: dt.datetime) -> str:
     """İş akışı günlüğüne yazılan düz uyarı metni."""
     ko = _utc(row.get("kickoff_utc"))
     ko_s = ko.astimezone(TSI).strftime("%d.%m %H:%M") if ko else "?"
-    pay = float(row.get("miktar_pay") or 0.0)
-    miktar = (f"kasanın %{100 * pay:.2f}'i (çeyrek Kelly; seçim ve maç başına %2, gün başına %10 tavan)".replace(".", ",")
-              if pay > 0 else "Pas (çeyrek Kelly payı kasanın %0,25'inden az)")
     lines: list[str] = []
     lig = f" ({row['league']})" if row.get("league") else ""
     kod = f", Nesine kodu {row['code']}" if row.get("code") not in (None, "") else ""
@@ -463,8 +460,7 @@ def mesaj(row: Mapping[str, Any], now: dt.datetime) -> str:
               f"- Pazar: {nd_norm(row.get('selection'))}",
               f"- Nesine oranı: {_oran(float(row['nesine_odds']))}",
               f"- Adil oran: {_oran(float(row['fair_odds']))} ({row.get('sharp_source')}, bu turda çekildi)",
-              f"- Fark: %{100 * float(row['ev']):.1f}".replace(".", ","),
-              f"- Önerilen miktar: {miktar}"]
+              f"- Fark: %{100 * float(row['ev']):.1f}".replace(".", ",")]
     if row.get("steam_lag_signal"):
         delta_pct = f"+%{100 * float(row.get('steam_delta') or 0.0):.1f}".replace(".", ",")
         lines.append(f"- Piyasa hareketi (steam): {delta_pct} keskin olasılıkta artış (önceki gözleme göre)")
@@ -482,5 +478,5 @@ def mesaj(row: Mapping[str, Any], now: dt.datetime) -> str:
         lines.append("- Fark çok büyük: yanlış eşleşme ya da Nesine'de askıya alınmamış eski oran olabilir; maçı ve "
                      "oranı kontrol et.")
     lines.append(f"Kontrol: {now.astimezone(TSI):%H:%M} TSİ. Oran bu arada değişmiş olabilir, oynamadan önce Nesine'de "
-                 "bak. Nesine'de tek maç oynanamıyorsa (MBS) miktar geçerli değildir. Bahis tavsiyesi değildir.")
+                 "bak. Bahis tavsiyesi değildir.")
     return "\n".join(lines)

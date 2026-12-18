@@ -15,7 +15,9 @@ Kural (varsayılanlar)
 3. Pay %0,25'lik adımlara aşağı yuvarlanır; %0,25'in altı oynanmaz (Pas).
 4. TL karşılığı, kasa verilirse tam liraya aşağı yuvarlanır.
 
-Miktar tek maç bahsi içindir. Nesine'de tek oynanamayan maçlar (en az 2 ya da 3 maçlı kupon) için bu kural
+Aralık 2026'dan beri miktar kullanıcıya giden çıktılarda (uyarı metni, günlük rapor, değer listesi) öneri olarak
+gösterilmez; ``miktar_pay`` yalnız defterde, geriye uyumluluk ve ölçüm (haftalık karnedeki sanal çeyrek Kelly) için
+hesaplanır. Miktar tek maç bahsi içindir. Nesine'de tek oynanamayan maçlar (en az 2 ya da 3 maçlı kupon) için bu kural
 kombine miktarı önermez. Bahis tavsiyesi değildir; hiçbir seçim garanti değildir.
 """
 
@@ -86,12 +88,3 @@ def miktar_ekle(rows: Iterable[Mapping[str, Any]], *, kasa: float | None = None,
         if kasa is not None:
             r["miktar_tl"] = int(math.floor(r["miktar_pay"] * float(kasa) + 1e-9))
     return out
-
-
-def metin(row: Mapping[str, Any]) -> str:
-    """Satırın miktarı için kısa Türkçe ifade."""
-    pay = float(row.get("miktar_pay") or 0.0)
-    if pay <= 0:
-        return "miktar: Pas (avantaj tavanın altında)"
-    tl = f", {row['miktar_tl']} TL" if row.get("miktar_tl") is not None else ""
-    return f"miktar: kasanın %{100 * pay:.2f}{tl}"

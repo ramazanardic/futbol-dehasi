@@ -38,7 +38,8 @@ Ek katmanlar (hepsi main'de): gol uçları ayarı (ilk motorun içinde), Nesine�
 oran kayması (`markets/oran_kaymasi.py`), piyasa bilgili korner/kart (`markets/korner_kart_piyasa.py`), eksik oyuncu etkisi
 (`markets/kadro_haber.py`, ilk 11 güncellemesi kullanır), ilk 11 güncellemesi (`markets/ilk11_guncelleme.py`, bölüm 8) ve değer listesindeki bahis
 miktarı kuralı (`strategy/bahis_miktari.py`: çeyrek Kelly; seçim ve maç başına kasanın %2'si, gün başına %10, %0,25'lik
-adımlara aşağı yuvarlama). Bunları günün maçları komutu ve ayrı scriptler kullanır.
+adımlara aşağı yuvarlama; yalnız defter ve ölçüm için hesaplanır, çıktılarda miktar önerisi gösterilmez). Bunları günün
+maçları komutu ve ayrı scriptler kullanır.
 
 ## 4. Site / panel
 

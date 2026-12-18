@@ -1518,8 +1518,6 @@ def strongest_shared_matches(rows, *, approved=True):
 
 
 def render(ctx: Ctx, stages: list[Stage]) -> str:
-    from quantfoot.strategy.bahis_miktari import metin
-
     lines = [f"# Günün maçları – {ctx.day:%d.%m.%Y}", ""]
     gen = ctx.refs_meta.get("generated_utc")
     lines.append(f"Hazırlanma: {ctx.now.astimezone(TSI):%d.%m.%Y %H:%M} TSİ · fiyat dosyası: "
@@ -1557,8 +1555,7 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                 k_not = {"tek_borsa_fiyati": " · ⚠ tek borsa",
                          "dogrulanmis_kaynak_yok": " · ⚠ kaynak konsensüsü doğrulanamadı"}.get(r.get("kaynak_kalite"), "")
                 lines.append(f"- {r['home']} - {r['away']}: {r['selection']} @ {r['nesine_odds']:.2f} (adil "
-                             f"{r['fair_odds']:.2f}, avantaj %{100 * r['ev']:.1f}, {r['sharp_source']}{k_not}; "
-                             f"{metin(r)})")
+                             f"{r['fair_odds']:.2f}, avantaj %{100 * r['ev']:.1f}, {r['sharp_source']}{k_not})")
         else:
             lines.append("- Eşiği geçen seçim yok: Pas.")
     else:
@@ -1700,13 +1697,9 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             if m.elenen and not m.tercih:
                 lines.append("- Tercih: Pas (fiyat eski).")
             elif value:
-                def _kelly_txt(p):
-                    ck = float(p.get("ceyrek_kelly") or 0.0)
-                    return f", çeyrek Kelly %{100 * ck:.2f}" if ck > 0 else ""
-
                 lines.append("- Tercih (değerli): " + "; ".join(
                     f"{p['market']} @ {p['odds']:.2f} (olasılık {_pct(p['probability'])}, avantaj "
-                    f"%{100 * p['edge']:.1f}{_kelly_txt(p)})" for p in value))
+                    f"%{100 * p['edge']:.1f})" for p in value))
                 if report["konsensus_kapisi"].get("neden") == "tek_borsa_fiyati":
                     lines.append("- Kaynak kapısı: tek borsa kaynağı veya doğrulanmamış iki-borsa uyumu "
                                  "(1X2 tanısı; onay durumunu değiştirmez).")
