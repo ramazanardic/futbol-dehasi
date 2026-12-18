@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-18T18:34:30+00:00.
-Maç öncesi tahmin 938, doğrulanmış sonuç 785.
+Son kayıt turu (UTC) 2026-12-18T18:50:48+00:00.
+Maç öncesi tahmin 941, doğrulanmış sonuç 786.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0089, gün kümeli bootstrap 95% aralığı -0.1325 / +0.0444, 67 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 764; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 4.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 766; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 4.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-19 | Wellington Phoenix – Auckland FC | Skor 3-3 | 53.00 | 56.00 | +5.66% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | 2.5 Üst | 1.86 | 1.96 | +5.38% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 3-3 | 75.00 | 79.00 | +5.33% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-2 | 94.00 | 99.00 | +5.32% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | İY/MS 2/1 | 28.50 | 30.00 | +5.26% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | 6+ Gol | 19.10 | 20.05 | +4.97% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 0-4 | 105.00 | 110.00 | +4.76% |
-| 2026-12-19 | Mito Hollyhock – FC Tokyo | Skor 2-4 | 63.00 | 60.00 | -4.76% |
-| 2026-12-19 | Wellington Phoenix – Auckland FC | 6+ Gol | 12.65 | 13.25 | +4.74% |
-| 2026-12-19 | Mito Hollyhock – FC Tokyo | 6+ Gol | 14.50 | 13.85 | -4.48% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 3-3 | 75.00 | 90.00 | +20.00% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | 6+ Gol | 19.10 | 22.30 | +16.75% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS 1 + 4.5 Üst | 14.40 | 16.20 | +12.50% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS 2 + 4.5 Üst | 19.20 | 21.45 | +11.72% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-2 | 94.00 | 105.00 | +11.70% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 3-2 | 31.00 | 34.50 | +11.29% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 1-4 | 81.00 | 90.00 | +11.11% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS X + 3.5 Üst | 12.90 | 14.30 | +10.85% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS X + 2.5 Üst | 12.95 | 14.35 | +10.81% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 2-3 | 35.50 | 39.00 | +9.86% |
