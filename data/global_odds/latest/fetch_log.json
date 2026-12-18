@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-18T02:15:04+00:00",
+ "started_utc": "2026-12-18T02:45:04+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 9,
-  "smarkets_markets": 750,
-  "smarkets_contracts": 978,
-  "smarkets_markets_illiquid": 213,
+  "smarkets_markets": 749,
+  "smarkets_contracts": 976,
+  "smarkets_markets_illiquid": 253,
   "smarkets_references": 4,
-  "smarkets_references_ah": 0,
-  "matchbook_events": 229,
-  "matchbook_references": 4,
-  "matchbook_references_ah": 4,
+  "smarkets_references_ah": 1,
+  "matchbook_events": 231,
+  "matchbook_references": 3,
+  "matchbook_references_ah": 3,
   "polymarket_events": 16,
   "polymarket_references": 4,
   "the_odds_api_references": 0,
   "references_total": 639,
-  "usable_refreshed": 12
+  "usable_refreshed": 11
  },
  "samples": {
   "smarkets_event": {
@@ -118,10 +118,10 @@
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 8,
    "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 8,
    "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 8,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 8,
    "BTTS_FIRST_HALF | Both teams to score in First Half": 8,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 8,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 8,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 7,
    "ASIAN_HANDICAP | Asian Handicap Sydney FC -2.5 / Perth Glory +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Sydney FC -2.0 / Perth Glory +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Sydney FC -1.5 / Perth Glory +1.5": 1,
@@ -163,19 +163,19 @@
     "bids": [
      {
       "price": 5848,
-      "quantity": 866279
+      "quantity": 1182967
      },
      {
       "price": 5780,
-      "quantity": 18292900
+      "quantity": 6933100
      },
      {
-      "price": 5747,
-      "quantity": 1073472
+      "price": 5714,
+      "quantity": 1750088
      },
      {
       "price": 5682,
-      "quantity": 1828389
+      "quantity": 68445
      },
      {
       "price": 5208,
@@ -188,16 +188,16 @@
       "quantity": 236277
      },
      {
+      "price": 5988,
+      "quantity": 2480553
+     },
+     {
       "price": 6024,
-      "quantity": 5030181
+      "quantity": 2515091
      },
      {
       "price": 6061,
       "quantity": 7357000
-     },
-     {
-      "price": 6135,
-      "quantity": 2587322
      }
     ]
    }
@@ -1027,10 +1027,32 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
+   "back-overround": 108.24198,
+   "lay-overround": 91.3605,
    "number-of-winners": 1,
    "runners": [
     {
-     "prices": [],
+     "prices": [
+      {
+       "available-amount": 4.13377,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.51,
+       "decimal-odds": 1.51,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 7.28567,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.73,
+       "decimal-odds": 1.73,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-18T02:40:44.255Z",
      "event-id": 35145293701000023,
      "id": 35151910276801002,
      "market-id": 35151910275100002,
@@ -1041,7 +1063,27 @@
      "event-participant-id": 35145293704000023
     },
     {
-     "prices": [],
+     "prices": [
+      {
+       "available-amount": 2.6364,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.38,
+       "decimal-odds": 2.38,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 2.10822,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.98,
+       "decimal-odds": 2.98,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-18T02:40:44.255Z",
      "event-id": 35145293701000023,
      "id": 35151910277100002,
      "market-id": 35151910275100002,
@@ -1054,9 +1096,9 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 78,
-   "total | Total": 42,
-   "total | 1st Half Total": 16,
+   "handicap | Handicap": 90,
+   "total | Total": 48,
+   "total | 1st Half Total": 18,
    "one_x_two | Match Odds": 6,
    "both_to_score | Both Teams To Score": 6,
    "correct_score | Correct Score": 6,
@@ -1074,14 +1116,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-18T02:15:44+00:00",
+  "last_seen_utc": "2026-12-18T02:45:47+00:00",
   "last_used": 165,
   "last_remaining": 335
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 110,
+  "allowance": 111,
   "remaining": 335,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -1095,6 +1137,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-18T02:15:49+00:00",
+ "finished_utc": "2026-12-18T02:45:47+00:00",
  "refresh_status": "published"
 }
