@@ -154,3 +154,5 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 ## Araştırma kapsamı
 
 - `arastirma_kapsam.py` — GitHub’daki taze Nesine arşivinden maç başına araştırma ve motor girdi kapsamını denetler.
+- `arastirma_sirala.py` — araştırılmış maçlarda fiyat temelli, yeniden üretilebilir üç sıralama.
+- `son_bes_katkisi.py` — son beş maçın ek tahmin gücünü yıllık ileri testle ölçer; üretim ağırlıklarını değiştirmez.
