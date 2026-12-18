@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-18T10:19:51+00:00",
+ "uretim_utc": "2026-12-18T11:20:02+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -21,14 +21,14 @@
    }
   },
   {
-   "id": "202612181415-olympique-akbou-es-setif",
-   "ev": "Olympique Akbou",
-   "dep": "ES Sétif",
-   "lig": null,
-   "kickoff_utc": "2026-12-18T14:15:00+00:00",
-   "pazar": "ÇŞ 1X",
-   "p": 0.8065,
-   "oran": 1.05,
+   "id": "202612181730-frosinone-lazio",
+   "ev": "Frosinone",
+   "dep": "Lazio",
+   "lig": "I1",
+   "kickoff_utc": "2026-12-18T17:30:00+00:00",
+   "pazar": "İY 0.5 Üst",
+   "p": 0.8054,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.8,
@@ -39,13 +39,13 @@
    }
   },
   {
-   "id": "202612181730-frosinone-lazio",
-   "ev": "Frosinone",
-   "dep": "Lazio",
-   "lig": "I1",
-   "kickoff_utc": "2026-12-18T17:30:00+00:00",
-   "pazar": "İY 0.5 Üst",
-   "p": 0.8055,
+   "id": "202612181415-olympique-akbou-es-setif",
+   "ev": "Olympique Akbou",
+   "dep": "ES Sétif",
+   "lig": null,
+   "kickoff_utc": "2026-12-18T14:15:00+00:00",
+   "pazar": "ÇŞ 1X",
+   "p": 0.803,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -63,7 +63,7 @@
    "lig": "N1",
    "kickoff_utc": "2026-12-18T19:00:00+00:00",
    "pazar": "1.5 Üst",
-   "p": 0.7953,
+   "p": 0.7991,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -75,14 +75,14 @@
    }
   },
   {
-   "id": "202612181425-qadsia-sc-al-sahel",
-   "ev": "Qadsia SC",
-   "dep": "Al Sahel",
-   "lig": null,
-   "kickoff_utc": "2026-12-18T14:25:00+00:00",
-   "pazar": "MS 1",
-   "p": 0.7931,
-   "oran": 1.06,
+   "id": "202612181930-verona-cremonese",
+   "ev": "Verona",
+   "dep": "Cremonese",
+   "lig": "I2",
+   "kickoff_utc": "2026-12-18T19:30:00+00:00",
+   "pazar": "İY ÇŞ 1X",
+   "p": 0.7957,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.75,

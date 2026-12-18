@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-18T10:19:03+00:00.
-Maç öncesi tahmin 915, doğrulanmış sonuç 772.
+Son kayıt turu (UTC) 2026-12-18T11:18:48+00:00.
+Maç öncesi tahmin 918, doğrulanmış sonuç 774.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0089, gün kümeli bootstrap 95% aralığı -0.1325 / +0.0444, 67 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 742; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 3.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 745; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 3.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -51,4 +51,4 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 2.5 Üst | 6.86 | 9.00 | +31.20% |
 | 2026-12-18 | Sydney FC – Perth Glory | Skor 5-0 | 63.00 | 43.50 | -30.95% |
 | 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 1.5 Üst | 5.50 | 7.18 | +30.55% |
-| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + KG Var | 7.71 | 9.95 | +29.05% |
+| 2026-12-18 | Aviron Bayonnais – Angers SCO | 2.5 Üst + KG Yok | 6.00 | 7.79 | +29.83% |
