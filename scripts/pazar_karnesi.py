@@ -778,6 +778,13 @@ def render(arch: dict | None, roi: dict | None, fwd: dict) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Konsol kodlamasında olmayan harf ("−", "İ") çökme yerine "?" olur; boruya UTF-8 yazılır.
+    for akis in (sys.stdout, sys.stderr):
+        if akis is not None and hasattr(akis, "reconfigure"):
+            try:
+                akis.reconfigure(errors="replace") if akis.isatty() else akis.reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--hizli", action="store_true", help="yalnız ileri kayıt (C)")
     ap.add_argument("--ilk-test", type=int, default=2020)
