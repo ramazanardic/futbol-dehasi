@@ -57,3 +57,41 @@ Toplam +86,8 ± 78,5 (kötü); "En çok gol yarı" +18,2 ± 7,9, İY KG Var ve �
 
 Arşivde (41.989 Pinnacle maçı) power yöntemi en iyi: MS'te çarpımsal +0,00042, odds-ratio +0,00012, Shin +0,00007
 (sınırda) daha kötü; 2.5'te farklar ≤ +0,0001. Aday değil.
+
+## Tur 2 (hiçbir aday geçmedi)
+
+### Aday 1 — skor çarpanı öncülü ve geçmiş penceresi (`scripts/skor_oncul_olcum.py`, reddedildi)
+
+Seçenekler: iki öncül × 0,5 / 2 / 4, yalnız son üç sezon. Dürüst ölçüt iç içe seçim (her sezon için yalnız önceki test
+sezonlarında en iyi seçenek; 2021/22'den sonra hep × 4 seçildi): toplam −21,0 ± 34,5 (× 10⁻⁵, anlamsız), MS skoru
+−5,2 ± 5,1; İY/MS, 2Y skoru, MS X + KG/1.5/2.5/3.5 Üst gibi 12 pazar anlamlı kötü. Sabit × 2 MS skorunda −12,7 ± 4,5
+iyi ama 2Y skoru ve MS + 2.5 grupları anlamlı kötü (üstelik test döneminde seçilmiş olur). × 0,5 ve pencere3 kötü.
+
+### Aday 2 — Yarı Motoru tablosunun büzülmesi (`scripts/yari_oncul_olcum.py`, reddedildi)
+
+`kappa`, `htft_prior`, `league_prior_goals` ayrı ayrı × 0,5 / 2 / 4. İç içe seçim: toplam +11,1 ± 20,5 (anlamsız),
+"En çok gol Eşit", "İki yarıda 1.5 Üst", "Her iki yarıda gol" anlamlı kötü. En iyi sabit seçenek (lig İY payı
+öncülü × 2) −13,5 ± 21,1, anlamsız.
+
+### Aday 3 — 6+ gol / 5.5 Üst kuyruğu (`scripts/kuyruk_olcum.py`, reddedildi)
+
+Teşhis (arşiv, 50.193 maç, gerçek oran %5,70, motor ortalaması %5,74): kuyruk zaten kalibre.
+
+| Bant | n | tahmin | gerçek | Wilson %95 |
+|---|---:|---:|---:|---|
+| %0-5 | 25.308 | 0,0344 | 0,0337 | [0,0316, 0,0360] |
+| %5-10 | 20.341 | 0,0686 | 0,0689 | [0,0655, 0,0725] |
+| %10-20 | 4.272 | 0,1278 | 0,1266 | [0,1170, 0,1369] |
+| %20+ | 272 | 0,2468 | 0,2390 | [0,1921, 0,2931] |
+
+Lig başına gözlenen/beklenen: ki-kare 31,2 / 22 lig (p ≈ 0,09; en uçlar F2 z = +2,6, E1 z = −2,1), yani lig farkı
+zayıf. Deneme: toplam ≥ 6 skor hücrelerine önceki sezonlardan uydurulan çarpan, tablo 1X2 / 2.5 / KG'ye geri
+oturtuldu. 5.5 Üst log-loss 0,20938 (temel); genel çarpan +0,00002 [−0,00004, +0,00008], lig çarpanı (a = 30/100/300)
++0,00014 / +0,00004 / +0,00002, hepsi iyileşme yok; iç içe seçim her sezon temeli seçti. Genel çarpanla İY ve kombine
+pazarlarda 23 anlamlı kötüleşme. İleri kayıtta Nesine "6+ Gol" (94 maç, gerçek %9,6): motor %8,4, Nesine marjsız %9,0,
+log-loss farkı −0,0016 [−0,0059, +0,0038], fark yok. 6+ gol için mevcut motor ölçülebilir biçimde en iyi seçenek.
+
+### Yan ölçüm — Pinnacle ile Bet365 / en yüksek oran karışımı
+
+MS'te log-doğrusal karışım, ağırlık yalnız önceki sezonlardan: 2022'den sonra ağırlık hep 0 (yalnız Pinnacle);
+fark +0,00005 [−0,00002, +0,00011]. Aday değil.
