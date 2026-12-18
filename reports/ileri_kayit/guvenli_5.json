@@ -1,25 +1,7 @@
 {
- "uretim_utc": "2026-12-18T16:36:26+00:00",
+ "uretim_utc": "2026-12-18T17:06:01+00:00",
  "taban": 1.05,
  "secimler": [
-  {
-   "id": "202612181700-amed-sportif-faaliyetler-goztepe",
-   "ev": "Amed Sportif Faaliyetler",
-   "dep": "Göztepe",
-   "lig": "T1",
-   "kickoff_utc": "2026-12-18T17:00:00+00:00",
-   "pazar": "Ev 2.5 Alt",
-   "p": 0.8071,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
   {
    "id": "202612181730-frosinone-lazio",
    "ev": "Frosinone",
@@ -27,7 +9,7 @@
    "lig": "I1",
    "kickoff_utc": "2026-12-18T17:30:00+00:00",
    "pazar": "İY 0.5 Üst",
-   "p": 0.8056,
+   "p": 0.8111,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -65,6 +47,24 @@
    "pazar": "Ev 1.5 Üst",
    "p": 0.7994,
    "oran": 1.07,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612181900-sc-telstar-willem-ii",
+   "ev": "SC Telstar",
+   "dep": "Willem II",
+   "lig": "N1",
+   "kickoff_utc": "2026-12-18T19:00:00+00:00",
+   "pazar": "1.5 Üst",
+   "p": 0.7992,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.75,
