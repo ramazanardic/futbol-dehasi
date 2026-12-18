@@ -43,6 +43,11 @@ arama ve sayfa okuma araçlarıyla tamamlar. Tarih belirtilmişse her komuta `--
 4. Nesine bülteni okunamadıysa `https://bulten.nesine.com/api/bulten/getprebultenfull` JSON'u bir dosyaya
    kaydedilip 3. adım `--bulten <dosya>` ile tekrarlanır.
 5. Özet sade Türkçe verilir: önce eksik kalanlar, sonra değerli seçimler, sonra maç maç kısa özet.
+6. Araştırma depoya kaydedilir: `python scripts/gunluk_arastirma_kaydet.py --tarih YYYY-MM-DD [--ek maclar.md]`
+   → `tahminler/gunluk/<tarih>/` (git'e girmez) içindeki `rapor.md` ve `arastirma.json`, `reports/daily/<tarih>/`
+   altına kopyalanır; `kapsam.json` hangi başlığın kaç maçta bulunamadığını sayar, yoksa kısa `README.md` yazılır.
+   Maç maç rapor, kurala uyan seçimler ve çelişkiler README'ye eklenir; değişiklik ayrı PR ile ana dala girer.
+   Örnek: [18 Aralık 2026](../reports/daily/2026-12-18/README.md).
 
 Ek seçenekler: `--tam-dosya N`, `--en-fazla N`, `--atla <adım ...>`, `--arastirma <dosya>`,
 `--oran-tazele SAAT`. Kısayol: `make gunun-maclari ARGS="--git-yok"`. Fiyatlar `oran-tazele` iş akışıyla
