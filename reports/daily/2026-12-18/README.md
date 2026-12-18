@@ -7,6 +7,7 @@
 | [maclar.md](maclar.md) | 127 maç tek tek: olasılık, Nesine ve global oran, sıra, form, eksikler, önem, kafa kafaya, notlar, bulunamayanlar. |
 | [arastirma.json](arastirma.json) | İncelenen 127 maçın bilgileri makinenin okuyacağı biçimde, Nesine koduyla. Kurala uyan seçimler `global_kurala_uyan` altında. |
 | [kapsam.json](kapsam.json) | Neyin kaç maçta bulunamadığının sayımı. |
+| [ilk_yari_ve_listeler.md](ilk_yari_ve_listeler.md) | 14:05 TSİ'de başlamamış maçlar için ilk yarı en az 2 gol, en çok gol ve beraberlik listeleri; sayıları [ilk_yari.json](ilk_yari.json) içinde. |
 
 Verilerin alındığı saatler (TSİ): Nesine oranları 08:48. Global fiyatlar Avrupa maçlarında 04:47, Asya ve Avustralya maçlarında 08:01–08:31. Web araştırması 09:00–09:50.
 
