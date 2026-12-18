@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-18T04:02:52+00:00.
-Maç öncesi tahmin 837, doğrulanmış sonuç 772.
+Son kayıt turu (UTC) 2026-12-18T05:03:09+00:00.
+Maç öncesi tahmin 842, doğrulanmış sonuç 772.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0089, gün kümeli bootstrap 95% aralığı -0.1325 / +0.0444, 67 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 667; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 672; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-18 | Sydney FC – Perth Glory | Skor 5-0 | 63.00 | 71.00 | +12.70% |
-| 2026-12-18 | Sydney FC – Perth Glory | Skor 0-3 | 69.00 | 61.00 | -11.59% |
-| 2026-12-18 | Sydney FC – Perth Glory | Skor 4-0 | 23.60 | 26.00 | +10.17% |
-| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 3.5 Üst | 14.90 | 13.45 | -9.73% |
-| 2026-12-18 | Sydney FC – Perth Glory | Skor 1-3 | 36.50 | 33.00 | -9.59% |
-| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 4.5 Üst | 24.00 | 21.85 | -8.96% |
-| 2026-12-18 | Sydney FC – Perth Glory | İY Skor 0-2 | 28.50 | 26.00 | -8.77% |
-| 2026-12-18 | Sydney FC – Perth Glory | Skor 5-1 | 62.00 | 67.00 | +8.06% |
-| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 2.5 Üst | 6.86 | 6.33 | -7.73% |
-| 2026-12-18 | Sydney FC – Perth Glory | Skor 2-3 | 39.00 | 36.00 | -7.69% |
+| 2026-12-18 | Bali United – Psim Yogyakarta | MS 2 | 5.63 | 5.16 | -8.35% |
+| 2026-12-18 | Xelajú MC – Municipal | Dep 0.5 Alt | 2.02 | 1.88 | -6.93% |
+| 2026-12-18 | Bali United – Psim Yogyakarta | 2Y 2 | 4.91 | 4.59 | -6.52% |
+| 2026-12-18 | Xelajú MC – Municipal | 2Y 2 | 3.32 | 3.53 | +6.33% |
+| 2026-12-18 | Persita Tangerang – Persebaya Surabaya | Hnd(-1) 1 | 3.20 | 3.40 | +6.25% |
+| 2026-12-18 | Sydney FC – Perth Glory | MS 2 + 4.5 Üst | 24.00 | 25.50 | +6.25% |
+| 2026-12-18 | Persita Tangerang – Persebaya Surabaya | MS 2 | 2.90 | 2.72 | -6.21% |
+| 2026-12-18 | Bali United – Psim Yogyakarta | Hnd(-1) 2 | 2.44 | 2.29 | -6.15% |
+| 2026-12-18 | Xelajú MC – Municipal | MS 2 | 3.15 | 3.34 | +6.03% |
+| 2026-12-18 | Xelajú MC – Municipal | KG Var | 1.74 | 1.84 | +5.75% |
