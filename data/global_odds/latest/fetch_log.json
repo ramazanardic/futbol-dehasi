@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-18T08:46:49+00:00",
+ "started_utc": "2026-12-18T09:16:49+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 23,
-  "smarkets_markets": 1842,
-  "smarkets_contracts": 2405,
-  "smarkets_markets_illiquid": 586,
-  "smarkets_references": 17,
-  "smarkets_references_ah": 1,
+  "smarkets_events": 30,
+  "smarkets_markets": 2604,
+  "smarkets_contracts": 3272,
+  "smarkets_markets_illiquid": 788,
+  "smarkets_references": 25,
+  "smarkets_references_ah": 5,
   "matchbook_events": 281,
-  "matchbook_references": 30,
-  "matchbook_references_ah": 29,
-  "polymarket_events": 84,
-  "polymarket_references": 8,
+  "matchbook_references": 36,
+  "matchbook_references_ah": 35,
+  "polymarket_events": 94,
+  "polymarket_references": 15,
   "the_odds_api_references": 0,
-  "references_total": 739,
-  "usable_refreshed": 55
+  "references_total": 740,
+  "usable_refreshed": 76
  },
  "samples": {
   "smarkets_event": {
@@ -62,13 +62,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-08T09:45:47.752Z",
+   "created": "2026-11-30T12:55:47.033Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45490420",
+   "event_id": "45474360",
    "hidden": false,
-   "id": "184277620",
+   "id": "182493416",
    "info": {
     "reason": ""
    },
@@ -76,127 +76,119 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-08T09:45:55.160Z",
+   "modified": "2026-12-08T17:01:47.516Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 23,
-   "CORRECT_SCORE | Correct score": 23,
-   "BTTS | Both teams to score": 23,
-   "OVER_UNDER | Over/under 0.5": 23,
-   "OVER_UNDER | Over/under 1.5": 23,
-   "OVER_UNDER | Over/under 2.5": 23,
-   "OVER_UNDER | Over/under 3.5": 23,
-   "OVER_UNDER | Over/under 4.5": 23,
-   "OVER_UNDER | Over/under 5.5": 23,
-   "OVER_UNDER | Over/under 6.5": 23,
-   "WINNER_AND_BTTS | Winner and both teams to score": 23,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 23,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 23,
-   "DOUBLE_CHANCE | Double chance": 23,
-   "WINNER_DNB | Draw No Bet": 23,
-   "SCORE_RANGE | Goal range": 22,
-   "EXACT_GOALS | Exact goals": 22,
-   "ODD_EVEN | Odd or even score": 22,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 21,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 21,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 21,
-   "HALF_FULL | Half-time/full-time": 20,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 20,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 20,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 20,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 20,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 20,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 20,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 20,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 20,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 20,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 20,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 20,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 20,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 19,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 19,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 19,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 19,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 19,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 19,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 19,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 19,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 3,
-   "TO_QUALIFY | To qualify": 2,
-   "ASIAN_HANDICAP | Asian Handicap FC Farul Constanta -2.0 / FC Arges Pitesti +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Farul Constanta -1.5 / FC Arges Pitesti +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Farul Constanta -1.0 / FC Arges Pitesti +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Farul Constanta -0.5 / FC Arges Pitesti +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Farul Constanta +0.5 / FC Arges Pitesti -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Farul Constanta +1.0 / FC Arges Pitesti -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Farul Constanta +1.5 / FC Arges Pitesti -1.5": 1,
-   "HANDICAP_3_WAY | Handicap FC Farul Constanta -1.0 / FC Arges Pitesti +1.0 (3-way)": 1,
-   "WIN_MARGIN | Winning margin": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Farul Constanta -1.0 / FC Arges Pitesti +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Farul Constanta -0.5 / FC Arges Pitesti +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Farul Constanta +0.5 / FC Arges Pitesti -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Farul Constanta -2.0 / FC Arges Pitesti +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Farul Constanta -1.0 / FC Arges Pitesti +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Farul Constanta +1.0 / FC Arges Pitesti -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Farul Constanta +2.0 / FC Arges Pitesti -2.0 (3-way)": 1
+   "WINNER_3_WAY | Full-time result": 30,
+   "CORRECT_SCORE | Correct score": 30,
+   "BTTS | Both teams to score": 30,
+   "OVER_UNDER | Over/under 0.5": 30,
+   "OVER_UNDER | Over/under 1.5": 30,
+   "OVER_UNDER | Over/under 2.5": 30,
+   "OVER_UNDER | Over/under 3.5": 30,
+   "OVER_UNDER | Over/under 4.5": 30,
+   "OVER_UNDER | Over/under 5.5": 30,
+   "OVER_UNDER | Over/under 6.5": 30,
+   "WINNER_AND_BTTS | Winner and both teams to score": 30,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 30,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 30,
+   "DOUBLE_CHANCE | Double chance": 30,
+   "WINNER_DNB | Draw No Bet": 30,
+   "SCORE_RANGE | Goal range": 29,
+   "EXACT_GOALS | Exact goals": 29,
+   "ODD_EVEN | Odd or even score": 29,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 28,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 28,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 28,
+   "HALF_FULL | Half-time/full-time": 27,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 27,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 27,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 27,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 27,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 27,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 27,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 27,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 27,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 27,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 27,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 27,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 27,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 26,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 26,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 26,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 26,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 26,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 26,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 26,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 26,
+   "WIN_MARGIN | Winning margin": 6,
+   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 6,
+   "WHICH_TEAM_TO_SCORE | Which team to score": 6,
+   "LAST_TEAM_TO_SCORE | Last team to score": 6,
+   "NEXT_TEAM_TO_SCORE | Team to score first goal": 6,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 6,
+   "CORNER_RANGE | Total corners in range": 6,
+   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 6,
+   "CORNERS_OVER_UNDER | Over/under 8.5 corners": 5,
+   "CORNERS_OVER_UNDER | Over/under 9.5 corners": 5,
+   "TO_QUALIFY | To qualify": 5,
+   "CORNERS_OVER_UNDER | Over/under 7.5 corners": 4,
+   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 4,
+   "CORNERS_OVER_UNDER | Over/under 11.5 corners": 4,
+   "LAST_CORNER | Team to have the last corner": 4,
+   "NEXT_CORNER | Team to have first corner": 4,
+   "FIRST_HALF_CORNERS_OVER_UNDER | First half over/under 3.5 corners": 4,
+   "FIRST_HALF_CORNERS_OVER_UNDER | First half over/under 4.5 corners": 4
   },
   "smarkets_contract": {
-   "competitor_id": 3886520,
+   "competitor_id": 200253,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-08T09:45:47.781Z",
+   "created": "2026-11-30T12:55:47.061Z",
    "display_order": 0,
    "hidden": false,
-   "id": "507284353",
+   "id": "502610094",
    "info": {},
-   "market_id": "184277620",
-   "modified": "2026-12-08T09:45:47.781Z",
-   "name": "FC Farul Constanta",
+   "market_id": "182493416",
+   "modified": "2026-11-30T12:55:47.061Z",
+   "name": "Kasimpasa",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "507284353": {
+   "502610094": {
     "bids": [
      {
-      "price": 4630,
-      "quantity": 5566733
+      "price": 1250,
+      "quantity": 6820411
      },
      {
-      "price": 4464,
-      "quantity": 2860700
+      "price": 1220,
+      "quantity": 719669
      },
      {
-      "price": 4425,
-      "quantity": 2479220
+      "price": 1190,
+      "quantity": 13981661
      }
     ],
     "offers": [
      {
-      "price": 4717,
-      "quantity": 15814
+      "price": 1351,
+      "quantity": 5553754
      },
      {
-      "price": 4762,
-      "quantity": 3824467
+      "price": 1389,
+      "quantity": 3318000
      },
      {
-      "price": 4808,
-      "quantity": 3235400
-     },
-     {
-      "price": 4854,
-      "quantity": 164369
-     },
-     {
-      "price": 4902,
-      "quantity": 4281754
+      "price": 1471,
+      "quantity": 8374800
      }
     ]
    }
@@ -1026,32 +1018,11 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 110.4862,
-   "lay-overround": 89.3038,
    "number-of-winners": 1,
    "runners": [
     {
-     "prices": [
-      {
-       "available-amount": 378.82427,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.27,
-       "decimal-odds": 1.27,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 102.32029,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.47,
-       "decimal-odds": 1.47,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-18T08:37:38.512Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-18T08:49:10.810Z",
      "event-id": 35145652918200002,
      "id": 35153060082900002,
      "market-id": 35153060082300002,
@@ -1062,27 +1033,8 @@
      "event-participant-id": 35145652921700002
     },
     {
-     "prices": [
-      {
-       "available-amount": 23.79244,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 3.15,
-       "decimal-odds": 3.15,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 51.16654,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 4.7,
-       "decimal-odds": 4.7,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-18T08:37:38.512Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-18T08:49:10.810Z",
      "event-id": 35145652918200002,
      "id": 35153060083200002,
      "market-id": 35153060082300002,
@@ -1095,24 +1047,29 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 452,
-   "total | Total": 235,
-   "total | 1st Half Total": 91,
-   "one_x_two | Match Odds": 32,
-   "both_to_score | Both Teams To Score": 32,
-   "correct_score | Correct Score": 32,
-   "other | Double Chance": 32,
-   "other | Draw No Bet": 32,
-   "other | Half-time Result": 21,
-   "half_time_full_time | Half Time/Full Time": 11,
+   "handicap | Handicap": 551,
+   "total | Total": 291,
+   "total | 1st Half Total": 111,
+   "one_x_two | Match Odds": 39,
+   "both_to_score | Both Teams To Score": 39,
+   "correct_score | Correct Score": 39,
+   "other | Double Chance": 39,
+   "other | Draw No Bet": 39,
+   "other | Half-time Result": 28,
+   "half_time_full_time | Half Time/Full Time": 17,
    "other | Half Time Result": 11,
-   "to_qualify | To Qualify": 2
+   "total | Away Team Total Goals": 9,
+   "total | Home Team Total Goals": 9,
+   "other | Match Result and Total Goals": 6,
+   "to_qualify | To Qualify": 5,
+   "other | Odd or Even Total": 3,
+   "other | Match Result and Both Teams To Score": 3
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-18T08:47:36+00:00",
+  "last_seen_utc": "2026-12-18T09:17:45+00:00",
   "last_used": 167,
   "last_remaining": 333
  },
@@ -1133,6 +1090,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-18T08:47:36+00:00",
+ "finished_utc": "2026-12-18T09:17:45+00:00",
  "refresh_status": "published"
 }
