@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-18T20:19:56+00:00.
-Maç öncesi tahmin 944, doğrulanmış sonuç 794.
+Son kayıt turu (UTC) 2026-12-18T21:20:10+00:00.
+Maç öncesi tahmin 944, doğrulanmış sonuç 810.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 69 | %60.9 | 0.5376 | 0.9135 |
-| Kapanış | 69 | %53.6 | 0.5438 | 0.9247 |
-| Öğrenen karışım | 69 | %56.5 | 0.5379 | 0.9154 |
-| Log-Pool karışım | 69 | %53.6 | 0.5427 | 0.9229 |
+| Pro | 70 | %61.4 | 0.5356 | 0.9107 |
+| Kapanış | 70 | %54.3 | 0.5404 | 0.9200 |
+| Öğrenen karışım | 70 | %57.1 | 0.5353 | 0.9119 |
+| Log-Pool karışım | 70 | %54.3 | 0.5394 | 0.9184 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0113, gün kümeli bootstrap 95% aralığı -0.1467 / +0.0243, 69 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0093, gün kümeli bootstrap 95% aralığı -0.1141 / +0.0285, 70 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 769; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 4.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 2 | 1/1 | 1/1 | 0.8370 / 0.9852 |
-| 2.5 Üst | 2 | 1/1 | 1/1 | 0.6377 / 0.6697 |
-| 3.5 Üst | 2 | 1/1 | 2/0 | 0.6183 / 0.5964 |
-| 4.5 Üst | 2 | 1/1 | 1/1 | 0.7532 / 0.7025 |
-| KG Var | 2 | 1/1 | 1/1 | 0.6590 / 0.5826 |
-| Ev 1.5 Üst | 2 | 1/1 | 2/0 | 0.6026 / 0.4855 |
-| Dep 1.5 Üst | 2 | 2/0 | 1/1 | 0.6550 / 0.8073 |
+| 1.5 Üst | 3 | 2/1 | 2/1 | 0.6438 / 0.7314 |
+| 2.5 Üst | 3 | 1/2 | 1/2 | 0.6813 / 0.7235 |
+| 3.5 Üst | 3 | 2/1 | 3/0 | 0.5418 / 0.5368 |
+| 4.5 Üst | 3 | 2/1 | 2/1 | 0.5599 / 0.5326 |
+| KG Var | 3 | 1/2 | 1/2 | 0.7058 / 0.6688 |
+| Ev 1.5 Üst | 3 | 1/2 | 3/0 | 0.6345 / 0.5183 |
+| Dep 1.5 Üst | 3 | 3/0 | 2/1 | 0.5701 / 0.6523 |
 
 ## Nesine oran hareketleri
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 3-3 | 75.00 | 90.00 | +20.00% |
 | 2026-12-19 | Kyoto Sanga – Fagiano Okayama | 6+ Gol | 19.10 | 22.30 | +16.75% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS 1 + 4.5 Üst | 14.40 | 16.20 | +12.50% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS 2 + 4.5 Üst | 19.20 | 21.45 | +11.72% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS 1 + 4.5 Üst | 14.40 | 16.60 | +15.28% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-1 | 54.00 | 62.00 | +14.81% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 3-3 | 75.00 | 86.00 | +14.67% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS 1 + 3.5 Üst | 7.80 | 8.75 | +12.18% |
 | 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-2 | 94.00 | 105.00 | +11.70% |
 | 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 3-2 | 31.00 | 34.50 | +11.29% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 1-4 | 81.00 | 90.00 | +11.11% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS X + 3.5 Üst | 12.90 | 14.30 | +10.85% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS X + 2.5 Üst | 12.95 | 14.35 | +10.81% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 2-3 | 35.50 | 39.00 | +9.86% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-0 | 63.00 | 69.00 | +9.52% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | İY Skor 2-1 | 27.00 | 29.50 | +9.26% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS 2 + 4.5 Üst | 19.20 | 20.90 | +8.85% |
