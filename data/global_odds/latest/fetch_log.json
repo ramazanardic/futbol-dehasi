@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-18T12:16:48+00:00",
+ "started_utc": "2026-12-18T12:46:49+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 80,
-  "smarkets_markets": 7287,
+  "smarkets_markets": 7286,
   "smarkets_contracts": 8668,
-  "smarkets_markets_illiquid": 2104,
+  "smarkets_markets_illiquid": 2022,
   "smarkets_references": 63,
-  "smarkets_references_ah": 14,
-  "matchbook_events": 279,
-  "matchbook_references": 73,
-  "matchbook_references_ah": 67,
-  "polymarket_events": 198,
+  "smarkets_references_ah": 21,
+  "matchbook_events": 285,
+  "matchbook_references": 67,
+  "matchbook_references_ah": 62,
+  "polymarket_events": 199,
   "polymarket_references": 50,
-  "the_odds_api_references": 1,
-  "references_total": 676,
-  "usable_refreshed": 187
+  "the_odds_api_references": 0,
+  "references_total": 677,
+  "usable_refreshed": 180
  },
  "samples": {
   "smarkets_event": {
@@ -29,8 +29,8 @@
    "full_slug": "/sport/football/saudi-arabia-pro-league/2026/12/18/13-00/al-khaleej-saihat-vs-al-diriyah",
    "hidden": false,
    "id": "45496966",
-   "inplay_enabled": false,
-   "modified": "2026-12-18T07:41:14.235540Z",
+   "inplay_enabled": true,
+   "modified": "2026-12-18T12:36:14.191526Z",
    "name": "Al-Khaleej Saihat vs Al Diriyah",
    "parent_id": "25349331",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -162,20 +162,16 @@
    "502610094": {
     "bids": [
      {
-      "price": 1220,
-      "quantity": 8957799
-     },
-     {
       "price": 1190,
-      "quantity": 764716
+      "quantity": 13818440
      },
      {
       "price": 1163,
-      "quantity": 8598452
+      "quantity": 10162501
      },
      {
       "price": 1136,
-      "quantity": 6720300
+      "quantity": 14808500
      }
     ],
     "offers": [
@@ -185,15 +181,11 @@
      },
      {
       "price": 1316,
-      "quantity": 7920572
+      "quantity": 12174507
      },
      {
       "price": 1351,
       "quantity": 289860
-     },
-     {
-      "price": 1389,
-      "quantity": 3767800
      }
     ]
    }
@@ -1011,97 +1003,97 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35139324409600023,
-   "id": 35139324722200023,
+   "event-id": 35103811648800002,
+   "id": 35103812361700002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-18T12:30:00.000Z",
+   "start": "2026-12-18T13:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": -1,
+   "handicap": 0,
    "in-running-flag": false,
    "allow-live-betting": false,
-   "volume": 0.0,
-   "back-overround": 107.31184,
-   "lay-overround": 92.60054,
+   "volume": 230.85774000000004,
+   "back-overround": 102.62726,
+   "lay-overround": 97.46858,
    "number-of-winners": 1,
    "runners": [
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 18.61962,
+       "available-amount": 61.5743,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.75,
-       "decimal-odds": 3.75,
+       "odds": 2.32,
+       "decimal-odds": 2.32,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 51.18797,
+       "available-amount": 102.9991,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 5.1,
-       "decimal-odds": 5.1,
+       "odds": 2.46,
+       "decimal-odds": 2.46,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-18T12:04:40.593Z",
-     "event-id": 35139324409600023,
-     "id": 35139324723201023,
-     "market-id": 35139324722200023,
-     "name": "Baladeyet Al-Mahalla -1.0",
+     "last-price-update-time": "2026-12-18T12:46:51.622Z",
+     "event-id": 35103811648800002,
+     "id": 35103812363501002,
+     "market-id": 35103812361700002,
+     "name": "Al-Khaleej Saihat +0.0",
      "status": "open",
-     "handicap": -1,
-     "volume": 0.0,
-     "event-participant-id": 35139324414200023
+     "handicap": 0,
+     "volume": 51.18797,
+     "event-participant-id": 35103811651700002
     },
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 423.15815,
+       "available-amount": 150.37869,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.24,
-       "decimal-odds": 1.24,
+       "odds": 1.68,
+       "decimal-odds": 1.68,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 102.39193,
+       "available-amount": 81.27808,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.37,
-       "decimal-odds": 1.37,
+       "odds": 1.76,
+       "decimal-odds": 1.76,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-18T12:04:40.593Z",
-     "event-id": 35139324409600023,
-     "id": 35139324723500023,
-     "market-id": 35139324722200023,
-     "name": "El Seka Elhadeed +1.0",
+     "last-price-update-time": "2026-12-18T12:46:51.622Z",
+     "event-id": 35103811648800002,
+     "id": 35103812363800002,
+     "market-id": 35103812361700002,
+     "name": "Al Diriyah -0.0",
      "status": "open",
-     "handicap": 1,
-     "volume": 0.0,
-     "event-participant-id": 35139324414500023
+     "handicap": 0,
+     "volume": 179.66977000000003,
+     "event-participant-id": 35103811652000002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 1345,
-   "total | Total": 705,
-   "total | 1st Half Total": 272,
-   "one_x_two | Match Odds": 91,
-   "both_to_score | Both Teams To Score": 91,
-   "correct_score | Correct Score": 91,
-   "other | Double Chance": 91,
-   "other | Draw No Bet": 91,
+   "handicap | Handicap": 1263,
+   "total | Total": 665,
+   "total | 1st Half Total": 257,
+   "one_x_two | Match Odds": 86,
+   "both_to_score | Both Teams To Score": 86,
+   "correct_score | Correct Score": 86,
+   "other | Double Chance": 86,
+   "other | Draw No Bet": 86,
    "other | Half-time Result": 80,
    "total | Home Team Total Goals": 52,
    "total | Away Team Total Goals": 48,
@@ -1109,8 +1101,8 @@
    "half_time_full_time | Half Time/Full Time": 41,
    "other | Odd or Even Total": 18,
    "other | Match Result and Both Teams To Score": 18,
-   "other | Half Time Result": 11,
    "to_qualify | To Qualify": 11,
+   "other | Half Time Result": 6,
    "other | Home Team To Win To Nil": 4,
    "other | Away Team To Win To Nil": 4
   }
@@ -1118,19 +1110,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-18T12:18:48+00:00",
+  "last_seen_utc": "2026-12-18T12:48:45+00:00",
   "last_used": 169,
   "last_remaining": 331
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 2,
-  "allowance": 115,
+  "credits_spent": 0,
+  "allowance": 113,
   "remaining": 331,
-  "markets": "h2h,totals,spreads",
-  "leagues_due": 1,
-  "leagues_priced": 1,
-  "matches_priced": 1,
+  "markets": "h2h,totals",
+  "leagues_due": 0,
+  "leagues_priced": 0,
+  "matches_priced": 0,
   "window_min": [
    2.0,
    45.0
@@ -1139,6 +1131,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-18T12:18:48+00:00",
+ "finished_utc": "2026-12-18T12:48:45+00:00",
  "refresh_status": "published"
 }
