@@ -1,6 +1,6 @@
 # Meta model · ileriye dönük denetim
 
-meta-v1 · 22 pazar ailesi · 2412 tekil maç-pazar kaydı · 1508 sonuçlanan kayıt.
+meta-v1 · 22 pazar ailesi · 2455 tekil maç-pazar kaydı · 1508 sonuçlanan kayıt.
 
 Yalnız maç öncesinde dondurulan ilk tahmin ölçülür. Araştırma çıktısıdır. Canlı seçimleri değiştirmez. Az örnekte motor aynen korunur.
 

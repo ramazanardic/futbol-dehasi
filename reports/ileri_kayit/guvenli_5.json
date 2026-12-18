@@ -1,34 +1,16 @@
 {
- "uretim_utc": "2026-12-18T17:06:01+00:00",
+ "uretim_utc": "2026-12-18T17:35:48+00:00",
  "taban": 1.05,
  "secimler": [
   {
-   "id": "202612181730-frosinone-lazio",
-   "ev": "Frosinone",
-   "dep": "Lazio",
-   "lig": "I1",
-   "kickoff_utc": "2026-12-18T17:30:00+00:00",
-   "pazar": "İY 0.5 Üst",
-   "p": 0.8111,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
-  {
-   "id": "202612190400-wellington-phoenix-auckland-fc",
-   "ev": "Wellington Phoenix",
-   "dep": "Auckland FC",
-   "lig": null,
-   "kickoff_utc": "2026-12-19T04:00:00+00:00",
-   "pazar": "Ev 2.5 Alt",
-   "p": 0.8047,
-   "oran": 1.05,
+   "id": "202612181900-sc-telstar-willem-ii",
+   "ev": "SC Telstar",
+   "dep": "Willem II",
+   "lig": "N1",
+   "kickoff_utc": "2026-12-18T19:00:00+00:00",
+   "pazar": "1.5 Üst",
+   "p": 0.8004,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.8,
@@ -57,14 +39,14 @@
    }
   },
   {
-   "id": "202612181900-sc-telstar-willem-ii",
-   "ev": "SC Telstar",
-   "dep": "Willem II",
-   "lig": "N1",
-   "kickoff_utc": "2026-12-18T19:00:00+00:00",
-   "pazar": "1.5 Üst",
-   "p": 0.7992,
-   "oran": 1.06,
+   "id": "202612190400-wellington-phoenix-auckland-fc",
+   "ev": "Wellington Phoenix",
+   "dep": "Auckland FC",
+   "lig": null,
+   "kickoff_utc": "2026-12-19T04:00:00+00:00",
+   "pazar": "İY KG Yok",
+   "p": 0.7987,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.75,
@@ -75,13 +57,31 @@
    }
   },
   {
-   "id": "202612181945-lecce-inter-milan",
-   "ev": "Lecce",
-   "dep": "Inter Milan",
-   "lig": "I1",
-   "kickoff_utc": "2026-12-18T19:45:00+00:00",
+   "id": "202612190530-v-varen-nagasaki-urawa-red-diamonds",
+   "ev": "V-Varen Nagasaki",
+   "dep": "Urawa Red Diamonds",
+   "lig": "JAP",
+   "kickoff_utc": "2026-12-19T05:30:00+00:00",
    "pazar": "İY KG Yok",
-   "p": 0.7981,
+   "p": 0.7969,
+   "oran": 1.07,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612181930-verona-cremonese",
+   "ev": "Verona",
+   "dep": "Cremonese",
+   "lig": "I2",
+   "kickoff_utc": "2026-12-18T19:30:00+00:00",
+   "pazar": "Hnd(+1) 1",
+   "p": 0.796,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
