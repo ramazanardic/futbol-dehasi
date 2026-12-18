@@ -1265,6 +1265,95 @@
     "kupon_tuttu": true
    }
   ],
-  "en_yuksek_listelenen_p": 0.8204
+  "en_yuksek_listelenen_p": 0.8204,
+  "beklenen_deger": {
+   "secim": 13551,
+   "ortalama": -0.2463,
+   "pozitif_pay": 7e-05,
+   "eksi10_ustu_pay": 0.00177,
+   "dilimler": [
+    {
+     "alt": 0.0,
+     "ust": 0.05,
+     "n": 2135,
+     "oran_medyan": 30.0,
+     "isabet": 0.0211,
+     "beklenen": -0.4114,
+     "getiri": -0.4391
+    },
+    {
+     "alt": 0.05,
+     "ust": 0.1,
+     "n": 1468,
+     "oran_medyan": 10.4,
+     "isabet": 0.0647,
+     "beklenen": -0.28,
+     "getiri": -0.3366
+    },
+    {
+     "alt": 0.1,
+     "ust": 0.2,
+     "n": 2215,
+     "oran_medyan": 5.05,
+     "isabet": 0.1625,
+     "beklenen": -0.2447,
+     "getiri": -0.177
+    },
+    {
+     "alt": 0.2,
+     "ust": 0.3,
+     "n": 2389,
+     "oran_medyan": 3.17,
+     "isabet": 0.2495,
+     "beklenen": -0.2113,
+     "getiri": -0.206
+    },
+    {
+     "alt": 0.3,
+     "ust": 0.4,
+     "n": 1646,
+     "oran_medyan": 2.28,
+     "isabet": 0.3372,
+     "beklenen": -0.2017,
+     "getiri": -0.2259
+    },
+    {
+     "alt": 0.4,
+     "ust": 0.5,
+     "n": 1515,
+     "oran_medyan": 1.82,
+     "isabet": 0.4383,
+     "beklenen": -0.1891,
+     "getiri": -0.2062
+    },
+    {
+     "alt": 0.5,
+     "ust": 0.6,
+     "n": 1050,
+     "oran_medyan": 1.49,
+     "isabet": 0.5495,
+     "beklenen": -0.1819,
+     "getiri": -0.1799
+    },
+    {
+     "alt": 0.6,
+     "ust": 0.7,
+     "n": 636,
+     "oran_medyan": 1.29,
+     "isabet": 0.6651,
+     "beklenen": -0.1716,
+     "getiri": -0.1472
+    },
+    {
+     "alt": 0.7,
+     "ust": 0.8,
+     "n": 490,
+     "oran_medyan": 1.11,
+     "isabet": 0.7551,
+     "beklenen": -0.1676,
+     "getiri": -0.1565
+    }
+   ]
+  }
  }
 }

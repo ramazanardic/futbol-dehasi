@@ -77,6 +77,20 @@ Sonuç: lig ve pazar türü eklemek tahmini kötüleştiriyor (ezberleme). Pinna
 
 Sonuçlu maç: 569. Örnek küçük; yön için.
 
+Nesine'nin her seçimdeki beklenen değeri (motor olasılığı × Nesine oranı − 1): 13551 seçimde ortalama -24,6%; artı olan seçim payı %0,0, -%10'dan iyi olan payı %0,2. Olasılığa göre:
+
+- %0–%5: 2135 seçim, oran medyan 30,00, isabet %2,1, beklenen -41,1%, gerçek getiri -43,9%
+- %5–%10: 1468 seçim, oran medyan 10,40, isabet %6,5, beklenen -28,0%, gerçek getiri -33,7%
+- %10–%20: 2215 seçim, oran medyan 5,05, isabet %16,2, beklenen -24,5%, gerçek getiri -17,7%
+- %20–%30: 2389 seçim, oran medyan 3,17, isabet %24,9, beklenen -21,1%, gerçek getiri -20,6%
+- %30–%40: 1646 seçim, oran medyan 2,28, isabet %33,7, beklenen -20,2%, gerçek getiri -22,6%
+- %40–%50: 1515 seçim, oran medyan 1,82, isabet %43,8, beklenen -18,9%, gerçek getiri -20,6%
+- %50–%60: 1050 seçim, oran medyan 1,49, isabet %54,9, beklenen -18,2%, gerçek getiri -18,0%
+- %60–%70: 636 seçim, oran medyan 1,29, isabet %66,5, beklenen -17,2%, gerçek getiri -14,7%
+- %70–%80: 490 seçim, oran medyan 1,11, isabet %75,5, beklenen -16,8%, gerçek getiri -15,7%
+
+Nesine her pazarda adil fiyatın yaklaşık %80'ini ödüyor; favorilerde kayıp biraz daha az (-%17), uzun oranlarda çok daha fazla. Seçim kuralı ne olursa olsun tek seçimin beklenen getirisi eksi, n maçlık kuponda yaklaşık 1 − 0,82^n kadar kayıp birikir.
+
 - Nesine ≥ 1,05, günün ilk 5'i: 35 seçim, tek tek isabet %74,3 [%57,9, %85,8] (motor %78,8); ortalama Nesine oranı 1,07, tekli getiri -20,7%. Kupon: 1/7 gün hepsi tuttu (%14,3, motorun beklediği %30,5); kupon oranı medyan 1,38, kupon getirisi -81,2% ± 19
 - Nesine ≥ 1,10, günün ilk 5'i: 35 seçim, tek tek isabet %77,1 [%61,0, %87,9] (motor %76,3); ortalama Nesine oranı 1,11, tekli getiri -13,9%. Kupon: 2/7 gün hepsi tuttu (%28,6, motorun beklediği %25,9); kupon oranı medyan 1,68, kupon getirisi -52,7% ± 31
 - Nesine ≥ 1,20, günün ilk 5'i: 35 seçim, tek tek isabet %71,4 [%54,9, %83,7] (motor %70,0); ortalama Nesine oranı 1,21, tekli getiri -13,4%. Kupon: 0/7 gün hepsi tuttu (%0,0, motorun beklediği %16,8); kupon oranı medyan 2,64, kupon getirisi -100,0% ± 0

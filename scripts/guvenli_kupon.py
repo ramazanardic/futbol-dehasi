@@ -307,6 +307,20 @@ def run_ileri(d: pd.DataFrame, meta: dict) -> dict:
     for taban in TABANLAR:
         best = mac_basi_en_iyi(d, taban)
         out["tabanlar"][f"{taban:.2f}"] = {str(k): kupon_ozeti(best, k) for k in ILK_K}
+    ev = d.p * d.oran - 1
+    ret = np.where(d.y == 1, d.oran - 1, -1.0)
+    out["beklenen_deger"] = {"secim": int(len(d)), "ortalama": round(float(ev.mean()), 4),
+                             "pozitif_pay": round(float((ev > 0).mean()), 5),
+                             "eksi10_ustu_pay": round(float((ev > -0.10).mean()), 5), "dilimler": []}
+    edges = (0.0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
+    for lo_, hi_ in zip(edges[:-1], edges[1:]):
+        m = ((d.p > lo_) & (d.p <= hi_)).to_numpy()
+        if m.sum() < 30:
+            continue
+        out["beklenen_deger"]["dilimler"].append({
+            "alt": lo_, "ust": hi_, "n": int(m.sum()), "oran_medyan": round(float(d.oran[m].median()), 2),
+            "isabet": round(float(d.y[m].mean()), 4), "beklenen": round(float(ev[m].mean()), 4),
+            "getiri": round(float(ret[m].mean()), 4)})
     t = gunun_ilkleri(mac_basi_en_iyi(d, NESINE_EN_DUSUK_ORAN), KUPON)
     for gun, g in t.groupby("gun"):
         out["gunler"].append({"gun": f"{gun[:4]}-{gun[4:6]}-{gun[6:]}", "secim": [
@@ -473,6 +487,18 @@ def write_md(egri: dict, arsiv: dict, hata: dict, ileri: dict) -> str:
           "seçilen pazarların dağılımıyla aynı: belirli bir pazarda ya da ligde tekrar eden hata yok.", ""]
     L += ["## C. İleri kayıt (gerçek Nesine oranı)", "",
           f"Sonuçlu maç: {ileri['sonuclu_mac']}. Örnek küçük; yön için.", ""]
+    bd = ileri.get("beklenen_deger")
+    if bd:
+        L += [f"Nesine'nin her seçimdeki beklenen değeri (motor olasılığı × Nesine oranı − 1): {bd['secim']} seçimde "
+              f"ortalama {_yuzde_isaretli(bd['ortalama'])}; artı olan seçim payı {_pct(bd['pozitif_pay'])}, "
+              f"-%10'dan iyi olan payı {_pct(bd['eksi10_ustu_pay'])}. Olasılığa göre:", ""]
+        for r in bd["dilimler"]:
+            L.append(f"- %{int(100 * r['alt'])}–%{int(100 * r['ust'])}: {r['n']} seçim, oran medyan {_sayi(r['oran_medyan'])}, "
+                     f"isabet {_pct(r['isabet'])}, beklenen {_yuzde_isaretli(r['beklenen'])}, gerçek getiri "
+                     f"{_yuzde_isaretli(r['getiri'])}")
+        L += ["", "Nesine her pazarda adil fiyatın yaklaşık %80'ini ödüyor; favorilerde kayıp biraz daha az (-%17), "
+              "uzun oranlarda çok daha fazla. Seçim kuralı ne olursa olsun tek seçimin beklenen getirisi eksi, n maçlık "
+              "kuponda yaklaşık 1 − 0,82^n kadar kayıp birikir.", ""]
     for taban, v in ileri["tabanlar"].items():
         L.append(_satir(f"Nesine ≥ {_sayi(float(taban))}, günün ilk 5'i", v[str(KUPON)]))
     L += ["", "Gün gün (Nesine ≥ 1,05):", ""]
