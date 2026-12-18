@@ -11,6 +11,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 ## 1. Günlük kullanım: tahmin ve rapor
 
 - `gunun_maclari.py`: günün tüm maçları tek komutla; fiyat, Kapanış ve Yarı motorları, değer, oran kayması, korner/kart, kadro haberi + yapay zekânın doldurduğu web araştırması (`arastirma.json`) → `tahminler/gunluk/<tarih>/rapor.md` (AGENTS.md, `make gunun-maclari`). Bir adım düşerse rapor yine yazılır ama komut 1 koduyla çıkar.
+- `gunluk_arastirma_kaydet.py`: araştırma bitince `tahminler/gunluk/<tarih>/` içindeki rapor ve araştırmayı `reports/daily/<tarih>/` altına kalıcı kopyalar, `kapsam.json` ile hangi başlığın kaç maçta bulunamadığını sayar (docs/GUNLUK_ARASTIRMA.md 6. adım). Kadın futbolu girdisi kaydedilmez.
 - `mac_tahmin.py`: tek maç Pro tahmini (CLI).
 - `kapanis_tahmin.py`: Kapanış Motoru ile tek maç; Pinnacle fiyatından tüm varsayılan pazarlar.
 - `yari_tahmin.py`: Yarı Motoru; İY/MS, iki yarıda KG, 5.5 Üst, İY ve 2. yarı skoru (tek maç ya da bülten).

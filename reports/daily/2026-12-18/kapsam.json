@@ -1,0 +1,25 @@
+{
+ "tarih": "2026-12-18",
+ "mac_sayisi": 128,
+ "incelenen": 127,
+ "disarida": [
+  "NEC – Gaddafi"
+ ],
+ "motor_olasiligi_yok": 66,
+ "nesine_orani_yok": [
+  "Johor Darul – Sabah",
+  "Hay AL Amir Hassan – Ramtha SC",
+  "Al Qadsia – Al Sahel",
+  "Stade Bordelais – Lorient",
+  "US Oberlauterbach – Strasbourg",
+  "Penybont – Holywell Town"
+ ],
+ "bulunamayan_basliklar": {
+  "kadro": 119,
+  "oran hareketi": 115,
+  "sakat/cezalı": 103,
+  "sayfa oranı": 62,
+  "kafa kafaya": 28
+ },
+ "global_kurala_uyan_secim": 13
+}
