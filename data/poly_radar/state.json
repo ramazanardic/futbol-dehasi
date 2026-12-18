@@ -1,153 +1,171 @@
 {
   "7729654": {
     "prob": 0.465,
-    "volume_24h": 91823.38,
-    "volume_total": 94833.27,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 94204.45,
+    "volume_total": 97281.86,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7733224": {
     "prob": 0.735,
-    "volume_24h": 48765.98,
-    "volume_total": 68069.38,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 48885.26,
+    "volume_total": 68222.74,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": "2026-12-17T19:31:05.189596+00:00",
     "last_alert_prob": 0.715,
     "last_alert_dir": 1
   },
   "7729650": {
     "prob": 0.295,
-    "volume_24h": 34953.31,
-    "volume_total": 35548.76,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 38102.65,
+    "volume_total": 38698.09,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7745883": {
     "prob": 0.785,
-    "volume_24h": 29497.3,
-    "volume_total": 40074.65,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": null,
-    "last_alert_prob": null,
-    "last_alert_dir": null
-  },
-  "7748509": {
-    "prob": 0.555,
-    "volume_24h": 27825.9,
-    "volume_total": 28221.84,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 33132.44,
+    "volume_total": 43722.43,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7745886": {
     "prob": 0.535,
-    "volume_24h": 15926.89,
-    "volume_total": 19277.71,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 21782.76,
+    "volume_total": 25133.58,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7734283": {
+    "prob": 0.435,
+    "volume_24h": 17884.04,
+    "volume_total": 18598.33,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7748509": {
+    "prob": 0.555,
+    "volume_24h": 27865.88,
+    "volume_total": 28261.82,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7734264": {
     "prob": 0.545,
-    "volume_24h": 15620.32,
-    "volume_total": 16174.33,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": null,
-    "last_alert_prob": null,
-    "last_alert_dir": null
-  },
-  "7820351": {
-    "prob": 0.445,
-    "volume_24h": 15379.39,
-    "volume_total": 15379.39,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 16053.04,
+    "volume_total": 16607.05,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7774754": {
     "prob": 0.135,
-    "volume_24h": 10157.8,
-    "volume_total": 63097.14,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 8767.48,
+    "volume_total": 63164.29,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7734032": {
     "prob": 0.765,
-    "volume_24h": 14872.68,
-    "volume_total": 17091.93,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": null,
-    "last_alert_prob": null,
-    "last_alert_dir": null
-  },
-  "7748172": {
-    "prob": 0.525,
-    "volume_24h": 12147.36,
-    "volume_total": 19742.56,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": null,
-    "last_alert_prob": null,
-    "last_alert_dir": null
-  },
-  "7751356": {
-    "prob": 0.875,
-    "volume_24h": 10796.47,
-    "volume_total": 43392.53,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": null,
-    "last_alert_prob": null,
-    "last_alert_dir": null
-  },
-  "7748512": {
-    "prob": 0.235,
-    "volume_24h": 10594.65,
-    "volume_total": 10703.69,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": null,
-    "last_alert_prob": null,
-    "last_alert_dir": null
-  },
-  "7742700": {
-    "prob": 0.485,
-    "volume_24h": 10222.74,
-    "volume_total": 11898.17,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 15061.29,
+    "volume_total": 17280.54,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7729652": {
     "prob": 0.245,
-    "volume_24h": 9889.61,
-    "volume_total": 12342.73,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 12016.49,
+    "volume_total": 14469.61,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
-  "7822249": {
-    "prob": 0.185,
-    "volume_24h": 9285.52,
-    "volume_total": 9604.3,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+  "7748172": {
+    "prob": 0.515,
+    "volume_24h": 12147.36,
+    "volume_total": 19742.56,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7751356": {
+    "prob": 0.875,
+    "volume_24h": 10704.16,
+    "volume_total": 43419.54,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7734279": {
+    "prob": 0.9675,
+    "volume_24h": 14073.09,
+    "volume_total": 15113.19,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7748512": {
+    "prob": 0.235,
+    "volume_24h": 10641.25,
+    "volume_total": 10750.29,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7742700": {
+    "prob": 0.485,
+    "volume_24h": 10242.17,
+    "volume_total": 11917.6,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7746224": {
+    "prob": 0.105,
+    "volume_24h": 21400.65,
+    "volume_total": 21400.65,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7729879": {
+    "prob": 0.495,
+    "volume_24h": 8469.28,
+    "volume_total": 9357.22,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7729876": {
-    "prob": 0.973,
+    "prob": 0.9725,
     "volume_24h": 13870.59,
     "volume_total": 13870.59,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
@@ -156,160 +174,151 @@
     "prob": 0.245,
     "volume_24h": 11344.15,
     "volume_total": 11344.15,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
-  "7729879": {
-    "prob": 0.495,
-    "volume_24h": 8602.79,
-    "volume_total": 9194.51,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+  "7822249": {
+    "prob": 0.185,
+    "volume_24h": 9285.52,
+    "volume_total": 9604.3,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7733678": {
+    "prob": 0.525,
+    "volume_24h": 7988.72,
+    "volume_total": 10852.81,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7811871": {
     "prob": 0.485,
-    "volume_24h": 18063.24,
-    "volume_total": 18063.24,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 18174.79,
+    "volume_total": 18174.79,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
-  "7734279": {
-    "prob": 0.9715,
-    "volume_24h": 13797.22,
-    "volume_total": 14837.32,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+  "7733226": {
+    "prob": 0.115,
+    "volume_24h": 6940.37,
+    "volume_total": 22182.6,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7744665": {
+    "prob": 0.565,
+    "volume_24h": 9475.91,
+    "volume_total": 9507.6,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7822248": {
     "prob": 0.245,
-    "volume_24h": 9214.47,
-    "volume_total": 9364.47,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": null,
-    "last_alert_prob": null,
-    "last_alert_dir": null
-  },
-  "7729877": {
-    "prob": 0.885,
-    "volume_24h": 7399.16,
-    "volume_total": 7443.42,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 9194.12,
+    "volume_total": 9385.78,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7748510": {
     "prob": 0.525,
-    "volume_24h": 6850.28,
-    "volume_total": 6850.28,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": null,
-    "last_alert_prob": null,
-    "last_alert_dir": null
-  },
-  "7733678": {
-    "prob": 0.535,
-    "volume_24h": 5887.29,
-    "volume_total": 8747.31,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 6918.83,
+    "volume_total": 6956.56,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7733225": {
     "prob": 0.155,
-    "volume_24h": 5115.64,
-    "volume_total": 5792.33,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 5141.52,
+    "volume_total": 5818.2,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
-  "7733691": {
-    "prob": 0.085,
-    "volume_24h": 14738.44,
-    "volume_total": 14738.44,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+  "7729877": {
+    "prob": 0.885,
+    "volume_24h": 7401.4,
+    "volume_total": 7445.67,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7613906": {
-    "prob": 0.465,
-    "volume_24h": 9673.01,
-    "volume_total": 9678.01,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "prob": 0.455,
+    "volume_24h": 10554.0,
+    "volume_total": 10559.0,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7770644": {
     "prob": 0.64,
-    "volume_24h": 8162.06,
-    "volume_total": 8162.06,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 8169.76,
+    "volume_total": 8169.76,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
-  "7766486": {
-    "prob": 0.335,
-    "volume_24h": 23972.31,
-    "volume_total": 23972.31,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_prob": 0.335,
-    "last_alert_dir": -1
-  },
   "7811872": {
-    "prob": 0.29,
-    "volume_24h": 11239.79,
-    "volume_total": 11239.79,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "prob": 0.295,
+    "volume_24h": 11246.46,
+    "volume_total": 11246.46,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7770646": {
     "prob": 0.405,
-    "volume_24h": 5298.78,
-    "volume_total": 5298.78,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "volume_24h": 5332.12,
+    "volume_total": 5332.12,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7733691": {
+    "prob": 0.09,
+    "volume_24h": 14788.44,
+    "volume_total": 14788.44,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
+    "last_alert_at": null,
+    "last_alert_prob": null,
+    "last_alert_dir": null
+  },
+  "7770928": {
+    "prob": 0.505,
+    "volume_24h": 14830.19,
+    "volume_total": 14830.19,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null
   },
   "7812000": {
-    "prob": 0.355,
-    "volume_24h": 7443.79,
-    "volume_total": 7443.79,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": null,
-    "last_alert_prob": null,
-    "last_alert_dir": null
-  },
-  "7821336": {
-    "prob": 0.036,
-    "volume_24h": 6173.07,
-    "volume_total": 6173.07,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
-    "last_alert_at": null,
-    "last_alert_prob": null,
-    "last_alert_dir": null
-  },
-  "7766485": {
-    "prob": 0.465,
-    "volume_24h": 18264.6,
-    "volume_total": 18264.6,
-    "seen_at": "2026-12-18T14:18:06.200671+00:00",
+    "prob": 0.38,
+    "volume_24h": 8180.18,
+    "volume_total": 8180.18,
+    "seen_at": "2026-12-18T15:05:08.781995+00:00",
     "last_alert_at": null,
     "last_alert_prob": null,
     "last_alert_dir": null

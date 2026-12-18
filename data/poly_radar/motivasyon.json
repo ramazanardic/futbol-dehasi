@@ -1,26 +1,26 @@
 {
- "kontrol_utc": "2026-12-18T08:49:41+00:00",
+ "kontrol_utc": "2026-12-18T15:06:38+00:00",
  "kaynak": "Polymarket Gamma /events",
  "yontem": "skor = max hedef 4·p·(1−p); p = evet fiyatı",
  "tarama": {
-  "etiket": 99,
-  "sayfa": 105,
-  "etkinlik": 2088
+  "etiket": 117,
+  "sayfa": 123,
+  "etkinlik": 2351
  },
- "sozlesme": 316,
+ "sozlesme": 321,
  "takimlar": {
   "RB Leipzig": {
-   "skor": 0.9999,
+   "skor": 1.0,
    "hedef": "tur_atlama",
-   "p": 0.495,
+   "p": 0.5,
    "hedefler": {
     "sampiyonluk": {
      "p": 0.0035,
      "belirsizlik": 0.014
     },
     "tur_atlama": {
-     "p": 0.495,
-     "belirsizlik": 0.9999
+     "p": 0.5,
+     "belirsizlik": 1.0
     }
    }
   },
@@ -206,14 +206,14 @@
     }
    }
   },
-  "Willem II": {
-   "skor": 0.75,
-   "hedef": "kume_dusme",
-   "p": 0.75,
+  "Vancouver Whitecaps FC": {
+   "skor": 0.7244,
+   "hedef": "sampiyonluk",
+   "p": 0.7625,
    "hedefler": {
-    "kume_dusme": {
-     "p": 0.75,
-     "belirsizlik": 0.75
+    "sampiyonluk": {
+     "p": 0.7625,
+     "belirsizlik": 0.7244
     }
    }
   },
@@ -228,14 +228,14 @@
     }
    }
   },
-  "Vancouver Whitecaps FC": {
-   "skor": 0.7159,
+  "New England Revolution": {
+   "skor": 0.7095,
    "hedef": "sampiyonluk",
-   "p": 0.7665,
+   "p": 0.2305,
    "hedefler": {
     "sampiyonluk": {
-     "p": 0.7665,
-     "belirsizlik": 0.7159
+     "p": 0.2305,
+     "belirsizlik": 0.7095
     }
    }
   },
@@ -250,14 +250,14 @@
     }
    }
   },
-  "New England Revolution": {
-   "skor": 0.6964,
-   "hedef": "sampiyonluk",
-   "p": 0.2245,
+  "Willem II": {
+   "skor": 0.6975,
+   "hedef": "kume_dusme",
+   "p": 0.775,
    "hedefler": {
-    "sampiyonluk": {
-     "p": 0.2245,
-     "belirsizlik": 0.6964
+    "kume_dusme": {
+     "p": 0.775,
+     "belirsizlik": 0.6975
     }
    }
   },
@@ -273,13 +273,13 @@
    }
   },
   "Canada": {
-   "skor": 0.6316,
+   "skor": 0.6424,
    "hedef": "sampiyonluk",
-   "p": 0.1965,
+   "p": 0.201,
    "hedefler": {
     "sampiyonluk": {
-     "p": 0.1965,
-     "belirsizlik": 0.6316
+     "p": 0.201,
+     "belirsizlik": 0.6424
     }
    }
   },
@@ -305,29 +305,40 @@
     }
    }
   },
-  "Lazio": {
-   "skor": 0.5866,
+  "Palmeiras": {
+   "skor": 0.5942,
    "hedef": "sampiyonluk",
-   "p": 0.1785,
+   "p": 0.1815,
    "hedefler": {
     "sampiyonluk": {
-     "p": 0.1785,
-     "belirsizlik": 0.5866
+     "p": 0.1815,
+     "belirsizlik": 0.5942
+    }
+   }
+  },
+  "Lazio": {
+   "skor": 0.5891,
+   "hedef": "sampiyonluk",
+   "p": 0.1795,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.1795,
+     "belirsizlik": 0.5891
     }
    }
   },
   "Hamburger SV": {
-   "skor": 0.5644,
+   "skor": 0.5775,
    "hedef": "kume_dusme",
-   "p": 0.17,
+   "p": 0.175,
    "hedefler": {
     "kume_dusme": {
-     "p": 0.17,
-     "belirsizlik": 0.5644
+     "p": 0.175,
+     "belirsizlik": 0.5775
     },
     "ilk4": {
-     "p": 0.054,
-     "belirsizlik": 0.2043
+     "p": 0.0395,
+     "belirsizlik": 0.1518
     }
    }
   },
@@ -375,18 +386,22 @@
     }
    }
   },
-  "Racing Santander": {
-   "skor": 0.4816,
+  "Deportivo La Coruña": {
+   "skor": 0.4671,
    "hedef": "kume_dusme",
-   "p": 0.14,
+   "p": 0.135,
    "hedefler": {
     "sampiyonluk": {
      "p": 0.0005,
      "belirsizlik": 0.002
     },
+    "tur_atlama": {
+     "p": 0.064,
+     "belirsizlik": 0.2396
+    },
     "kume_dusme": {
-     "p": 0.14,
-     "belirsizlik": 0.4816
+     "p": 0.135,
+     "belirsizlik": 0.4671
     }
    }
   },
@@ -405,7 +420,7 @@
     }
    }
   },
-  "Deportivo La Coruña": {
+  "Racing Santander": {
    "skor": 0.4524,
    "hedef": "kume_dusme",
    "p": 0.13,
@@ -413,10 +428,6 @@
     "sampiyonluk": {
      "p": 0.0005,
      "belirsizlik": 0.002
-    },
-    "tur_atlama": {
-     "p": 0.064,
-     "belirsizlik": 0.2396
     },
     "kume_dusme": {
      "p": 0.13,
@@ -507,6 +518,17 @@
     }
    }
   },
+  "Göztepe": {
+   "skor": 0.3885,
+   "hedef": "kume_dusme",
+   "p": 0.109,
+   "hedefler": {
+    "kume_dusme": {
+     "p": 0.109,
+     "belirsizlik": 0.3885
+    }
+   }
+  },
   "Valencia": {
    "skor": 0.36,
    "hedef": "kume_dusme",
@@ -544,18 +566,14 @@
     }
    }
   },
-  "1. FC Köln": {
-   "skor": 0.3276,
-   "hedef": "kume_dusme",
-   "p": 0.09,
+  "Ajax": {
+   "skor": 0.3341,
+   "hedef": "sampiyonluk",
+   "p": 0.092,
    "hedefler": {
-    "tur_atlama": {
-     "p": 0.0405,
-     "belirsizlik": 0.1554
-    },
-    "kume_dusme": {
-     "p": 0.09,
-     "belirsizlik": 0.3276
+    "sampiyonluk": {
+     "p": 0.092,
+     "belirsizlik": 0.3341
     }
    }
   },
@@ -600,6 +618,21 @@
     }
    }
   },
+  "1. FC Köln": {
+   "skor": 0.3111,
+   "hedef": "kume_dusme",
+   "p": 0.085,
+   "hedefler": {
+    "tur_atlama": {
+     "p": 0.0405,
+     "belirsizlik": 0.1554
+    },
+    "kume_dusme": {
+     "p": 0.085,
+     "belirsizlik": 0.3111
+    }
+   }
+  },
   "Osasuna": {
    "skor": 0.2944,
    "hedef": "kume_dusme",
@@ -610,17 +643,6 @@
      "belirsizlik": 0.002
     },
     "kume_dusme": {
-     "p": 0.08,
-     "belirsizlik": 0.2944
-    }
-   }
-  },
-  "Ajax": {
-   "skor": 0.2944,
-   "hedef": "sampiyonluk",
-   "p": 0.08,
-   "hedefler": {
-    "sampiyonluk": {
      "p": 0.08,
      "belirsizlik": 0.2944
     }
@@ -671,25 +693,14 @@
     }
    }
   },
-  "Liverpool": {
-   "skor": 0.25,
-   "hedef": "sampiyonluk",
-   "p": 0.067,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.067,
-     "belirsizlik": 0.25
-    }
-   }
-  },
   "Manchester City": {
-   "skor": 0.2483,
+   "skor": 0.2518,
    "hedef": "sampiyonluk",
-   "p": 0.0665,
+   "p": 0.0675,
    "hedefler": {
     "sampiyonluk": {
-     "p": 0.0665,
-     "belirsizlik": 0.2483
+     "p": 0.0675,
+     "belirsizlik": 0.2518
     }
    }
   },
@@ -720,6 +731,17 @@
     "kume_dusme": {
      "p": 0.038,
      "belirsizlik": 0.1462
+    }
+   }
+  },
+  "Liverpool": {
+   "skor": 0.2396,
+   "hedef": "sampiyonluk",
+   "p": 0.064,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.064,
+     "belirsizlik": 0.2396
     }
    }
   },
@@ -775,7 +797,77 @@
     }
    }
   },
-  "Panama": {
+  "Union Saint-Gilloise": {
+   "skor": 0.199,
+   "hedef": "sampiyonluk",
+   "p": 0.0525,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.0525,
+     "belirsizlik": 0.199
+    }
+   }
+  },
+  "Fluminense": {
+   "skor": 0.1972,
+   "hedef": "sampiyonluk",
+   "p": 0.052,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.052,
+     "belirsizlik": 0.1972
+    }
+   }
+  },
+  "Strasbourg": {
+   "skor": 0.1954,
+   "hedef": "ilk4",
+   "p": 0.0515,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.0015,
+     "belirsizlik": 0.006
+    },
+    "ilk4": {
+     "p": 0.0515,
+     "belirsizlik": 0.1954
+    }
+   }
+  },
+  "Besiktas": {
+   "skor": 0.19,
+   "hedef": "sampiyonluk",
+   "p": 0.05,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.05,
+     "belirsizlik": 0.19
+    }
+   }
+  },
+  "Hearts": {
+   "skor": 0.19,
+   "hedef": "sampiyonluk",
+   "p": 0.05,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.05,
+     "belirsizlik": 0.19
+    }
+   }
+  },
+  "Andorra": {
+   "skor": 0.1864,
+   "hedef": "sampiyonluk",
+   "p": 0.049,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.049,
+     "belirsizlik": 0.1864
+    }
+   }
+  },
+  "Panathinaikos": {
    "skor": 0.1828,
    "hedef": "sampiyonluk",
    "p": 0.048,
@@ -786,29 +878,7 @@
     }
    }
   },
-  "Union Saint-Gilloise": {
-   "skor": 0.181,
-   "hedef": "sampiyonluk",
-   "p": 0.0475,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.0475,
-     "belirsizlik": 0.181
-    }
-   }
-  },
-  "Andorra": {
-   "skor": 0.181,
-   "hedef": "sampiyonluk",
-   "p": 0.0475,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.0475,
-     "belirsizlik": 0.181
-    }
-   }
-  },
-  "Panathinaikos": {
+  "Panama": {
    "skor": 0.181,
    "hedef": "sampiyonluk",
    "p": 0.0475,
@@ -841,17 +911,6 @@
     }
    }
   },
-  "Besiktas": {
-   "skor": 0.1664,
-   "hedef": "sampiyonluk",
-   "p": 0.0435,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.0435,
-     "belirsizlik": 0.1664
-    }
-   }
-  },
   "Belgium": {
    "skor": 0.1609,
    "hedef": "sampiyonluk",
@@ -863,40 +922,18 @@
     }
    }
   },
-  "North Macedonia": {
-   "skor": 0.1591,
+  "Italy": {
+   "skor": 0.1554,
    "hedef": "sampiyonluk",
-   "p": 0.0415,
+   "p": 0.0405,
    "hedefler": {
     "sampiyonluk": {
-     "p": 0.0415,
-     "belirsizlik": 0.1591
-    }
-   }
-  },
-  "Copenhagen": {
-   "skor": 0.1573,
-   "hedef": "sampiyonluk",
-   "p": 0.041,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.041,
-     "belirsizlik": 0.1573
+     "p": 0.0405,
+     "belirsizlik": 0.1554
     }
    }
   },
   "Brann": {
-   "skor": 0.1573,
-   "hedef": "sampiyonluk",
-   "p": 0.041,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.041,
-     "belirsizlik": 0.1573
-    }
-   }
-  },
-  "Italy": {
    "skor": 0.1554,
    "hedef": "sampiyonluk",
    "p": 0.0405,
@@ -918,21 +955,6 @@
     }
    }
   },
-  "Troyes": {
-   "skor": 0.1481,
-   "hedef": "tur_atlama",
-   "p": 0.0385,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.0005,
-     "belirsizlik": 0.002
-    },
-    "tur_atlama": {
-     "p": 0.0385,
-     "belirsizlik": 0.1481
-    }
-   }
-  },
   "Eyüpspor": {
    "skor": 0.1407,
    "hedef": "kume_dusme",
@@ -944,18 +966,29 @@
     }
    }
   },
+  "Copenhagen": {
+   "skor": 0.137,
+   "hedef": "sampiyonluk",
+   "p": 0.0355,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.0355,
+     "belirsizlik": 0.137
+    }
+   }
+  },
   "Auxerre": {
-   "skor": 0.1332,
+   "skor": 0.1314,
    "hedef": "ilk4",
-   "p": 0.0345,
+   "p": 0.034,
    "hedefler": {
     "sampiyonluk": {
      "p": 0.0005,
      "belirsizlik": 0.002
     },
     "ilk4": {
-     "p": 0.0345,
-     "belirsizlik": 0.1332
+     "p": 0.034,
+     "belirsizlik": 0.1314
     }
    }
   },
@@ -967,6 +1000,21 @@
     "ilk4": {
      "p": 0.0335,
      "belirsizlik": 0.1295
+    }
+   }
+  },
+  "Troyes": {
+   "skor": 0.1276,
+   "hedef": "tur_atlama",
+   "p": 0.033,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.0005,
+     "belirsizlik": 0.002
+    },
+    "tur_atlama": {
+     "p": 0.033,
+     "belirsizlik": 0.1276
     }
    }
   },
@@ -1033,6 +1081,17 @@
     }
    }
   },
+  "Moldova": {
+   "skor": 0.1032,
+   "hedef": "sampiyonluk",
+   "p": 0.0265,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.0265,
+     "belirsizlik": 0.1032
+    }
+   }
+  },
   "Sint-Truiden": {
    "skor": 0.1032,
    "hedef": "sampiyonluk",
@@ -1066,14 +1125,14 @@
     }
    }
   },
-  "Moldova": {
-   "skor": 0.0975,
+  "North Macedonia": {
+   "skor": 0.0937,
    "hedef": "sampiyonluk",
-   "p": 0.025,
+   "p": 0.024,
    "hedefler": {
     "sampiyonluk": {
-     "p": 0.025,
-     "belirsizlik": 0.0975
+     "p": 0.024,
+     "belirsizlik": 0.0937
     }
    }
   },
@@ -1100,13 +1159,13 @@
    }
   },
   "Holstein Kiel": {
-   "skor": 0.0803,
+   "skor": 0.0784,
    "hedef": "sampiyonluk",
-   "p": 0.0205,
+   "p": 0.02,
    "hedefler": {
     "sampiyonluk": {
-     "p": 0.0205,
-     "belirsizlik": 0.0803
+     "p": 0.02,
+     "belirsizlik": 0.0784
     }
    }
   },
@@ -1242,17 +1301,6 @@
     }
    }
   },
-  "Marseille": {
-   "skor": 0.0513,
-   "hedef": "sampiyonluk",
-   "p": 0.013,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.013,
-     "belirsizlik": 0.0513
-    }
-   }
-  },
   "Croatia": {
    "skor": 0.0494,
    "hedef": "sampiyonluk",
@@ -1272,6 +1320,17 @@
     "sampiyonluk": {
      "p": 0.0115,
      "belirsizlik": 0.0455
+    }
+   }
+  },
+  "Marseille": {
+   "skor": 0.0435,
+   "hedef": "sampiyonluk",
+   "p": 0.011,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.011,
+     "belirsizlik": 0.0435
     }
    }
   },
@@ -1407,17 +1466,6 @@
     }
    }
   },
-  "Monaco": {
-   "skor": 0.0258,
-   "hedef": "sampiyonluk",
-   "p": 0.0065,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.0065,
-     "belirsizlik": 0.0258
-    }
-   }
-  },
   "Red Bull Salzburg": {
    "skor": 0.0258,
    "hedef": "sampiyonluk",
@@ -1437,6 +1485,17 @@
     "sampiyonluk": {
      "p": 0.0065,
      "belirsizlik": 0.0258
+    }
+   }
+  },
+  "Monaco": {
+   "skor": 0.0239,
+   "hedef": "sampiyonluk",
+   "p": 0.006,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.006,
+     "belirsizlik": 0.0239
     }
    }
   },
@@ -1650,6 +1709,17 @@
    }
   },
   "Famalicão": {
+   "skor": 0.012,
+   "hedef": "sampiyonluk",
+   "p": 0.003,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.003,
+     "belirsizlik": 0.012
+    }
+   }
+  },
+  "Marítimo": {
    "skor": 0.012,
    "hedef": "sampiyonluk",
    "p": 0.003,
@@ -1891,28 +1961,6 @@
     }
    }
   },
-  "Strasbourg": {
-   "skor": 0.006,
-   "hedef": "sampiyonluk",
-   "p": 0.0015,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.0015,
-     "belirsizlik": 0.006
-    }
-   }
-  },
-  "Marítimo": {
-   "skor": 0.006,
-   "hedef": "sampiyonluk",
-   "p": 0.0015,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.0015,
-     "belirsizlik": 0.006
-    }
-   }
-  },
   "Nacional": {
    "skor": 0.006,
    "hedef": "sampiyonluk",
@@ -2101,6 +2149,17 @@
    }
   },
   "Jagiellonia Bialystok": {
+   "skor": 0.004,
+   "hedef": "sampiyonluk",
+   "p": 0.001,
+   "hedefler": {
+    "sampiyonluk": {
+     "p": 0.001,
+     "belirsizlik": 0.004
+    }
+   }
+  },
+  "Lillestrom": {
    "skor": 0.004,
    "hedef": "sampiyonluk",
    "p": 0.001,
@@ -2552,17 +2611,6 @@
    }
   },
   "Levski Sofia": {
-   "skor": 0.002,
-   "hedef": "sampiyonluk",
-   "p": 0.0005,
-   "hedefler": {
-    "sampiyonluk": {
-     "p": 0.0005,
-     "belirsizlik": 0.002
-    }
-   }
-  },
-  "Lillestrom": {
    "skor": 0.002,
    "hedef": "sampiyonluk",
    "p": 0.0005,
