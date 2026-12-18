@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T19:19:10+00:00",
+ "generated_utc": "2026-12-18T19:49:00+00:00",
  "full_utc": "2026-12-18T18:49:02+00:00",
  "references": [
   {
@@ -13011,32 +13011,36 @@
    "away": "Difaa El Jadida",
    "kickoff_utc": "2026-12-18T20:00:00.000Z",
    "x12": [
-    2.0565,
-    3.439,
-    4.4852
+    2.0799,
+    3.3714,
+    4.4925
    ],
    "ou": [
     2.5,
     [
-     2.4534,
-     1.688
+     2.5645,
+     1.6392
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:21+00:00",
-   "x12_spread": 0.0253,
-   "ou_spread": 0.0398,
+   "fetched_utc": "2026-12-18T19:48:16+00:00",
+   "x12_spread": 0.022,
+   "ou_spread": 0.0395,
    "markets": {
+    "Over/under 0.5": {
+     "OVER|Over": 0.8864,
+     "UNDER|Under": 0.1136
+    },
     "Over/under 2.5": {
-     "OVER|Over": 0.4076,
-     "UNDER|Under": 0.5924
+     "OVER|Over": 0.3899,
+     "UNDER|Under": 0.6101
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.2035,
-     "UNDER|Under": 0.7965
+     "OVER|Over": 0.1903,
+     "UNDER|Under": 0.8097
     },
     "Over/under 4.5": {
-     "OVER|Over": 0.0916,
-     "UNDER|Under": 0.9084
+     "OVER|Over": 0.0854,
+     "UNDER|Under": 0.9146
     }
    }
   },
@@ -13046,60 +13050,60 @@
    "away": "Saint-Étienne",
    "kickoff_utc": "2026-12-18T20:00:00.000Z",
    "x12": [
-    11.872,
-    5.8072,
-    1.3449
+    13.9057,
+    6.0132,
+    1.3127
    ],
    "ou": [
     2.5,
     [
-     1.8104,
-     2.234
+     1.8025,
+     2.2462
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:21+00:00",
-   "x12_spread": 0.0205,
-   "ou_spread": 0.0159,
+   "fetched_utc": "2026-12-18T19:48:16+00:00",
+   "x12_spread": 0.0115,
+   "ou_spread": 0.0198,
    "ah": [
-    2.5,
+    1.0,
     [
-     1.3572,
-     3.7993
+     3.1233,
+     1.471
     ]
    ],
-   "ah_spread": 0.0378,
+   "ah_spread": 0.0278,
    "markets": {
     "Over/under 1.5": {
      "OVER|Over": 0.782,
      "UNDER|Under": 0.218
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.5524,
-     "UNDER|Under": 0.4476
+     "OVER|Over": 0.5548,
+     "UNDER|Under": 0.4452
     },
     "Over/under 4.5": {
-     "OVER|Over": 0.1592,
-     "UNDER|Under": 0.8408
+     "OVER|Over": 0.1641,
+     "UNDER|Under": 0.8359
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.325,
-     "UNDER|Under": 0.675
+     "OVER|Over": 0.3208,
+     "UNDER|Under": 0.6792
     },
     "Over/under 5.5": {
-     "OVER|Over": 0.0681,
-     "UNDER|Under": 0.9319
+     "OVER|Over": 0.0672,
+     "UNDER|Under": 0.9328
     },
     "Over/under 0.5": {
-     "OVER|Over": 0.9437,
-     "UNDER|Under": 0.0563
+     "OVER|Over": 0.9455,
+     "UNDER|Under": 0.0545
     },
     "Over/under 6.5": {
-     "OVER|Over": 0.0198,
-     "UNDER|Under": 0.9802
+     "OVER|Over": 0.0238,
+     "UNDER|Under": 0.9762
     },
     "Both teams to score": {
-     "YES|Yes": 0.4396,
-     "NO|No": 0.5604
+     "YES|Yes": 0.4188,
+     "NO|No": 0.5812
     }
    }
   },
@@ -13109,88 +13113,92 @@
    "away": "Sheffield United",
    "kickoff_utc": "2026-12-18T20:00:00.000Z",
    "x12": [
-    2.1012,
-    3.4106,
-    4.3314
+    2.1352,
+    3.4333,
+    4.1597
    ],
    "ou": [
     2.5,
     [
-     2.4437,
-     1.6926
+     2.4336,
+     1.6975
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:21+00:00",
-   "x12_spread": 0.0053,
-   "ou_spread": 0.007,
+   "fetched_utc": "2026-12-18T19:48:16+00:00",
+   "x12_spread": 0.0058,
+   "ou_spread": 0.0035,
    "ah": [
     -0.5,
     [
-     2.1134,
-     1.8981
+     2.1443,
+     1.8739
     ]
    ],
-   "ah_spread": 0.0045,
+   "ah_spread": 0.0087,
    "markets": {
     "First half over/under 0.5": {
-     "OVER|Over": 0.6561,
-     "UNDER|Under": 0.3439
+     "OVER|Over": 0.6553,
+     "UNDER|Under": 0.3447
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.208,
-     "UNDER|Under": 0.792
+     "OVER|Over": 0.211,
+     "UNDER|Under": 0.789
     },
     "First half over/under 1.5": {
-     "OVER|Over": 0.2843,
-     "UNDER|Under": 0.7157
+     "OVER|Over": 0.2857,
+     "UNDER|Under": 0.7143
     },
     "First half over/under 2.5": {
-     "OVER|Over": 0.0887,
-     "UNDER|Under": 0.9113
+     "OVER|Over": 0.0915,
+     "UNDER|Under": 0.9085
     },
     "Over/under 1.5": {
-     "OVER|Over": 0.6758,
-     "UNDER|Under": 0.3242
+     "OVER|Over": 0.6808,
+     "UNDER|Under": 0.3192
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.4092,
-     "UNDER|Under": 0.5908
+     "OVER|Over": 0.4109,
+     "UNDER|Under": 0.5891
     },
     "Over/under 4.5": {
      "OVER|Over": 0.0853,
      "UNDER|Under": 0.9147
     },
     "Over/under 0.5": {
-     "OVER|Over": 0.9009,
-     "UNDER|Under": 0.0991
+     "OVER|Over": 0.9026,
+     "UNDER|Under": 0.0974
     },
     "Over/under 5.5": {
-     "OVER|Over": 0.0318,
-     "UNDER|Under": 0.9682
+     "OVER|Over": 0.0329,
+     "UNDER|Under": 0.9671
+    },
+    "Over/under 6.5": {
+     "OVER|Over": 0.0224,
+     "UNDER|Under": 0.9776
     },
     "First half over/under 3.5": {
-     "OVER|Over": 0.0217,
-     "UNDER|Under": 0.9783
+     "OVER|Over": 0.0214,
+     "UNDER|Under": 0.9786
     },
     "Both teams to score": {
      "YES|Yes": 0.4819,
      "NO|No": 0.5181
     },
     "Half-time/full-time": {
-     "HOME_HOME|WEST BROMWICH ALBION/WEST BROMWICH ALBION": 0.2709,
-     "HOME_DRAW|WEST BROMWICH ALBION/DRAW": 0.0613,
-     "HOME_AWAY|WEST BROMWICH ALBION/SHEFFIELD UNITED": 0.0203,
-     "DRAW_HOME|DRAW/WEST BROMWICH ALBION": 0.1701,
-     "DRAW_DRAW|DRAW/DRAW": 0.1746,
-     "DRAW_AWAY|DRAW/SHEFFIELD UNITED": 0.0926,
-     "AWAY_HOME|SHEFFIELD UNITED/WEST BROMWICH ALBION": 0.0321,
-     "AWAY_DRAW|SHEFFIELD UNITED/DRAW": 0.0594,
-     "AWAY_AWAY|SHEFFIELD UNITED/SHEFFIELD UNITED": 0.1185
+     "HOME_HOME|WEST BROMWICH ALBION/WEST BROMWICH ALBION": 0.2669,
+     "HOME_DRAW|WEST BROMWICH ALBION/DRAW": 0.0546,
+     "HOME_AWAY|WEST BROMWICH ALBION/SHEFFIELD UNITED": 0.0212,
+     "DRAW_HOME|DRAW/WEST BROMWICH ALBION": 0.1715,
+     "DRAW_DRAW|DRAW/DRAW": 0.1842,
+     "DRAW_AWAY|DRAW/SHEFFIELD UNITED": 0.0949,
+     "AWAY_HOME|SHEFFIELD UNITED/WEST BROMWICH ALBION": 0.0302,
+     "AWAY_DRAW|SHEFFIELD UNITED/DRAW": 0.0569,
+     "AWAY_AWAY|SHEFFIELD UNITED/SHEFFIELD UNITED": 0.1198
     },
     "Half-time result": {
-     "HOME|West Bromwich Albion": 0.3504,
-     "AWAY|Sheffield United": 0.2019,
-     "DRAW|Draw": 0.4477
+     "HOME|West Bromwich Albion": 0.3435,
+     "AWAY|Sheffield United": 0.2047,
+     "DRAW|Draw": 0.4518
     }
    }
   },
@@ -13200,9 +13208,9 @@
    "away": "AVS Futebol SAD",
    "kickoff_utc": "2026-12-18T20:15:00.000Z",
    "x12": [
-    1.9644,
-    3.9071,
-    4.2553
+    1.9901,
+    3.8647,
+    4.1881
    ],
    "ou": [
     2.5,
@@ -13211,17 +13219,17 @@
      2.0619
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:21+00:00",
-   "x12_spread": 0.0166,
+   "fetched_utc": "2026-12-18T19:48:16+00:00",
+   "x12_spread": 0.0126,
    "ou_spread": 0.0397,
    "ah": [
     -0.5,
     [
-     1.9633,
-     2.0381
+     1.9852,
+     2.015
     ]
    ],
-   "ah_spread": 0.0192,
+   "ah_spread": 0.0098,
    "markets": {
     "First half over/under 1.5": {
      "OVER|Over": 0.3423,
@@ -13248,9 +13256,9 @@
      "UNDER|Under": 0.9352
     },
     "Half-time result": {
-     "HOME|Académica de Coimbra": 0.3856,
-     "AWAY|AVS Futebol SAD": 0.2041,
-     "DRAW|Draw": 0.4103
+     "HOME|Académica de Coimbra": 0.3786,
+     "AWAY|AVS Futebol SAD": 0.209,
+     "DRAW|Draw": 0.4125
     }
    }
   },
@@ -13260,32 +13268,13 @@
    "away": "Real Murcia",
    "kickoff_utc": "2026-12-18T20:15:00.000Z",
    "x12": [
-    2.3868,
-    3.4404,
-    3.444
+    2.5292,
+    3.3448,
+    3.2717
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T19:18:21+00:00",
-   "x12_spread": 0.0253,
-   "ah": [
-    -0.5,
-    [
-     2.3555,
-     1.7377
-    ]
-   ],
-   "ah_spread": 0.0397,
-   "markets": {
-    "First half over/under 2.5": {
-     "OVER|Over": 0.1035,
-     "UNDER|Under": 0.8965
-    },
-    "Half-time result": {
-     "HOME|UD Ibiza": 0.3231,
-     "AWAY|Real Murcia": 0.2387,
-     "DRAW|Draw": 0.4383
-    }
-   }
+   "fetched_utc": "2026-12-18T19:48:16+00:00",
+   "x12_spread": 0.0268
   },
   {
    "source": "Matchbook (borsa)",
@@ -13293,9 +13282,9 @@
    "away": "New England Revolution",
    "kickoff_utc": "2026-12-19T02:00:00.000Z",
    "x12": [
-    1.5563,
-    4.7534,
-    6.7998
+    1.5512,
+    4.8017,
+    6.7995
    ],
    "ou": [
     2.5,
@@ -13304,29 +13293,29 @@
      2.305
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:21+00:00",
+   "fetched_utc": "2026-12-18T19:48:16+00:00",
    "x12_spread": 0.0087,
    "ou_spread": 0.0128,
    "ah": [
     -1.0,
     [
-     1.9119,
-     2.0966
+     1.9029,
+     2.1076
     ]
    ],
-   "ah_spread": 0.0191,
+   "ah_spread": 0.0138,
    "markets": {
     "Over/under 1.5": {
-     "OVER|Over": 0.7936,
-     "UNDER|Under": 0.2064
+     "OVER|Over": 0.7954,
+     "UNDER|Under": 0.2046
     },
     "Over/under 2.5": {
      "OVER|Over": 0.5662,
      "UNDER|Under": 0.4338
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.3371,
-     "UNDER|Under": 0.6629
+     "OVER|Over": 0.3356,
+     "UNDER|Under": 0.6644
     },
     "Over/under 4.5": {
      "OVER|Over": 0.1709,
@@ -13357,13 +13346,13 @@
      "UNDER|Under": 0.9621
     },
     "Both teams to score": {
-     "YES|Yes": 0.5287,
-     "NO|No": 0.4713
+     "YES|Yes": 0.5255,
+     "NO|No": 0.4745
     },
     "Half-time result": {
-     "HOME|Vancouver Whitecaps": 0.4715,
-     "AWAY|New England Revolution": 0.1541,
-     "DRAW|Draw": 0.3744
+     "HOME|Vancouver Whitecaps": 0.4722,
+     "AWAY|New England Revolution": 0.1543,
+     "DRAW|Draw": 0.3736
     }
    }
   },
@@ -23272,36 +23261,36 @@
    "away": "AS Saint-Étienne",
    "kickoff_utc": "2026-12-18T20:00:00+00:00",
    "x12": [
-    12.375,
-    5.3514,
-    1.3655
+    13.2667,
+    6.0303,
+    1.3179
    ],
-   "x12_spread": 0.02,
+   "x12_spread": 0.01,
    "ou": null,
-   "fetched_utc": "2026-12-18T19:18:23+00:00",
+   "fetched_utc": "2026-12-18T19:48:19+00:00",
    "polymarket_meta": {
     "event_slug": "cde-cap-ass-2026-12-18",
     "url": "https://polymarket.com/event/cde-cap-ass-2026-12-18",
-    "volume_usd": 3241.64,
-    "volume_24h_usd": 2604.63,
-    "liquidity_usd": 27073.81,
-    "bid_depth_usd": 5247.78,
-    "ask_depth_usd": 2561.0,
+    "volume_usd": 4185.03,
+    "volume_24h_usd": 3548.02,
+    "liquidity_usd": 38531.41,
+    "bid_depth_usd": 8704.64,
+    "ask_depth_usd": 10329.99,
     "side_depth": {
      "HOME": {
-      "bid_usd": 107.63,
-      "ask_usd": 541.11,
-      "imbalance": -0.668
+      "bid_usd": 638.11,
+      "ask_usd": 669.92,
+      "imbalance": -0.024
      },
      "DRAW": {
-      "bid_usd": 457.46,
-      "ask_usd": 504.78,
-      "imbalance": -0.049
+      "bid_usd": 1300.24,
+      "ask_usd": 564.11,
+      "imbalance": 0.395
      },
      "AWAY": {
-      "bid_usd": 4682.69,
-      "ask_usd": 1515.11,
-      "imbalance": 0.511
+      "bid_usd": 6766.29,
+      "ask_usd": 9095.96,
+      "imbalance": -0.147
      }
     },
     "is_live": false,
@@ -23334,19 +23323,19 @@
     },
     "steam": {
      "HOME": {
-      "delta_1h": -0.015,
-      "delta_6h": 0.005,
-      "delta_24h": 0.0
-     },
-     "DRAW": {
-      "delta_1h": -0.005,
+      "delta_1h": -0.02,
       "delta_6h": 0.0,
       "delta_24h": -0.005
      },
+     "DRAW": {
+      "delta_1h": -0.015,
+      "delta_6h": -0.02,
+      "delta_24h": -0.02
+     },
      "AWAY": {
-      "delta_1h": 0.0,
-      "delta_6h": -0.015,
-      "delta_24h": -0.005
+      "delta_1h": 0.03,
+      "delta_6h": 0.015,
+      "delta_24h": 0.02
      }
     }
    }
@@ -37849,30 +37838,30 @@
      2.2989
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:23+00:00",
+   "fetched_utc": "2026-12-18T19:48:19+00:00",
    "polymarket_meta": {
     "event_slug": "mls-vwh-ner-2026-12-18",
     "url": "https://polymarket.com/event/mls-vwh-ner-2026-12-18",
-    "volume_usd": 4121.87,
-    "volume_24h_usd": 2829.25,
-    "liquidity_usd": 163170.38,
-    "bid_depth_usd": 0.0,
-    "ask_depth_usd": 0.0,
+    "volume_usd": 4816.09,
+    "volume_24h_usd": 3523.47,
+    "liquidity_usd": 183193.77,
+    "bid_depth_usd": 21741.65,
+    "ask_depth_usd": 56335.86,
     "side_depth": {
      "HOME": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 13354.09,
+      "ask_usd": 37289.07,
+      "imbalance": -0.473
      },
      "DRAW": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 4737.12,
+      "ask_usd": 5810.79,
+      "imbalance": -0.102
      },
      "AWAY": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 3650.44,
+      "ask_usd": 13236.0,
+      "imbalance": -0.568
      }
     },
     "is_live": false,
@@ -37904,8 +37893,8 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 0.0,
-     "ask_usd": 0.0
+     "bid_usd": 13974.49,
+     "ask_usd": 13817.66
     },
     "steam": {
      "HOME": {
@@ -37955,9 +37944,9 @@
      "UNDER|Under": 0.85
     },
     "Half-Time Result": {
-     "HOME|Vancouver Whitecaps FC": 0.475,
-     "DRAW|Draw": 0.37,
-     "AWAY|New England Revolution": 0.155
+     "HOME|Vancouver Whitecaps FC": 0.4726,
+     "DRAW|Draw": 0.3731,
+     "AWAY|New England Revolution": 0.1542
     }
    }
   },
@@ -43292,42 +43281,42 @@
    "away": "AVS Futebol SAD",
    "kickoff_utc": "2026-12-18T20:15:00+00:00",
    "x12": [
-    1.932,
+    1.9703,
     3.902,
-    4.4222
+    4.234
    ],
    "x12_spread": 0.01,
    "ou": [
     2.5,
     [
-     1.9231,
-     2.0833
+     1.9417,
+     2.0619
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:23+00:00",
+   "fetched_utc": "2026-12-18T19:48:19+00:00",
    "polymarket_meta": {
     "event_slug": "pt2-aac-avs-2026-12-18",
     "url": "https://polymarket.com/event/pt2-aac-avs-2026-12-18",
-    "volume_usd": 273.37,
-    "volume_24h_usd": 273.37,
-    "liquidity_usd": 50481.53,
-    "bid_depth_usd": 0.0,
-    "ask_depth_usd": 0.0,
+    "volume_usd": 371.25,
+    "volume_24h_usd": 371.25,
+    "liquidity_usd": 33049.74,
+    "bid_depth_usd": 7591.76,
+    "ask_depth_usd": 10982.2,
     "side_depth": {
      "HOME": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 1592.85,
+      "ask_usd": 8136.52,
+      "imbalance": -0.673
      },
      "DRAW": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 4211.49,
+      "ask_usd": 1306.95,
+      "imbalance": 0.526
      },
      "AWAY": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 1787.42,
+      "ask_usd": 1538.73,
+      "imbalance": 0.075
      }
     },
     "is_live": false,
@@ -43359,11 +43348,28 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 0.0,
-     "ask_usd": 0.0
+     "bid_usd": 5764.6,
+     "ask_usd": 6690.85
+    },
+    "steam": {
+     "HOME": {
+      "delta_1h": -0.03,
+      "delta_6h": -0.03,
+      "delta_24h": -0.045
+     },
+     "DRAW": {
+      "delta_1h": 0.01,
+      "delta_6h": 0.01,
+      "delta_24h": 0.005
+     },
+     "AWAY": {
+      "delta_1h": 0.02,
+      "delta_6h": 0.02,
+      "delta_24h": 0.03
+     }
     }
    },
-   "ou_spread": 0.02,
+   "ou_spread": 0.01,
    "markets": {
     "Over/Under 1.5": {
      "OVER|Over": 0.765,
@@ -43374,8 +43380,8 @@
      "UNDER|Under": 0.705
     },
     "Over/Under 4.5": {
-     "OVER|Over": 0.145,
-     "UNDER|Under": 0.855
+     "OVER|Over": 0.14,
+     "UNDER|Under": 0.86
     }
    }
   },
@@ -45690,30 +45696,30 @@
      1.6807
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:23+00:00",
+   "fetched_utc": "2026-12-18T19:48:19+00:00",
    "polymarket_meta": {
     "event_slug": "elc-wba-she-2026-12-18",
     "url": "https://polymarket.com/event/elc-wba-she-2026-12-18",
-    "volume_usd": 3482.68,
-    "volume_24h_usd": 3393.66,
-    "liquidity_usd": 312598.53,
-    "bid_depth_usd": 0.0,
-    "ask_depth_usd": 0.0,
+    "volume_usd": 4212.57,
+    "volume_24h_usd": 4123.55,
+    "liquidity_usd": 355678.52,
+    "bid_depth_usd": 58359.0,
+    "ask_depth_usd": 135969.33,
     "side_depth": {
      "HOME": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 26995.7,
+      "ask_usd": 100360.92,
+      "imbalance": -0.576
      },
      "DRAW": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 18514.36,
+      "ask_usd": 16895.01,
+      "imbalance": 0.046
      },
      "AWAY": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 12848.94,
+      "ask_usd": 18713.4,
+      "imbalance": -0.186
      }
     },
     "is_live": false,
@@ -45745,12 +45751,12 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 0.0,
-     "ask_usd": 0.0
+     "bid_usd": 16985.95,
+     "ask_usd": 4225.71
     },
     "steam": {
      "HOME": {
-      "delta_1h": 0.02,
+      "delta_1h": 0.0,
       "delta_6h": 0.03,
       "delta_24h": -0.01
      },
@@ -45760,7 +45766,7 @@
       "delta_24h": 0.015
      },
      "AWAY": {
-      "delta_1h": -0.01,
+      "delta_1h": 0.0,
       "delta_6h": -0.03,
       "delta_24h": 0.01
      }
@@ -45769,41 +45775,41 @@
    "ou_spread": 0.01,
    "markets": {
     "Over/Under 1.5": {
-     "OVER|Over": 0.675,
-     "UNDER|Under": 0.325
+     "OVER|Over": 0.685,
+     "UNDER|Under": 0.315
     },
     "Over/Under 3.5": {
-     "OVER|Over": 0.215,
-     "UNDER|Under": 0.785
+     "OVER|Over": 0.205,
+     "UNDER|Under": 0.795
     },
     "Over/Under 4.5": {
      "OVER|Over": 0.085,
      "UNDER|Under": 0.915
     },
     "Both Teams to Score": {
-     "YES|Yes": 0.48,
-     "NO|No": 0.52
+     "YES|Yes": 0.485,
+     "NO|No": 0.515
     },
     "Both Teams to Score in First Half": {
      "YES|Yes": 0.17,
      "NO|No": 0.83
     },
     "First Half Over/Under 0.5": {
-     "OVER|Over": 0.65,
-     "UNDER|Under": 0.35
+     "OVER|Over": 0.655,
+     "UNDER|Under": 0.345
     },
     "First Half Over/Under 1.5": {
-     "OVER|Over": 0.28,
-     "UNDER|Under": 0.72
+     "OVER|Over": 0.285,
+     "UNDER|Under": 0.715
     },
     "First Half Over/Under 2.5": {
      "OVER|Over": 0.095,
      "UNDER|Under": 0.905
     },
     "Half-Time Result": {
-     "HOME|West Bromwich Albion FC": 0.3515,
-     "DRAW|Draw": 0.4455,
-     "AWAY|Sheffield United FC": 0.203
+     "HOME|West Bromwich Albion FC": 0.3467,
+     "DRAW|Draw": 0.4472,
+     "AWAY|Sheffield United FC": 0.206
     }
    }
   },
@@ -46121,34 +46127,34 @@
    "ou": [
     2.5,
     [
-     2.439,
-     1.6949
+     2.5641,
+     1.6393
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:23+00:00",
+   "fetched_utc": "2026-12-18T19:48:19+00:00",
    "polymarket_meta": {
     "event_slug": "mar1-fus-dhe-2026-12-18",
     "url": "https://polymarket.com/event/mar1-fus-dhe-2026-12-18",
-    "volume_usd": 158.92,
-    "volume_24h_usd": 158.92,
-    "liquidity_usd": 6377.46,
-    "bid_depth_usd": 0.0,
-    "ask_depth_usd": 0.0,
+    "volume_usd": 160.96,
+    "volume_24h_usd": 160.96,
+    "liquidity_usd": 7980.5,
+    "bid_depth_usd": 1195.33,
+    "ask_depth_usd": 1936.46,
     "side_depth": {
      "HOME": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 589.3,
+      "ask_usd": 998.96,
+      "imbalance": -0.258
      },
      "DRAW": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 345.47,
+      "ask_usd": 315.2,
+      "imbalance": 0.046
      },
      "AWAY": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 260.56,
+      "ask_usd": 622.3,
+      "imbalance": -0.41
      }
     },
     "is_live": false,
@@ -46180,31 +46186,48 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 0.0,
-     "ask_usd": 0.0
+     "bid_usd": 944.76,
+     "ask_usd": 1010.47
+    },
+    "steam": {
+     "HOME": {
+      "delta_1h": 0.0,
+      "delta_6h": 0.0,
+      "delta_24h": -0.09
+     },
+     "DRAW": {
+      "delta_1h": 0.0,
+      "delta_6h": 0.005,
+      "delta_24h": -0.005
+     },
+     "AWAY": {
+      "delta_1h": 0.0,
+      "delta_6h": -0.005,
+      "delta_24h": -0.035
+     }
     }
    },
    "ou_spread": 0.02,
    "markets": {
     "Over/Under 1.5": {
-     "OVER|Over": 0.675,
-     "UNDER|Under": 0.325
+     "OVER|Over": 0.655,
+     "UNDER|Under": 0.345
     },
     "Over/Under 3.5": {
-     "OVER|Over": 0.195,
-     "UNDER|Under": 0.805
+     "OVER|Over": 0.19,
+     "UNDER|Under": 0.81
     },
     "Over/Under 4.5": {
-     "OVER|Over": 0.085,
-     "UNDER|Under": 0.915
+     "OVER|Over": 0.075,
+     "UNDER|Under": 0.925
     },
     "Both Teams to Score": {
      "YES|Yes": 0.46,
      "NO|No": 0.54
     },
     "Half-Time Result": {
-     "HOME|Fath Union Sport": 0.3515,
-     "DRAW|Draw": 0.4505,
+     "HOME|Fath Union Sport": 0.3465,
+     "DRAW|Draw": 0.4554,
      "AWAY|Difaâ Hassani El Jadida": 0.198
     }
    }
@@ -55178,42 +55201,42 @@
    "away": "Real Murcia CF",
    "kickoff_utc": "2026-12-18T20:15:00+00:00",
    "x12": [
-    2.3929,
-    3.4068,
-    3.4655
+    2.5443,
+    3.2951,
+    3.2951
    ],
-   "x12_spread": 0.02,
+   "x12_spread": 0.01,
    "ou": [
     2.5,
     [
-     2.1277,
-     1.8868
+     2.3256,
+     1.7544
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:23+00:00",
+   "fetched_utc": "2026-12-18T19:48:19+00:00",
    "polymarket_meta": {
     "event_slug": "es3-ibi-mur-2026-12-18",
     "url": "https://polymarket.com/event/es3-ibi-mur-2026-12-18",
-    "volume_usd": 39.94,
-    "volume_24h_usd": 39.94,
-    "liquidity_usd": 14575.91,
-    "bid_depth_usd": 0.0,
-    "ask_depth_usd": 0.0,
+    "volume_usd": 151.05,
+    "volume_24h_usd": 151.05,
+    "liquidity_usd": 16191.42,
+    "bid_depth_usd": 2017.48,
+    "ask_depth_usd": 3988.18,
     "side_depth": {
      "HOME": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 507.81,
+      "ask_usd": 2364.57,
+      "imbalance": -0.646
      },
      "DRAW": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 863.63,
+      "ask_usd": 388.9,
+      "imbalance": 0.379
      },
      "AWAY": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 646.04,
+      "ask_usd": 1234.71,
+      "imbalance": -0.313
      }
     },
     "is_live": false,
@@ -55245,23 +55268,40 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 0.0,
-     "ask_usd": 0.0
+     "bid_usd": 1224.28,
+     "ask_usd": 1415.62
+    },
+    "steam": {
+     "HOME": {
+      "delta_1h": -0.025,
+      "delta_6h": -0.025,
+      "delta_24h": -0.11
+     },
+     "DRAW": {
+      "delta_1h": 0.01,
+      "delta_6h": 0.015,
+      "delta_24h": -0.19
+     },
+     "AWAY": {
+      "delta_1h": 0.015,
+      "delta_6h": 0.015,
+      "delta_24h": -0.19
+     }
     }
    },
    "ou_spread": 0.02,
    "markets": {
     "Over/Under 1.5": {
-     "OVER|Over": 0.725,
-     "UNDER|Under": 0.275
+     "OVER|Over": 0.69,
+     "UNDER|Under": 0.31
     },
     "Over/Under 3.5": {
-     "OVER|Over": 0.245,
-     "UNDER|Under": 0.755
+     "OVER|Over": 0.225,
+     "UNDER|Under": 0.775
     },
     "Over/Under 4.5": {
-     "OVER|Over": 0.125,
-     "UNDER|Under": 0.875
+     "OVER|Over": 0.1,
+     "UNDER|Under": 0.9
     }
    }
   },
@@ -56062,47 +56102,67 @@
    "away": "Saint-Étienne",
    "kickoff_utc": "2026-12-18T20:00:00Z",
    "x12": [
-    11.3443,
-    5.59,
-    1.3643
+    13.4094,
+    5.9874,
+    1.3186
    ],
    "ou": [
     2.5,
     [
-     1.8275,
-     2.2085
+     1.8202,
+     2.2192
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:13+00:00",
-   "x12_spread": 0.0256,
-   "ou_spread": 0.0363,
+   "fetched_utc": "2026-12-18T19:48:14+00:00",
+   "x12_spread": 0.0115,
    "markets": {
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0552,
-     "OVER|Over 0.5 goals": 0.9448
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8403,
-     "OVER|Over 4.5 goals": 0.1597
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9328,
-     "OVER|Over 5.5 goals": 0.0672
+    "Both teams to score": {
+     "YES|Yes": 0.4136,
+     "NO|No": 0.5864
     },
     "Half-time result": {
-     "HOME|Pontarlier CA": 0.1027,
-     "DRAW|Draw": 0.3597,
-     "AWAY|Saint-Étienne": 0.5376
+     "HOME|Pontarlier CA": 0.0961,
+     "DRAW|Draw": 0.3529,
+     "AWAY|Saint-Étienne": 0.551
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0609,
+     "OVER|Over 0.5 goals": 0.9392
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2207,
+     "OVER|Over 1.5 goals": 0.7793
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6815,
+     "OVER|Over 3.5 goals": 0.3185
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8361,
+     "OVER|Over 4.5 goals": 0.1639
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9289,
+     "OVER|Over 5.5 goals": 0.0711
+    },
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9742,
+     "OVER|Over 6.5 goals": 0.0258
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2804,
-     "OVER|Over 0.5 goals": 0.7196
+     "UNDER|Under 0.5 goals": 0.2767,
+     "OVER|Over 0.5 goals": 0.7233
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6426,
-     "OVER|Over 1.5 goals": 0.3574
+     "UNDER|Under 1.5 goals": 0.6371,
+     "OVER|Over 1.5 goals": 0.3629
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8673,
+     "OVER|Over 2.5 goals": 0.1327
     }
-   }
+   },
+   "ou_spread": 0.0325
   },
   {
    "source": "Smarkets (borsa)",
@@ -57129,114 +57189,144 @@
    "away": "Sheff Utd",
    "kickoff_utc": "2026-12-18T20:00:00Z",
    "x12": [
-    2.1119,
-    3.4188,
-    4.2736
+    2.1459,
+    3.4183,
+    4.1417
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-18T19:18:13+00:00",
-   "x12_spread": 0.0091,
+   "ou": [
+    2.5,
+    [
+     2.4313,
+     1.6987
+    ]
+   ],
+   "fetched_utc": "2026-12-18T19:48:14+00:00",
+   "x12_spread": 0.0058,
    "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.4811,
+     "NO|No": 0.5189
+    },
     "Half-time/full-time": {
-     "HOME_HOME|West Brom / West Brom": 0.2697,
-     "HOME_AWAY|West Brom / Sheff Utd": 0.0209,
-     "HOME_DRAW|West Brom / Draw": 0.0588,
-     "AWAY_HOME|Sheff Utd / West Brom": 0.0323,
-     "AWAY_AWAY|Sheff Utd / Sheff Utd": 0.1187,
-     "AWAY_DRAW|Sheff Utd / Draw": 0.0588,
-     "DRAW_HOME|Draw / West Brom": 0.1712,
-     "DRAW_AWAY|Draw / Sheff Utd": 0.0939,
-     "DRAW_DRAW|Draw / Draw": 0.1757
+     "HOME_HOME|West Brom / West Brom": 0.2655,
+     "HOME_AWAY|West Brom / Sheff Utd": 0.0205,
+     "HOME_DRAW|West Brom / Draw": 0.0556,
+     "AWAY_HOME|Sheff Utd / West Brom": 0.0308,
+     "AWAY_AWAY|Sheff Utd / Sheff Utd": 0.1214,
+     "AWAY_DRAW|Sheff Utd / Draw": 0.0571,
+     "DRAW_HOME|Draw / West Brom": 0.1709,
+     "DRAW_AWAY|Draw / Sheff Utd": 0.0947,
+     "DRAW_DRAW|Draw / Draw": 0.1837
     },
     "Half-time result": {
-     "HOME|West Brom": 0.3513,
-     "DRAW|Draw": 0.4441,
-     "AWAY|Sheff Utd": 0.2046
+     "HOME|West Brom": 0.3445,
+     "DRAW|Draw": 0.4508,
+     "AWAY|Sheff Utd": 0.2047
     },
     "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.6499,
-     "NO_YES|No / Yes": 0.1836,
-     "YES_NO|Yes / No": 0.1309,
-     "YES_YES|Yes / Yes": 0.0357
+     "NO_NO|No / No": 0.6484,
+     "NO_YES|No / Yes": 0.1844,
+     "YES_NO|Yes / No": 0.1314,
+     "YES_YES|Yes / Yes": 0.0358
     },
     "Winner and both teams to score": {
-     "HOME_YES|West Brom / Yes": 0.1906,
-     "DRAW_YES|Draw / Yes": 0.192,
-     "AWAY_YES|Sheff Utd / Yes": 0.1111,
-     "HOME_NO|West Brom / No": 0.2804,
-     "DRAW_NO|Draw / No": 0.0937,
-     "AWAY_NO|Sheff Utd / No": 0.1323
+     "HOME_YES|West Brom / Yes": 0.1879,
+     "DRAW_YES|Draw / Yes": 0.1933,
+     "AWAY_YES|Sheff Utd / Yes": 0.1026,
+     "HOME_NO|West Brom / No": 0.2783,
+     "DRAW_NO|Draw / No": 0.0992,
+     "AWAY_NO|Sheff Utd / No": 0.1386
     },
     "Odd or even score": {
-     "ODD|Odd": 0.4894,
-     "EVEN|Even": 0.5106
-    },
-    "Highest scoring half": {
-     "FIRST_HALF|First Half": 0.287,
-     "EQUAL|Equal": 0.2931,
-     "SECOND_HALF|Second Half": 0.4199
+     "ODD|Odd": 0.4882,
+     "EVEN|Even": 0.5118
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.3272,
-     "RANGE|2 - 3": 0.4679,
-     "RANGE|4 - 6": 0.1942,
+     "RANGE|0 - 1": 0.3208,
+     "RANGE|2 - 3": 0.4708,
+     "RANGE|4 - 6": 0.1977,
      "RANGE|7 or more goals": 0.0107
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|West Brom / over 1.5 goals": 0.3263,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1911,
-     "AWAY_OVER|Sheff Utd / over 1.5 goals": 0.1509,
-     "HOME_UNDER|West Brom / under 1.5 goals": 0.1366,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.1073,
-     "AWAY_UNDER|Sheff Utd / under 1.5 goals": 0.0878
+     "HOME_OVER|West Brom / over 1.5 goals": 0.3234,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1929,
+     "AWAY_OVER|Sheff Utd / over 1.5 goals": 0.1551,
+     "HOME_UNDER|West Brom / under 1.5 goals": 0.1379,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.1021,
+     "AWAY_UNDER|Sheff Utd / under 1.5 goals": 0.0886
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|West Brom / over 2.5 goals": 0.2413,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0553,
+     "AWAY_OVER|Sheff Utd / over 2.5 goals": 0.1154,
+     "HOME_UNDER|West Brom / under 2.5 goals": 0.2227,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2413,
+     "AWAY_UNDER|Sheff Utd / under 2.5 goals": 0.124
     },
     "Winner and over/under 3.5": {
      "HOME_OVER|West Brom / over 3.5 goals": 0.104,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0548,
-     "AWAY_OVER|Sheff Utd / over 3.5 goals": 0.0446,
-     "HOME_UNDER|West Brom / under 3.5 goals": 0.3609,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.2419,
-     "AWAY_UNDER|Sheff Utd / under 3.5 goals": 0.1938
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0561,
+     "AWAY_OVER|Sheff Utd / over 3.5 goals": 0.0454,
+     "HOME_UNDER|West Brom / under 3.5 goals": 0.3562,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.2405,
+     "AWAY_UNDER|Sheff Utd / under 3.5 goals": 0.1978
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|West Brom / over 4.5 goals": 0.0554,
+     "HOME_OVER|West Brom / over 4.5 goals": 0.0557,
      "DRAW_OVER|Draw / over 4.5 goals": 0.008,
-     "AWAY_OVER|Sheff Utd / over 4.5 goals": 0.0247,
-     "HOME_UNDER|West Brom / under 4.5 goals": 0.4122,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.289,
-     "AWAY_UNDER|Sheff Utd / under 4.5 goals": 0.2107
+     "AWAY_OVER|Sheff Utd / over 4.5 goals": 0.0265,
+     "HOME_UNDER|West Brom / under 4.5 goals": 0.4073,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2883,
+     "AWAY_UNDER|Sheff Utd / under 4.5 goals": 0.2142
     },
     "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.3369,
-     "YES_UNDER|Yes / Under": 0.137,
-     "NO_OVER|No / Over": 0.0713,
-     "NO_UNDER|No / Under": 0.4548
+     "YES_OVER|Yes / Over": 0.3314,
+     "YES_UNDER|Yes / Under": 0.1382,
+     "NO_OVER|No / Over": 0.0728,
+     "NO_UNDER|No / Under": 0.4577
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0995,
-     "OVER|Over 0.5 goals": 0.9005
+     "UNDER|Under 0.5 goals": 0.099,
+     "OVER|Over 0.5 goals": 0.901
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.32,
+     "OVER|Over 1.5 goals": 0.68
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.7896,
+     "OVER|Over 3.5 goals": 0.2104
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.9114,
+     "OVER|Over 4.5 goals": 0.0886
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9668,
-     "OVER|Over 5.5 goals": 0.0332
+     "UNDER|Under 5.5 goals": 0.968,
+     "OVER|Over 5.5 goals": 0.032
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9899,
-     "OVER|Over 6.5 goals": 0.0101
+     "UNDER|Under 6.5 goals": 0.9922,
+     "OVER|Over 6.5 goals": 0.0078
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3417,
-     "OVER|Over 0.5 goals": 0.6583
+     "UNDER|Under 0.5 goals": 0.3447,
+     "OVER|Over 0.5 goals": 0.6553
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.7149,
+     "OVER|Over 1.5 goals": 0.2851
     }
    },
    "ah": [
     0.0,
     [
-     1.4981,
-     3.0077
+     1.5107,
+     2.9579
     ]
    ],
-   "ah_spread": 0.0396
+   "ah_spread": 0.0271,
+   "ou_spread": 0.0241
   },
   {
    "source": "Smarkets (borsa)",
@@ -57676,8 +57766,8 @@
    "away": "New England",
    "kickoff_utc": "2026-12-19T02:00:00Z",
    "x12": [
-    1.5563,
-    4.7535,
+    1.5512,
+    4.8014,
     6.7993
    ],
    "ou": [
@@ -57687,13 +57777,13 @@
      2.2993
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:13+00:00",
-   "x12_spread": 0.0086,
+   "fetched_utc": "2026-12-18T19:48:14+00:00",
+   "x12_spread": 0.0087,
    "ou_spread": 0.0255,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5242,
-     "NO|No": 0.4758
+     "YES|Yes": 0.5248,
+     "NO|No": 0.4752
     },
     "Half-time result": {
      "HOME|Vancouver Whitecaps": 0.472,
@@ -57745,36 +57835,44 @@
    "away": "AVS",
    "kickoff_utc": "2026-12-18T20:15:00Z",
    "x12": [
-    1.9226,
-    3.9755,
-    4.3798
+    1.9806,
+    3.9191,
+    4.1676
    ],
    "ou": [
     2.5,
     [
-     1.8893,
-     2.1245
+     1.9305,
+     2.0746
     ]
    ],
-   "fetched_utc": "2026-12-18T19:18:13+00:00",
-   "x12_spread": 0.0384,
-   "ou_spread": 0.0367,
+   "fetched_utc": "2026-12-18T19:48:14+00:00",
+   "x12_spread": 0.0174,
+   "ou_spread": 0.0327,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5523,
-     "NO|No": 0.4477
+     "YES|Yes": 0.5525,
+     "NO|No": 0.4475
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Académica de Coimbra / over 2.5 goals": 0.3052,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0725,
+     "AWAY_OVER|AVS Futebol SAD / over 2.5 goals": 0.1365,
+     "HOME_UNDER|Académica de Coimbra / under 2.5 goals": 0.1948,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1884,
+     "AWAY_UNDER|AVS Futebol SAD / under 2.5 goals": 0.1026
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0629,
-     "OVER|Over 0.5 goals": 0.9371
+     "UNDER|Under 0.5 goals": 0.064,
+     "OVER|Over 0.5 goals": 0.936
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9392,
-     "OVER|Over 5.5 goals": 0.0608
+     "UNDER|Under 5.5 goals": 0.9404,
+     "OVER|Over 5.5 goals": 0.0596
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2878,
-     "OVER|Over 0.5 goals": 0.7122
+     "UNDER|Under 0.5 goals": 0.2949,
+     "OVER|Over 0.5 goals": 0.7051
     }
    }
   },
@@ -58147,31 +58245,35 @@
    "away": "Difaa El Jadida",
    "kickoff_utc": "2026-12-18T20:00:00Z",
    "x12": [
-    2.0791,
-    3.392,
-    4.4602
+    2.0797,
+    3.3781,
+    4.4817
    ],
    "ou": null,
-   "fetched_utc": "2026-12-18T19:18:13+00:00",
-   "x12_spread": 0.0327,
+   "fetched_utc": "2026-12-18T19:48:14+00:00",
+   "x12_spread": 0.0283,
    "markets": {
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.1025,
-     "OVER|Over 0.5 goals": 0.8975
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7991,
-     "OVER|Over 3.5 goals": 0.2009
+     "UNDER|Under 0.5 goals": 0.1084,
+     "OVER|Over 0.5 goals": 0.8916
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.9143,
-     "OVER|Over 4.5 goals": 0.0857
+     "UNDER|Under 4.5 goals": 0.9157,
+     "OVER|Over 4.5 goals": 0.0843
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.9121,
-     "OVER|Over 2.5 goals": 0.0879
+     "UNDER|Under 2.5 goals": 0.9146,
+     "OVER|Over 2.5 goals": 0.0854
     }
-   }
+   },
+   "ah": [
+    0.0,
+    [
+     1.4545,
+     3.2
+    ]
+   ],
+   "ah_spread": 0.0392
   },
   {
    "source": "Smarkets (borsa)",
