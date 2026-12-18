@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-18T12:52:19.374531+00:00",
+  "fetched_at": "2026-12-18T19:48:28.441652+00:00",
   "veri_durumu": {
-    "mac": 59,
+    "mac": 53,
     "hakemi_bilinen": 0,
     "eksik_verisi_olan": 0,
     "defterdeki_hakem": 0,
@@ -279,36 +279,6 @@
       }
     },
     {
-      "event_id": "401875016",
-      "league": "ita.1",
-      "name": "Lazio at Frosinone",
-      "kickoff": "2026-12-18T17:30Z",
-      "referee": null,
-      "injuries": {},
-      "injuries_reported": false,
-      "signals": {
-        "card_signal": "VERI_YOK",
-        "ref_avg_cards": null,
-        "injury_signal": "VERI_YOK",
-        "max_team_absences": 0
-      }
-    },
-    {
-      "event_id": "401874996",
-      "league": "ita.1",
-      "name": "Internazionale at Lecce",
-      "kickoff": "2026-12-18T19:45Z",
-      "referee": null,
-      "injuries": {},
-      "injuries_reported": false,
-      "signals": {
-        "card_signal": "VERI_YOK",
-        "ref_avg_cards": null,
-        "injury_signal": "VERI_YOK",
-        "max_team_absences": 0
-      }
-    },
-    {
       "event_id": "401874973",
       "league": "ita.1",
       "name": "Parma at Sassuolo",
@@ -418,21 +388,6 @@
       "league": "ita.1",
       "name": "Napoli at Atalanta",
       "kickoff": "2026-12-20T19:45Z",
-      "referee": null,
-      "injuries": {},
-      "injuries_reported": false,
-      "signals": {
-        "card_signal": "VERI_YOK",
-        "ref_avg_cards": null,
-        "injury_signal": "VERI_YOK",
-        "max_team_absences": 0
-      }
-    },
-    {
-      "event_id": "401884700",
-      "league": "ger.1",
-      "name": "Werder Bremen at Bayern Munich",
-      "kickoff": "2026-12-18T19:30Z",
       "referee": null,
       "injuries": {},
       "injuries_reported": false,
@@ -564,36 +519,6 @@
       }
     },
     {
-      "event_id": "401888363",
-      "league": "tur.1",
-      "name": "Goztepe at Amed SFK",
-      "kickoff": "2026-12-18T17:00Z",
-      "referee": null,
-      "injuries": {},
-      "injuries_reported": false,
-      "signals": {
-        "card_signal": "VERI_YOK",
-        "ref_avg_cards": null,
-        "injury_signal": "VERI_YOK",
-        "max_team_absences": 0
-      }
-    },
-    {
-      "event_id": "401888219",
-      "league": "tur.1",
-      "name": "Fenerbahce at Kasimpasa",
-      "kickoff": "2026-12-18T17:00Z",
-      "referee": null,
-      "injuries": {},
-      "injuries_reported": false,
-      "signals": {
-        "card_signal": "VERI_YOK",
-        "ref_avg_cards": null,
-        "injury_signal": "VERI_YOK",
-        "max_team_absences": 0
-      }
-    },
-    {
       "event_id": "401888217",
       "league": "tur.1",
       "name": "Eyupspor at Konyaspor",
@@ -673,21 +598,6 @@
       "league": "tur.1",
       "name": "Caykur Rizespor at Besiktas",
       "kickoff": "2026-12-20T16:00Z",
-      "referee": null,
-      "injuries": {},
-      "injuries_reported": false,
-      "signals": {
-        "card_signal": "VERI_YOK",
-        "ref_avg_cards": null,
-        "injury_signal": "VERI_YOK",
-        "max_team_absences": 0
-      }
-    },
-    {
-      "event_id": "401875503",
-      "league": "ned.1",
-      "name": "Willem II at Telstar",
-      "kickoff": "2026-12-18T19:00Z",
       "referee": null,
       "injuries": {},
       "injuries_reported": false,
