@@ -1,6 +1,6 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 19.12 07:37 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 19.12 08:07 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
@@ -12,7 +12,7 @@ Güncelleme: 19.12 07:37 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 
 ## Önümüzdeki 24 saat
 
-- 19.12 08:00 Nagoya Grampus - Hiroshima Sanfrecce FC: MS 2, en yüksek oran 1,82 (onexbet), Pinnacle 1,76, ihtimal %55,8
+- Şu an kayıtlı seçim yok. Fiyatlar maçtan en çok 45 dakika önce alınır, liste yalnız yaklaşan maçları gösterir.
 
 ## Son sonuçlananlar
 

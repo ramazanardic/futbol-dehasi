@@ -1,25 +1,7 @@
 {
- "uretim_utc": "2026-12-19T04:37:08+00:00",
+ "uretim_utc": "2026-12-19T05:07:55+00:00",
  "taban": 1.05,
  "secimler": [
-  {
-   "id": "202612190700-kawasaki-frontale-kashiwa-reysol",
-   "ev": "Kawasaki Frontale",
-   "dep": "Kashiwa Reysol",
-   "lig": "JAP",
-   "kickoff_utc": "2026-12-19T07:00:00+00:00",
-   "pazar": "4.5 Alt",
-   "p": 0.8072,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
   {
    "id": "202612191400-ss-juve-stabia-mantova-1911",
    "ev": "SS Juve Stabia",
@@ -45,7 +27,7 @@
    "lig": "SP2",
    "kickoff_utc": "2026-12-19T13:00:00+00:00",
    "pazar": "Ev 0.5 Üst",
-   "p": 0.8049,
+   "p": 0.8046,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -63,7 +45,7 @@
    "lig": null,
    "kickoff_utc": "2026-12-19T13:00:00+00:00",
    "pazar": "Ev 0.5 Üst",
-   "p": 0.8028,
+   "p": 0.8041,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -75,13 +57,31 @@
    }
   },
   {
-   "id": "202612191300-sevilla-racing-santander",
-   "ev": "Sevilla",
-   "dep": "Racing Santander",
-   "lig": "SP1",
-   "kickoff_utc": "2026-12-19T13:00:00+00:00",
-   "pazar": "İY 2.5 Alt",
-   "p": 0.8005,
+   "id": "202612190700-kawasaki-frontale-kashiwa-reysol",
+   "ev": "Kawasaki Frontale",
+   "dep": "Kashiwa Reysol",
+   "lig": "JAP",
+   "kickoff_utc": "2026-12-19T07:00:00+00:00",
+   "pazar": "Dep 2.5 Alt",
+   "p": 0.8032,
+   "oran": 1.06,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
+  {
+   "id": "202612191230-bristol-city-cardiff",
+   "ev": "Bristol City",
+   "dep": "Cardiff",
+   "lig": "E1",
+   "kickoff_utc": "2026-12-19T12:30:00+00:00",
+   "pazar": "Ev 0.5 Üst",
+   "p": 0.8004,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
