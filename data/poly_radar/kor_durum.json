@@ -1,13 +1,13 @@
 {
-  "checked_utc": "2026-12-19T04:37:01+00:00",
-  "poly_references": 184,
-  "new_matches": 5,
+  "checked_utc": "2026-12-19T05:07:59+00:00",
+  "poly_references": 181,
+  "new_matches": 0,
   "frozen_matches": 48,
   "provider": {
     "tags_checked": 192,
     "pages_fetched": 206,
-    "events_raw": 790,
-    "references": 184,
+    "events_raw": 783,
+    "references": 181,
     "errors": []
   }
 }
