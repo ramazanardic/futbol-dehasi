@@ -69,14 +69,12 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.data.xg_arsiv` | 525 | üretim | Ücretsiz maç xG arşivi: Understat (EPL, La Liga, Bundesliga, Serie A, Ligue 1, RFPL), 2014/15'ten bugüne. |
 | `quantfoot.data.xg_proxy` | 90 | üretim | Causal box-score Expected Goals (xG) estimator trained strictly on past matches. |
 
-## evaluation (27 modül)
+## evaluation (23 modül)
 
 | Modül | Satır | Rol | Açıklama |
 |---|---:|---|---|
-| `quantfoot.evaluation.archive_day_coverage` | 84 | yalnız test/araştırma | Read-only coverage diagnostic based on explicitly supplied daily source evidence. |
 | `quantfoot.evaluation.backtest` | 726 | üretim | Strict zero-leakage walk-forward v4 backtester across Pyramid club leagues and Pinnacle 2026 feeds. |
 | `quantfoot.evaluation.espn_score_cache` | 58 | üretim | Read legacy ESPN results safely, without changing regulation scores or receipts. |
-| `quantfoot.evaluation.fixture_count_audit` | 150 | yalnız test/araştırma | Count explicitly reviewed duplicate fixtures without changing the ledger. |
 | `quantfoot.evaluation.forecast_timing` | 44 | üretim | Classify reported publication timing without treating missing metadata as evidence. |
 | `quantfoot.evaluation.haftalik_karne` | 423 | üretim | Haftalık karne: ileri kayıttan geçen haftanın (pazartesi–pazar, TSİ) kısa özeti. |
 | `quantfoot.evaluation.hata_analizi` | 388 | üretim | Tutmayan seçimlerin hata analizi: her kaybın olası nedeni ve tekrarlayan hata kalıpları. |
@@ -92,8 +90,6 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.evaluation.pro_expanded` | 164 | üretim | Separate prospective Pro ledger for explicitly verified calendar-year leagues. |
 | `quantfoot.evaluation.pro_forward` | 223 | üretim | Freeze native Pro market probabilities using only earlier league results. |
 | `quantfoot.evaluation.pro_xg_shadow` | 126 | üretim | Research-only, pre-match Pro 1X2 and goal markets with vs without historical xG. |
-| `quantfoot.evaluation.psl_archive_research` | 182 | yalnız test/araştırma | Audit one PSL season snapshot offline. This module is not an engine input. |
-| `quantfoot.evaluation.psl_pro_settlement` | 138 | yalnız test/araştırma | Score one frozen PSL research comparison without fetching or writing any data. |
 | `quantfoot.evaluation.reporting` | 168 | üretim | Publication-grade analytics plots for model validation, calibration, and equity curves. |
 | `quantfoot.evaluation.settlement` | 675 | üretim | Result fetching and bet settlement shared by the daily pipeline and the bet ledger. |
 | `quantfoot.evaluation.walk_forward` | 326 | üretim | Chronological Walk-Forward Backtester & Out-of-Sample Calibration Learner. |
@@ -166,7 +162,7 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 
 ## Giriş betikleri (iş akışı / komut)
 
-`quantfoot.cli`, `scripts.avrupa_eksik_hakem`, `scripts.backtest_karsilastir`, `scripts.cron_yedek`, `scripts.elo_yerel_guncelle`, `scripts.fetch_global_odds`, `scripts.gunluk_elo_xg`, `scripts.gunun_maclari`, `scripts.haftalik_karne`, `scripts.hata_analizi`, `scripts.ileri_kayit`, `scripts.ilk11_guncelle`, `scripts.mac_tahmin`, `scripts.motor_kor_test`, `scripts.nesine_hareket_ozeti`, `scripts.open_matchday_tahmin`, `scripts.reconcile_ledger`, `scripts.repo_denetimi`, `scripts.sezon_oran_karnesi`, `scripts.xg_guncelle`
+`quantfoot.cli`, `scripts.avrupa_eksik_hakem`, `scripts.backtest_karsilastir`, `scripts.cron_yedek`, `scripts.elo_yerel_guncelle`, `scripts.fetch_global_odds`, `scripts.gunluk_elo_xg`, `scripts.gunun_maclari`, `scripts.haftalik_karne`, `scripts.hata_analizi`, `scripts.ileri_kayit`, `scripts.ilk11_guncelle`, `scripts.mac_tahmin`, `scripts.motor_kor_test`, `scripts.nesine_hareket_ozeti`, `scripts.open_matchday_tahmin`, `scripts.repo_denetimi`, `scripts.sezon_oran_karnesi`, `scripts.xg_guncelle`
 
 ## Giriş dışı betikler
 
