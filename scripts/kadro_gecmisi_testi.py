@@ -1,6 +1,6 @@
 """Araştırma: uzun kadro geçmişi (ESPN 2020–2026, 31 lig) ve xG fiyata bir şey ekliyor mu?
 
-Veri: ``data/arsiv/kadro/oyuncu_mac_*.csv.gz`` (``scripts/espn_kadro_gecmisi.py``, 2020-01 → 2026-07-02) ve
+Veri: ``data/arsiv/kadro/oyuncu_mac_*.csv.gz`` (kaldırılan ``scripts/espn_kadro_gecmisi.py``, 2020-01 → 2026-07-02) ve
 ``data/arsiv/oyuncu_mac_2527.csv.gz`` (2026-07-03 →), ``data/matches.csv`` Pinnacle açılış (``PS*``) ve kapanış
 (``PSC*``) fiyatları, ``data/xg`` maç xG'si (Understat arşivi 2019/20–Eyl 2025, football-data 2026/27).
 

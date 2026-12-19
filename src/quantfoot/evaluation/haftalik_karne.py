@@ -1,6 +1,6 @@
 """Haftalık karne: ileri kayıttan geçen haftanın (pazartesi–pazar, TSİ) kısa özeti.
 
-Kaynak yalnız ``data/ileri_kayit/`` defteridir (``ileri_kayit.py`` ve ``nesine_uyari.py`` yazar); bu modül hiçbir
+Kaynak yalnız ``data/ileri_kayit/`` defteridir (``ileri_kayit.py`` yazar; ``uyari`` satırları kaldırılan ``nesine-uyari`` işinden kalmadır); bu modül hiçbir
 satırı değiştirmez, ağa çıkmaz. Çıktı ``reports/ileri_kayit/HAFTALIK.md``: kısa, tablosuz Markdown. Pazartesi
 sabahı okunmak üzere ``haftalik-karne`` iş akışı üretir.
 

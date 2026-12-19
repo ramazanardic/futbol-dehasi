@@ -1,5 +1,8 @@
 # Yerel Nesine oran kaydı (kendi bilgisayarında)
 
+> **Not (Aralık 2026):** Bilgisayardaki "Nesine oran kaydi" zamanlanmış görevi kapatıldı; `data/nesine_kayit/`
+> artık büyümüyor. Script ve `scripts/ev_toplama.py` duruyor, gerekirse aşağıdaki komutlarla elle çalıştırılabilir.
+
 `scripts/oran_kaydi.py`, Nesine bülteninin MS, 2,5 Alt/Üst, İY ve İY/MS oranlarını birkaç dakikada bir okur ve yalnız
 **değişen** oranları yazar. GitHub işleri saatte bir çalışır ve gecikebilir; Nesine oranı gün içinde değişir. Bu
 kayıt hangi saatte hangi oranın alınabildiğini gösterir (CLV ve "erken mi geç mi oynamalı" sorusu için).
@@ -31,7 +34,7 @@ kayıt hangi saatte hangi oranın alınabildiğini gösterir (CLV ve "erken mi g
 ## GitHub'a gönderme (`--git-push`)
 
 `--git-push` ile her tur değişen Nesine oranları ayrıca depodaki `data/nesine_kayit/` klasörüne yazılır, yalnız bu
-klasör commit edilir ve `main`'e gönderilir. Haftalık karne Nesine kapanışını buradan ölçer; `nesine-uyari` işi
+klasör commit edilir ve `main`'e gönderilir. Haftalık karne Nesine kapanışını buradan ölçer; ileri kayıt
 Nesine'ye ulaşamazsa son 20 dakikadaki kaydı kullanır. Bilgisayardaki başka değişiklikler commit'e girmez.
 
 - Biçim: gün başına bir dosya, `data/nesine_kayit/<YYYY-AA>/<YYYY-AA-GG>.jsonl` (gün TSİ). Satır kısa:

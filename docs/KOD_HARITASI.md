@@ -89,7 +89,6 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.evaluation.metrics` | 196 | üretim | Strictly proper scoring rules, calibration diagnostics, and betting risk-return metrics. |
 | `quantfoot.evaluation.nesine_kayit` | 617 | üretim | Sık Nesine oran kaydının GitHub kopyası (``data/nesine_kayit``): yazma, okuma, kapanış oranı. |
 | `quantfoot.evaluation.performans_paneli` | 186 | üretim | Shared-fixture forward comparison and first-to-last observed Nesine movements. |
-| `quantfoot.evaluation.poly_kor` ⓟ | 165 | üretim | Prospective Polymarket comparison only; production selection never reads this ledger. |
 | `quantfoot.evaluation.pro_expanded` | 164 | üretim | Separate prospective Pro ledger for explicitly verified calendar-year leagues. |
 | `quantfoot.evaluation.pro_forward` | 223 | üretim | Freeze native Pro market probabilities using only earlier league results. |
 | `quantfoot.evaluation.pro_xg_shadow` | 126 | üretim | Research-only, pre-match Pro 1X2 and goal markets with vs without historical xG. |
@@ -114,17 +113,15 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.markets.halves_btts` | 201 | yalnız test/araştırma | Correlated Gamma-Poisson half-split pricing for 1H BTTS, 2H BTTS, and Both-Halves BTTS (fiyatlamada kullanılmıyor; yarı KG Yarı Motoru ortak dağılımından). |
 | `quantfoot.markets.ilk11_guncelleme` | 347 | üretim | Kesin ilk 11 açıklanınca Kapanış ve Yarı Motoru tahminlerini güncelleme. |
 | `quantfoot.markets.kadro_haber` | 153 | üretim | Eksik oyuncunun fiyata etkisi: ilk 11 güncellemesinin kullandığı hesaplar. |
-| `quantfoot.markets.kalshi_client` ⓟ | 231 | üretim | Kalshi ücretsiz açık REST API istemcisi ve Polymarket çapraz doğrulama. |
 | `quantfoot.markets.hakem_kart` | 159 | üretim | Hakem kart çarpanı: sızıntısız hakem tablosu ve `fixtures.csv` hakem ataması. |
 | `quantfoot.markets.korner_kart_piyasa` | 326 | üretim | Piyasa bilgili korner ve kart modeli. |
 | `quantfoot.markets.league_halves` | 167 | üretim | League first-half goal share from data/lig_yari_oranlari.csv (scripts/gfi_yari_oranlari.py). |
 | `quantfoot.markets.market_book` | 227 | üretim | One call that prices all 20 market families for a match. |
 | `quantfoot.markets.nesine_deger` | 545 | üretim | Nesine oranlarını keskin piyasanın (Pinnacle / borsa) marjsız adil olasılığıyla karşılaştırır. |
-| `quantfoot.markets.nesine_uyari` | 479 | üretim | Anlık Nesine gecikme taraması: Nesine oranı, taze borsa fiyatının adil oranını belirgin geçince deftere kayıt. |
+| `quantfoot.markets.nesine_uyari` | 479 | üretim | Borsa adil fiyatı ve kaynak kalitesi yardımcıları (günün maçları değer listesi); uyarı işi Aralık 2026'da kaldırıldı. |
 | `quantfoot.markets.omni_markets` | 330 | üretim | Omni-market probability engine covering all FT, 1H, 2H, HT/FT, Goal Band, BTTS, and Exact Score markets (yarılar Yarı Motoru tablosundan). |
 | `quantfoot.markets.oran_kaymasi` | 202 | üretim | Erken oran → kapanış oranı kaymasını tahmin eder ve erken giriş sinyali verir. |
 | `quantfoot.markets.player_markets` | 163 | üretim | Goalscorer and player-prop markets (golcü, asist, şut, isabetli şut, pas, kart). |
-| `quantfoot.markets.poly_para_akisi` ⓟ | 748 | üretim | Nesine'den tamamen bağımsız Polymarket + Kalshi Maç Pazarları Para Akışı Radarı (v2). |
 | `quantfoot.markets.pricing` | 221 | üretim | Unified bivariate score-matrix pricing, Skellam goal-difference distribution, and AH settlement. |
 | `quantfoot.markets.selection_policy` | 52 | üretim | Common selection thresholds; these never alter a motor's probabilities. |
 | `quantfoot.markets.tail_goals` | 676 | üretim | Overdispersed bivariate tail-goal pricing for high-total (5.5+ / 6+ goals) research. |
@@ -169,7 +166,7 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 
 ## Giriş betikleri (iş akışı / komut)
 
-`quantfoot.cli`, `scripts.arastirma_kapsam`, `scripts.avrupa_eksik_hakem`, `scripts.backtest_karsilastir`, `scripts.cron_yedek`, `scripts.deep_data_audit`, `scripts.elo_yerel_guncelle`, `scripts.fetch_global_odds`, `scripts.gunluk_elo_xg`, `scripts.gunun_maclari`, `scripts.haftalik_karne`, `scripts.hata_analizi`, `scripts.ileri_kayit`, `scripts.ilk11_guncelle`, `scripts.kalshi_tarama`, `scripts.mac_tahmin`, `scripts.motor_kor_test`, `scripts.nesine_2020_coverage`, `scripts.nesine_hareket_ozeti`, `scripts.nesine_uyari`, `scripts.open_matchday_tahmin`, `scripts.poly_kor`, `scripts.poly_para_akisi`, `scripts.reconcile_ledger`, `scripts.repo_denetimi`, `scripts.sezon_oran_karnesi`, `scripts.xg_guncelle`
+`quantfoot.cli`, `scripts.avrupa_eksik_hakem`, `scripts.backtest_karsilastir`, `scripts.cron_yedek`, `scripts.elo_yerel_guncelle`, `scripts.fetch_global_odds`, `scripts.gunluk_elo_xg`, `scripts.gunun_maclari`, `scripts.haftalik_karne`, `scripts.hata_analizi`, `scripts.ileri_kayit`, `scripts.ilk11_guncelle`, `scripts.mac_tahmin`, `scripts.motor_kor_test`, `scripts.nesine_hareket_ozeti`, `scripts.open_matchday_tahmin`, `scripts.reconcile_ledger`, `scripts.repo_denetimi`, `scripts.sezon_oran_karnesi`, `scripts.xg_guncelle`
 
 ## Giriş dışı betikler
 

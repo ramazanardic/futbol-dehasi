@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import datetime as dt
 
 import pytest
 
 from quantfoot.markets.akilli_para import capraz_sapma, likidite_agirligi, momentum, olasilik, sinyal
-from quantfoot.markets.motivasyon import hedef_cozumle, motivasyon_skorlari, uzun_vade_sozlesmeleri
 
 
 def test_likidite_agirligi_kapilar_ve_tekdüzelik():
@@ -48,42 +46,3 @@ def test_sinyal_kayit_ozellikleri():
     assert s["likidite_agirligi"] > 0.5 and s["derinlik_usd"] == 60_000
     assert s["momentum"]["HOME"]["tutarli"] is True
     assert set(s["sapma"]["poly_keskin"]) == {"HOME", "DRAW", "AWAY"}
-
-
-@pytest.mark.parametrize("soru, beklenen", [
-    ("Will Arsenal win the 2025–26 English Premier League?", ("sampiyonluk", "Arsenal")),
-    ("Will Burnley be relegated from the Premier League?", ("kume_dusme", "Burnley")),
-    ("Will Chelsea finish in the top 4 of the EPL?", ("ilk4", "Chelsea")),
-    ("Will Galatasaray advance to the Champions League Round of 16?", ("tur_atlama", "Galatasaray")),
-    ("Will Arsenal Women win the WSL?", None),
-    ("Will Arsenal win on 2026-12-20?", None),
-    ("Arsenal vs Chelsea: O/U 2.5", None),
-])
-def test_hedef_cozumle(soru, beklenen):
-    sonuc = hedef_cozumle(soru)
-    assert (sonuc[:2] if sonuc else None) == beklenen
-
-
-def test_motivasyon_belirsizlikten_gelir():
-    ev = {"title": "EPL", "markets": [
-        {"question": "Will Arsenal win the Premier League?", "outcomes": '["Yes", "No"]',
-         "outcomePrices": '["0.55", "0.45"]', "volumeNum": 50_000,
-         "bestBid": 0.54, "bestAsk": 0.56},
-        {"question": "Will Arsenal be relegated from the Premier League?", "outcomes": ["Yes", "No"],
-         "outcomePrices": ["0.001", "0.999"], "volumeNum": 9_000, "bestAsk": 0.002},
-        {"question": "Will Burnley be relegated from the Premier League?", "outcomes": ["Yes", "No"],
-         "outcomePrices": ["0.97", "0.03"], "volumeNum": 9_000,
-         "bestBid": 0.96, "bestAsk": 0.98},
-        {"question": "Will Everton be relegated from the Premier League?", "outcomes": ["Yes", "No"],
-         "outcomePrices": ["0.4975", "0.5025"], "volumeNum": 9_000,
-         "bestBid": 0.005, "bestAsk": 0.99},                            # boş defter orta noktası: alınmaz
-        {"question": "Will Leeds be relegated from the Premier League?", "outcomes": ["Yes", "No"],
-         "outcomePrices": ["0.5", "0.5"], "volumeNum": 500},           # hacim taban altında
-        {"question": "Will Spurs win the Premier League?", "outcomes": ["Yes", "No"],
-         "outcomePrices": ["0.02", "0.98"], "volumeNum": 9_000, "closed": True},
-    ]}
-    soz = uzun_vade_sozlesmeleri([ev], simdi=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
-    assert {s["takim"] for s in soz} == {"Arsenal", "Burnley"}
-    skor = motivasyon_skorlari(soz)
-    assert skor["Arsenal"]["hedef"] == "sampiyonluk" and skor["Arsenal"]["skor"] == pytest.approx(0.99)
-    assert skor["Burnley"]["skor"] == pytest.approx(4 * 0.97 * 0.03, abs=1e-4)  # neredeyse kesin: düşük

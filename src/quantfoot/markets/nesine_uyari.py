@@ -1,8 +1,8 @@
 """Anlık Nesine gecikme taraması: Nesine oranı, taze borsa fiyatının adil oranını belirgin geçince deftere kayıt.
 
-Nesine oranlarını keskin piyasadan geç günceller. ``nesine-uyari`` iş akışı 10 dakikada bir, başlamasına 8 saatten az
-kalmış maçlar için Nesine bültenini ve Smarkets + Matchbook borsa fiyatlarını aynı anda okur; Nesine oranı × adil
-olasılık − 1 eşiği geçen seçimi deftere yazar (``scripts/nesine_uyari.py``). Hiçbir yere mesaj gönderilmez.
+Nesine oranlarını keskin piyasadan geç günceller. Bu taramayı çalıştıran ``nesine-uyari`` iş akışı ve
+``scripts/nesine_uyari.py`` Aralık 2026 sadeleştirmesinde kaldırıldı; modül, günün maçları komutunun kaynak kalitesi
+etiketleri (``taze``, ``_all_fair``, ``_kaynak_kalitesi``) ve borsa fiyatı okuyucusu (``direct_fair``) için kalır.
 
 Tek borsa kaynağında uyarı eşiği en az %6. Diğer uygun kaynaklarda eşik tam maç pazarlarında %4 (``ESIK``), yarı bağımlı pazarlarda %5 (``selection_policy.value_threshold``). Gerekçe
 (``reports/research/nesine_deger.md``, football-data 2023+ dokunulmamış test): yumuşak oranın Pinnacle adil oranını %2

@@ -44,15 +44,6 @@ jobs:
         run: |
           git pull -q --ff-only || true   # kuyrukta beklerken gelen en yeni fiyat dosyası
           python scripts/ileri_kayit.py
-      - uses: actions/cache/restore@v4
-        # faz6-golge.yml'in günlük paketi; yoksa gölge kaydı bu turda atlanır, diğer adımlar sürer.
-        with:
-          path: .cache/faz6
-          key: faz6-paket-yok
-          restore-keys: faz6-paket-
-      - name: Faz 6 fiyatsız motor gölge kaydı (deney; seçim üretmez)
-        timeout-minutes: 3
-        run: python scripts/faz6_golge.py --adim kaydet ozet || echo "::warning::Faz 6 gölge kaydı atlandı"
       - name: Hata analizi (tutmayan seçimlerin nedenleri)
         # reports/ileri_kayit/HATALAR.md + hata_analizi.json; yalnız defteri okur, kural değiştirmez.
         run: python scripts/hata_analizi.py || echo "::warning::hata analizi üretilemedi"
