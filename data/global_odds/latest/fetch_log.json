@@ -1,50 +1,55 @@
 {
- "started_utc": "2026-12-19T09:49:48+00:00",
+ "started_utc": "2026-12-19T10:19:49+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 223,
-  "smarkets_markets": 22684,
-  "smarkets_contracts": 25302,
-  "smarkets_markets_illiquid": 6009,
-  "smarkets_references": 155,
+  "smarkets_events": 224,
+  "smarkets_markets": 22749,
+  "smarkets_contracts": 25344,
+  "smarkets_markets_illiquid": 5974,
+  "smarkets_references": 176,
   "smarkets_references_ah": 60,
   "matchbook_events": 299,
-  "matchbook_references": 146,
-  "matchbook_references_ah": 143,
-  "polymarket_events": 660,
-  "polymarket_references": 155,
-  "the_odds_api_references": 1,
-  "references_total": 969,
-  "usable_refreshed": 457
+  "matchbook_references": 149,
+  "matchbook_references_ah": 142,
+  "polymarket_events": 674,
+  "polymarket_references": 156,
+  "the_odds_api_references": 0,
+  "references_total": 975,
+  "usable_refreshed": 481
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-16T03:04:07.599292Z",
-   "description": "",
+   "created": "2026-11-30T13:03:26.853702Z",
+   "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/azerbaijan-premier-league/2026/12/19/10-00/araz-naxcivan-pfk-vs-shamakhi-fk",
+   "full_slug": "/sport/football/turkey-super-lig/2026/12/19/10-30/konyaspor-vs-eyupspor",
    "hidden": false,
-   "id": "45504558",
+   "id": "45474378",
    "inplay_enabled": true,
-   "modified": "2026-12-19T09:41:27.498175Z",
-   "name": "Araz-Naxçivan PFK vs Keshla Baku",
-   "parent_id": "43234999",
+   "modified": "2026-12-19T10:11:41.184403Z",
+   "name": "Konyaspor vs Eyüpspor",
+   "parent_id": "29558541",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ARA vs. SHA",
-   "slug": "araz-naxcivan-pfk-vs-shamakhi-fk",
-   "special_rules": "",
+   "short_name": "KON vs. EYP",
+   "slug": "konyaspor-vs-eyupspor",
+   "special_rules": null,
    "start_date": "2026-12-19",
-   "start_datetime": "2026-12-19T10:00:00Z",
+   "start_datetime": "2026-12-19T10:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "AZE",
-    "country_name": "Azerbaijan",
+    "capacity": 42276,
+    "city": "Turkey",
+    "country_code": "TUR",
+    "country_name": "Turkey",
+    "latitude": 37.94618,
+    "longitude": 32.48808,
+    "name": "Konya Büyükşehir Stadium",
     "neutral": false
    }
   },
@@ -122,23 +127,23 @@
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 205,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 205,
    "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 201,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 76,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 76,
-   "LAST_TEAM_TO_SCORE | Last team to score": 73,
-   "NEXT_TEAM_TO_SCORE | Team to score first goal": 73,
-   "WIN_MARGIN | Winning margin": 71,
-   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 71,
-   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 71,
-   "WHICH_TEAM_TO_SCORE | Which team to score": 69,
-   "CORNER_RANGE | Total corners in range": 69,
-   "ANYTIME_GOALSCORER | Anytime goalscorer": 66,
-   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 64,
-   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 64,
-   "FIRST_GOALSCORER | First goalscorer": 62,
-   "LAST_GOALSCORER | Last goalscorer": 62,
-   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 61,
-   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 53,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 51,
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 79,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 79,
+   "LAST_TEAM_TO_SCORE | Last team to score": 75,
+   "NEXT_TEAM_TO_SCORE | Team to score first goal": 75,
+   "WIN_MARGIN | Winning margin": 73,
+   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 73,
+   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 73,
+   "WHICH_TEAM_TO_SCORE | Which team to score": 71,
+   "CORNER_RANGE | Total corners in range": 70,
+   "ANYTIME_GOALSCORER | Anytime goalscorer": 68,
+   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 66,
+   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 66,
+   "FIRST_GOALSCORER | First goalscorer": 64,
+   "LAST_GOALSCORER | Last goalscorer": 64,
+   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 62,
+   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 54,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 52,
    "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Header": 51
   },
   "smarkets_contract": {
@@ -162,30 +167,30 @@
    "502623737": {
     "bids": [
      {
-      "price": 7692,
-      "quantity": 1185905
+      "price": 7353,
+      "quantity": 6411259
      },
      {
-      "price": 7634,
-      "quantity": 10100172
+      "price": 7246,
+      "quantity": 9081200
      },
      {
-      "price": 7463,
-      "quantity": 8014018
+      "price": 7194,
+      "quantity": 1333888
      }
     ],
     "offers": [
      {
-      "price": 7752,
-      "quantity": 52900081
+      "price": 7407,
+      "quantity": 1509758
      },
      {
-      "price": 7812,
-      "quantity": 4570384
+      "price": 7463,
+      "quantity": 48069915
      },
      {
-      "price": 7874,
-      "quantity": 8581000
+      "price": 7519,
+      "quantity": 4030633
      }
     ]
    }
@@ -1003,65 +1008,107 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35143337631500023,
-   "id": 35143338929800023,
+   "event-id": 35121078514000002,
+   "id": 35121080356401002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-19T10:00:00.000Z",
+   "start": "2026-12-19T10:30:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "+0.5/1.0",
+   "asian-handicap": "-0.0/0.5",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
+   "back-overround": 103.981,
+   "lay-overround": 95.31589,
    "number-of-winners": 1,
    "runners": [
     {
-     "prices": [],
-     "last-price-update-time": "2026-12-19T08:06:38.760Z",
-     "event-id": 35143337631500023,
-     "id": 35143338931400023,
-     "market-id": 35143338929800023,
-     "name": "Araz-Naxçivan PFK (+0.5/1.0)",
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 75.43164,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.87,
+       "decimal-odds": 1.87,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 124.52992,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.04,
+       "decimal-odds": 2.04,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-19T10:20:58.400Z",
+     "event-id": 35121078514000002,
+     "id": 35121080357501002,
+     "market-id": 35121080356401002,
+     "name": "Batman Petrolspor (-0.0/0.5)",
      "status": "open",
-     "asian-handicap": "+0.5/1.0",
+     "asian-handicap": "-0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35143337636600023
+     "event-participant-id": 35121078516500002
     },
     {
-     "prices": [],
-     "last-price-update-time": "2026-12-19T08:06:38.760Z",
-     "event-id": 35143337631500023,
-     "id": 35143338931701023,
-     "market-id": 35143338929800023,
-     "name": "Shamakhi FK (-0.5/1.0)",
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 72.70442,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.98,
+       "decimal-odds": 1.98,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 130.52024,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.16,
+       "decimal-odds": 2.16,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-19T10:20:58.400Z",
+     "event-id": 35121078514000002,
+     "id": 35121080357701002,
+     "market-id": 35121080356401002,
+     "name": "Antalyaspor (+0.0/0.5)",
      "status": "open",
-     "asian-handicap": "-0.5/1.0",
+     "asian-handicap": "+0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35143337637000023
+     "event-participant-id": 35121078516800002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 2825,
-   "total | Total": 1529,
-   "total | 1st Half Total": 590,
-   "other | Match Result and Total Goals": 208,
-   "one_x_two | Match Odds": 194,
-   "both_to_score | Both Teams To Score": 194,
-   "correct_score | Correct Score": 194,
-   "other | Draw No Bet": 194,
-   "other | Double Chance": 194,
-   "other | Half-time Result": 185,
-   "total | Home Team Total Goals": 166,
-   "total | Away Team Total Goals": 161,
-   "half_time_full_time | Half Time/Full Time": 109,
-   "other | Match Result and Both Teams To Score": 78,
-   "other | Odd or Even Total": 78,
+   "handicap | Handicap": 2869,
+   "total | Total": 1551,
+   "total | 1st Half Total": 597,
+   "other | Match Result and Total Goals": 212,
+   "one_x_two | Match Odds": 196,
+   "both_to_score | Both Teams To Score": 196,
+   "correct_score | Correct Score": 196,
+   "other | Draw No Bet": 196,
+   "other | Double Chance": 196,
+   "other | Half-time Result": 187,
+   "total | Home Team Total Goals": 169,
+   "total | Away Team Total Goals": 164,
+   "half_time_full_time | Half Time/Full Time": 111,
+   "other | Match Result and Both Teams To Score": 80,
+   "other | Odd or Even Total": 80,
    "other | Away Team To Win To Nil": 21,
    "other | Home Team To Win To Nil": 21,
-   "to_qualify | To Qualify": 12,
+   "to_qualify | To Qualify": 13,
    "other | Half Time Result": 5,
    "correct_score | Half-time Correct Score": 5,
    "total | Newcastle United Goals Over / Under": 3,
@@ -1079,19 +1126,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-19T09:54:01+00:00",
+  "last_seen_utc": "2026-12-19T10:24:04+00:00",
   "last_used": 223,
   "last_remaining": 277
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 3,
-  "allowance": 76,
+  "credits_spent": 0,
+  "allowance": 74,
   "remaining": 277,
-  "markets": "h2h,totals,spreads",
-  "leagues_due": 1,
-  "leagues_priced": 1,
-  "matches_priced": 1,
+  "markets": "h2h,totals",
+  "leagues_due": 0,
+  "leagues_priced": 0,
+  "matches_priced": 0,
   "window_min": [
    2.0,
    45.0
@@ -1100,6 +1147,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-19T09:54:01+00:00",
+ "finished_utc": "2026-12-19T10:24:04+00:00",
  "refresh_status": "published"
 }
