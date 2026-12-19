@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-18T23:21:25+00:00",
+ "uretim_utc": "2026-12-19T00:07:09+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -9,26 +9,8 @@
    "lig": "JAP",
    "kickoff_utc": "2026-12-19T05:30:00+00:00",
    "pazar": "1.5 Üst",
-   "p": 0.812,
+   "p": 0.8089,
    "oran": 1.06,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
-  {
-   "id": "202612190700-gamba-osaka-fc-machida-zelvia",
-   "ev": "Gamba Ōsaka",
-   "dep": "FC Machida Zelvia",
-   "lig": "JAP",
-   "kickoff_utc": "2026-12-19T07:00:00+00:00",
-   "pazar": "İY KG Yok",
-   "p": 0.81,
-   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.8,
@@ -45,7 +27,7 @@
    "lig": "JAP",
    "kickoff_utc": "2026-12-19T07:00:00+00:00",
    "pazar": "4.5 Alt",
-   "p": 0.8075,
+   "p": 0.8072,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -81,8 +63,26 @@
    "lig": "JAP",
    "kickoff_utc": "2026-12-19T04:00:00+00:00",
    "pazar": "İY KG Yok",
-   "p": 0.7939,
+   "p": 0.7948,
    "oran": 1.06,
+   "gecmis_dilim": {
+    "aralik": [
+     0.75,
+     0.8
+    ],
+    "n": 154752,
+    "gercek": 0.7761
+   }
+  },
+  {
+   "id": "202612190700-gamba-osaka-fc-machida-zelvia",
+   "ev": "Gamba Ōsaka",
+   "dep": "FC Machida Zelvia",
+   "lig": "JAP",
+   "kickoff_utc": "2026-12-19T07:00:00+00:00",
+   "pazar": "Dep 0.5 Üst",
+   "p": 0.7937,
+   "oran": 1.08,
    "gecmis_dilim": {
     "aralik": [
      0.75,
