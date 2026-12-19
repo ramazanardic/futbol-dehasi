@@ -4,20 +4,20 @@ Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaş
 
 **Maç önü veri kanıtı:** ESPN ilk 11 238 maç (mevki bilgisi kullanılabilir 185 maç); Premier League FPL durum bilgisi 9 maç. Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.
 
-Pro Motoru maç öncesi 1X2 kaydı: 233. Aynı karar penceresinde sonuçlanan ortak maç: 71. Ortak maçlarda log-loss (Pro / Kapanış): 0.9077 / 0.9182. Eşli fark: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Pro Motoru maç öncesi 1X2 kaydı: 234. Aynı karar penceresinde sonuçlanan ortak maç: 71. Ortak maçlarda log-loss (Pro / Kapanış): 0.9077 / 0.9182. Eşli fark: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 **Pro ek lig deneyi:** 4 zaman damgalı kayıt (ARG: 1, USA: 3). Yalnız önceki skorlar; ana performansa ve seçimlere dahil değildir. Ham kayıt: `pro_golge.jsonl`.
 
 [Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · [Motor ve oran paneli](PANEL.md)
 
-Kayıtlı maç: 1168, sonucu doğrulanan: 838, sonuç bekleyen ya da doğrulanamayan: 330. Seçim: 1030.
+Kayıtlı maç: 1170, sonucu doğrulanan: 838, sonuç bekleyen ya da doğrulanamayan: 332. Seçim: 1033.
 LiveScore üzerinden doğrulanan sonuç: 395.
 Nesine sonuç akışından (ev bilgisayarı, maç koduyla) doğrulanan sonuç: 37.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
 İlk yarı skoru doğrulanan: 824/838 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 234; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-19T08:24:35+00:00): 111 arandı, 4 eklendi; 104 bitmiş ESPN maçına eşleşmedi, 3 skor teyidi yok, 0 özet erişim hatası.
-Son tur saatine göre açık kayıtlar: 220 başlamamış, 3 ilk 90 dakikada, 107 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
+Çalışma: 235; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-19T08:41:01+00:00): 110 arandı, 0 eklendi; 107 bitmiş ESPN maçına eşleşmedi, 3 skor teyidi yok, 0 özet erişim hatası.
+Son tur saatine göre açık kayıtlar: 220 başlamamış, 2 ilk 90 dakikada, 110 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -123,8 +123,8 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 4 | 4 | 1 | 3.54 | -1.95 | −%48.8 ±100.4 | −%26.80 ±5.28 (n 2) |
-| Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 6 | 1 | 0 | 6.61 | -1.00 | −%100.0 ±0.0 | −%8.18 ±3.90 (n 4) |
-| Maç başına en olası seçenek (bilgi, oynanmaz) | 1014 | 794 | 392 | 1.72 | -183.01 | −%23.0 ±5.9 | −%18.05 ±0.39 (n 870) |
+| Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 8 | 1 | 0 | 6.61 | -1.00 | −%100.0 ±0.0 | −%8.18 ±3.90 (n 4) |
+| Maç başına en olası seçenek (bilgi, oynanmaz) | 1015 | 794 | 392 | 1.72 | -183.01 | −%23.0 ±5.9 | −%18.05 ±0.39 (n 870) |
 | Motor değerli seçimi (kayıt anındaki eşik) | 4 | 4 | 1 | 3.54 | -1.95 | −%48.8 ±100.4 | −%26.80 ±5.28 (n 2) |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | 1 | 0 | 2.55 | -1.00 | −%100.0 ±0.0 | - (n 0) |
 | Yarı Motoru değerli seçimi (İY, İY/MS; kayıt anındaki eşik) | 1 | 1 | 0 | 6.55 | -1.00 | −%100.0 ±0.0 | −%21.20 (n 1) |

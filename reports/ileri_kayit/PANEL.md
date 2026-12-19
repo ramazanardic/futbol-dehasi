@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-19T08:24:35+00:00.
-Maç öncesi tahmin 1168, doğrulanmış sonuç 838.
+Son kayıt turu (UTC) 2026-12-19T08:41:01+00:00.
+Maç öncesi tahmin 1170, doğrulanmış sonuç 838.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0105, gün kümeli bootstrap 95% aralığı -0.1141 / +0.0237, 71 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 935; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 62.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 936; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 63.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -44,11 +44,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 |---|---|---|---:|---:|---:|
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | 6+ Gol | 13.70 | 21.40 | +56.20% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 0-4 | 77.00 | 120.00 | +55.84% |
+| 2026-12-19 | Esenler Erokspor – Bandirmaspor | 6+ Gol | 10.05 | 15.55 | +54.73% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 2-4 | 63.00 | 94.00 | +49.21% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 3-3 | 57.00 | 85.00 | +49.12% |
-| 2026-12-19 | Esenler Erokspor – Bandirmaspor | 6+ Gol | 10.05 | 14.70 | +46.27% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 1-4 | 53.00 | 77.00 | +45.28% |
+| 2026-12-19 | Forest Green Rovers FC – Scunthorpe United FC | Skor 1-4 | 78.00 | 110.00 | +41.03% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | MS 1 + 4.5 Üst | 18.15 | 25.50 | +40.50% |
+| 2026-12-19 | Forest Green Rovers FC – Scunthorpe United FC | Skor 0-3 | 55.00 | 77.00 | +40.00% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | MS 2 + 4.5 Üst | 9.90 | 13.85 | +39.90% |
-| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 0-3 | 26.50 | 37.00 | +39.62% |
-| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 2-4 | 74.00 | 99.00 | +33.78% |
