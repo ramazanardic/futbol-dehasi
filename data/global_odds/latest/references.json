@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-19T02:04:41+00:00",
+ "generated_utc": "2026-12-19T02:25:25+00:00",
  "full_utc": "2026-12-19T01:11:04+00:00",
  "references": [
   {
@@ -10813,9 +10813,9 @@
    "away": "Cerezo Osaka",
    "kickoff_utc": "2026-12-19T04:00:00.000Z",
    "x12": [
-    2.43,
-    3.624,
-    3.1997
+    2.4183,
+    3.6219,
+    3.2218
    ],
    "ou": [
     2.5,
@@ -10824,8 +10824,8 @@
      2.0936
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:53+00:00",
-   "x12_spread": 0.0114,
+   "fetched_utc": "2026-12-19T02:24:36+00:00",
+   "x12_spread": 0.0144,
    "ou_spread": 0.0272,
    "ah": [
     0.0,
@@ -10837,8 +10837,8 @@
    "ah_spread": 0.0194,
    "markets": {
     "Over/under 0.5": {
-     "OVER|Over": 0.9364,
-     "UNDER|Under": 0.0636
+     "OVER|Over": 0.934,
+     "UNDER|Under": 0.066
     },
     "Over/under 2.5": {
      "OVER|Over": 0.5224,
@@ -10853,24 +10853,24 @@
      "UNDER|Under": 0.8564
     },
     "Over/under 1.5": {
-     "OVER|Over": 0.7631,
-     "UNDER|Under": 0.2369
+     "OVER|Over": 0.7661,
+     "UNDER|Under": 0.2339
     },
     "First half over/under 2.5": {
-     "OVER|Over": 0.1161,
-     "UNDER|Under": 0.8839
+     "OVER|Over": 0.1215,
+     "UNDER|Under": 0.8785
     },
     "Over/under 5.5": {
-     "OVER|Over": 0.0601,
-     "UNDER|Under": 0.9399
+     "OVER|Over": 0.0591,
+     "UNDER|Under": 0.9409
     },
     "Over/under 6.5": {
      "OVER|Over": 0.031,
      "UNDER|Under": 0.969
     },
     "Both teams to score": {
-     "YES|Yes": 0.5765,
-     "NO|No": 0.4235
+     "YES|Yes": 0.5789,
+     "NO|No": 0.4211
     }
    }
   },
@@ -10880,56 +10880,56 @@
    "away": "Fagiano Okayama",
    "kickoff_utc": "2026-12-19T04:00:00.000Z",
    "x12": [
-    2.6336,
-    3.3543,
-    3.1039
+    2.628,
+    3.3713,
+    3.0973
    ],
    "ou": [
     2.5,
     [
-     2.3654,
-     1.7324
+     2.3424,
+     1.745
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:53+00:00",
-   "x12_spread": 0.0104,
-   "ou_spread": 0.0249,
+   "fetched_utc": "2026-12-19T02:24:36+00:00",
+   "x12_spread": 0.0132,
+   "ou_spread": 0.0261,
    "ah": [
     0.0,
     [
-     1.8574,
-     2.1663
+     1.8636,
+     2.158
     ]
    ],
-   "ah_spread": 0.0298,
+   "ah_spread": 0.0259,
    "markets": {
     "Over/under 0.5": {
-     "OVER|Over": 0.903,
-     "UNDER|Under": 0.097
+     "OVER|Over": 0.9096,
+     "UNDER|Under": 0.0904
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.4228,
-     "UNDER|Under": 0.5772
+     "OVER|Over": 0.4269,
+     "UNDER|Under": 0.5731
     },
     "Over/under 4.5": {
-     "OVER|Over": 0.0959,
-     "UNDER|Under": 0.9041
+     "OVER|Over": 0.0936,
+     "UNDER|Under": 0.9064
     },
     "Over/under 3.5": {
      "OVER|Over": 0.2157,
      "UNDER|Under": 0.7843
     },
     "Over/under 1.5": {
-     "OVER|Over": 0.6837,
-     "UNDER|Under": 0.3163
+     "OVER|Over": 0.6863,
+     "UNDER|Under": 0.3137
     },
     "First half over/under 0.5": {
-     "OVER|Over": 0.6491,
-     "UNDER|Under": 0.3509
+     "OVER|Over": 0.6498,
+     "UNDER|Under": 0.3502
     },
     "First half over/under 1.5": {
-     "OVER|Over": 0.2803,
-     "UNDER|Under": 0.7197
+     "OVER|Over": 0.2824,
+     "UNDER|Under": 0.7176
     },
     "First half over/under 2.5": {
      "OVER|Over": 0.0894,
@@ -10944,9 +10944,9 @@
      "NO|No": 0.5007
     },
     "Half-time result": {
-     "HOME|Kyoto Sanga": 0.2914,
-     "AWAY|Fagiano Okayama": 0.2495,
-     "DRAW|Draw": 0.4592
+     "HOME|Kyoto Sanga": 0.2897,
+     "AWAY|Fagiano Okayama": 0.25,
+     "DRAW|Draw": 0.4602
     }
    }
   },
@@ -10967,17 +10967,17 @@
      2.0278
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:53+00:00",
+   "fetched_utc": "2026-12-19T02:24:36+00:00",
    "x12_spread": 0.013,
    "ou_spread": 0.0146,
    "ah": [
     -0.5,
     [
-     2.1297,
-     1.8852
+     2.1379,
+     1.8788
     ]
    ],
-   "ah_spread": 0.0221,
+   "ah_spread": 0.0262,
    "markets": {
     "Over/under 1.5": {
      "OVER|Over": 0.7424,
@@ -11028,9 +11028,9 @@
    "away": "FC Tokyo",
    "kickoff_utc": "2026-12-19T05:00:00.000Z",
    "x12": [
-    8.8914,
-    4.9928,
-    1.4551
+    8.7954,
+    4.9997,
+    1.4571
    ],
    "ou": [
     2.5,
@@ -11039,7 +11039,7 @@
      2.0202
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:53+00:00",
+   "fetched_utc": "2026-12-19T02:24:36+00:00",
    "x12_spread": 0.016,
    "ou_spread": 0.0279,
    "ah": [
@@ -11119,7 +11119,7 @@
      2.517
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:53+00:00",
+   "fetched_utc": "2026-12-19T02:24:36+00:00",
    "x12_spread": 0.0174,
    "ou_spread": 0.0252,
    "ah": [
@@ -11199,7 +11199,7 @@
      1.5808
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:53+00:00",
+   "fetched_utc": "2026-12-19T02:24:36+00:00",
    "x12_spread": 0.0159,
    "ou_spread": 0.0199,
    "ah": [
@@ -11275,7 +11275,7 @@
      2.3753
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:53+00:00",
+   "fetched_utc": "2026-12-19T02:24:36+00:00",
    "x12_spread": 0.0174,
    "ou_spread": 0.0212,
    "ah": [
@@ -11347,7 +11347,7 @@
      2.5829
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:53+00:00",
+   "fetched_utc": "2026-12-19T02:24:36+00:00",
    "x12_spread": 0.0159,
    "ou_spread": 0.0269,
    "ah": [
@@ -11364,8 +11364,8 @@
      "UNDER|Under": 0.7923
     },
     "Over/under 1.5": {
-     "OVER|Over": 0.8308,
-     "UNDER|Under": 0.1692
+     "OVER|Over": 0.8281,
+     "UNDER|Under": 0.1719
     },
     "Over/under 2.5": {
      "OVER|Over": 0.6128,
@@ -11396,21 +11396,21 @@
      "UNDER|Under": 0.953
     },
     "Over/under 7.5": {
-     "OVER|Over": 0.0273,
-     "UNDER|Under": 0.9727
+     "OVER|Over": 0.029,
+     "UNDER|Under": 0.971
     },
     "First half over/under 2.5": {
      "OVER|Over": 0.1628,
      "UNDER|Under": 0.8372
     },
     "Both teams to score": {
-     "YES|Yes": 0.6404,
-     "NO|No": 0.3596
+     "YES|Yes": 0.6379,
+     "NO|No": 0.3621
     },
     "Half-time result": {
-     "HOME|Brisbane Roar": 0.2782,
-     "AWAY|Western Sydney Wanderers": 0.3343,
-     "DRAW|Draw": 0.3875
+     "HOME|Brisbane Roar": 0.2766,
+     "AWAY|Western Sydney Wanderers": 0.335,
+     "DRAW|Draw": 0.3883
     }
    }
   },
@@ -11420,9 +11420,9 @@
    "away": "Tokyo Verdy",
    "kickoff_utc": "2026-12-19T06:00:00.000Z",
    "x12": [
-    1.7888,
-    3.9322,
-    5.3575
+    1.791,
+    3.926,
+    5.3491
    ],
    "ou": [
     2.5,
@@ -11431,17 +11431,17 @@
      1.9188
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:53+00:00",
+   "fetched_utc": "2026-12-19T02:24:36+00:00",
    "x12_spread": 0.0105,
    "ou_spread": 0.0229,
    "ah": [
     -0.5,
     [
-     1.7966,
-     2.2553
+     1.791,
+     2.2642
     ]
    ],
-   "ah_spread": 0.0247,
+   "ah_spread": 0.028,
    "markets": {
     "First half over/under 2.5": {
      "OVER|Over": 0.1071,
@@ -11492,28 +11492,28 @@
    "away": "Yokohama F. Marinos",
    "kickoff_utc": "2026-12-19T06:00:00.000Z",
    "x12": [
-    2.2533,
-    3.7797,
-    3.429
+    2.2495,
+    3.7973,
+    3.4233
    ],
    "ou": [
     2.5,
     [
-     1.8004,
-     2.2494
+     1.7889,
+     2.2676
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:53+00:00",
-   "x12_spread": 0.0128,
-   "ou_spread": 0.0277,
+   "fetched_utc": "2026-12-19T02:24:36+00:00",
+   "x12_spread": 0.0139,
+   "ou_spread": 0.0272,
    "ah": [
     -0.5,
     [
-     2.2553,
-     1.7966
+     2.2461,
+     1.8025
     ]
    ],
-   "ah_spread": 0.0247,
+   "ah_spread": 0.0277,
    "markets": {
     "First half over/under 1.5": {
      "OVER|Over": 0.3676,
@@ -11524,41 +11524,41 @@
      "UNDER|Under": 0.0551
     },
     "Over/under 1.5": {
-     "OVER|Over": 0.7863,
-     "UNDER|Under": 0.2137
+     "OVER|Over": 0.7886,
+     "UNDER|Under": 0.2114
     },
     "Over/under 4.5": {
-     "OVER|Over": 0.1621,
-     "UNDER|Under": 0.8379
+     "OVER|Over": 0.164,
+     "UNDER|Under": 0.836
     },
     "First half over/under 2.5": {
      "OVER|Over": 0.1402,
      "UNDER|Under": 0.8598
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.5554,
-     "UNDER|Under": 0.4446
+     "OVER|Over": 0.559,
+     "UNDER|Under": 0.441
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.3318,
-     "UNDER|Under": 0.6682
+     "OVER|Over": 0.3358,
+     "UNDER|Under": 0.6642
     },
     "Over/under 5.5": {
      "OVER|Over": 0.071,
      "UNDER|Under": 0.929
     },
     "Over/under 6.5": {
-     "OVER|Over": 0.0342,
-     "UNDER|Under": 0.9658
+     "OVER|Over": 0.0348,
+     "UNDER|Under": 0.9652
     },
     "Both teams to score": {
-     "YES|Yes": 0.5969,
-     "NO|No": 0.4031
+     "YES|Yes": 0.5952,
+     "NO|No": 0.4048
     },
     "Half-time result": {
-     "HOME|Vissel Kobe": 0.3461,
-     "AWAY|Yokohama F. Marinos": 0.2506,
-     "DRAW|Draw": 0.4033
+     "HOME|Vissel Kobe": 0.3479,
+     "AWAY|Yokohama F. Marinos": 0.2499,
+     "DRAW|Draw": 0.4022
     }
    }
   },
@@ -22419,30 +22419,30 @@
      2.0202
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:55+00:00",
+   "fetched_utc": "2026-12-19T02:24:38+00:00",
    "polymarket_meta": {
     "event_slug": "aus-wel-auc-2026-12-18",
     "url": "https://polymarket.com/event/aus-wel-auc-2026-12-18",
-    "volume_usd": 3379.14,
-    "volume_24h_usd": 3306.59,
-    "liquidity_usd": 179037.94,
-    "bid_depth_usd": 16757.63,
-    "ask_depth_usd": 33989.4,
+    "volume_usd": 3528.54,
+    "volume_24h_usd": 3455.99,
+    "liquidity_usd": 233770.88,
+    "bid_depth_usd": 15566.25,
+    "ask_depth_usd": 43804.11,
     "side_depth": {
      "HOME": {
-      "bid_usd": 7389.67,
-      "ask_usd": 17428.97,
-      "imbalance": -0.405
+      "bid_usd": 6203.23,
+      "ask_usd": 25414.6,
+      "imbalance": -0.608
      },
      "DRAW": {
-      "bid_usd": 3927.29,
-      "ask_usd": 6026.37,
-      "imbalance": -0.211
+      "bid_usd": 3893.45,
+      "ask_usd": 6009.42,
+      "imbalance": -0.214
      },
      "AWAY": {
-      "bid_usd": 5440.67,
-      "ask_usd": 10534.06,
-      "imbalance": -0.319
+      "bid_usd": 5469.57,
+      "ask_usd": 12380.09,
+      "imbalance": -0.387
      }
     },
     "is_live": false,
@@ -22474,8 +22474,8 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 10112.61,
-     "ask_usd": 18991.54
+     "bid_usd": 10858.34,
+     "ask_usd": 24286.72
     },
     "steam": {
      "DRAW": {
@@ -22546,30 +22546,30 @@
      2.5316
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:55+00:00",
+   "fetched_utc": "2026-12-19T02:24:38+00:00",
    "polymarket_meta": {
     "event_slug": "aus-bri-wsw-2026-12-19",
     "url": "https://polymarket.com/event/aus-bri-wsw-2026-12-19",
-    "volume_usd": 669.01,
-    "volume_24h_usd": 669.01,
-    "liquidity_usd": 81202.32,
-    "bid_depth_usd": 13077.57,
-    "ask_depth_usd": 21315.39,
+    "volume_usd": 677.01,
+    "volume_24h_usd": 677.01,
+    "liquidity_usd": 123226.38,
+    "bid_depth_usd": 12865.53,
+    "ask_depth_usd": 20944.99,
     "side_depth": {
      "HOME": {
-      "bid_usd": 3857.12,
-      "ask_usd": 11012.26,
-      "imbalance": -0.481
+      "bid_usd": 3721.76,
+      "ask_usd": 10471.66,
+      "imbalance": -0.476
      },
      "DRAW": {
-      "bid_usd": 4566.14,
-      "ask_usd": 2732.36,
-      "imbalance": 0.251
+      "bid_usd": 3831.11,
+      "ask_usd": 2464.46,
+      "imbalance": 0.217
      },
      "AWAY": {
-      "bid_usd": 4654.31,
-      "ask_usd": 7570.77,
-      "imbalance": -0.239
+      "bid_usd": 5312.66,
+      "ask_usd": 8008.87,
+      "imbalance": -0.202
      }
     },
     "is_live": false,
@@ -22601,8 +22601,25 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 6898.59,
-     "ask_usd": 9984.08
+     "bid_usd": 7006.7,
+     "ask_usd": 10202.84
+    },
+    "steam": {
+     "HOME": {
+      "delta_1h": 0.0,
+      "delta_6h": -0.005,
+      "delta_24h": -0.005
+     },
+     "DRAW": {
+      "delta_1h": 0.0,
+      "delta_6h": 0.0,
+      "delta_24h": 0.0
+     },
+     "AWAY": {
+      "delta_1h": -0.01,
+      "delta_6h": -0.01,
+      "delta_24h": 0.005
+     }
     }
    },
    "ou_spread": 0.01,
@@ -26039,11 +26056,11 @@
    "away": "Cerezo Ōsaka",
    "kickoff_utc": "2026-12-19T04:00:00+00:00",
    "x12": [
-    2.4815,
-    3.6545,
-    3.0923
+    2.4096,
+    3.6364,
+    3.2258
    ],
-   "x12_spread": 0.01,
+   "x12_spread": 0.02,
    "ou": [
     2.5,
     [
@@ -26051,30 +26068,30 @@
      2.1053
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:55+00:00",
+   "fetched_utc": "2026-12-19T02:24:38+00:00",
    "polymarket_meta": {
     "event_slug": "jap-jef-cer-2026-12-18",
     "url": "https://polymarket.com/event/jap-jef-cer-2026-12-18",
-    "volume_usd": 1578.13,
-    "volume_24h_usd": 1195.58,
-    "liquidity_usd": 107939.04,
-    "bid_depth_usd": 13198.8,
-    "ask_depth_usd": 28663.4,
+    "volume_usd": 1602.25,
+    "volume_24h_usd": 1219.7,
+    "liquidity_usd": 172609.89,
+    "bid_depth_usd": 21468.15,
+    "ask_depth_usd": 35775.03,
     "side_depth": {
      "HOME": {
-      "bid_usd": 4953.7,
-      "ask_usd": 10405.84,
-      "imbalance": -0.355
+      "bid_usd": 8215.57,
+      "ask_usd": 16854.4,
+      "imbalance": -0.345
      },
      "DRAW": {
-      "bid_usd": 6096.86,
-      "ask_usd": 2270.92,
-      "imbalance": 0.457
+      "bid_usd": 7379.77,
+      "ask_usd": 3820.9,
+      "imbalance": 0.318
      },
      "AWAY": {
-      "bid_usd": 2148.24,
-      "ask_usd": 15986.64,
-      "imbalance": -0.763
+      "bid_usd": 5872.81,
+      "ask_usd": 15099.73,
+      "imbalance": -0.44
      }
     },
     "is_live": false,
@@ -26106,14 +26123,14 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 3443.72,
-     "ask_usd": 7679.9
+     "bid_usd": 3442.24,
+     "ask_usd": 7733.43
     },
     "steam": {
      "HOME": {
-      "delta_1h": 0.02,
-      "delta_6h": 0.03,
-      "delta_24h": 0.03
+      "delta_1h": 0.03,
+      "delta_6h": 0.04,
+      "delta_24h": 0.04
      },
      "DRAW": {
       "delta_1h": 0.0,
@@ -26121,9 +26138,9 @@
       "delta_24h": -0.005
      },
      "AWAY": {
-      "delta_1h": -0.01,
-      "delta_6h": -0.02,
-      "delta_24h": -0.02
+      "delta_1h": -0.025,
+      "delta_6h": -0.035,
+      "delta_24h": -0.035
      }
     }
    },
@@ -26154,8 +26171,8 @@
      "UNDER|Under": 0.66
     },
     "First Half Over/Under 2.5": {
-     "OVER|Over": 0.13,
-     "UNDER|Under": 0.87
+     "OVER|Over": 0.125,
+     "UNDER|Under": 0.875
     },
     "Half-Time Result": {
      "HOME|JEF United Ichihara Chiba": 0.3065,
@@ -26183,30 +26200,30 @@
      1.7094
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:55+00:00",
+   "fetched_utc": "2026-12-19T02:24:38+00:00",
    "polymarket_meta": {
     "event_slug": "jap-kyo-fag-2026-12-18",
     "url": "https://polymarket.com/event/jap-kyo-fag-2026-12-18",
     "volume_usd": 780.04,
     "volume_24h_usd": 686.29,
-    "liquidity_usd": 103327.15,
-    "bid_depth_usd": 14302.71,
-    "ask_depth_usd": 34694.35,
+    "liquidity_usd": 132678.16,
+    "bid_depth_usd": 16370.59,
+    "ask_depth_usd": 29186.2,
     "side_depth": {
      "HOME": {
-      "bid_usd": 4357.8,
-      "ask_usd": 15623.52,
-      "imbalance": -0.564
+      "bid_usd": 8335.78,
+      "ask_usd": 11833.81,
+      "imbalance": -0.173
      },
      "DRAW": {
-      "bid_usd": 6508.65,
-      "ask_usd": 5011.07,
-      "imbalance": 0.13
+      "bid_usd": 4255.17,
+      "ask_usd": 4589.44,
+      "imbalance": -0.038
      },
      "AWAY": {
-      "bid_usd": 3436.26,
-      "ask_usd": 14059.76,
-      "imbalance": -0.607
+      "bid_usd": 3779.64,
+      "ask_usd": 12762.95,
+      "imbalance": -0.543
      }
     },
     "is_live": false,
@@ -26238,14 +26255,23 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 6293.78,
-     "ask_usd": 1897.01
+     "bid_usd": 7830.67,
+     "ask_usd": 1918.64
     },
     "steam": {
      "HOME": {
       "delta_1h": -0.01,
       "delta_6h": 0.0,
       "delta_24h": -0.01
+     },
+     "DRAW": {
+      "delta_1h": 0.0,
+      "delta_6h": 0.0
+     },
+     "AWAY": {
+      "delta_1h": 0.02,
+      "delta_6h": 0.02,
+      "delta_24h": 0.015
      }
     }
    },
@@ -26260,16 +26286,16 @@
      "UNDER|Under": 0.785
     },
     "Over/Under 4.5": {
-     "OVER|Over": 0.085,
-     "UNDER|Under": 0.915
+     "OVER|Over": 0.095,
+     "UNDER|Under": 0.905
     },
     "Both Teams to Score": {
      "YES|Yes": 0.495,
      "NO|No": 0.505
     },
     "First Half Over/Under 0.5": {
-     "OVER|Over": 0.645,
-     "UNDER|Under": 0.355
+     "OVER|Over": 0.65,
+     "UNDER|Under": 0.35
     },
     "First Half Over/Under 1.5": {
      "OVER|Over": 0.28,
@@ -26280,9 +26306,9 @@
      "UNDER|Under": 0.91
     },
     "Half-Time Result": {
-     "HOME|Kyōto Sanga FC": 0.2886,
-     "DRAW|Draw": 0.4577,
-     "AWAY|Fagiano Okayama": 0.2537
+     "HOME|Kyōto Sanga FC": 0.29,
+     "DRAW|Draw": 0.455,
+     "AWAY|Fagiano Okayama": 0.255
     }
    }
   },
@@ -26305,30 +26331,30 @@
      2.5316
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:55+00:00",
+   "fetched_utc": "2026-12-19T02:24:38+00:00",
    "polymarket_meta": {
     "event_slug": "jap-ngr-san-2026-12-19",
     "url": "https://polymarket.com/event/jap-ngr-san-2026-12-19",
     "volume_usd": 163.53,
     "volume_24h_usd": 163.53,
-    "liquidity_usd": 59193.33,
-    "bid_depth_usd": 8006.96,
-    "ask_depth_usd": 16178.57,
+    "liquidity_usd": 91456.02,
+    "bid_depth_usd": 7346.98,
+    "ask_depth_usd": 19988.71,
     "side_depth": {
      "HOME": {
       "bid_usd": 1289.36,
-      "ask_usd": 5559.83,
-      "imbalance": -0.624
+      "ask_usd": 7262.91,
+      "imbalance": -0.698
      },
      "DRAW": {
-      "bid_usd": 3838.27,
+      "bid_usd": 3163.77,
       "ask_usd": 1555.1,
-      "imbalance": 0.423
+      "imbalance": 0.341
      },
      "AWAY": {
-      "bid_usd": 2879.33,
-      "ask_usd": 9063.64,
-      "imbalance": -0.518
+      "bid_usd": 2893.85,
+      "ask_usd": 11170.7,
+      "imbalance": -0.588
      }
     },
     "is_live": false,
@@ -26360,8 +26386,20 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 2623.65,
-     "ask_usd": 4775.09
+     "bid_usd": 2634.05,
+     "ask_usd": 5487.61
+    },
+    "steam": {
+     "HOME": {
+      "delta_1h": 0.0,
+      "delta_6h": 0.005,
+      "delta_24h": 0.01
+     },
+     "AWAY": {
+      "delta_1h": 0.0,
+      "delta_6h": -0.005,
+      "delta_24h": 0.0
+     }
     }
    },
    "ou_spread": 0.01,
@@ -26420,30 +26458,30 @@
      2.0202
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:55+00:00",
+   "fetched_utc": "2026-12-19T02:24:38+00:00",
    "polymarket_meta": {
     "event_slug": "jap-hol-fct-2026-12-19",
     "url": "https://polymarket.com/event/jap-hol-fct-2026-12-19",
-    "volume_usd": 1405.7,
-    "volume_24h_usd": 1056.32,
-    "liquidity_usd": 60139.89,
-    "bid_depth_usd": 11871.95,
-    "ask_depth_usd": 24553.28,
+    "volume_usd": 1460.9,
+    "volume_24h_usd": 1111.52,
+    "liquidity_usd": 94173.0,
+    "bid_depth_usd": 14328.01,
+    "ask_depth_usd": 34266.42,
     "side_depth": {
      "HOME": {
-      "bid_usd": 1252.14,
-      "ask_usd": 2204.47,
-      "imbalance": -0.276
+      "bid_usd": 1265.79,
+      "ask_usd": 3785.61,
+      "imbalance": -0.499
      },
      "DRAW": {
-      "bid_usd": 4145.73,
-      "ask_usd": 2536.14,
-      "imbalance": 0.241
+      "bid_usd": 6583.38,
+      "ask_usd": 2970.42,
+      "imbalance": 0.378
      },
      "AWAY": {
-      "bid_usd": 6474.08,
-      "ask_usd": 19812.67,
-      "imbalance": -0.507
+      "bid_usd": 6478.84,
+      "ask_usd": 27510.39,
+      "imbalance": -0.619
      }
     },
     "is_live": false,
@@ -26475,20 +26513,20 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 3835.74,
-     "ask_usd": 7910.14
+     "bid_usd": 3870.29,
+     "ask_usd": 7952.07
     },
     "steam": {
      "HOME": {
       "delta_1h": 0.0,
       "delta_6h": 0.0,
-      "delta_24h": -0.005,
+      "delta_24h": 0.0,
       "stale_history": 1.0
      },
      "DRAW": {
-      "delta_1h": 0.0,
-      "delta_6h": -0.005,
-      "delta_24h": -0.01
+      "delta_1h": 0.005,
+      "delta_6h": 0.0,
+      "delta_24h": -0.005
      },
      "AWAY": {
       "delta_1h": 0.0,
@@ -26512,8 +26550,8 @@
      "UNDER|Under": 0.865
     },
     "Both Teams to Score": {
-     "YES|Yes": 0.445,
-     "NO|No": 0.555
+     "YES|Yes": 0.44,
+     "NO|No": 0.56
     },
     "First Half Over/Under 0.5": {
      "OVER|Over": 0.695,
@@ -26553,30 +26591,30 @@
      1.5748
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:55+00:00",
+   "fetched_utc": "2026-12-19T02:24:38+00:00",
    "polymarket_meta": {
     "event_slug": "jap-avi-ssp-2026-12-19",
     "url": "https://polymarket.com/event/jap-avi-ssp-2026-12-19",
     "volume_usd": 1294.48,
     "volume_24h_usd": 648.73,
-    "liquidity_usd": 78183.94,
-    "bid_depth_usd": 9769.75,
-    "ask_depth_usd": 19235.38,
+    "liquidity_usd": 113087.08,
+    "bid_depth_usd": 9469.23,
+    "ask_depth_usd": 22120.9,
     "side_depth": {
      "HOME": {
-      "bid_usd": 3396.56,
-      "ask_usd": 7355.9,
-      "imbalance": -0.368
+      "bid_usd": 3069.0,
+      "ask_usd": 9582.26,
+      "imbalance": -0.515
      },
      "DRAW": {
-      "bid_usd": 3225.16,
-      "ask_usd": 2899.71,
-      "imbalance": 0.053
+      "bid_usd": 3252.2,
+      "ask_usd": 3239.71,
+      "imbalance": 0.002
      },
      "AWAY": {
       "bid_usd": 3148.03,
-      "ask_usd": 8979.77,
-      "imbalance": -0.481
+      "ask_usd": 9298.93,
+      "imbalance": -0.494
      }
     },
     "is_live": false,
@@ -26608,8 +26646,8 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 7096.19,
-     "ask_usd": 1649.11
+     "bid_usd": 7504.8,
+     "ask_usd": 1670.9
     },
     "steam": {
      "HOME": {
@@ -26681,30 +26719,30 @@
      1.9048
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:55+00:00",
+   "fetched_utc": "2026-12-19T02:24:38+00:00",
    "polymarket_meta": {
     "event_slug": "jap-kas-fct1-2026-12-19",
     "url": "https://polymarket.com/event/jap-kas-fct1-2026-12-19",
-    "volume_usd": 4640.94,
-    "volume_24h_usd": 4640.94,
-    "liquidity_usd": 142606.28,
-    "bid_depth_usd": 0.0,
-    "ask_depth_usd": 0.0,
+    "volume_usd": 4676.28,
+    "volume_24h_usd": 4676.28,
+    "liquidity_usd": 176952.8,
+    "bid_depth_usd": 12811.04,
+    "ask_depth_usd": 36598.63,
     "side_depth": {
      "HOME": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 5358.25,
+      "ask_usd": 26225.44,
+      "imbalance": -0.661
      },
      "DRAW": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 4871.54,
+      "ask_usd": 2783.79,
+      "imbalance": 0.273
      },
      "AWAY": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 2581.25,
+      "ask_usd": 7589.4,
+      "imbalance": -0.492
      }
     },
     "is_live": false,
@@ -26736,12 +26774,12 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 0.0,
-     "ask_usd": 0.0
+     "bid_usd": 7173.89,
+     "ask_usd": 4154.26
     },
     "steam": {
      "HOME": {
-      "delta_1h": 0.005,
+      "delta_1h": 0.0,
       "delta_6h": 0.01,
       "delta_24h": -0.04
      },
@@ -26776,8 +26814,8 @@
      "NO|No": 0.5
     },
     "First Half Over/Under 0.5": {
-     "OVER|Over": 0.68,
-     "UNDER|Under": 0.32
+     "OVER|Over": 0.685,
+     "UNDER|Under": 0.315
     },
     "First Half Over/Under 1.5": {
      "OVER|Over": 0.31,
@@ -26809,34 +26847,34 @@
    "ou": [
     2.5,
     [
-     1.7857,
-     2.2727
+     1.7699,
+     2.2989
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:55+00:00",
+   "fetched_utc": "2026-12-19T02:24:38+00:00",
    "polymarket_meta": {
     "event_slug": "jap-vis-yom-2026-12-19",
     "url": "https://polymarket.com/event/jap-vis-yom-2026-12-19",
     "volume_usd": 1104.08,
     "volume_24h_usd": 1060.37,
-    "liquidity_usd": 68057.95,
-    "bid_depth_usd": 0.0,
-    "ask_depth_usd": 0.0,
+    "liquidity_usd": 113847.66,
+    "bid_depth_usd": 12896.33,
+    "ask_depth_usd": 20810.51,
     "side_depth": {
      "HOME": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 4808.75,
+      "ask_usd": 15665.11,
+      "imbalance": -0.53
      },
      "DRAW": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 3955.24,
+      "ask_usd": 1884.74,
+      "imbalance": 0.355
      },
      "AWAY": {
-      "bid_usd": 0.0,
-      "ask_usd": 0.0,
-      "imbalance": 0.0
+      "bid_usd": 4132.34,
+      "ask_usd": 3260.66,
+      "imbalance": 0.118
      }
     },
     "is_live": false,
@@ -26868,8 +26906,8 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 0.0,
-     "ask_usd": 0.0
+     "bid_usd": 2186.56,
+     "ask_usd": 9158.63
     },
     "steam": {
      "HOME": {
@@ -26888,7 +26926,7 @@
      }
     }
    },
-   "ou_spread": 0.02,
+   "ou_spread": 0.01,
    "markets": {
     "Over/Under 1.5": {
      "OVER|Over": 0.795,
@@ -26907,8 +26945,8 @@
      "NO|No": 0.405
     },
     "First Half Over/Under 0.5": {
-     "OVER|Over": 0.72,
-     "UNDER|Under": 0.28
+     "OVER|Over": 0.725,
+     "UNDER|Under": 0.275
     },
     "First Half Over/Under 1.5": {
      "OVER|Over": 0.365,
@@ -52894,23 +52932,23 @@
    "away": "Auckland FC",
    "kickoff_utc": "2026-12-19T04:00:00Z",
    "x12": [
-    2.1604,
-    3.6499,
-    3.8003
+    2.1549,
+    3.6579,
+    3.8087
    ],
    "ou": [
     2.5,
     [
-     1.99,
-     2.0101
+     1.9853,
+     2.0149
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:47+00:00",
-   "x12_spread": 0.0086,
+   "fetched_utc": "2026-12-19T02:24:32+00:00",
+   "x12_spread": 0.013,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5508,
-     "NO|No": 0.4492
+     "YES|Yes": 0.5496,
+     "NO|No": 0.4504
     },
     "Half-time result": {
      "HOME|Wellington Phoenix": 0.3502,
@@ -52918,16 +52956,16 @@
      "AWAY|Auckland FC": 0.2334
     },
     "Odd or even score": {
-     "ODD|Odd": 0.4975,
-     "EVEN|Even": 0.5025
+     "ODD|Odd": 0.4981,
+     "EVEN|Even": 0.5019
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Wellington Phoenix / over 3.5 goals": 0.142,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0721,
+     "HOME_OVER|Wellington Phoenix / over 3.5 goals": 0.1421,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0722,
      "AWAY_OVER|Auckland FC / over 3.5 goals": 0.0673,
-     "HOME_UNDER|Wellington Phoenix / under 3.5 goals": 0.3223,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1993,
-     "AWAY_UNDER|Auckland FC / under 3.5 goals": 0.197
+     "HOME_UNDER|Wellington Phoenix / under 3.5 goals": 0.3225,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1988,
+     "AWAY_UNDER|Auckland FC / under 3.5 goals": 0.1971
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0707,
@@ -52954,15 +52992,15 @@
      "OVER|Over 0.5 goals": 0.7052
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.668,
-     "OVER|Over 1.5 goals": 0.332
+     "UNDER|Under 1.5 goals": 0.6687,
+     "OVER|Over 1.5 goals": 0.3313
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8823,
-     "OVER|Over 2.5 goals": 0.1177
+     "UNDER|Under 2.5 goals": 0.8814,
+     "OVER|Over 2.5 goals": 0.1186
     }
    },
-   "ou_spread": 0.0226
+   "ou_spread": 0.0222
   },
   {
    "source": "Smarkets (borsa)",
@@ -53405,13 +53443,13 @@
      2.5269
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:47+00:00",
+   "fetched_utc": "2026-12-19T02:24:32+00:00",
    "x12_spread": 0.0104,
    "ou_spread": 0.0221,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6356,
-     "NO|No": 0.3644
+     "YES|Yes": 0.634,
+     "NO|No": 0.366
     },
     "Half-time result": {
      "HOME|Brisbane Roar": 0.2785,
@@ -53435,8 +53473,8 @@
      "OVER|Over 3.5 goals": 0.383
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.793,
-     "OVER|Over 4.5 goals": 0.207
+     "UNDER|Under 4.5 goals": 0.7947,
+     "OVER|Over 4.5 goals": 0.2053
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9038,
@@ -54481,76 +54519,76 @@
    "away": "Yokohama F. Marinos",
    "kickoff_utc": "2026-12-19T06:00:00Z",
    "x12": [
-    2.2358,
-    3.7754,
-    3.474
+    2.2411,
+    3.7681,
+    3.4672
    ],
    "ou": [
     2.5,
     [
-     1.7929,
-     2.2611
+     1.7756,
+     2.2894
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:47+00:00",
-   "x12_spread": 0.0084,
-   "ou_spread": 0.0247,
+   "fetched_utc": "2026-12-19T02:24:32+00:00",
+   "x12_spread": 0.012,
+   "ou_spread": 0.0268,
    "ah": [
     0.0,
     [
-     1.6566,
-     2.5231
+     1.6591,
+     2.5173
     ]
    ],
-   "ah_spread": 0.0291,
+   "ah_spread": 0.0344,
    "markets": {
     "Winner and both teams to score": {
-     "HOME_YES|Vissel Kobe / Yes": 0.2281,
-     "DRAW_YES|Draw / Yes": 0.2113,
-     "AWAY_YES|Yokohama F. Marinos / Yes": 0.1559,
-     "HOME_NO|Vissel Kobe / No": 0.2133,
-     "DRAW_NO|Draw / No": 0.059,
-     "AWAY_NO|Yokohama F. Marinos / No": 0.1325
+     "HOME_YES|Vissel Kobe / Yes": 0.2302,
+     "DRAW_YES|Draw / Yes": 0.2111,
+     "AWAY_YES|Yokohama F. Marinos / Yes": 0.1543,
+     "HOME_NO|Vissel Kobe / No": 0.2131,
+     "DRAW_NO|Draw / No": 0.0589,
+     "AWAY_NO|Yokohama F. Marinos / No": 0.1323
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Vissel Kobe / over 2.5 goals": 0.286,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0891,
-     "AWAY_OVER|Yokohama F. Marinos / over 2.5 goals": 0.1824,
-     "HOME_UNDER|Vissel Kobe / under 2.5 goals": 0.1507,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1843,
-     "AWAY_UNDER|Yokohama F. Marinos / under 2.5 goals": 0.1075
+     "HOME_OVER|Vissel Kobe / over 2.5 goals": 0.2863,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0892,
+     "AWAY_OVER|Yokohama F. Marinos / over 2.5 goals": 0.1825,
+     "HOME_UNDER|Vissel Kobe / under 2.5 goals": 0.1528,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1816,
+     "AWAY_UNDER|Yokohama F. Marinos / under 2.5 goals": 0.1076
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0597,
      "OVER|Over 0.5 goals": 0.9403
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.214,
-     "OVER|Over 1.5 goals": 0.786
+     "UNDER|Under 1.5 goals": 0.2095,
+     "OVER|Over 1.5 goals": 0.7905
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6706,
-     "OVER|Over 3.5 goals": 0.3294
+     "UNDER|Under 3.5 goals": 0.6668,
+     "OVER|Over 3.5 goals": 0.3332
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8328,
-     "OVER|Over 4.5 goals": 0.1672
+     "UNDER|Under 4.5 goals": 0.8314,
+     "OVER|Over 4.5 goals": 0.1686
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9276,
      "OVER|Over 5.5 goals": 0.0724
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2745,
-     "OVER|Over 0.5 goals": 0.7255
+     "UNDER|Under 0.5 goals": 0.2747,
+     "OVER|Over 0.5 goals": 0.7253
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6398,
-     "OVER|Over 1.5 goals": 0.3602
+     "UNDER|Under 1.5 goals": 0.6365,
+     "OVER|Over 1.5 goals": 0.3635
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8631,
-     "OVER|Over 2.5 goals": 0.1369
+     "UNDER|Under 2.5 goals": 0.8628,
+     "OVER|Over 2.5 goals": 0.1372
     }
    }
   },
@@ -54568,85 +54606,65 @@
    "ou": [
     2.5,
     [
-     2.3637,
-     1.7333
+     2.366,
+     1.732
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:47+00:00",
+   "fetched_utc": "2026-12-19T02:24:32+00:00",
    "x12_spread": 0.0104,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5001,
-     "NO|No": 0.4999
-    },
-    "Winner and both teams to score": {
-     "HOME_YES|Kyoto Sanga / Yes": 0.1631,
-     "DRAW_YES|Draw / Yes": 0.2011,
-     "AWAY_YES|Fagiano Okayama / Yes": 0.1388,
-     "HOME_NO|Kyoto Sanga / No": 0.2216,
-     "DRAW_NO|Draw / No": 0.091,
-     "AWAY_NO|Fagiano Okayama / No": 0.1844
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Kyoto Sanga / over 2.5 goals": 0.1971,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0613,
-     "AWAY_OVER|Fagiano Okayama / over 2.5 goals": 0.1658,
-     "HOME_UNDER|Kyoto Sanga / under 2.5 goals": 0.1844,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2338,
-     "AWAY_UNDER|Fagiano Okayama / under 2.5 goals": 0.1576
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0958,
-     "OVER|Over 0.5 goals": 0.9042
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.3116,
-     "OVER|Over 1.5 goals": 0.6884
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.787,
-     "OVER|Over 3.5 goals": 0.213
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.9088,
-     "OVER|Over 4.5 goals": 0.0912
+     "YES|Yes": 0.4988,
+     "NO|No": 0.5012
     },
     "Half-time/full-time": {
-     "HOME_HOME|Kyoto Sanga / Kyoto Sanga": 0.2083,
-     "HOME_AWAY|Kyoto Sanga / Fagiano Okayama": 0.0201,
-     "HOME_DRAW|Kyoto Sanga / Draw": 0.054,
+     "HOME_HOME|Kyoto Sanga / Kyoto Sanga": 0.2117,
+     "HOME_AWAY|Kyoto Sanga / Fagiano Okayama": 0.0207,
+     "HOME_DRAW|Kyoto Sanga / Draw": 0.0539,
      "AWAY_HOME|Fagiano Okayama / Kyoto Sanga": 0.0241,
-     "AWAY_AWAY|Fagiano Okayama / Fagiano Okayama": 0.172,
-     "AWAY_DRAW|Fagiano Okayama / Draw": 0.054,
-     "DRAW_HOME|Draw / Kyoto Sanga": 0.1471,
-     "DRAW_AWAY|Draw / Fagiano Okayama": 0.1244,
-     "DRAW_DRAW|Draw / Draw": 0.1959
+     "AWAY_AWAY|Fagiano Okayama / Fagiano Okayama": 0.1716,
+     "AWAY_DRAW|Fagiano Okayama / Draw": 0.0539,
+     "DRAW_HOME|Draw / Kyoto Sanga": 0.1468,
+     "DRAW_AWAY|Draw / Fagiano Okayama": 0.1241,
+     "DRAW_DRAW|Draw / Draw": 0.1932
     },
     "Second half result": {
-     "HOME|Kyoto Sanga": 0.319,
-     "DRAW|Draw": 0.4003,
-     "AWAY|Fagiano Okayama": 0.2806
+     "HOME|Kyoto Sanga": 0.3185,
+     "DRAW|Draw": 0.3996,
+     "AWAY|Fagiano Okayama": 0.2819
     },
     "Half-time result": {
-     "HOME|Kyoto Sanga": 0.2936,
-     "DRAW|Draw": 0.4594,
-     "AWAY|Fagiano Okayama": 0.247
+     "HOME|Kyoto Sanga": 0.292,
+     "DRAW|Draw": 0.4568,
+     "AWAY|Fagiano Okayama": 0.2512
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Kyoto Sanga / Yes": 0.1626,
+     "DRAW_YES|Draw / Yes": 0.2023,
+     "AWAY_YES|Fagiano Okayama / Yes": 0.1409,
+     "HOME_NO|Kyoto Sanga / No": 0.2175,
+     "DRAW_NO|Draw / No": 0.0915,
+     "AWAY_NO|Fagiano Okayama / No": 0.1852
     },
     "First half winner and both teams to score": {
-     "HOME_YES|Kyoto Sanga / Yes": 0.0345,
-     "DRAW_YES|Draw / Yes": 0.111,
-     "AWAY_YES|Fagiano Okayama / Yes": 0.0301,
-     "HOME_NO|Kyoto Sanga / No": 0.2548,
-     "DRAW_NO|Draw / No": 0.351,
-     "AWAY_NO|Fagiano Okayama / No": 0.2185
+     "HOME_YES|Kyoto Sanga / Yes": 0.0346,
+     "DRAW_YES|Draw / Yes": 0.1113,
+     "AWAY_YES|Fagiano Okayama / Yes": 0.0302,
+     "HOME_NO|Kyoto Sanga / No": 0.2555,
+     "DRAW_NO|Draw / No": 0.3492,
+     "AWAY_NO|Fagiano Okayama / No": 0.2191
     },
     "Both teams to score in First Half": {
-     "YES|Yes": 0.1705,
-     "NO|No": 0.8295
+     "YES|Yes": 0.1733,
+     "NO|No": 0.8267
     },
     "Both teams to score in Second Half": {
-     "YES|Yes": 0.2412,
-     "NO|No": 0.7588
+     "YES|Yes": 0.2431,
+     "NO|No": 0.7569
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.4925,
+     "EVEN|Even": 0.5075
     },
     "Goal range": {
      "RANGE|0 - 1": 0.3168,
@@ -54654,32 +54672,83 @@
      "RANGE|4 - 6": 0.2033,
      "RANGE|7 or more goals": 0.0112
     },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|Kyoto Sanga / over 1.5 goals": 0.264,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1996,
+     "AWAY_OVER|Fagiano Okayama / over 1.5 goals": 0.2205,
+     "HOME_UNDER|Kyoto Sanga / under 1.5 goals": 0.1179,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0935,
+     "AWAY_UNDER|Fagiano Okayama / under 1.5 goals": 0.1044
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Kyoto Sanga / over 2.5 goals": 0.2014,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0615,
+     "AWAY_OVER|Fagiano Okayama / over 2.5 goals": 0.1664,
+     "HOME_UNDER|Kyoto Sanga / under 2.5 goals": 0.1795,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2373,
+     "AWAY_UNDER|Fagiano Okayama / under 2.5 goals": 0.1539
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Kyoto Sanga / over 3.5 goals": 0.089,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0612,
+     "AWAY_OVER|Fagiano Okayama / over 3.5 goals": 0.0715,
+     "HOME_UNDER|Kyoto Sanga / under 3.5 goals": 0.2915,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.236,
+     "AWAY_UNDER|Fagiano Okayama / under 3.5 goals": 0.2508
+    },
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Kyoto Sanga / over 4.5 goals": 0.0481,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0256,
+     "AWAY_OVER|Fagiano Okayama / over 4.5 goals": 0.0386,
+     "HOME_UNDER|Kyoto Sanga / under 4.5 goals": 0.3251,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2853,
+     "AWAY_UNDER|Fagiano Okayama / under 4.5 goals": 0.2772
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0923,
+     "OVER|Over 0.5 goals": 0.9077
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.3127,
+     "OVER|Over 1.5 goals": 0.6873
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.7834,
+     "OVER|Over 3.5 goals": 0.2166
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.9088,
+     "OVER|Over 4.5 goals": 0.0912
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9656,
+     "OVER|Over 5.5 goals": 0.0344
+    },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3535,
-     "OVER|Over 0.5 goals": 0.6465
+     "UNDER|Under 0.5 goals": 0.3518,
+     "OVER|Over 0.5 goals": 0.6482
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.7275,
-     "OVER|Over 1.5 goals": 0.2725
+     "UNDER|Under 1.5 goals": 0.7248,
+     "OVER|Over 1.5 goals": 0.2752
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.9103,
-     "OVER|Over 2.5 goals": 0.0897
+     "UNDER|Under 2.5 goals": 0.9088,
+     "OVER|Over 2.5 goals": 0.0912
     },
     "Second half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2597,
-     "OVER|Over 0.5 goals": 0.7403
+     "UNDER|Under 0.5 goals": 0.2576,
+     "OVER|Over 0.5 goals": 0.7424
     },
     "Second half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6175,
-     "OVER|Over 1.5 goals": 0.3825
+     "UNDER|Under 1.5 goals": 0.6148,
+     "OVER|Over 1.5 goals": 0.3852
     },
     "Second half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8574,
-     "OVER|Over 2.5 goals": 0.1426
+     "UNDER|Under 2.5 goals": 0.8544,
+     "OVER|Over 2.5 goals": 0.1456
     }
    },
-   "ou_spread": 0.0216,
    "ah": [
     0.0,
     [
@@ -54687,7 +54756,8 @@
      2.1668
     ]
    ],
-   "ah_spread": 0.0344
+   "ah_spread": 0.0344,
+   "ou_spread": 0.0232
   },
   {
    "source": "Smarkets (borsa)",
@@ -54697,8 +54767,8 @@
    "kickoff_utc": "2026-12-19T04:00:00Z",
    "x12": [
     2.4253,
-    3.6271,
-    3.2054
+    3.6426,
+    3.1934
    ],
    "ou": [
     2.5,
@@ -54707,37 +54777,37 @@
      2.0773
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:47+00:00",
-   "x12_spread": 0.0075,
+   "fetched_utc": "2026-12-19T02:24:32+00:00",
+   "x12_spread": 0.0102,
    "ou_spread": 0.0277,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5769,
-     "NO|No": 0.4231
+     "YES|Yes": 0.5789,
+     "NO|No": 0.4211
     },
     "Winner and both teams to score": {
-     "HOME_YES|JEF United Chiba / Yes": 0.2051,
-     "DRAW_YES|Draw / Yes": 0.2115,
-     "AWAY_YES|Cerezo Osaka / Yes": 0.1567,
-     "HOME_NO|JEF United Chiba / No": 0.2077,
-     "DRAW_NO|Draw / No": 0.0705,
-     "AWAY_NO|Cerezo Osaka / No": 0.1486
+     "HOME_YES|JEF United Chiba / Yes": 0.2035,
+     "DRAW_YES|Draw / Yes": 0.2117,
+     "AWAY_YES|Cerezo Osaka / Yes": 0.1594,
+     "HOME_NO|JEF United Chiba / No": 0.2084,
+     "DRAW_NO|Draw / No": 0.0678,
+     "AWAY_NO|Cerezo Osaka / No": 0.1491
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|JEF United Chiba / over 2.5 goals": 0.2512,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0797,
-     "AWAY_OVER|Cerezo Osaka / over 2.5 goals": 0.1889,
-     "HOME_UNDER|JEF United Chiba / under 2.5 goals": 0.1572,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2009,
-     "AWAY_UNDER|Cerezo Osaka / under 2.5 goals": 0.1221
+     "HOME_OVER|JEF United Chiba / over 2.5 goals": 0.2514,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0792,
+     "AWAY_OVER|Cerezo Osaka / over 2.5 goals": 0.1877,
+     "HOME_UNDER|JEF United Chiba / under 2.5 goals": 0.1591,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2013,
+     "AWAY_UNDER|Cerezo Osaka / under 2.5 goals": 0.1213
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0711,
-     "OVER|Over 0.5 goals": 0.9289
+     "UNDER|Under 0.5 goals": 0.0681,
+     "OVER|Over 0.5 goals": 0.9319
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2388,
-     "OVER|Over 1.5 goals": 0.7612
+     "UNDER|Under 1.5 goals": 0.2368,
+     "OVER|Over 1.5 goals": 0.7632
     },
     "Over/under 3.5": {
      "UNDER|Under 3.5 goals": 0.7044,
@@ -54779,7 +54849,7 @@
      2.5171
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:47+00:00",
+   "fetched_utc": "2026-12-19T02:24:32+00:00",
    "x12_spread": 0.0174,
    "ou_spread": 0.0252,
    "markets": {
@@ -54798,13 +54868,39 @@
      "DRAW_AWAY|Draw / Sanfrecce Hiroshima": 0.1583,
      "DRAW_DRAW|Draw / Draw": 0.1348
     },
+    "Second half result": {
+     "HOME|Nagoya Grampus": 0.257,
+     "DRAW|Draw": 0.3274,
+     "AWAY|Sanfrecce Hiroshima": 0.4156
+    },
+    "Half-time result": {
+     "HOME|Nagoya Grampus": 0.24,
+     "DRAW|Draw": 0.3887,
+     "AWAY|Sanfrecce Hiroshima": 0.3713
+    },
     "Winner and both teams to score": {
-     "HOME_YES|Nagoya Grampus / Yes": 0.154,
-     "DRAW_YES|Draw / Yes": 0.1963,
-     "AWAY_YES|Sanfrecce Hiroshima / Yes": 0.2623,
-     "HOME_NO|Nagoya Grampus / No": 0.1175,
-     "DRAW_NO|Draw / No": 0.0456,
-     "AWAY_NO|Sanfrecce Hiroshima / No": 0.2243
+     "HOME_YES|Nagoya Grampus / Yes": 0.1555,
+     "DRAW_YES|Draw / Yes": 0.1973,
+     "AWAY_YES|Sanfrecce Hiroshima / Yes": 0.2613,
+     "HOME_NO|Nagoya Grampus / No": 0.117,
+     "DRAW_NO|Draw / No": 0.0454,
+     "AWAY_NO|Sanfrecce Hiroshima / No": 0.2235
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Nagoya Grampus / Yes": 0.0451,
+     "DRAW_YES|Draw / Yes": 0.1343,
+     "AWAY_YES|Sanfrecce Hiroshima / Yes": 0.065,
+     "HOME_NO|Nagoya Grampus / No": 0.1978,
+     "DRAW_NO|Draw / No": 0.2486,
+     "AWAY_NO|Sanfrecce Hiroshima / No": 0.3092
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.2431,
+     "NO|No": 0.7569
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.4957,
+     "EVEN|Even": 0.5043
     },
     "Winner and over/under 1.5": {
      "HOME_OVER|Nagoya Grampus / over 1.5 goals": 0.2143,
@@ -54854,32 +54950,6 @@
      "UNDER|Under 5.5 goals": 0.9088,
      "OVER|Over 5.5 goals": 0.0912
     },
-    "Second half result": {
-     "HOME|Nagoya Grampus": 0.257,
-     "DRAW|Draw": 0.3274,
-     "AWAY|Sanfrecce Hiroshima": 0.4156
-    },
-    "Half-time result": {
-     "HOME|Nagoya Grampus": 0.2403,
-     "DRAW|Draw": 0.3892,
-     "AWAY|Sanfrecce Hiroshima": 0.3705
-    },
-    "First half winner and both teams to score": {
-     "HOME_YES|Nagoya Grampus / Yes": 0.0451,
-     "DRAW_YES|Draw / Yes": 0.1343,
-     "AWAY_YES|Sanfrecce Hiroshima / Yes": 0.065,
-     "HOME_NO|Nagoya Grampus / No": 0.1978,
-     "DRAW_NO|Draw / No": 0.2486,
-     "AWAY_NO|Sanfrecce Hiroshima / No": 0.3092
-    },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.2431,
-     "NO|No": 0.7569
-    },
-    "Odd or even score": {
-     "ODD|Odd": 0.4957,
-     "EVEN|Even": 0.5043
-    },
     "First half over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.2493,
      "OVER|Over 0.5 goals": 0.7507
@@ -54917,9 +54987,9 @@
    "away": "Shimizu S-Pulse",
    "kickoff_utc": "2026-12-19T05:30:00Z",
    "x12": [
-    2.7606,
-    3.252,
-    3.0279
+    2.7543,
+    3.2563,
+    3.0319
    ],
    "ou": [
     2.5,
@@ -54928,7 +54998,7 @@
      1.5766
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:47+00:00",
+   "fetched_utc": "2026-12-19T02:24:32+00:00",
    "x12_spread": 0.0107,
    "ou_spread": 0.0241,
    "markets": {
@@ -54937,15 +55007,15 @@
      "NO|No": 0.5465
     },
     "Half-time/full-time": {
-     "HOME_HOME|Avispa Fukuoka / Avispa Fukuoka": 0.1924,
-     "HOME_AWAY|Avispa Fukuoka / Shimizu S-Pulse": 0.0236,
-     "HOME_DRAW|Avispa Fukuoka / Draw": 0.0557,
-     "AWAY_HOME|Shimizu S-Pulse / Avispa Fukuoka": 0.0242,
-     "AWAY_AWAY|Shimizu S-Pulse / Shimizu S-Pulse": 0.1692,
-     "AWAY_DRAW|Shimizu S-Pulse / Draw": 0.0557,
-     "DRAW_HOME|Draw / Avispa Fukuoka": 0.1435,
-     "DRAW_AWAY|Draw / Shimizu S-Pulse": 0.1278,
-     "DRAW_DRAW|Draw / Draw": 0.2079
+     "HOME_HOME|Avispa Fukuoka / Avispa Fukuoka": 0.1936,
+     "HOME_AWAY|Avispa Fukuoka / Shimizu S-Pulse": 0.0237,
+     "HOME_DRAW|Avispa Fukuoka / Draw": 0.0561,
+     "AWAY_HOME|Shimizu S-Pulse / Avispa Fukuoka": 0.018,
+     "AWAY_AWAY|Shimizu S-Pulse / Shimizu S-Pulse": 0.1703,
+     "AWAY_DRAW|Shimizu S-Pulse / Draw": 0.0561,
+     "DRAW_HOME|Draw / Avispa Fukuoka": 0.1444,
+     "DRAW_AWAY|Draw / Shimizu S-Pulse": 0.1286,
+     "DRAW_DRAW|Draw / Draw": 0.2093
     },
     "Half-time result": {
      "HOME|Avispa Fukuoka": 0.2711,
@@ -54997,8 +55067,8 @@
      "OVER|Over 4.5 goals": 0.0711
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.7625,
-     "OVER|Over 1.5 goals": 0.2375
+     "UNDER|Under 1.5 goals": 0.7605,
+     "OVER|Over 1.5 goals": 0.2395
     }
    }
   },
@@ -55020,13 +55090,29 @@
      2.0133
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:47+00:00",
+   "fetched_utc": "2026-12-19T02:24:32+00:00",
    "x12_spread": 0.008,
    "ou_spread": 0.0354,
    "markets": {
     "Both teams to score": {
      "YES|Yes": 0.4412,
      "NO|No": 0.5588
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0681,
+     "OVER|Over 0.5 goals": 0.9319
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2549,
+     "OVER|Over 1.5 goals": 0.7451
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.7234,
+     "OVER|Over 3.5 goals": 0.2766
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8664,
+     "OVER|Over 4.5 goals": 0.1336
     },
     "Half-time/full-time": {
      "HOME_HOME|Mito Hollyhock / Mito Hollyhock": 0.0546,
@@ -55045,17 +55131,17 @@
      "AWAY|Tokyo": 0.5398
     },
     "Half-time result": {
-     "HOME|Mito Hollyhock": 0.1153,
-     "DRAW|Draw": 0.3969,
-     "AWAY|Tokyo": 0.4878
+     "HOME|Mito Hollyhock": 0.1155,
+     "DRAW|Draw": 0.3959,
+     "AWAY|Tokyo": 0.4886
     },
     "Winner and both teams to score": {
-     "HOME_YES|Mito Hollyhock / Yes": 0.0509,
-     "DRAW_YES|Draw / Yes": 0.1373,
-     "AWAY_YES|Tokyo / Yes": 0.2516,
-     "HOME_NO|Mito Hollyhock / No": 0.0621,
-     "DRAW_NO|Draw / No": 0.0673,
-     "AWAY_NO|Tokyo / No": 0.4308
+     "HOME_YES|Mito Hollyhock / Yes": 0.051,
+     "DRAW_YES|Draw / Yes": 0.1355,
+     "AWAY_YES|Tokyo / Yes": 0.2521,
+     "HOME_NO|Mito Hollyhock / No": 0.0623,
+     "DRAW_NO|Draw / No": 0.0675,
+     "AWAY_NO|Tokyo / No": 0.4317
     },
     "First half winner and both teams to score": {
      "HOME_YES|Mito Hollyhock / Yes": 0.0259,
@@ -55065,17 +55151,13 @@
      "DRAW_NO|Draw / No": 0.2951,
      "AWAY_NO|Tokyo / No": 0.4375
     },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.1597,
-     "NO|No": 0.8403
-    },
     "Both teams to score in Second Half": {
      "YES|Yes": 0.2235,
      "NO|No": 0.7765
     },
     "Odd or even score": {
-     "ODD|Odd": 0.5054,
-     "EVEN|Even": 0.4946
+     "ODD|Odd": 0.5061,
+     "EVEN|Even": 0.4939
     },
     "Goal range": {
      "RANGE|0 - 1": 0.2552,
@@ -55115,22 +55197,6 @@
      "DRAW_UNDER|Draw / under 4.5 goals": 0.1948,
      "AWAY_UNDER|Tokyo / under 4.5 goals": 0.5647
     },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0681,
-     "OVER|Over 0.5 goals": 0.9319
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2549,
-     "OVER|Over 1.5 goals": 0.7451
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7234,
-     "OVER|Over 3.5 goals": 0.2766
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8664,
-     "OVER|Over 4.5 goals": 0.1336
-    },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9463,
      "OVER|Over 5.5 goals": 0.0537
@@ -55142,10 +55208,6 @@
     "First half over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.6742,
      "OVER|Over 1.5 goals": 0.3258
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8814,
-     "OVER|Over 2.5 goals": 0.1186
     },
     "Second half over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.214,
@@ -55187,7 +55249,7 @@
      2.3498
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:47+00:00",
+   "fetched_utc": "2026-12-19T02:24:32+00:00",
    "x12_spread": 0.0145,
    "ou_spread": 0.0254,
    "markets": {
@@ -55196,9 +55258,9 @@
      "NO|No": 0.4168
     },
     "Half-time result": {
-     "HOME|V-Varen Nagasaki": 0.2049,
-     "DRAW|Draw": 0.3936,
-     "AWAY|Urawa Reds": 0.4015
+     "HOME|V-Varen Nagasaki": 0.2031,
+     "DRAW|Draw": 0.3945,
+     "AWAY|Urawa Reds": 0.4024
     },
     "Winner and both teams to score": {
      "HOME_YES|V-Varen Nagasaki / Yes": 0.1232,
@@ -55270,9 +55332,9 @@
    "away": "Tokyo Verdy",
    "kickoff_utc": "2026-12-19T06:00:00Z",
    "x12": [
-    1.7886,
-    3.9331,
-    5.3577
+    1.7854,
+    3.926,
+    5.4
    ],
    "ou": [
     2.5,
@@ -55281,46 +55343,33 @@
      1.9031
     ]
    ],
-   "fetched_utc": "2026-12-19T02:03:47+00:00",
-   "x12_spread": 0.0105,
+   "fetched_utc": "2026-12-19T02:24:32+00:00",
+   "x12_spread": 0.0094,
    "ou_spread": 0.0315,
    "markets": {
     "Both teams to score": {
      "YES|Yes": 0.495,
      "NO|No": 0.505
     },
-    "Half-time result": {
-     "HOME|Kashima Antlers": 0.4065,
-     "DRAW|Draw": 0.4255,
-     "AWAY|Tokyo Verdy": 0.168
-    },
     "Winner and both teams to score": {
-     "HOME_YES|Kashima Antlers / Yes": 0.2296,
-     "DRAW_YES|Draw / Yes": 0.1779,
-     "AWAY_YES|Tokyo Verdy / Yes": 0.0907,
-     "HOME_NO|Kashima Antlers / No": 0.3168,
-     "DRAW_NO|Draw / No": 0.078,
-     "AWAY_NO|Tokyo Verdy / No": 0.107
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Kashima Antlers / over 2.5 goals": 0.3176,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0551,
-     "AWAY_OVER|Tokyo Verdy / over 2.5 goals": 0.1015,
-     "HOME_UNDER|Kashima Antlers / under 2.5 goals": 0.2284,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2056,
-     "AWAY_UNDER|Tokyo Verdy / under 2.5 goals": 0.0916
+     "HOME_YES|Kashima Antlers / Yes": 0.23,
+     "DRAW_YES|Draw / Yes": 0.1782,
+     "AWAY_YES|Tokyo Verdy / Yes": 0.0888,
+     "HOME_NO|Kashima Antlers / No": 0.3198,
+     "DRAW_NO|Draw / No": 0.0782,
+     "AWAY_NO|Tokyo Verdy / No": 0.1051
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0773,
      "OVER|Over 0.5 goals": 0.9227
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2742,
-     "OVER|Over 1.5 goals": 0.7258
+     "UNDER|Under 1.5 goals": 0.2734,
+     "OVER|Over 1.5 goals": 0.7266
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7437,
-     "OVER|Over 3.5 goals": 0.2563
+     "UNDER|Under 3.5 goals": 0.7424,
+     "OVER|Over 3.5 goals": 0.2576
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8816,
@@ -55329,6 +55378,19 @@
     "Over/under 6.5": {
      "UNDER|Under 6.5 goals": 0.9776,
      "OVER|Over 6.5 goals": 0.0224
+    },
+    "Half-time result": {
+     "HOME|Kashima Antlers": 0.4065,
+     "DRAW|Draw": 0.4255,
+     "AWAY|Tokyo Verdy": 0.168
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Kashima Antlers / over 2.5 goals": 0.3184,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0553,
+     "AWAY_OVER|Tokyo Verdy / over 2.5 goals": 0.0981,
+     "HOME_UNDER|Kashima Antlers / under 2.5 goals": 0.232,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2062,
+     "AWAY_UNDER|Tokyo Verdy / under 2.5 goals": 0.0901
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.8912,
