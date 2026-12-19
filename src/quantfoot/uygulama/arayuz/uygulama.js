@@ -1,0 +1,737 @@
+/* Futbol Dehası masaüstü ön yüzü. Python'a window.pywebview.api ile bağlanır; ağ isteği yapmaz. */
+"use strict";
+
+const durum = {
+  ekran: "liste", gun: null, bugun: null, yarin: null, listeler: {}, filtre: "", sadeceGol: false,
+  aktifIs: null, sorgu: null, detayGeri: "liste", sonuc: null, baslangic: null,
+};
+const logoOnbellek = new Map();
+
+/* ------------------------------------------------------------------ yardımcılar */
+function h(tag, attrs, ...cocuklar) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of cocuklar.flat(Infinity)) {
+    if (c === null || c === undefined || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+const $ = (s) => document.querySelector(s);
+
+function yuzde(p, ondalik) {
+  if (p === null || p === undefined || Number.isNaN(p)) return "—";
+  const v = 100 * p;
+  const basamak = ondalik !== undefined ? ondalik : (v < 10 && v > 0 ? 1 : 0);
+  return "%" + v.toFixed(basamak).replace(".", ",");
+}
+function yuzdeEl(p, cls) {
+  if (p === null || p === undefined) return h("span", { class: cls || "" }, "—");
+  const s = yuzde(p).slice(1);
+  return h("span", { class: cls || "" }, h("span", { class: "yuzde" }, "%"), s);
+}
+function sayi(v, b = 1) { return v === null || v === undefined ? "—" : Number(v).toFixed(b).replace(".", ","); }
+const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+function tarihYazi(iso) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${AYLAR[m - 1]} ${y}`;
+}
+function trUpper(s) { return String(s || "").toLocaleUpperCase("tr-TR"); }
+function basHarf(ad) {
+  const kelimeler = String(ad || "?").replace(/\b(FC|SC|CF|AFC|FK|SK|AC|CD|SV|JK)\b/gi, "").trim().split(/\s+/);
+  return trUpper((kelimeler[0] || "?")[0] + (kelimeler[1] ? kelimeler[1][0] : (kelimeler[0] || "")[1] || ""));
+}
+function bildir(metin, risk) {
+  const el = $("#bildirim");
+  el.textContent = metin;
+  el.classList.toggle("risk", !!risk);
+  el.hidden = false;
+  clearTimeout(bildir.t);
+  bildir.t = setTimeout(() => { el.hidden = true; }, 5200);
+}
+
+/* ------------------------------------------------------------------ köprü */
+function api() { return window.pywebview && window.pywebview.api; }
+const hazir = new Promise((coz) => {
+  if (api()) return coz();
+  window.addEventListener("pywebviewready", () => coz());
+  const t = setInterval(() => { if (api()) { clearInterval(t); coz(); } }, 50);
+});
+
+window.uyg = {
+  olay(ad, veri) {
+    if (ad === "liste" && veri && veri.gun) {
+      durum.listeler[veri.gun] = veri;
+      if (durum.ekran === "liste" && durum.gun === veri.gun) listeCiz();
+    } else if (ad === "liste_hata" && veri) {
+      if (durum.gun === veri.gun) bildir("Liste yenilenemedi: " + veri.hata, true);
+    } else if (ad === "ilerleme" && veri && durum.aktifIs === veri.kimlik) {
+      adimlariCiz(veri.adimlar);
+    } else if (ad === "is_bitti" && veri && durum.aktifIs === veri.kimlik) {
+      isBitti(veri);
+    }
+  },
+};
+
+/* ------------------------------------------------------------------ logolar */
+function logoEl(ad, url, cls, tur) {
+  const kap = h("span", { class: `logo yer ${cls || ""}`, "aria-hidden": "true" }, basHarf(ad));
+  const anahtar = `${tur || "t"}|${ad}`;
+  const uygula = (veri) => {
+    if (!veri) return;
+    kap.classList.remove("yer");
+    kap.textContent = "";
+    kap.append(h("img", { src: veri, alt: "" }));
+  };
+  if (logoOnbellek.has(anahtar)) {
+    const v = logoOnbellek.get(anahtar);
+    if (v && typeof v.then === "function") v.then(uygula); else uygula(v);
+    return kap;
+  }
+  const istek = hazir.then(() => (tur === "lig" ? api().lig_logo(ad, url || null) : api().logo(ad, url || null)))
+    .catch(() => null);
+  logoOnbellek.set(anahtar, istek);
+  istek.then((v) => { logoOnbellek.set(anahtar, v); uygula(v); });
+  return kap;
+}
+
+/* ------------------------------------------------------------------ gezinme */
+function goster(ekran) {
+  durum.ekran = ekran;
+  for (const el of document.querySelectorAll(".ekran")) el.hidden = el.id !== `ekran-${ekran}`;
+  const sekmeAdi = ekran === "detay" ? durum.detayGeri : ekran;
+  for (const b of document.querySelectorAll(".sekme")) {
+    if (b.dataset.git === sekmeAdi) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  }
+  window.scrollTo(0, 0);
+  if (ekran === "liste") listeYukle(durum.gun);
+  if (ekran === "analiz") analizCiz();
+  if (ekran === "gecmis") gecmisCiz();
+}
+document.addEventListener("click", (e) => {
+  const git = e.target.closest("[data-git]");
+  if (git) { goster(git.dataset.git); }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && durum.ekran === "detay") { goster(durum.detayGeri); }
+  if (e.key === "/" && durum.ekran === "liste" && document.activeElement.tagName !== "INPUT") {
+    e.preventDefault();
+    const a = $("#liste-ara"); if (a) a.focus();
+  }
+  if (e.altKey && ["1", "2", "3"].includes(e.key)) { goster(["liste", "analiz", "gecmis"][Number(e.key) - 1]); }
+});
+
+/* ------------------------------------------------------------------ günün tahminleri */
+async function listeYukle(gun, zorla) {
+  await hazir;
+  durum.gun = gun || durum.gun || durum.bugun;
+  if (!durum.listeler[durum.gun] || zorla) {
+    if (!durum.listeler[durum.gun]) listeCiz();
+    try {
+      durum.listeler[durum.gun] = await api().gunun_listesi(durum.gun, !!zorla);
+    } catch (err) {
+      durum.listeler[durum.gun] = { hata: String(err && err.message || err), maclar: [] };
+    }
+  }
+  listeCiz();
+}
+
+function listeBasligi(veri) {
+  const gunlerde = (g) => h("button", { type: "button", "aria-pressed": String(durum.gun === g),
+    onclick: () => { durum.gun = g; listeYukle(g); } }, g === durum.bugun ? "Bugün" : "Yarın");
+  const sayi = veri && veri.maclar ? gorunenMaclar(veri).length : null;
+  const baslik = sayi === null ? (durum.gun === durum.bugun ? "Bugünün maçları" : "Yarının maçları")
+    : `${durum.gun === durum.bugun ? "Bugün" : "Yarın"} ${sayi} maç`;
+  const ara = h("input", { class: "ara", id: "liste-ara", type: "search", placeholder: "Takım ya da lig ara",
+    "aria-label": "Takım ya da lig ara", value: durum.filtre,
+    oninput: (e) => { durum.filtre = e.target.value; listeGovdesiCiz(); } });
+  const gol = h("label", { class: "secim" },
+    h("input", { type: "checkbox", checked: durum.sadeceGol, onchange: (e) => { durum.sadeceGol = e.target.checked; listeGovdesiCiz(); } }),
+    "Yalnız gol fiyatı olanlar");
+  return [
+    h("p", { class: "kategori" }, `GÜNÜN TAHMİNLERİ · ${trUpper(tarihYazi(durum.gun))}`),
+    h("div", { class: "ust-satir" },
+      h("h1", { class: "baslik", id: "liste-baslik" }, baslik),
+      h("div", { class: "sag" }, ara, gol, h("div", { class: "hap-grup", role: "group", "aria-label": "Gün" },
+        gunlerde(durum.bugun), gunlerde(durum.yarin)))),
+  ];
+}
+
+function gorunenMaclar(veri) {
+  const simdi = Date.now();
+  const q = durum.filtre.trim().toLocaleLowerCase("tr-TR");
+  return (veri.maclar || []).filter((m) => {
+    if (Date.parse(m.baslama_utc) <= simdi) return false;
+    if (durum.sadeceGol && !m.gol_fiyati) return false;
+    if (!q) return true;
+    return `${m.ev} ${m.dep} ${m.lig}`.toLocaleLowerCase("tr-TR").includes(q);
+  });
+}
+
+function listeCiz() {
+  const kok = $("#ekran-liste");
+  const veri = durum.listeler[durum.gun];
+  kok.replaceChildren(...listeBasligi(veri), h("div", { id: "liste-govde" }));
+  listeGovdesiCiz();
+}
+
+function kiyasEl(ms, kucuk) {
+  const [p1, px, p2] = ms;
+  const k = h("div", { class: "kiyas" },
+    h("span", { class: "sol sayi" }, yuzde(p1)),
+    h("span", { class: "orta etiket" }, `X ${yuzde(px)}`),
+    h("span", { class: "sag sayi" }, yuzde(p2)),
+    h("div", { class: `cubuk${kucuk ? "" : " genis"}` },
+      h("span", { class: "k", style: { width: `${100 * (p1 || 0)}%` } }),
+      h("span", { class: "x", style: { width: `${100 * (px || 0)}%` } }),
+      h("span", { class: "f", style: { width: `${100 * (p2 || 0)}%` } })));
+  return k;
+}
+
+function listeGovdesiCiz() {
+  const govde = $("#liste-govde");
+  if (!govde) return;
+  const veri = durum.listeler[durum.gun];
+  const baslikEl = $("#liste-baslik");
+  if (!veri) {
+    govde.replaceChildren(...Array.from({ length: 9 }, () => h("div", { class: "iskelet" })));
+    return;
+  }
+  if (veri.hata) {
+    govde.replaceChildren(h("div", { class: "bos" }, h("h2", {}, "Liste hazırlanamadı"),
+      h("p", {}, veri.hata), h("button", { class: "dugme", type: "button", onclick: () => listeYukle(durum.gun, true) }, "Yeniden dene")));
+    return;
+  }
+  const maclar = gorunenMaclar(veri);
+  if (baslikEl) baslikEl.textContent = `${durum.gun === durum.bugun ? "Bugün" : "Yarın"} ${maclar.length} maç`;
+  if (!maclar.length) {
+    govde.replaceChildren(h("div", { class: "bos" },
+      h("h2", {}, durum.filtre ? "Aramaya uyan maç yok" : "Bu gün için keskin fiyatlı maç yok"),
+      h("p", {}, durum.filtre ? "Aramayı değiştirin ya da temizleyin." :
+        "Fiyat listesi bu gün için başlamamış maç içermiyor. Veriyi güncelleyin ya da Maç analizi ekranından iki takım yazın."),
+      h("button", { class: "dugme", type: "button", onclick: () => goster("analiz") }, "Maç analizine geç")));
+    return;
+  }
+  const parcalar = [];
+  // Kahraman: modelin en net gördüğü sonuç (en yüksek MS olasılığı).
+  let enIyi = null;
+  for (const m of maclar) {
+    const i = m.ms.indexOf(Math.max(...m.ms));
+    if (!enIyi || m.ms[i] > enIyi.p) enIyi = { m, i, p: m.ms[i] };
+  }
+  if (enIyi && !durum.filtre) {
+    const m = enIyi.m;
+    const kim = enIyi.i === 0 ? `${m.ev} kazanır` : enIyi.i === 2 ? `${m.dep} kazanır` : "berabere biter";
+    parcalar.push(h("div", { class: "kahraman", role: "button", tabindex: "0",
+      "aria-label": `${m.ev} - ${m.dep} analizini aç`,
+      onclick: () => macAc(m), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); macAc(m); } } },
+      h("div", { class: "kahraman-sayi sayi" }, yuzdeEl(enIyi.p)),
+      h("div", { class: "kahraman-metin" },
+        h("p", { class: "etiket", style: { margin: "0 0 10px", color: "#1F3BFF" } }, "MODELİN EN NET GÖRDÜĞÜ SONUÇ"),
+        h("div", { class: "mac" }, logoEl(m.ev, m.logo_ev), h("span", { class: "ad" }, m.ev),
+          h("span", { class: "etiket" }, "–"), logoEl(m.dep, m.logo_dep), h("span", { class: "ad" }, m.dep)),
+        h("p", { class: "not" }, `Modele göre ${kim}. ${m.saat} · ${m.lig}. Olasılık keskin piyasa fiyatından; kesinlik değil.`))));
+  }
+  const gruplar = new Map();
+  for (const m of maclar) {
+    if (!gruplar.has(m.lig)) gruplar.set(m.lig, []);
+    gruplar.get(m.lig).push(m);
+  }
+  const sirali = [...gruplar.entries()].sort((a, b) => {
+    if ((a[0] === "Diğer ligler") !== (b[0] === "Diğer ligler")) return a[0] === "Diğer ligler" ? 1 : -1;
+    return a[1][0].baslama_utc.localeCompare(b[1][0].baslama_utc) || a[0].localeCompare(b[0], "tr");
+  });
+  for (const [lig, liste] of sirali) {
+    const ligLogo = liste.find((m) => m.lig_logo);
+    parcalar.push(h("section", { class: "lig", "aria-label": lig },
+      h("div", { class: "lig-baslik" },
+        lig === "Diğer ligler" ? null : logoEl(lig, ligLogo ? ligLogo.lig_logo : null, "lig-logo", "lig"),
+        h("h2", {}, lig), h("span", { class: "etiket" }, `${liste.length} MAÇ`)),
+      liste.map(satirEl)));
+  }
+  govde.replaceChildren(...parcalar);
+}
+
+function satirEl(m) {
+  const eski = m.eski_fiyat;
+  return h("button", { type: "button", class: "satir", onclick: () => macAc(m),
+    "aria-label": `${m.saat} ${m.ev} - ${m.dep}: ev ${yuzde(m.ms[0])}, beraberlik ${yuzde(m.ms[1])}, deplasman ${yuzde(m.ms[2])}` },
+    h("span", { class: "saat" }, m.saat),
+    h("span", { class: "takim ev" }, h("span", { class: "ad" }, m.ev), logoEl(m.ev, m.logo_ev)),
+    kiyasEl(m.ms, true),
+    h("span", { class: "takim" }, logoEl(m.dep, m.logo_dep), h("span", { class: "ad" }, m.dep)),
+    h("span", { class: "ek" },
+      h("span", { class: "etiket" }, "2,5 ÜST"), h("span", { class: "deger sayi" }, m.gol_fiyati ? yuzde(m.ust25) : "—"),
+      h("span", { class: "etiket" }, eski ? "ESKİ FİYAT" : "KG VAR"),
+      h("span", { class: `deger sayi${eski ? " uyari-isaret" : ""}` }, eski ? "!" : (m.gol_fiyati ? yuzde(m.kg) : "—"))),
+    h("span", { class: "ok", "aria-hidden": "true" }, "›"));
+}
+
+function macAc(m) {
+  durum.detayGeri = "liste";
+  durum.sorgu = { ev: m.ev, dep: m.dep, lig: m.lig, saat: m.saat, gun: m.gun, logo_ev: m.logo_ev, logo_dep: m.logo_dep,
+    lig_logo: m.lig_logo };
+  isBaslat(() => api().mac_analizi(m.gun, m.anahtar));
+}
+
+/* ------------------------------------------------------------------ işler ve ilerleme */
+async function isBaslat(baslatici) {
+  await hazir;
+  goster("detay");
+  durum.sonuc = null;
+  const q = durum.sorgu || {};
+  const kok = $("#ekran-detay");
+  kok.replaceChildren(
+    geriDugme(),
+    h("p", { class: "kategori" }, "ANALİZ HAZIRLANIYOR"),
+    h("div", { class: "eslesme" },
+      h("div", { class: "taraf ev" }, h("h1", {}, q.ev || ""), logoEl(q.ev, q.logo_ev, "buyuk")),
+      h("span", { class: "ayrac" }, "–"),
+      h("div", { class: "taraf" }, logoEl(q.dep, q.logo_dep, "buyuk"), h("h1", {}, q.dep || ""))),
+    h("p", { class: "ipucu" }, "Motor ve otomatik araştırma çalışıyor. Ağdan okunan kaynaklar birkaç saniye sürebilir."),
+    h("ol", { class: "adimlar", id: "adimlar", "aria-live": "polite" }));
+  try {
+    durum.aktifIs = await baslatici();
+  } catch (err) {
+    hataCiz(String(err && err.message || err));
+    return;
+  }
+  const kimlik = durum.aktifIs;
+  const yokla = async () => {
+    if (durum.aktifIs !== kimlik) return;
+    const d = await api().is_durumu(kimlik);
+    if (!d) return;
+    adimlariCiz(d.adimlar);
+    if (d.durum === "calisiyor") setTimeout(yokla, 600); else isBitti(d);
+  };
+  setTimeout(yokla, 400);
+}
+
+function adimlariCiz(adimlar) {
+  const ol = $("#adimlar");
+  if (!ol) return;
+  const yazi = { basladi: "çalışıyor", tamam: "tamam", atlandi: "atlandı", hata: "eksik" };
+  ol.replaceChildren(...(adimlar || []).map((a) => h("li", { "data-durum": a.durum },
+    h("span", { class: "durum-isaret", "aria-hidden": "true" }), h("span", {}, a.baslik),
+    h("span", { class: "etiket" }, trUpper(yazi[a.durum] || a.durum)))));
+}
+
+function isBitti(d) {
+  if (durum.sonuc && durum.sonuc._kimlik === d.kimlik) return;
+  durum.aktifIs = null;
+  if (d.durum === "tamam" && d.sonuc) {
+    durum.sonuc = { ...d.sonuc, _kimlik: d.kimlik };
+    sonucCiz(d.sonuc);
+  } else if (d.durum === "reddedildi") {
+    hataCiz(d.hata, true);
+  } else {
+    hataCiz(d.hata || "Analiz tamamlanamadı.");
+  }
+}
+
+function geriDugme() {
+  const ad = { liste: "Listeye dön", analiz: "Maç analizine dön", gecmis: "Geçmişe dön" }[durum.detayGeri];
+  return h("button", { type: "button", class: "geri", onclick: () => goster(durum.detayGeri) }, `← ${ad}`);
+}
+
+function hataCiz(metin, kapsam) {
+  const kok = $("#ekran-detay");
+  kok.replaceChildren(geriDugme(),
+    h("p", { class: "kategori risk" }, kapsam ? "ANALİZ YAPILMADI" : "ANALİZ TAMAMLANAMADI"),
+    h("h1", { class: "baslik" }, kapsam ? "Bu maç incelenmiyor" : "Analiz tamamlanamadı"),
+    h("p", { class: "not-satiri risk" }, metin,
+      h("span", { class: "ince" }, kapsam ? "Kural ve doğrulama her analizden önce uygulanır."
+        : "Veriyi güncelleyip yeniden deneyin; sorun sürerse takım adlarını kontrol edin.")));
+}
+
+/* ------------------------------------------------------------------ sonuç */
+function blok(baslik, etiket, govde, tam) {
+  return h("section", { class: "blok", style: tam ? { gridColumn: "1 / -1" } : null },
+    h("div", { class: "blok-baslik" }, h("h2", {}, baslik), etiket ? h("span", { class: "etiket" }, etiket) : null), govde);
+}
+function oranSatir(ad, p, renk) {
+  return h("div", { class: "oran-satir" }, h("span", { class: "ad" }, ad),
+    h("div", { class: `tek-cubuk${renk === "f" ? " f" : ""}` }, h("span", { style: { width: `${100 * (p || 0)}%` } })),
+    h("span", { class: "deger sayi" }, yuzde(p)));
+}
+function secenek(s, ad) {
+  for (const aile of s.aileler || []) for (const o of aile.secenekler || []) if (o.ad === ad) return o.p;
+  return null;
+}
+function aileBul(s, no) { return (s.aileler || []).find((a) => a.no === no) || { secenekler: [] }; }
+
+function sonucCiz(s) {
+  const m = s.mac || {};
+  const a = s.ana || {};
+  const ms = [a["MS 1"], a["MS X"], a["MS 2"]];
+  const enBuyuk = Math.max(...ms.map((x) => x || 0));
+  const kim = ms[0] === enBuyuk ? `${m.ev} ${yuzde(ms[0])} ile kazanır` :
+    ms[2] === enBuyuk ? `${m.dep} ${yuzde(ms[2])} ile kazanır` : `en olası sonuç beraberlik (${yuzde(ms[1])})`;
+  const fiyatli = s.tur === "fiyatli";
+  const kunye = [m.lig, m.gun ? tarihYazi(m.gun) : null, m.saat].filter(Boolean).join(" · ");
+  const eskiFiyat = s.fiyat && s.fiyat.yas_sa !== null && s.fiyat.yas_sa > 2;
+  const golVar = !(s.aileler || []).some((x) => x.no === "4" && x.durum !== "hesaplandı");
+  const kok = $("#ekran-detay");
+  const renkli = (i) => (ms[i] === enBuyuk ? (i === 0 ? "ev-renk" : i === 2 ? "dep-renk" : "") : "soluk");
+
+  kok.replaceChildren(
+    geriDugme(),
+    h("div", { class: "mac-kunye" },
+      m.lig ? logoEl(m.lig, m.lig_logo, "lig-logo", "lig") : null,
+      h("span", { class: "etiket" }, trUpper(kunye)),
+      h("span", { class: `hap ${fiyatli ? "kobalt" : "cerceve"}` }, trUpper(s.motor)),
+      eskiFiyat ? h("span", { class: "hap fusya" }, "ESKİ FİYAT") : null,
+      !golVar ? h("span", { class: "hap soluk" }, "GOL FİYATI YOK") : null),
+    h("div", { class: "eslesme" },
+      h("div", { class: "taraf ev" }, h("h1", {}, m.ev), logoEl(m.ev, m.logo_ev, "buyuk")),
+      h("span", { class: "ayrac" }, "–"),
+      h("div", { class: "taraf" }, logoEl(m.dep, m.logo_dep, "buyuk"), h("h1", {}, m.dep))),
+    h("div", { class: "uclu" },
+      h("div", {}, h("div", { class: `buyuk-sayi sayi ${renkli(0)}` }, yuzdeEl(ms[0])), h("span", { class: "etiket" }, "EV SAHİBİ KAZANIR")),
+      h("div", {}, h("div", { class: `buyuk-sayi sayi ${renkli(1)}` }, yuzdeEl(ms[1])), h("span", { class: "etiket" }, "BERABERLİK")),
+      h("div", {}, h("div", { class: `buyuk-sayi sayi ${renkli(2)}` }, yuzdeEl(ms[2])), h("span", { class: "etiket" }, "DEPLASMAN KAZANIR"))),
+    h("div", { class: "cubuk genis", "aria-hidden": "true" },
+      h("span", { class: "k", style: { width: `${100 * (ms[0] || 0)}%` } }),
+      h("span", { class: "x", style: { width: `${100 * (ms[1] || 0)}%` } }),
+      h("span", { class: "f", style: { width: `${100 * (ms[2] || 0)}%` } })),
+    h("p", { class: "not-satiri" }, `Modele göre ${kim}.`,
+      h("span", { class: "ince" }, golVar
+        ? `2,5 gol üstü ${yuzde(a["2.5 Üst"])} · karşılıklı gol ${yuzde(a["KG Var"])} · ${s.motor}`
+        : `Keskin 2,5 fiyatı yok: gol pazarları gösterilmiyor · ${s.motor}`)),
+    h("div", { class: "izgara" },
+      golVar ? golBlogu(s) : null,
+      golVar ? skorBlogu(s) : null,
+      yariBlogu(s),
+      golVar ? takimBlogu(s, m) : null,
+      golVar ? kornerBlogu(s) : null,
+      arastirmaBlogu(s),
+      veriBlogu(s),
+      ailelerBlogu(s)));
+  $("#sahne").focus({ preventScroll: true });
+}
+
+function golBlogu(s) {
+  const merdiven = (s.alt_ust || []).map((r) => oranSatir(`${r.cizgi.replace(".", ",")} üst`, r.ust));
+  const kg = [oranSatir("Karşılıklı gol var", secenek(s, "KG Var")), oranSatir("Karşılıklı gol yok", secenek(s, "KG Yok"), "f")];
+  const aralik = aileBul(s, "5").secenekler.map((o) => oranSatir(o.ad, o.p));
+  return blok("Goller", "ALT/ÜST 0,5 – 6,5", [...merdiven, h("div", { style: { height: "18px" } }), ...kg,
+    aralik.length ? h("p", { class: "etiket", style: { margin: "18px 0 0" } }, "TOPLAM GOL ARALIĞI") : null, ...aralik]);
+}
+
+function isiRengi(p, max) {
+  const a = max > 0 ? Math.min(1, p / max) : 0;
+  return { background: `rgba(31, 59, 255, ${0.06 + 0.94 * a})`, color: a > 0.5 ? "#fff" : "#0B0F1A" };
+}
+
+function skorBlogu(s) {
+  const t = s.skor_tablosu;
+  const parcalar = [];
+  if (t) {
+    const n = t.boyut;
+    const max = Math.max(...t.hucreler.flat());
+    const izgara = h("div", { class: "isi", style: { gridTemplateColumns: `24px repeat(${n}, 1fr)` },
+      role: "table", "aria-label": "Skor olasılık ısı haritası; satır ev sahibi golü, sütun deplasman golü" });
+    izgara.append(h("span", {}));
+    for (let j = 0; j < n; j++) izgara.append(h("span", { class: "eksen" }, j));
+    for (let i = 0; i < n; i++) {
+      izgara.append(h("span", { class: "eksen" }, i));
+      for (let j = 0; j < n; j++) {
+        const p = t.hucreler[i][j];
+        izgara.append(h("span", { class: "hucre", style: isiRengi(p, max), title: `${i}-${j}: ${yuzde(p, 1)}` },
+          p >= 0.01 ? yuzde(p, 0).slice(1) : ""));
+      }
+    }
+    parcalar.push(h("div", { class: "isi-baslik" }, h("span", { class: "etiket" }, "SATIR: EV SAHİBİ GOLÜ"),
+      h("span", { class: "etiket" }, `SÜTUN: DEPLASMAN · DİĞER ${yuzde(t.diger, 1)}`)), izgara);
+  }
+  const e = s.en_olasi_skorlar || {};
+  const liste = (rows, cls) => h("div", { class: "skor-listesi" }, (rows || []).map((r, i) =>
+    h("div", { class: i === 0 && cls ? "ilk" : "" }, h("span", { class: "skor sayi" }, r.skor), h("span", { class: "p" }, yuzde(r.olasilik, 1)))));
+  parcalar.push(h("p", { class: "etiket", style: { margin: "20px 0 0" } }, "EN OLASI MAÇ SONU SKORLARI"), liste(e.ms, true));
+  if ((e.iy || []).length) parcalar.push(h("p", { class: "etiket", style: { margin: "18px 0 0" } }, "İLK YARI"), liste(e.iy));
+  if ((e["2y"] || []).length) parcalar.push(h("p", { class: "etiket", style: { margin: "18px 0 0" } }, "İKİNCİ YARI"), liste(e["2y"]));
+  return blok("Skor", "ISI HARİTASI", parcalar);
+}
+
+function kiyasSatiri(etiket, p1, px, p2) {
+  return h("div", { class: "kiyas-satir" }, h("div", { class: "kiyas" },
+    h("span", { class: "sol sayi" }, yuzde(p1)), h("span", { class: "orta" }, `${etiket} · X ${yuzde(px)}`),
+    h("span", { class: "sag sayi" }, yuzde(p2)),
+    h("div", { class: "cubuk" }, h("span", { class: "k", style: { width: `${100 * (p1 || 0)}%` } }),
+      h("span", { class: "x", style: { width: `${100 * (px || 0)}%` } }),
+      h("span", { class: "f", style: { width: `${100 * (p2 || 0)}%` } }))));
+}
+
+function yariBlogu(s) {
+  const p = (ad) => secenek(s, ad);
+  const parcalar = [kiyasSatiri("İLK YARI", p("İY 1"), p("İY X"), p("İY 2")),
+    kiyasSatiri("İKİNCİ YARI", p("2Y 1"), p("2Y X"), p("2Y 2"))];
+  const t = s.iyms;
+  if (t) {
+    const max = Math.max(...t.flat().map((x) => x || 0));
+    const ad = ["1", "X", "2"];
+    const iz = h("div", { class: "isi", style: { gridTemplateColumns: "60px repeat(3, 1fr)" }, role: "table",
+      "aria-label": "İlk yarı / maç sonu olasılıkları" });
+    iz.append(h("span", { class: "eksen" }, "İY \\ MS"));
+    for (const b of ad) iz.append(h("span", { class: "eksen" }, `MS ${b}`));
+    t.forEach((row, i) => {
+      iz.append(h("span", { class: "eksen" }, `İY ${ad[i]}`));
+      row.forEach((v, j) => iz.append(h("span", { class: "hucre", style: { ...isiRengi(v || 0, max), aspectRatio: "2.4" },
+        title: `İY/MS ${ad[i]}/${ad[j]}: ${yuzde(v, 1)}` }, yuzde(v, v !== null && v < 0.1 ? 1 : 0))));
+    });
+    parcalar.push(h("p", { class: "etiket", style: { margin: "18px 0 0" } }, "İLK YARI / MAÇ SONU"), iz);
+  }
+  return blok("Yarılar", "YARI MOTORU", parcalar);
+}
+
+function takimBlogu(s, m) {
+  const p = (ad) => secenek(s, ad);
+  const satir = [];
+  for (const c of ["0.5", "1.5", "2.5"]) {
+    satir.push(h("div", { class: "kiyas-satir" }, h("div", { class: "kiyas" },
+      h("span", { class: "sol sayi" }, yuzde(p(`Ev ${c} Üst`))), h("span", { class: "orta" }, `${c.replace(".", ",")} GOL ÜSTÜ`),
+      h("span", { class: "sag sayi" }, yuzde(p(`Dep ${c} Üst`))))));
+  }
+  const hnd = [["-1", "EV −1"], ["+1", "EV +1"]].map(([k, et]) => kiyasSatiri(`HANDİKAP ${et}`,
+    p(`Hnd(${k}) 1`), p(`Hnd(${k}) X`), p(`Hnd(${k}) 2`)));
+  return blok("Takım golleri ve handikap", `${trUpper(m.ev)} · ${trUpper(m.dep)}`, [...satir, ...hnd]);
+}
+
+function kornerBlogu(s) {
+  const k = s.korner_kart;
+  const p = (ad) => secenek(s, ad);
+  const ust = h("div", { class: "buyuk-ikili" },
+    h("div", {}, h("span", { class: "etiket" }, "BEKLENEN KORNER"),
+      h("div", { class: "sayi" }, k ? sayi(k.beklenen_korner) : "—"),
+      k ? h("div", { class: "alt etiket" }, `EV ${sayi(k.ev_korner)}`, `DEP ${sayi(k.dep_korner)}`) : null),
+    h("div", {}, h("span", { class: "etiket" }, "BEKLENEN KART"),
+      h("div", { class: "sayi" }, k ? sayi(k.beklenen_kart) : "—"),
+      k ? h("div", { class: "alt etiket" }, `EV ${sayi(k.ev_kart)}`, `DEP ${sayi(k.dep_kart)}`) : null));
+  const cizgi = ["Korner 8.5 Üst", "Korner 9.5 Üst", "Korner 10.5 Üst", "Kart 3.5 Üst", "Kart 4.5 Üst", "Kart 5.5 Üst"]
+    .filter((ad) => p(ad) !== null).map((ad) => oranSatir(ad.replace(/(\d)\.5/, "$1,5"), p(ad)));
+  const kaynak = k ? `${k.kaynak}${k.hakem ? ` · hakem ${k.hakem}` : ""}` : "Lig tabanı: takıma özel model keskin fiyat ister.";
+  return blok("Korner ve kart", k ? "MODEL TAHMİNİ" : "LİG TABANI", [k ? ust : null, ...cizgi,
+    h("p", { class: "ipucu", style: { fontSize: "14px" } }, kaynak)]);
+}
+
+function arastirmaBlogu(s) {
+  const ar = s.arastirma || {};
+  const satirlar = (ar.basliklar || []).map((b) => h("div", { class: "arastirma-satir" },
+    h("span", { class: "baslik-ad" }, b.baslik),
+    h("span", { class: `metin${b.metin ? "" : " yok"}` }, b.metin || "bulunamadı")));
+  const govde = [];
+  if (ar.hata) govde.push(h("p", { class: "not-satiri risk" }, "Otomatik araştırma çalışmadı.", h("span", { class: "ince" }, ar.hata)));
+  govde.push(...satirlar);
+  if ((ar.kaynaklar || []).length) {
+    govde.push(h("p", { class: "etiket", style: { margin: "18px 0 0" } }, "KAYNAKLAR"),
+      h("ul", { class: "kaynaklar" }, ar.kaynaklar.map((k) => h("li", {}, k))));
+  }
+  return blok("Araştırma", ar.toplam ? `${ar.bulunan}/${ar.toplam} BAŞLIK BULUNDU` : "", govde, true);
+}
+
+function veriBlogu(s) {
+  const f = s.fiyat;
+  const satir = (k, v) => h("div", { class: "veri-satir" }, h("span", { class: "k" }, k), h("span", {}, v));
+  const govde = [satir("Motor", s.motor_notu || s.motor)];
+  if (f) {
+    const x12 = (f.x12 || []).map((o) => sayi(o, 2)).join(" / ");
+    govde.push(satir("Fiyat", `${f.kaynak} · 1X2 ${x12}${f.ou25 ? ` · 2,5 Ü/A ${f.ou25.map((o) => sayi(o, 2)).join(" / ")}` : ""}`));
+    govde.push(satir("Fiyat yaşı", f.yas_sa === null ? "bilinmiyor" : `${sayi(f.yas_sa, 1)} saat`));
+    if ((f.kaynaklar || []).length > 1) govde.push(satir("Birleşen kaynak", f.kaynaklar.join(", ")));
+  }
+  if (s.mac && s.mac.arsiv) {
+    const ar = s.mac.arsiv;
+    govde.push(satir("Arşiv eşleşmesi", `${ar.bolum}: ${ar.ev} – ${ar.dep} · son veri ${ar.son_veri}`));
+  }
+  const k = s.karne || {};
+  const ozet = k._ozet;
+  const pazarlar = ["MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var"].filter((p) => k[p]);
+  if (ozet && pazarlar.length) {
+    govde.push(h("p", { class: "etiket", style: { margin: "20px 0 4px" } },
+      `GEÇMİŞ ÖLÇÜM · ${Number(ozet.mac).toLocaleString("tr-TR")} MAÇ · ${ozet.lig} LİG · ${ozet.donem ? ozet.donem.join(" – ") : ""}`));
+    for (const p of pazarlar) {
+      const r = k[p];
+      govde.push(satir(p.replace(".", ","), `ortalama tahmin ${yuzde(r.tahmin, 1)}, gerçekleşen ${yuzde(r.gercek, 1)} · kalibrasyon sapması ${yuzde(r.ece, 1)}`));
+    }
+    govde.push(h("p", { class: "ipucu", style: { fontSize: "13.5px" } },
+      "scripts/pazar_karnesi.py arşiv ölçümü (Kapanış + Yarı Motoru, sızıntısız ileri yürüyen test). Geçmiş isabet gelecek sonucu garanti etmez."));
+  }
+  if ((s.eksikler || []).length) {
+    govde.push(h("p", { class: "etiket", style: { margin: "20px 0 0" } }, "EKSİKLER VE UYARILAR"),
+      h("ul", { class: "eksik-listesi" }, s.eksikler.map((e) => h("li", {}, e))));
+  }
+  return blok("Veri ve güven", s.olusturma_utc ? `HAZIRLANDI ${new Date(s.olusturma_utc).toLocaleString("tr-TR")}` : "", govde, true);
+}
+
+function ailelerBlogu(s) {
+  const satirlar = (s.aileler || []).map((a) => {
+    const hap = a.durum === "hesaplandı" ? h("span", { class: "hap cerceve" }, `${a.secenekler.length} SEÇENEK`)
+      : h("span", { class: "hap soluk" }, trUpper(a.durum));
+    const d = h("details", { class: "aile" },
+      h("summary", {}, h("span", { class: "no" }, a.no.padStart(2, "0")), h("span", { class: "ad" }, a.ad), hap,
+        h("span", { class: "ac", "aria-hidden": "true" }, "+")));
+    if (a.durum === "hesaplandı") {
+      d.append(h("div", { class: "icerik" }, a.secenekler.map((o) => h("div", { class: "oran-satir" },
+        h("span", { class: "ad" }, o.ad),
+        h("div", { class: "tek-cubuk" }, h("span", { style: { width: `${100 * (o.p || 0)}%` } })),
+        h("span", { class: "deger sayi", title: a.asya ? `iade ${yuzde(o.iade, 1)} · yarım kazanç ${yuzde(o.yarim_kazanc, 1)} · yarım kayıp ${yuzde(o.yarim_kayip, 1)}` : null },
+          yuzde(o.p, o.p < 0.1 ? 1 : 0))))));
+      if (a.asya) d.append(h("p", { class: "neden" }, "Asya çizgilerinde değer tam kazanma olasılığıdır; iade ve yarım sonuçlar üzerine gelince görünür."));
+      if (a.neden) d.append(h("p", { class: "neden" }, a.neden));
+    } else {
+      d.append(h("p", { class: "neden" }, a.neden));
+    }
+    return d;
+  });
+  const hesap = (s.aileler || []).filter((a) => a.durum === "hesaplandı").length;
+  return blok("Tüm pazarlar", `20 AİLEDEN ${hesap} HESAPLANDI`, satirlar, true);
+}
+
+/* ------------------------------------------------------------------ maç analizi */
+function analizCiz() {
+  const kok = $("#ekran-analiz");
+  if (kok.dataset.hazir) return;
+  kok.dataset.hazir = "1";
+  const alanEv = takimAlani("ev", "Ev sahibi", "Galatasaray");
+  const alanDep = takimAlani("dep", "Deplasman", "Fenerbahçe");
+  const form = h("form", { class: "form", onsubmit: (e) => { e.preventDefault(); elleBaslat(); } },
+    alanEv, h("button", { type: "button", class: "degistir", title: "Takımları yer değiştir", "aria-label": "Takımları yer değiştir",
+      onclick: () => { const a = $("#takim-ev"), b = $("#takim-dep"); [a.value, b.value] = [b.value, a.value]; } }, "⇄"),
+    alanDep, h("button", { type: "submit", class: "dugme ana" }, "Analiz et"));
+  kok.replaceChildren(
+    h("p", { class: "kategori" }, "MAÇ ANALİZİ"),
+    h("h1", { class: "baslik", id: "analiz-baslik" }, "İki takımı yazın"),
+    form,
+    h("p", { class: "ipucu" }, "Maç fiyat listesindeyse Kapanış + Yarı Motoru, değilse İlk Motor çalışır; form, iç-dış saha, lig durumu, aralarındaki maçlar, sakat ve cezalılar, hakem ve açıklandıysa ilk 11 otomatik araştırılır. Türkçe ve İngilizce takma adlar tanınır (GS, Barça, Man Utd)."),
+    h("div", { id: "analiz-ret" }));
+}
+
+function takimAlani(kim, etiket, ornek) {
+  const id = `takim-${kim}`;
+  const liste = h("ul", { class: "oneriler", id: `${id}-liste`, role: "listbox", hidden: true });
+  let secili = -1, oneriler = [], zaman = null;
+  const input = h("input", { id, type: "text", autocomplete: "off", spellcheck: "false", placeholder: ornek,
+    role: "combobox", "aria-autocomplete": "list", "aria-expanded": "false", "aria-controls": `${id}-liste` });
+  const kapat = () => { liste.hidden = true; input.setAttribute("aria-expanded", "false"); secili = -1; };
+  const ciz = () => {
+    liste.replaceChildren(...oneriler.map((o, i) => h("li", { role: "option", id: `${id}-o${i}`, "aria-selected": String(i === secili),
+      onmousedown: (e) => { e.preventDefault(); input.value = o.ad; kapat(); } },
+      h("span", {}, o.ad), h("span", { class: "etiket" }, trUpper(o.not)))));
+    liste.hidden = !oneriler.length;
+    input.setAttribute("aria-expanded", String(!!oneriler.length));
+    if (secili >= 0) input.setAttribute("aria-activedescendant", `${id}-o${secili}`); else input.removeAttribute("aria-activedescendant");
+  };
+  input.addEventListener("input", () => {
+    clearTimeout(zaman);
+    zaman = setTimeout(async () => {
+      await hazir;
+      oneriler = input.value.trim().length >= 2 ? await api().takim_ara(input.value) : [];
+      secili = -1; ciz();
+    }, 140);
+  });
+  input.addEventListener("keydown", (e) => {
+    if (liste.hidden) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); secili = Math.min(oneriler.length - 1, secili + 1); ciz(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); secili = Math.max(0, secili - 1); ciz(); }
+    else if (e.key === "Enter" && secili >= 0) { e.preventDefault(); input.value = oneriler[secili].ad; kapat(); }
+    else if (e.key === "Escape") { kapat(); }
+  });
+  input.addEventListener("blur", () => setTimeout(kapat, 120));
+  return h("div", { class: "alan" }, h("label", { class: "etiket", for: id }, trUpper(etiket)), input, liste);
+}
+
+async function elleBaslat() {
+  await hazir;
+  const ev = $("#takim-ev").value.trim(), dep = $("#takim-dep").value.trim();
+  const ret = $("#analiz-ret");
+  ret.replaceChildren();
+  for (const l of document.querySelectorAll(".oneriler")) l.hidden = true;
+  if (!ev || !dep) { bildir("İki takım adını da yazın.", true); return; }
+  const k = await api().kapsam_denetle(ev, dep);
+  if (!k.uygun) {
+    ret.replaceChildren(h("p", { class: "not-satiri risk ret" }, k.neden,
+      h("span", { class: "ince" }, "Kural her analizden önce uygulanır.")));
+    return;
+  }
+  durum.detayGeri = "analiz";
+  durum.sorgu = { ev, dep };
+  isBaslat(() => api().elle_analiz(ev, dep));
+}
+
+/* ------------------------------------------------------------------ geçmiş */
+async function gecmisCiz() {
+  await hazir;
+  const kok = $("#ekran-gecmis");
+  const liste = await api().gecmis();
+  const baslik = [h("p", { class: "kategori" }, "GEÇMİŞ ANALİZLER"),
+    h("h1", { class: "baslik", id: "gecmis-baslik" }, liste.length ? `${liste.length} analiz` : "Henüz analiz yok")];
+  if (!liste.length) {
+    kok.replaceChildren(...baslik, h("div", { class: "bos" },
+      h("p", {}, "Açtığınız her maç analizi bu bilgisayarda saklanır ve burada listelenir."),
+      h("button", { class: "dugme", type: "button", onclick: () => goster("liste") }, "Günün tahminlerine git")));
+    return;
+  }
+  kok.replaceChildren(...baslik, h("div", { style: { marginTop: "26px" } }, liste.map((g) => {
+    const a = g.ana || {};
+    return h("div", { class: "gecmis-satir" },
+      h("span", { class: "etiket" }, trUpper(`${g.gun ? tarihYazi(g.gun) : ""}${g.saat ? " · " + g.saat : ""}`)),
+      h("button", { type: "button", class: "ac-dugme", onclick: () => gecmisAc(g) },
+        logoEl(g.ev, g.logo_ev), `${g.ev} – ${g.dep}`, logoEl(g.dep, g.logo_dep)),
+      kiyasEl([a["MS 1"], a["MS X"], a["MS 2"]], true),
+      h("span", { class: "etiket" }, trUpper(`${g.motor || ""}`)),
+      h("button", { type: "button", class: "sil", onclick: async () => { await api().gecmis_sil(g.kimlik); gecmisCiz(); } }, "Sil"));
+  })));
+}
+
+async function gecmisAc(g) {
+  const s = await api().gecmis_ac(g.kimlik);
+  if (!s) { bildir("Analiz dosyası bulunamadı.", true); return; }
+  durum.detayGeri = "gecmis";
+  goster("detay");
+  durum.sonuc = s;
+  sonucCiz(s);
+}
+
+/* ------------------------------------------------------------------ veri güncelleme ve açılış */
+$("#yenile-dugmesi").addEventListener("click", async (e) => {
+  const b = e.currentTarget;
+  b.disabled = true;
+  b.textContent = "Güncelleniyor";
+  try {
+    await hazir;
+    const r = await api().yenile();
+    bildir(r.mesaj, !r.tamam);
+    if (r.tamam) {
+      if (r.fiyat_dosyasi_utc) veriZamani(r.fiyat_dosyasi_utc);
+      if (r.degisti) { durum.listeler = {}; if (durum.ekran === "liste") listeYukle(durum.gun, true); }
+    }
+  } finally {
+    b.disabled = false;
+    b.textContent = "Veriyi güncelle";
+  }
+});
+
+function veriZamani(utc) {
+  if (!utc) return;
+  const d = new Date(utc);
+  $("#veri-zamani").textContent = `FİYAT DOSYASI ${d.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).toLocaleUpperCase("tr-TR")}`;
+}
+
+(async function ac() {
+  listeCiz();
+  await hazir;
+  const b = await api().baslangic();
+  durum.baslangic = b;
+  durum.bugun = b.bugun; durum.yarin = b.yarin; durum.gun = b.bugun;
+  $("#tarih-etiketi").textContent = trUpper(tarihYazi(b.bugun));
+  veriZamani(b.fiyat_dosyasi_utc);
+  listeYukle(b.bugun);
+})();

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futbol Dehası</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="atla" href="#sahne">İçeriğe geç</a>
+<header class="kunye">
+  <div class="kunye-ic">
+    <button class="isaret-dugme" type="button" data-git="liste" aria-label="Günün tahminleri">
+      <svg class="isaret" viewBox="20 20 980 430" aria-hidden="true" focusable="false">
+        <path d="M60,60 L250,250 M250,60 L60,250" stroke="#0B0F1A" stroke-width="64" stroke-linecap="round"/>
+        <path d="M250,330 Q470,520 700,300" fill="none" stroke="#1F3BFF" stroke-width="46" stroke-linecap="round"/>
+        <path d="M610,300 L712,288 L716,390" fill="none" stroke="#1F3BFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="850" cy="170" r="108" fill="none" stroke="#E0007A" stroke-width="64"/>
+      </svg>
+    </button>
+    <nav class="sekmeler" aria-label="Ekranlar">
+      <button type="button" class="sekme" data-git="liste" aria-current="page">Günün tahminleri</button>
+      <button type="button" class="sekme" data-git="analiz">Maç analizi</button>
+      <button type="button" class="sekme" data-git="gecmis">Geçmiş</button>
+    </nav>
+    <div class="kunye-sag">
+      <span class="etiket" id="tarih-etiketi"></span>
+      <button type="button" class="dugme ikincil" id="yenile-dugmesi">Veriyi güncelle</button>
+    </div>
+  </div>
+  <div class="kalin-cizgi"></div>
+</header>
+
+<main id="sahne" tabindex="-1">
+  <section class="ekran" id="ekran-liste" aria-labelledby="liste-baslik"></section>
+  <section class="ekran" id="ekran-analiz" aria-labelledby="analiz-baslik" hidden></section>
+  <section class="ekran" id="ekran-gecmis" aria-labelledby="gecmis-baslik" hidden></section>
+  <section class="ekran" id="ekran-detay" aria-label="Maç analizi sonucu" hidden></section>
+</main>
+
+<div class="bildirim" id="bildirim" role="status" aria-live="polite" hidden></div>
+
+<footer class="alt-kunye">
+  <span>BAHİS TAVSİYESİ DEĞİLDİR · BİLGİ AMAÇLIDIR</span>
+  <span id="veri-zamani"></span>
+</footer>
+<script src="uygulama.js"></script>
+</body>
+</html>

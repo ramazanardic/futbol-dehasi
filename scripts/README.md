@@ -24,6 +24,9 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `oran_kaydi_arkaplan.ps1`: oran kaydını Windows'ta pencere açmadan arka planda kurar / durdurur / kaldırır.
 - `tam_analiz.py`: oran dışı tam maç dosyası (eksikler, yoğunluk, form, karşılaşma geçmişi, keskin piyasa).
 - `open_matchday_tahmin.py`: Open-Matchday 100+ ligden birini eğitip fikstür tahmini veya backtest (`make open-matchday`).
+- `uygulama_baslat.pyw`: masaüstü uygulaması (pywebview penceresi, sunucu yok); günün tahminleri ve iki takım yazılarak maç analizi. Konsolsuz açılır; kurulum `pip install -e ".[app]"`.
+- `uygulama_kisayol.ps1`: uygulama için Masaüstü ve Başlat menüsü kısayolu oluşturur (`-Kaldir` ile siler).
+- `uygulama_simge.py`: uygulama simgesini (`src/quantfoot/uygulama/simge.ico`) logo işaretinden yeniden üretir.
 
 ## 2. GitHub Actions'ın çalıştırdıkları
 
