@@ -1,7 +1,7 @@
 # Polymarket maç önü deneyi
 
-Maç önü kayıt: 51.
-Son taramada Polymarket referansı: 180. Yeni birebir eşleşme: 3.
+Maç önü kayıt: 61.
+Son taramada Polymarket referansı: 175. Yeni birebir eşleşme: 10.
 
 Çizgi, takım sırası ve başlama saati eşit. İki kaynak en fazla 30 dakika aralıklı, 45 dakikadan taze. Kayıt maçtan en az 30 dakika önce. Canlı kararları değiştirmez.
 İlk iki kol: mevcut fiyat modeli ve %20 Polymarket fiyatı içeren karışım. Akış grubunda üç kol aynı maçlarda kıyaslanır. İşaret yalnız aynı 1X2 tarafındaki büyük YES işlemleri ve aynı yönlü taze fiyat hareketinden gelir; tüm para akışı değildir.
