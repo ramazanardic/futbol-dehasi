@@ -47,9 +47,6 @@ jobs:
       - name: Hata analizi (tutmayan seçimlerin nedenleri)
         # reports/ileri_kayit/HATALAR.md + hata_analizi.json; yalnız defteri okur, kural değiştirmez.
         run: python scripts/hata_analizi.py || echo "::warning::hata analizi üretilemedi"
-      - name: Günün en güvenilir 5 seçimi
-        # reports/ileri_kayit/GUVENLI_5.md + guvenli_5.json; yalnız defteri okur, olasılık değiştirmez.
-        run: python scripts/guvenli_kupon.py --gunluk || echo "::warning::güvenli 5 listesi üretilemedi"
       - name: Global fiyat kuralı karnesi
         # reports/ileri_kayit/GLOBAL_SECIM.md + global_secim.json; seçimler kaydet adımında maç öncesi yazılır.
         run: python scripts/global_secim_karnesi.py || echo "::warning::global seçim karnesi üretilemedi"

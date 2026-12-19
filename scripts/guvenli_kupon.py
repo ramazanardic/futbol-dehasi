@@ -18,13 +18,11 @@ B. Tutmayan seçimler: ileri yürüyen lojistik model; pazar türü, lig, Pinnac
    Bet365 ile Pinnacle farkı ve favori gücü motor olasılığının ötesinde isabeti açıklıyor mu.
 C. İleri kayıt: maç öncesi kaydedilen motor olasılığı ve gerçek Nesine oranıyla aynı seçim kuralı, gün gün kupon.
 
-``--gunluk`` henüz başlamamış maçlardan günün listesini reports/ileri_kayit/GUVENLI_5.md ve .json olarak yazar.
-Liste olasılığı değiştirmez, tahmin üretmez; mevcut tahminleri okur ve sıralar. Değer onayı değildir: Nesine'nin
-marjı yüzünden bu seçimlerin beklenen getirisi eksidir (raporda sayılarla).
+Yalnız ölçüm aracıdır: günlük seçim listesi üretmez (Aralık 2026'da kaldırıldı; Nesine'nin marjı yüzünden bu
+seçimlerin beklenen getirisi eksidir, raporda sayılarla).
 
     python scripts/pazar_karnesi.py --tahmin-kaydet /tmp/karne.npz
     python scripts/guvenli_kupon.py --tahmin /tmp/karne.npz      # rapor
-    python scripts/guvenli_kupon.py --gunluk                       # günün listesi
 """
 
 from __future__ import annotations
@@ -44,21 +42,15 @@ for p in (ROOT / "src", ROOT / "scripts"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from quantfoot.data.fixture_scope import excluded  # noqa: E402
-from quantfoot.evaluation.ileri_kayit import Ledger  # noqa: E402
-
 OUT_JSON = ROOT / "reports" / "research" / "guvenli_kupon.json"
 OUT_MD = ROOT / "reports" / "research" / "guvenli_kupon.md"
 DILIM_JSON = ROOT / "data" / "calibration" / "guvenli_kupon.json"
-GUNLUK_MD = ROOT / "reports" / "ileri_kayit" / "GUVENLI_5.md"
-GUNLUK_JSON = ROOT / "reports" / "ileri_kayit" / "guvenli_5.json"
 
 NESINE_EN_DUSUK_ORAN = 1.05
 TABANLAR = (1.05, 1.10, 1.20, 1.30, 1.50)
 ILK_K = (1, 3, 5)
 KUPON = 5
 DILIM_SINIRLARI = (0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85)
-TR = dt.timezone(dt.timedelta(hours=3))
 
 # Arşiv pazarı -> Nesine adı. Tümleyenler "1 - pazar" olarak türetilir.
 TUMLEYEN = {"ÇŞ 1X": "MS 2", "ÇŞ X2": "MS 1", "ÇŞ 12": "MS X", "İY ÇŞ 1X": "İY 2", "İY ÇŞ X2": "İY 1",
@@ -173,13 +165,6 @@ def dilim_tablosu(best: pd.DataFrame) -> list[dict]:
         rows.append({"alt": lo_, "ust": round(min(hi_, 1.0), 2), "n": int(len(s)), "tahmin": round(float(s.p.mean()), 4),
                      "gercek": round(float(s.y.mean()), 4), "aralik": [round(lo, 4), round(hi, 4)]})
     return rows
-
-
-def gecmis_isabet(p: float, dilimler: list[dict]) -> dict | None:
-    for r in dilimler:
-        if r["alt"] <= p < r["ust"] or (r["ust"] >= 1.0 and p >= r["alt"]):
-            return r
-    return None
 
 
 # ------------------------------------------------------------------------------------------
@@ -330,89 +315,12 @@ def run_ileri(d: pd.DataFrame, meta: dict) -> dict:
     return out
 
 
-# ------------------------------------------------------------------------------------------
-# Günlük liste
-# ------------------------------------------------------------------------------------------
-def _ts(s: str) -> dt.datetime:
-    return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
-
-
-def bekleyen_secimler(simdi: dt.datetime, saat: float = 24.0, ledger: Ledger | None = None) -> pd.DataFrame:
-    """Henüz başlamamış (``saat`` içinde başlayacak) maçların son maç öncesi Nesine kaydı, seçim seçim."""
-    ledger = ledger or Ledger(ROOT / "data" / "ileri_kayit")
-    nesine, tahmin = ledger.read_canonical("nesine", "tahminler")
-    ad = {r["id"]: r for r in tahmin}
-    son: dict[str, dict] = {}
-    for r in nesine:
-        if not r.get("motor_p") or not r.get("oranlar") or not r.get("kickoff_utc") or excluded(r):
-            continue
-        ko, kayit = _ts(r["kickoff_utc"]), _ts(r["kayit_utc"])
-        if not (simdi < ko <= simdi + dt.timedelta(hours=saat)) or kayit >= ko:
-            continue
-        if r["id"] not in son or kayit > _ts(son[r["id"]]["kayit_utc"]):
-            son[r["id"]] = r
-    rows = []
-    for mid, r in son.items():
-        t = ad.get(mid, {})
-        if excluded(t):
-            continue
-        for k, o in r["oranlar"].items():
-            p = r["motor_p"].get(k)
-            try:
-                o = float(o)
-            except (TypeError, ValueError):
-                continue
-            if p is None or not o > 1:
-                continue
-            rows.append({"id": mid, "pazar": k, "p": float(p), "oran": o, "kickoff_utc": r["kickoff_utc"],
-                         "kayit_utc": r["kayit_utc"], "ev": t.get("home"), "dep": t.get("away"), "lig": t.get("lig")})
-    return pd.DataFrame(rows)
-
-
-def gunluk_liste(d: pd.DataFrame, dilimler: list[dict], taban: float = NESINE_EN_DUSUK_ORAN, k: int = KUPON) -> list[dict]:
-    if d.empty:
-        return []
-    best = mac_basi_en_iyi(d, taban).sort_values(["p", "id"], ascending=[False, True]).head(k)
-    out = []
-    def metin(x):
-        return x if isinstance(x, str) and x else None
-
-    for r in best.itertuples():
-        g = gecmis_isabet(r.p, dilimler)
-        out.append({"id": r.id, "ev": metin(r.ev), "dep": metin(r.dep), "lig": metin(r.lig), "kickoff_utc": r.kickoff_utc,
-                    "pazar": r.pazar, "p": round(float(r.p), 4), "oran": float(r.oran),
-                    "gecmis_dilim": None if g is None else {"aralik": [g["alt"], g["ust"]], "n": g["n"],
-                                                             "gercek": g["gercek"]}})
-    return out
-
-
 def _pct(x) -> str:
     return "—" if x is None or (isinstance(x, float) and not np.isfinite(x)) else f"%{100 * x:.1f}".replace(".", ",")
 
 
 def _sayi(x, n: int = 2) -> str:
     return f"{x:.{n}f}".replace(".", ",")
-
-
-def gunluk_md(liste: list[dict], simdi: dt.datetime, taban: float) -> str:
-    lines = ["# Günün en güvenilir 5 seçimi (Nesine)", "",
-             f"Üretim: {simdi.astimezone(TR):%d.%m.%Y %H:%M} TSİ. Önümüzdeki 24 saatte başlayacak maçlar; her maçtan "
-             f"motorun en yüksek olasılık verdiği tek seçim, Nesine oranı ≥ {_sayi(taban)}. Sıralama motor olasılığıdır; "
-             "olasılık değişmez, değer onayı değildir. Ölçüm: reports/research/guvenli_kupon.md.", ""]
-    if not liste:
-        return "\n".join([*lines, "Şu an listelenecek maç yok.", ""])
-    for i, r in enumerate(liste, 1):
-        ko = _ts(r["kickoff_utc"]).astimezone(TR)
-        g = r["gecmis_dilim"]
-        gec = (f"; arşivde bu olasılık dilimindeki isabet {_pct(g['gercek'])} ({g['n']} seçim)" if g else "")
-        mac = f"{r['ev']} - {r['dep']}" if r.get("ev") else r["id"]
-        lines.append(f"{i}. {mac} ({ko:%d.%m %H:%M}{', ' + r['lig'] if r.get('lig') else ''}): {r['pazar']}, "
-                     f"olasılık {_pct(r['p'])}, Nesine {_sayi(r['oran'])}{gec}")
-    p_hepsi = math.prod(r["p"] for r in liste)
-    o_hepsi = math.prod(r["oran"] for r in liste)
-    lines += ["", f"{len(liste)}'li kupon: oran {_sayi(o_hepsi)}, hepsinin tutma olasılığı {_pct(p_hepsi)}, "
-              f"beklenen getiri {_yuzde_isaretli(p_hepsi * o_hepsi - 1)}", ""]
-    return "\n".join(lines)
 
 
 # ------------------------------------------------------------------------------------------
@@ -512,21 +420,8 @@ def write_md(egri: dict, arsiv: dict, hata: dict, ileri: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tahmin", type=Path, help="pazar_karnesi.py --tahmin-kaydet çıktısı (rapor için)")
-    ap.add_argument("--gunluk", action="store_true", help="günün listesini reports/ileri_kayit altına yaz")
-    ap.add_argument("--taban", type=float, default=NESINE_EN_DUSUK_ORAN, help="günlük listede en düşük Nesine oranı")
+    ap.add_argument("--tahmin", type=Path, required=True, help="pazar_karnesi.py --tahmin-kaydet çıktısı")
     a = ap.parse_args(argv)
-    if a.gunluk:
-        simdi = dt.datetime.now(dt.timezone.utc)
-        dilimler = json.loads(DILIM_JSON.read_text(encoding="utf-8"))["dilimler"] if DILIM_JSON.exists() else []
-        liste = gunluk_liste(bekleyen_secimler(simdi), dilimler, a.taban)
-        GUNLUK_JSON.write_text(json.dumps({"uretim_utc": simdi.isoformat(timespec="seconds"), "taban": a.taban,
-                                           "secimler": liste}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        GUNLUK_MD.write_text(gunluk_md(liste, simdi, a.taban), encoding="utf-8")
-        print(f"{GUNLUK_MD.relative_to(ROOT)} yazıldı ({len(liste)} seçim)")
-        return 0
-    if a.tahmin is None:
-        ap.error("--tahmin ya da --gunluk gerekli")
     d_ileri, meta = ileri_secimler()
     egri = nesine_egrisi(d_ileri) if not d_ileri.empty else nesine_egrisi(pd.DataFrame(columns=["p", "oran"]))
     d = arsiv_secimleri(a.tahmin, egri)
@@ -538,7 +433,7 @@ def main(argv: list[str] | None = None) -> int:
     OUT_MD.write_text(write_md(egri, arsiv, hata, ileri), encoding="utf-8")
     DILIM_JSON.write_text(json.dumps({
         "aciklama": "Nesine'nin listeleyeceği seçimlerin (tahmini oran ≥ 1,05) olasılık dilimlerine göre arşiv isabeti. "
-                    "Günlük güvenli 5 listesi (scripts/guvenli_kupon.py --gunluk) gösterim için okur; olasılığı değiştirmez.",
+                    "Yalnız ölçüm kaydıdır; hiçbir çıktı bunu seçim listesi için okumaz.",
         "uretim": dt.date.today().isoformat(), "donem": arsiv["donem"], "dilimler": arsiv["dilimler"]},
         ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{OUT_MD.relative_to(ROOT)} yazıldı")
