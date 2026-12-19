@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-19T14:39:13+00:00.
+Son kayıt turu (UTC) 2026-12-19T14:43:36+00:00.
 Maç öncesi tahmin 1186, doğrulanmış sonuç 865.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -49,6 +49,6 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 2-4 | 63.00 | 94.00 | +49.21% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 3-3 | 57.00 | 85.00 | +49.12% |
 | 2026-12-19 | Leeds United FC – Fulham FC | Skor 3-3 | 84.00 | 125.00 | +48.81% |
+| 2026-12-19 | Leeds United FC – Fulham FC | 6+ Gol | 18.20 | 27.00 | +48.35% |
 | 2026-12-19 | Africain – MC Alger | Skor 0-3 | 42.50 | 63.00 | +48.24% |
 | 2026-12-19 | Kelty Hearts – Clyde | MS 1 + 3.5 Üst | 5.64 | 8.28 | +46.81% |
-| 2026-12-19 | Kelty Hearts – Clyde | MS 1 + 4.5 Üst | 8.79 | 12.80 | +45.62% |
