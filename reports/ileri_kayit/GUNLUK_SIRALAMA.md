@@ -1,0 +1,1079 @@
+# Günlük tahmin sıralaması
+
+Her pazar kendi içinde sıralanır. Örneğin 5.5 Üst için yalnızca en az altı gol çıkan maçlar isabettir. Yüzdeler seçilen maçlardaki başarıyı gösterir. Oran ve getiri ölçülmez.
+
+TSİ 12.00 ve 18.00 listeleri bağımsızdır. Her biri o saatte kaydı bulunan, aynı gün daha sonra başlayacak maçları içerir. Aynı maç iki listede de bulunabilir. Satırları toplamayın.
+
+İlk maç önü tahmini kullanılır. Eşitlikte önce başlama saati, sonra maç kimliği belirleyicidir. K aday yoksa gün o K için sayılmaz. Sonucu eksik maçın yerine alt sıradan maç alınmaz.
+
+İsabet, tahmin ortalaması ve Brier yalnız doğrulanmış seçimlere aittir. Havuz, aynı günlerdeki tüm doğrulanmış adaylarda olayın gerçekleşme sıklığıdır. Düşük Brier daha iyidir. Wilson aralığı yaklaşık %95 düzeyindedir ve aynı gündeki maçların bağımlılığını hesaba katmaz.
+
+MS, KG ve 2.5 pazarları Kapanış motorundan, 5.5 ve yarı pazarları Yarı motorundan alınır. Önceden kaydı olmayan birleşik pazarlar için geçmişe tahmin yazılmaz.
+
+## 12.00 • 2026-12-13 – 2026-12-19
+
+| Pazar | İlk | Gün | Seçim | Eksik | Tutan / ölçülen | İsabet | Wilson | Tahmin | Havuz | Brier |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| MS 1 | 1 | 7 | 7 | 3 | 3 / 4 | %75.0 | %30.1 – %95.4 | %91.2 | %43.2 | 0.2080 |
+| MS 1 | 3 | 7 | 21 | 5 | 13 / 16 | %81.2 | %57.0 – %93.4 | %86.6 | %43.2 | 0.1444 |
+| MS 1 | 5 | 7 | 35 | 8 | 23 / 27 | %85.2 | %67.5 – %94.1 | %83.6 | %43.2 | 0.1174 |
+| MS 1 | 10 | 7 | 70 | 17 | 40 / 53 | %75.5 | %62.4 – %85.1 | %77.6 | %43.2 | 0.1661 |
+| MS X | 1 | 7 | 7 | 4 | 3 / 3 | %100.0 | %43.8 – %100.0 | %33.7 | %25.5 | 0.4406 |
+| MS X | 3 | 7 | 21 | 7 | 8 / 14 | %57.1 | %32.6 – %78.6 | %32.8 | %25.5 | 0.3066 |
+| MS X | 5 | 7 | 35 | 12 | 10 / 23 | %43.5 | %25.6 – %63.2 | %32.8 | %25.5 | 0.2576 |
+| MS X | 10 | 7 | 70 | 19 | 20 / 51 | %39.2 | %27.0 – %52.9 | %31.1 | %25.5 | 0.2471 |
+| MS 2 | 1 | 7 | 7 | 0 | 7 / 7 | %100.0 | %64.6 – %100.0 | %89.8 | %31.3 | 0.0135 |
+| MS 2 | 3 | 7 | 21 | 2 | 16 / 19 | %84.2 | %62.4 – %94.5 | %84.1 | %31.3 | 0.1241 |
+| MS 2 | 5 | 7 | 35 | 3 | 26 / 32 | %81.2 | %64.7 – %91.1 | %79.2 | %31.3 | 0.1399 |
+| MS 2 | 10 | 7 | 70 | 10 | 42 / 60 | %70.0 | %57.5 – %80.1 | %70.2 | %31.3 | 0.1848 |
+| 2.5 Üst | 1 | 7 | 7 | 2 | 3 / 5 | %60.0 | %23.1 – %88.2 | %81.7 | %54.6 | 0.2731 |
+| 2.5 Üst | 3 | 7 | 21 | 2 | 15 / 19 | %78.9 | %56.7 – %91.5 | %78.4 | %54.6 | 0.1646 |
+| 2.5 Üst | 5 | 7 | 35 | 4 | 24 / 31 | %77.4 | %60.2 – %88.6 | %76.7 | %54.6 | 0.1788 |
+| 2.5 Üst | 10 | 7 | 70 | 10 | 44 / 60 | %73.3 | %61.0 – %82.9 | %72.8 | %54.6 | 0.1889 |
+| KG Var | 1 | 7 | 7 | 0 | 5 / 7 | %71.4 | %35.9 – %91.8 | %68.6 | %56.8 | 0.2109 |
+| KG Var | 3 | 7 | 21 | 1 | 12 / 20 | %60.0 | %38.7 – %78.1 | %67.3 | %56.8 | 0.2460 |
+| KG Var | 5 | 7 | 35 | 2 | 21 / 33 | %63.6 | %46.6 – %77.8 | %66.4 | %56.8 | 0.2383 |
+| KG Var | 10 | 7 | 70 | 9 | 38 / 61 | %62.3 | %49.7 – %73.4 | %64.1 | %56.8 | 0.2346 |
+| 2.5 Üst & KG Var | 1 | 7 | 7 | 0 | 6 / 7 | %85.7 | %48.7 – %97.4 | %60.0 | %43.6 | 0.2110 |
+| 2.5 Üst & KG Var | 3 | 7 | 21 | 1 | 12 / 20 | %60.0 | %38.7 – %78.1 | %58.9 | %43.6 | 0.2565 |
+| 2.5 Üst & KG Var | 5 | 7 | 35 | 3 | 18 / 32 | %56.2 | %39.3 – %71.8 | %58.1 | %43.6 | 0.2432 |
+| 2.5 Üst & KG Var | 10 | 7 | 70 | 9 | 33 / 61 | %54.1 | %41.7 – %66.0 | %55.1 | %43.6 | 0.2506 |
+| MS 1 & 2.5 Üst | 1 | 7 | 7 | 2 | 3 / 5 | %60.0 | %23.1 – %88.2 | %73.4 | %26.8 | 0.2285 |
+| MS 1 & 2.5 Üst | 3 | 7 | 21 | 3 | 10 / 18 | %55.6 | %33.7 – %75.4 | %65.6 | %26.8 | 0.2521 |
+| MS 1 & 2.5 Üst | 5 | 7 | 35 | 5 | 17 / 30 | %56.7 | %39.2 – %72.6 | %62.1 | %26.8 | 0.2438 |
+| MS 1 & 2.5 Üst | 10 | 7 | 70 | 10 | 29 / 60 | %48.3 | %36.2 – %60.7 | %54.6 | %26.8 | 0.2385 |
+| MS X & 2.5 Üst | 1 | 7 | 7 | 0 | 1 / 7 | %14.3 | %2.6 – %51.3 | %10.6 | %7.5 | 0.1215 |
+| MS X & 2.5 Üst | 3 | 7 | 21 | 1 | 1 / 20 | %5.0 | %0.9 – %23.6 | %10.0 | %7.5 | 0.0488 |
+| MS X & 2.5 Üst | 5 | 7 | 35 | 2 | 2 / 33 | %6.1 | %1.7 – %19.6 | %9.7 | %7.5 | 0.0568 |
+| MS X & 2.5 Üst | 10 | 7 | 70 | 9 | 4 / 61 | %6.6 | %2.6 – %15.7 | %9.0 | %7.5 | 0.0615 |
+| MS 2 & 2.5 Üst | 1 | 7 | 7 | 1 | 6 / 6 | %100.0 | %61.0 – %100.0 | %69.3 | %20.4 | 0.1036 |
+| MS 2 & 2.5 Üst | 3 | 7 | 21 | 3 | 12 / 18 | %66.7 | %43.7 – %83.7 | %61.1 | %20.4 | 0.1933 |
+| MS 2 & 2.5 Üst | 5 | 7 | 35 | 5 | 19 / 30 | %63.3 | %45.5 – %78.1 | %55.9 | %20.4 | 0.2168 |
+| MS 2 & 2.5 Üst | 10 | 7 | 70 | 8 | 28 / 62 | %45.2 | %33.4 – %57.5 | %46.0 | %20.4 | 0.2160 |
+| İY 1 | 1 | 7 | 7 | 3 | 1 / 4 | %25.0 | %4.6 – %69.9 | %73.1 | %36.4 | 0.4033 |
+| İY 1 | 3 | 7 | 21 | 5 | 9 / 16 | %56.2 | %33.2 – %76.9 | %66.9 | %36.4 | 0.2653 |
+| İY 1 | 5 | 7 | 35 | 8 | 18 / 27 | %66.7 | %47.8 – %81.4 | %64.1 | %36.4 | 0.2395 |
+| İY 1 | 10 | 7 | 70 | 18 | 31 / 52 | %59.6 | %46.1 – %71.8 | %59.1 | %36.4 | 0.2451 |
+| İY X | 1 | 7 | 7 | 2 | 3 / 5 | %60.0 | %23.1 – %88.2 | %50.0 | %35.0 | 0.2354 |
+| İY X | 3 | 7 | 21 | 7 | 7 / 14 | %50.0 | %26.8 – %73.2 | %48.8 | %35.0 | 0.2359 |
+| İY X | 5 | 7 | 35 | 13 | 10 / 22 | %45.5 | %26.9 – %65.3 | %48.2 | %35.0 | 0.2338 |
+| İY X | 10 | 7 | 70 | 24 | 20 / 46 | %43.5 | %30.2 – %57.8 | %46.9 | %35.0 | 0.2422 |
+| İY 2 | 1 | 7 | 7 | 0 | 6 / 7 | %85.7 | %48.7 – %97.4 | %70.7 | %28.5 | 0.1696 |
+| İY 2 | 3 | 7 | 21 | 1 | 15 / 20 | %75.0 | %53.1 – %88.8 | %63.5 | %28.5 | 0.2088 |
+| İY 2 | 5 | 7 | 35 | 3 | 21 / 32 | %65.6 | %48.3 – %79.6 | %58.9 | %28.5 | 0.2201 |
+| İY 2 | 10 | 7 | 70 | 12 | 32 / 58 | %55.2 | %42.5 – %67.3 | %52.2 | %28.5 | 0.2236 |
+| İY 1.5 Üst | 1 | 7 | 7 | 2 | 1 / 5 | %20.0 | %3.6 – %62.4 | %58.9 | %38.6 | 0.3115 |
+| İY 1.5 Üst | 3 | 7 | 21 | 3 | 9 / 18 | %50.0 | %29.0 – %71.0 | %55.6 | %38.6 | 0.2562 |
+| İY 1.5 Üst | 5 | 7 | 35 | 6 | 12 / 29 | %41.4 | %25.5 – %59.3 | %53.8 | %38.6 | 0.2486 |
+| İY 1.5 Üst | 10 | 7 | 70 | 12 | 27 / 58 | %46.6 | %34.3 – %59.2 | %50.4 | %38.6 | 0.2540 |
+| İY KG Var | 1 | 7 | 7 | 2 | 1 / 5 | %20.0 | %3.6 – %62.4 | %30.2 | %21.7 | 0.1848 |
+| İY KG Var | 3 | 7 | 21 | 4 | 2 / 17 | %11.8 | %3.3 – %34.3 | %29.3 | %21.7 | 0.1459 |
+| İY KG Var | 5 | 7 | 35 | 6 | 6 / 29 | %20.7 | %9.8 – %38.4 | %28.8 | %21.7 | 0.1729 |
+| İY KG Var | 10 | 7 | 70 | 13 | 11 / 57 | %19.3 | %11.1 – %31.3 | %26.8 | %21.7 | 0.1628 |
+| İki Yarıda KG Var | 1 | 7 | 7 | 2 | 0 / 5 | %0.0 | %0.0 – %43.4 | %12.4 | %4.9 | 0.0163 |
+| İki Yarıda KG Var | 3 | 7 | 21 | 4 | 1 / 17 | %5.9 | %1.0 – %27.0 | %11.6 | %4.9 | 0.0626 |
+| İki Yarıda KG Var | 5 | 7 | 35 | 6 | 2 / 29 | %6.9 | %1.9 – %22.0 | %11.3 | %4.9 | 0.0658 |
+| İki Yarıda KG Var | 10 | 7 | 70 | 13 | 4 / 57 | %7.0 | %2.8 – %16.7 | %9.9 | %4.9 | 0.0667 |
+| 5.5 Üst | 1 | 7 | 7 | 2 | 0 / 5 | %0.0 | %0.0 – %43.4 | %27.3 | %8.8 | 0.0766 |
+| 5.5 Üst | 3 | 7 | 21 | 2 | 6 / 19 | %31.6 | %15.4 – %54.0 | %23.4 | %8.8 | 0.2239 |
+| 5.5 Üst | 5 | 7 | 35 | 4 | 7 / 31 | %22.6 | %11.4 – %39.8 | %21.6 | %8.8 | 0.1719 |
+| 5.5 Üst | 10 | 7 | 70 | 10 | 13 / 60 | %21.7 | %13.1 – %33.6 | %18.2 | %8.8 | 0.1676 |
+| İY/MS 1/1 | 1 | 7 | 7 | 3 | 1 / 4 | %25.0 | %4.6 – %69.9 | %71.2 | %26.2 | 0.3836 |
+| İY/MS 1/1 | 3 | 7 | 21 | 5 | 9 / 16 | %56.2 | %33.2 – %76.9 | %64.3 | %26.2 | 0.2617 |
+| İY/MS 1/1 | 5 | 7 | 35 | 7 | 16 / 28 | %57.1 | %39.1 – %73.5 | %60.5 | %26.2 | 0.2498 |
+| İY/MS 1/1 | 10 | 7 | 70 | 18 | 26 / 52 | %50.0 | %36.9 – %63.1 | %55.3 | %26.2 | 0.2444 |
+| İY/MS 1/0 | 1 | 7 | 7 | 3 | 0 / 4 | %0.0 | %0.0 – %49.0 | %6.3 | %6.5 | 0.0040 |
+| İY/MS 1/0 | 3 | 7 | 21 | 6 | 0 / 15 | %0.0 | %0.0 – %20.4 | %6.3 | %6.5 | 0.0039 |
+| İY/MS 1/0 | 5 | 7 | 35 | 9 | 0 / 26 | %0.0 | %0.0 – %12.9 | %6.2 | %6.5 | 0.0039 |
+| İY/MS 1/0 | 10 | 7 | 70 | 17 | 2 / 53 | %3.8 | %1.0 – %12.8 | %6.1 | %6.5 | 0.0370 |
+| İY/MS 1/2 | 1 | 7 | 7 | 2 | 1 / 5 | %20.0 | %3.6 – %62.4 | %4.7 | %3.7 | 0.1835 |
+| İY/MS 1/2 | 3 | 7 | 21 | 4 | 1 / 17 | %5.9 | %1.0 – %27.0 | %4.5 | %3.7 | 0.0554 |
+| İY/MS 1/2 | 5 | 7 | 35 | 6 | 2 / 29 | %6.9 | %1.9 – %22.0 | %4.4 | %3.7 | 0.0648 |
+| İY/MS 1/2 | 10 | 7 | 70 | 10 | 3 / 60 | %5.0 | %1.7 – %13.7 | %4.1 | %3.7 | 0.0473 |
+| İY/MS 0/1 | 1 | 7 | 7 | 2 | 0 / 5 | %0.0 | %0.0 – %43.4 | %22.2 | %14.4 | 0.0494 |
+| İY/MS 0/1 | 3 | 7 | 21 | 3 | 4 / 18 | %22.2 | %9.0 – %45.2 | %21.3 | %14.4 | 0.1749 |
+| İY/MS 0/1 | 5 | 7 | 35 | 8 | 6 / 27 | %22.2 | %10.6 – %40.8 | %20.8 | %14.4 | 0.1746 |
+| İY/MS 0/1 | 10 | 7 | 70 | 18 | 11 / 52 | %21.2 | %12.2 – %34.0 | %20.1 | %14.4 | 0.1687 |
+| İY/MS 0/0 | 1 | 7 | 7 | 1 | 3 / 6 | %50.0 | %18.8 – %81.2 | %22.9 | %12.2 | 0.3160 |
+| İY/MS 0/0 | 3 | 7 | 21 | 8 | 4 / 13 | %30.8 | %12.7 – %57.6 | %21.9 | %12.2 | 0.2124 |
+| İY/MS 0/0 | 5 | 7 | 35 | 15 | 4 / 20 | %20.0 | %8.1 – %41.6 | %21.6 | %12.2 | 0.1537 |
+| İY/MS 0/0 | 10 | 7 | 70 | 24 | 9 / 46 | %19.6 | %10.7 – %33.2 | %20.1 | %12.2 | 0.1553 |
+| İY/MS 0/2 | 1 | 7 | 7 | 1 | 0 / 6 | %0.0 | %0.0 – %39.0 | %22.9 | %8.5 | 0.0525 |
+| İY/MS 0/2 | 3 | 7 | 21 | 5 | 3 / 16 | %18.8 | %6.6 – %43.0 | %22.0 | %8.5 | 0.1542 |
+| İY/MS 0/2 | 5 | 7 | 35 | 5 | 6 / 30 | %20.0 | %9.5 – %37.3 | %21.2 | %8.5 | 0.1604 |
+| İY/MS 0/2 | 10 | 7 | 70 | 11 | 12 / 59 | %20.3 | %12.0 – %32.3 | %20.1 | %8.5 | 0.1625 |
+| İY/MS 2/1 | 1 | 7 | 7 | 3 | 0 / 4 | %0.0 | %0.0 – %49.0 | %4.6 | %2.8 | 0.0022 |
+| İY/MS 2/1 | 3 | 7 | 21 | 8 | 0 / 13 | %0.0 | %0.0 – %22.8 | %4.5 | %2.8 | 0.0021 |
+| İY/MS 2/1 | 5 | 7 | 35 | 11 | 0 / 24 | %0.0 | %0.0 – %13.8 | %4.4 | %2.8 | 0.0020 |
+| İY/MS 2/1 | 10 | 7 | 70 | 18 | 3 / 52 | %5.8 | %2.0 – %15.6 | %4.2 | %2.8 | 0.0549 |
+| İY/MS 2/0 | 1 | 7 | 7 | 2 | 0 / 5 | %0.0 | %0.0 – %43.4 | %6.1 | %6.9 | 0.0037 |
+| İY/MS 2/0 | 3 | 7 | 21 | 6 | 2 / 15 | %13.3 | %3.7 – %37.9 | %6.1 | %6.9 | 0.1208 |
+| İY/MS 2/0 | 5 | 7 | 35 | 8 | 2 / 27 | %7.4 | %2.1 – %23.4 | %6.0 | %6.9 | 0.0687 |
+| İY/MS 2/0 | 10 | 7 | 70 | 17 | 4 / 53 | %7.5 | %3.0 – %17.9 | %5.9 | %6.9 | 0.0700 |
+| İY/MS 2/2 | 1 | 7 | 7 | 0 | 6 / 7 | %85.7 | %48.7 – %97.4 | %68.7 | %18.9 | 0.1784 |
+| İY/MS 2/2 | 3 | 7 | 21 | 1 | 13 / 20 | %65.0 | %43.3 – %81.9 | %60.5 | %18.9 | 0.2308 |
+| İY/MS 2/2 | 5 | 7 | 35 | 3 | 18 / 32 | %56.2 | %39.3 – %71.8 | %55.4 | %18.9 | 0.2304 |
+| İY/MS 2/2 | 10 | 7 | 70 | 12 | 26 / 58 | %44.8 | %32.7 – %57.5 | %47.5 | %18.9 | 0.2207 |
+
+### 2026-12-19 • 12.00 listesinin ayrıntıları
+
+Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç durumu göstermez. Saatler TSİ, maç kimliğindeki tarih ve saat UTC olabilir.
+
+<details><summary>MS 1 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191300-kayserispor-boluspor | 19.12 04.36 | 16.00 | %90.0 | Tutmadı |
+| 2 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %85.5 | Eksik |
+| 3 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %83.8 | Tutmadı |
+| 4 | 202612191500-coleraine-fc-bangor-fc | 19.12 10.25 | 18.00 | %82.5 | Tuttu |
+| 5 | 202612191500-manchester-city-fc-hull-city-afc | 19.12 10.25 | 18.00 | %79.9 | Tuttu |
+| 6 | 202612191900-maghreb-as-de-fes-horoya-ac | 19.12 11.25 | 22.00 | %77.5 | Eksik |
+| 7 | 202612191130-chiangrai-united-rasisalai-united | 19.12 04.36 | 14.30 | %77.3 | Tutmadı |
+| 8 | 202612191030-konyaspor-eyupspor | 19.12 04.36 | 13.30 | %77.0 | Tuttu |
+| 9 | 202612191200-kr-reykjavik-ia-akranes | 19.12 08.07 | 15.00 | %76.6 | Eksik |
+| 10 | 202612191500-maidstone-united-fc-walton-and-hersham-fc | 19.12 10.25 | 18.00 | %72.1 | Tutmadı |
+
+</details>
+
+<details><summary>MS X • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192030-deportivo-madryn-colon-de-santa-fe | 19.12 11.41 | 23.30 | %37.0 | Eksik |
+| 2 | 202612191600-africain-mc-alger | 19.12 11.25 | 19.00 | %35.3 | Eksik |
+| 3 | 202612191300-usm-khenchela-mb-rouissat | 19.12 08.07 | 16.00 | %34.2 | Tutmadı |
+| 4 | 202612191330-sekhukhune-united-golden-arrows | 19.12 09.22 | 16.30 | %33.7 | Tutmadı |
+| 5 | 202612191600-ir-tanger-union-touarga-sports | 19.12 11.25 | 19.00 | %32.3 | Eksik |
+| 6 | 202612191330-cosenza-calcio-barletta-calcio | 19.12 04.36 | 16.30 | %32.2 | Tutmadı |
+| 7 | 202612191630-vado-fc-asd-pineto-calcio | 19.12 11.25 | 19.30 | %31.5 | Tuttu |
+| 8 | 202612191600-maccabi-petah-tikva-fc-bnei-sakhnin-fc | 19.12 11.25 | 19.00 | %31.5 | Eksik |
+| 9 | 202612191400-l-r-vicenza-fc-sudtirol | 19.12 05.36 | 17.00 | %31.3 | Tutmadı |
+| 10 | 202612191400-calcio-padova-cesena-fc | 19.12 05.36 | 17.00 | %30.9 | Tutmadı |
+
+</details>
+
+<details><summary>MS 2 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191700-lannion-le-mans-fc | 19.12 11.25 | 20.00 | %93.3 | Tuttu |
+| 2 | 202612191500-limavady-united-fc-larne-fc | 19.12 10.25 | 18.00 | %76.1 | Eksik |
+| 3 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %75.4 | Eksik |
+| 4 | 202612191700-chateaubriant-brest | 19.12 11.25 | 20.00 | %75.4 | Tuttu |
+| 5 | 202612191500-airdrieonians-ross-county | 19.12 10.25 | 18.00 | %67.2 | Tuttu |
+| 6 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %61.6 | Eksik |
+| 7 | 202612191430-thaon-us-quevilly | 19.12 05.36 | 17.30 | %61.5 | Tutmadı |
+| 8 | 202612191730-asteras-tripolis-paok | 19.12 11.25 | 20.30 | %61.1 | Tuttu |
+| 9 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %60.2 | Eksik |
+| 10 | 202612191500-crusaders-fc-glentoran-fc | 19.12 10.25 | 18.00 | %60.1 | Tutmadı |
+
+</details>
+
+<details><summary>2.5 Üst • 177 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %84.1 | Eksik |
+| 2 | 202612191430-bayer-leverkusen-eintracht-frankfurt | 19.12 05.36 | 17.30 | %79.4 | Tuttu |
+| 3 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %77.0 | Tutmadı |
+| 4 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %75.5 | Eksik |
+| 5 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %74.5 | Tuttu |
+| 6 | 202612191430-augsburg-sc-paderborn-07 | 19.12 05.36 | 17.30 | %70.8 | Tuttu |
+| 7 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %69.5 | Tutmadı |
+| 8 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %69.5 | Eksik |
+| 9 | 202612191500-debreceni-vsc-paksi-fc | 19.12 10.25 | 18.00 | %69.0 | Eksik |
+| 10 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %69.0 | Tutmadı |
+
+</details>
+
+<details><summary>KG Var • 177 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %72.8 | Tutmadı |
+| 2 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %70.8 | Eksik |
+| 3 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %70.0 | Tuttu |
+| 4 | 202612191430-bayer-leverkusen-eintracht-frankfurt | 19.12 05.36 | 17.30 | %69.3 | Tuttu |
+| 5 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %66.9 | Eksik |
+| 6 | 202612191500-debreceni-vsc-paksi-fc | 19.12 10.25 | 18.00 | %66.6 | Eksik |
+| 7 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %66.5 | Eksik |
+| 8 | 202612191230-bristol-city-cardiff | 19.12 04.36 | 15.30 | %66.0 | Tuttu |
+| 9 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %65.8 | Tutmadı |
+| 10 | 202612191730-real-sociedad-b-cordoba-cf | 19.12 11.25 | 20.30 | %65.5 | Tuttu |
+
+</details>
+
+<details><summary>2.5 Üst &amp; KG Var • 177 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %65.8 | Tutmadı |
+| 2 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %63.7 | Eksik |
+| 3 | 202612191430-bayer-leverkusen-eintracht-frankfurt | 19.12 05.36 | 17.30 | %63.7 | Tuttu |
+| 4 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %62.6 | Tuttu |
+| 5 | 202612191500-debreceni-vsc-paksi-fc | 19.12 10.25 | 18.00 | %58.1 | Eksik |
+| 6 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %57.8 | Eksik |
+| 7 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %57.5 | Tutmadı |
+| 8 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %57.4 | Eksik |
+| 9 | 202612191430-augsburg-sc-paderborn-07 | 19.12 05.36 | 17.30 | %57.3 | Tuttu |
+| 10 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %56.8 | Tutmadı |
+
+</details>
+
+<details><summary>MS 1 &amp; 2.5 Üst • 177 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %74.9 | Eksik |
+| 2 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %62.1 | Tutmadı |
+| 3 | 202612191500-manchester-city-fc-hull-city-afc | 19.12 10.25 | 18.00 | %59.6 | Tuttu |
+| 4 | 202612191130-chiangrai-united-rasisalai-united | 19.12 04.36 | 14.30 | %58.1 | Tutmadı |
+| 5 | 202612191430-bayer-leverkusen-eintracht-frankfurt | 19.12 05.36 | 17.30 | %58.0 | Tuttu |
+| 6 | 202612191500-york-city-fc-crawley-town-fc | 19.12 10.25 | 18.00 | %49.1 | Tuttu |
+| 7 | 202612191500-afc-bournemouth-coventry-city-fc | 19.12 10.25 | 18.00 | %49.1 | Tutmadı |
+| 8 | 202612191730-worthing-fc-gateshead-fc | 19.12 11.25 | 20.30 | %48.9 | Tutmadı |
+| 9 | 202612191300-sevilla-racing-santander | 19.12 04.36 | 16.00 | %48.4 | Tuttu |
+| 10 | 202612191300-sevilla-fc-real-racing-club | 19.12 04.36 | 16.00 | %48.2 | Eksik |
+
+</details>
+
+<details><summary>MS X &amp; 2.5 Üst • 177 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %12.4 | Tutmadı |
+| 2 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %11.1 | Eksik |
+| 3 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %10.9 | Tutmadı |
+| 4 | 202612191230-bristol-city-cardiff | 19.12 04.36 | 15.30 | %10.7 | Tutmadı |
+| 5 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %10.7 | Eksik |
+| 6 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %10.5 | Eksik |
+| 7 | 202612191200-karlsruher-sc-dynamo-dresden | 19.12 04.36 | 15.00 | %10.3 | Tutmadı |
+| 8 | 202612191730-real-sociedad-b-cordoba-cf | 19.12 11.25 | 20.30 | %10.3 | Tuttu |
+| 9 | 202612191730-liverpool-tottenham | 19.12 11.25 | 20.30 | %10.2 | Tutmadı |
+| 10 | 202612191500-reading-fc-leicester-city-fc | 19.12 10.25 | 18.00 | %10.2 | Tutmadı |
+
+</details>
+
+<details><summary>MS 2 &amp; 2.5 Üst • 177 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %53.1 | Eksik |
+| 2 | 202612191500-limavady-united-fc-larne-fc | 19.12 10.25 | 18.00 | %49.6 | Eksik |
+| 3 | 202612191500-airdrieonians-ross-county | 19.12 10.25 | 18.00 | %47.2 | Tutmadı |
+| 4 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %46.3 | Eksik |
+| 5 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %45.1 | Eksik |
+| 6 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %44.0 | Tutmadı |
+| 7 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %43.9 | Eksik |
+| 8 | 202612191230-barnsley-huddersfield | 19.12 04.36 | 15.30 | %41.4 | Tuttu |
+| 9 | 202612191500-crusaders-fc-glentoran-fc | 19.12 10.25 | 18.00 | %40.3 | Tutmadı |
+| 10 | 202612191500-portadown-fc-carrick-rangers | 19.12 10.25 | 18.00 | %39.9 | Tutmadı |
+
+</details>
+
+<details><summary>İY 1 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191300-kayserispor-boluspor | 19.12 04.36 | 16.00 | %73.1 | Tutmadı |
+| 2 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %66.9 | Eksik |
+| 3 | 202612191500-coleraine-fc-bangor-fc | 19.12 10.25 | 18.00 | %63.3 | Tutmadı |
+| 4 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %62.7 | Tuttu |
+| 5 | 202612191500-manchester-city-fc-hull-city-afc | 19.12 10.25 | 18.00 | %59.8 | Tuttu |
+| 6 | 202612191200-kr-reykjavik-ia-akranes | 19.12 08.07 | 15.00 | %58.6 | Eksik |
+| 7 | 202612191130-chiangrai-united-rasisalai-united | 19.12 04.36 | 14.30 | %58.4 | Tutmadı |
+| 8 | 202612191030-konyaspor-eyupspor | 19.12 04.36 | 13.30 | %55.2 | Tuttu |
+| 9 | 202612191900-maghreb-as-de-fes-horoya-ac | 19.12 11.25 | 22.00 | %54.8 | Eksik |
+| 10 | 202612191500-maidstone-united-fc-walton-and-hersham-fc | 19.12 10.25 | 18.00 | %53.6 | Tuttu |
+
+</details>
+
+<details><summary>İY X • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192030-deportivo-madryn-colon-de-santa-fe | 19.12 11.41 | 23.30 | %52.3 | Eksik |
+| 2 | 202612191600-africain-mc-alger | 19.12 11.25 | 19.00 | %51.7 | Eksik |
+| 3 | 202612191300-usm-khenchela-mb-rouissat | 19.12 08.07 | 16.00 | %50.7 | Tuttu |
+| 4 | 202612191330-sekhukhune-united-golden-arrows | 19.12 09.22 | 16.30 | %49.4 | Tutmadı |
+| 5 | 202612191600-ir-tanger-union-touarga-sports | 19.12 11.25 | 19.00 | %48.6 | Eksik |
+| 6 | 202612191330-marumo-gallants-fc-kaizer-chiefs | 19.12 04.36 | 16.30 | %48.3 | Tuttu |
+| 7 | 202612191300-js-el-biar-us-biskra | 19.12 08.07 | 16.00 | %47.8 | Tuttu |
+| 8 | 202612191330-cosenza-calcio-barletta-calcio | 19.12 04.36 | 16.30 | %47.6 | Tutmadı |
+| 9 | 202612191630-vado-fc-asd-pineto-calcio | 19.12 11.25 | 19.30 | %47.0 | Tutmadı |
+| 10 | 202612191230-northampton-town-fc-exeter-city-fc | 19.12 04.36 | 15.30 | %46.7 | Tutmadı |
+
+</details>
+
+<details><summary>İY 2 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191700-lannion-le-mans-fc | 19.12 11.25 | 20.00 | %77.3 | Tutmadı |
+| 2 | 202612191700-chateaubriant-brest | 19.12 11.25 | 20.00 | %55.0 | Tutmadı |
+| 3 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %54.0 | Eksik |
+| 4 | 202612191500-limavady-united-fc-larne-fc | 19.12 10.25 | 18.00 | %53.5 | Eksik |
+| 5 | 202612191500-airdrieonians-ross-county | 19.12 10.25 | 18.00 | %48.4 | Tutmadı |
+| 6 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %45.7 | Eksik |
+| 7 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %44.7 | Eksik |
+| 8 | 202612191430-thaon-us-quevilly | 19.12 05.36 | 17.30 | %44.1 | Tuttu |
+| 9 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %44.0 | Eksik |
+| 10 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %43.2 | Tutmadı |
+
+</details>
+
+<details><summary>İY 1.5 Üst • 177 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %61.6 | Eksik |
+| 2 | 202612191430-bayer-leverkusen-eintracht-frankfurt | 19.12 05.36 | 17.30 | %57.1 | Tutmadı |
+| 3 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %54.7 | Tutmadı |
+| 4 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %52.2 | Eksik |
+| 5 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %52.0 | Tutmadı |
+| 6 | 202612191430-augsburg-sc-paderborn-07 | 19.12 05.36 | 17.30 | %49.1 | Tutmadı |
+| 7 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %47.7 | Eksik |
+| 8 | 202612191500-manchester-city-fc-hull-city-afc | 19.12 10.25 | 18.00 | %47.2 | Tutmadı |
+| 9 | 202612191500-debreceni-vsc-paksi-fc | 19.12 10.25 | 18.00 | %47.2 | Eksik |
+| 10 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %47.0 | Tutmadı |
+
+</details>
+
+<details><summary>İY KG Var • 177 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %34.2 | Tutmadı |
+| 2 | 202612191430-bayer-leverkusen-eintracht-frankfurt | 19.12 05.36 | 17.30 | %32.8 | Tutmadı |
+| 3 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %32.0 | Eksik |
+| 4 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %31.7 | Tutmadı |
+| 5 | 202612191500-debreceni-vsc-paksi-fc | 19.12 10.25 | 18.00 | %28.6 | Eksik |
+| 6 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %28.6 | Eksik |
+| 7 | 202612191430-augsburg-sc-paderborn-07 | 19.12 05.36 | 17.30 | %28.5 | Tutmadı |
+| 8 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %28.2 | Eksik |
+| 9 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %27.8 | Eksik |
+| 10 | 202612191230-bristol-city-cardiff | 19.12 04.36 | 15.30 | %27.7 | Tuttu |
+
+</details>
+
+<details><summary>İki Yarıda KG Var • 177 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %15.4 | Tutmadı |
+| 2 | 202612191430-bayer-leverkusen-eintracht-frankfurt | 19.12 05.36 | 17.30 | %14.0 | Tutmadı |
+| 3 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %13.9 | Eksik |
+| 4 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %13.5 | Tutmadı |
+| 5 | 202612191500-debreceni-vsc-paksi-fc | 19.12 10.25 | 18.00 | %11.1 | Eksik |
+| 6 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %10.9 | Eksik |
+| 7 | 202612191430-augsburg-sc-paderborn-07 | 19.12 05.36 | 17.30 | %10.8 | Tutmadı |
+| 8 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %10.7 | Tutmadı |
+| 9 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %10.6 | Eksik |
+| 10 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %10.5 | Eksik |
+
+</details>
+
+<details><summary>5.5 Üst • 177 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %30.9 | Eksik |
+| 2 | 202612191430-bayer-leverkusen-eintracht-frankfurt | 19.12 05.36 | 17.30 | %24.1 | Tutmadı |
+| 3 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %21.5 | Tutmadı |
+| 4 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %19.5 | Eksik |
+| 5 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %18.9 | Tutmadı |
+| 6 | 202612191430-augsburg-sc-paderborn-07 | 19.12 05.36 | 17.30 | %15.6 | Tutmadı |
+| 7 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %14.7 | Eksik |
+| 8 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %14.3 | Tutmadı |
+| 9 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %14.3 | Tutmadı |
+| 10 | 202612191500-debreceni-vsc-paksi-fc | 19.12 10.25 | 18.00 | %14.3 | Eksik |
+
+</details>
+
+<details><summary>İY/MS 1/1 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191300-kayserispor-boluspor | 19.12 04.36 | 16.00 | %70.9 | Tutmadı |
+| 2 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %63.7 | Eksik |
+| 3 | 202612191500-coleraine-fc-bangor-fc | 19.12 10.25 | 18.00 | %59.9 | Tutmadı |
+| 4 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %59.8 | Tutmadı |
+| 5 | 202612191500-manchester-city-fc-hull-city-afc | 19.12 10.25 | 18.00 | %56.1 | Tuttu |
+| 6 | 202612191130-chiangrai-united-rasisalai-united | 19.12 04.36 | 14.30 | %54.1 | Tutmadı |
+| 7 | 202612191200-kr-reykjavik-ia-akranes | 19.12 08.07 | 15.00 | %53.8 | Eksik |
+| 8 | 202612191900-maghreb-as-de-fes-horoya-ac | 19.12 11.25 | 22.00 | %51.9 | Eksik |
+| 9 | 202612191030-konyaspor-eyupspor | 19.12 04.36 | 13.30 | %51.6 | Tuttu |
+| 10 | 202612191500-maidstone-united-fc-walton-and-hersham-fc | 19.12 10.25 | 18.00 | %48.6 | Tutmadı |
+
+</details>
+
+<details><summary>İY/MS 1/0 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191400-calcio-padova-cesena-fc | 19.12 05.36 | 17.00 | %6.6 | Tutmadı |
+| 2 | 202612191500-farnham-town-dagenham-and-redbridge-fc | 19.12 10.25 | 18.00 | %6.5 | Eksik |
+| 3 | 202612191400-ss-juve-stabia-mantova-1911 | 19.12 05.36 | 17.00 | %6.5 | Tutmadı |
+| 4 | 202612191200-karlsruher-sc-dynamo-dresden | 19.12 04.36 | 15.00 | %6.4 | Tutmadı |
+| 5 | 202612191230-bristol-city-cardiff | 19.12 04.36 | 15.30 | %6.4 | Tutmadı |
+| 6 | 202612191500-greenock-morton-arbroath | 19.12 10.25 | 18.00 | %6.3 | Tutmadı |
+| 7 | 202612191830-ascoli-modena-fc-2018 | 19.12 11.25 | 21.30 | %6.3 | Eksik |
+| 8 | 202612191230-afc-hornchurch-harrogate-town | 19.12 04.36 | 15.30 | %6.3 | Tutmadı |
+| 9 | 202612191600-ironi-tiberias-hapoel-ironi-kiryat-shmona-fc | 19.12 11.25 | 19.00 | %6.3 | Tutmadı |
+| 10 | 202612191745-fortuna-sittard-sparta-rotterdam | 19.12 11.25 | 20.45 | %6.3 | Tutmadı |
+
+</details>
+
+<details><summary>İY/MS 1/2 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %5.0 | Eksik |
+| 2 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %4.7 | Tutmadı |
+| 3 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %4.4 | Eksik |
+| 4 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %4.3 | Eksik |
+| 5 | 202612191700-chateaubriant-brest | 19.12 11.25 | 20.00 | %4.3 | Tutmadı |
+| 6 | 202612191230-barnsley-huddersfield | 19.12 04.36 | 15.30 | %4.3 | Tuttu |
+| 7 | 202612191500-portadown-fc-carrick-rangers | 19.12 10.25 | 18.00 | %4.2 | Tutmadı |
+| 8 | 202612191500-airdrieonians-ross-county | 19.12 10.25 | 18.00 | %4.2 | Tutmadı |
+| 9 | 202612191100-afturelding-stjarnan-gardabaer | 19.12 07.36 | 14.00 | %4.1 | Eksik |
+| 10 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %4.0 | Eksik |
+
+</details>
+
+<details><summary>İY/MS 0/1 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191900-maghreb-as-de-fes-horoya-ac | 19.12 11.25 | 22.00 | %23.2 | Eksik |
+| 2 | 202612191030-konyaspor-eyupspor | 19.12 04.36 | 13.30 | %22.2 | Tutmadı |
+| 3 | 202612191600-primeiro-de-agosto-asko-kara | 19.12 11.25 | 19.00 | %21.9 | Tuttu |
+| 4 | 202612191500-middlesbrough-fc-portsmouth-fc | 19.12 10.25 | 18.00 | %20.4 | Tuttu |
+| 5 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %20.2 | Tutmadı |
+| 6 | 202612191300-js-el-biar-us-biskra | 19.12 08.07 | 16.00 | %20.1 | Tutmadı |
+| 7 | 202612191300-esenler-erokspor-bandirmaspor | 19.12 04.36 | 16.00 | %20.1 | Tutmadı |
+| 8 | 202612191700-hnk-rijeka-nk-slaven-belupo | 19.12 11.25 | 20.00 | %19.9 | Eksik |
+| 9 | 202612191500-hamilton-academical-alloa-athletic | 19.12 10.25 | 18.00 | %19.8 | Tutmadı |
+| 10 | 202612191500-manchester-city-fc-hull-city-afc | 19.12 10.25 | 18.00 | %19.8 | Tutmadı |
+
+</details>
+
+<details><summary>İY/MS 0/0 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192030-deportivo-madryn-colon-de-santa-fe | 19.12 11.41 | 23.30 | %25.7 | Eksik |
+| 2 | 202612191600-africain-mc-alger | 19.12 11.25 | 19.00 | %24.7 | Eksik |
+| 3 | 202612191300-usm-khenchela-mb-rouissat | 19.12 08.07 | 16.00 | %23.9 | Tutmadı |
+| 4 | 202612191330-sekhukhune-united-golden-arrows | 19.12 09.22 | 16.30 | %22.8 | Tutmadı |
+| 5 | 202612191600-ir-tanger-union-touarga-sports | 19.12 11.25 | 19.00 | %21.4 | Eksik |
+| 6 | 202612191330-marumo-gallants-fc-kaizer-chiefs | 19.12 04.36 | 16.30 | %20.8 | Tuttu |
+| 7 | 202612191300-js-el-biar-us-biskra | 19.12 08.07 | 16.00 | %20.8 | Tutmadı |
+| 8 | 202612191330-cosenza-calcio-barletta-calcio | 19.12 04.36 | 16.30 | %20.8 | Tutmadı |
+| 9 | 202612191630-vado-fc-asd-pineto-calcio | 19.12 11.25 | 19.30 | %20.1 | Tutmadı |
+| 10 | 202612191600-maccabi-petah-tikva-fc-bnei-sakhnin-fc | 19.12 11.25 | 19.00 | %19.9 | Eksik |
+
+</details>
+
+<details><summary>İY/MS 0/2 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191500-limavady-united-fc-larne-fc | 19.12 10.25 | 18.00 | %22.7 | Eksik |
+| 2 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %21.4 | Eksik |
+| 3 | 202612191600-durban-city-fc-al-ahly-tripoli | 19.12 11.25 | 19.00 | %21.3 | Eksik |
+| 4 | 202612191430-saint-pryve-saint-hilaire-orleans | 19.12 05.36 | 17.30 | %20.5 | Tutmadı |
+| 5 | 202612191700-chateaubriant-brest | 19.12 11.25 | 20.00 | %20.4 | Tuttu |
+| 6 | 202612191730-asteras-tripolis-paok | 19.12 11.25 | 20.30 | %20.2 | Tutmadı |
+| 7 | 202612191500-stenhousemuir-inverness-caledonian-thistle | 19.12 10.25 | 18.00 | %20.2 | Tutmadı |
+| 8 | 202612191500-airdrieonians-ross-county | 19.12 10.25 | 18.00 | %20.1 | Tuttu |
+| 9 | 202612191330-marumo-gallants-fc-kaizer-chiefs | 19.12 04.36 | 16.30 | %19.7 | Tutmadı |
+| 10 | 202612191500-bromley-fc-bradford-city-afc | 19.12 10.25 | 18.00 | %19.5 | Tutmadı |
+
+</details>
+
+<details><summary>İY/MS 2/1 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191200-kr-reykjavik-ia-akranes | 19.12 08.07 | 15.00 | %5.3 | Eksik |
+| 2 | 202612191430-bayer-leverkusen-eintracht-frankfurt | 19.12 05.36 | 17.30 | %5.2 | Tutmadı |
+| 3 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %4.9 | Eksik |
+| 4 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %4.8 | Tutmadı |
+| 5 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %4.8 | Tutmadı |
+| 6 | 202612191430-augsburg-sc-paderborn-07 | 19.12 05.36 | 17.30 | %4.6 | Tuttu |
+| 7 | 202612191500-dorking-wanderers-maidenhead-united-fc | 19.12 10.25 | 18.00 | %4.5 | Tutmadı |
+| 8 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %4.5 | Eksik |
+| 9 | 202612191300-sevilla-racing-santander | 19.12 04.36 | 16.00 | %4.5 | Tutmadı |
+| 10 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %4.5 | Tutmadı |
+
+</details>
+
+<details><summary>İY/MS 2/0 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191400-calcio-padova-cesena-fc | 19.12 05.36 | 17.00 | %6.3 | Tutmadı |
+| 2 | 202612191500-farnham-town-dagenham-and-redbridge-fc | 19.12 10.25 | 18.00 | %6.3 | Eksik |
+| 3 | 202612191400-ss-juve-stabia-mantova-1911 | 19.12 05.36 | 17.00 | %6.2 | Tutmadı |
+| 4 | 202612191200-karlsruher-sc-dynamo-dresden | 19.12 04.36 | 15.00 | %6.2 | Tutmadı |
+| 5 | 202612191230-bristol-city-cardiff | 19.12 04.36 | 15.30 | %6.1 | Tutmadı |
+| 6 | 202612191830-ascoli-modena-fc-2018 | 19.12 11.25 | 21.30 | %6.1 | Eksik |
+| 7 | 202612191500-greenock-morton-arbroath | 19.12 10.25 | 18.00 | %6.1 | Tutmadı |
+| 8 | 202612191230-afc-hornchurch-harrogate-town | 19.12 04.36 | 15.30 | %6.1 | Tutmadı |
+| 9 | 202612191600-ironi-tiberias-hapoel-ironi-kiryat-shmona-fc | 19.12 11.25 | 19.00 | %6.1 | Tutmadı |
+| 10 | 202612191745-fortuna-sittard-sparta-rotterdam | 19.12 11.25 | 20.45 | %6.1 | Tutmadı |
+
+</details>
+
+<details><summary>İY/MS 2/2 • 222 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191700-lannion-le-mans-fc | 19.12 11.25 | 20.00 | %75.7 | Tutmadı |
+| 2 | 202612191700-chateaubriant-brest | 19.12 11.25 | 20.00 | %50.7 | Tutmadı |
+| 3 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %50.0 | Eksik |
+| 4 | 202612191500-limavady-united-fc-larne-fc | 19.12 10.25 | 18.00 | %49.8 | Eksik |
+| 5 | 202612191500-airdrieonians-ross-county | 19.12 10.25 | 18.00 | %43.0 | Tutmadı |
+| 6 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %39.1 | Eksik |
+| 7 | 202612191430-thaon-us-quevilly | 19.12 05.36 | 17.30 | %38.1 | Tutmadı |
+| 8 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %37.9 | Eksik |
+| 9 | 202612191730-asteras-tripolis-paok | 19.12 11.25 | 20.30 | %37.4 | Tuttu |
+| 10 | 202612191500-crusaders-fc-glentoran-fc | 19.12 10.25 | 18.00 | %37.0 | Tutmadı |
+
+</details>
+
+## 18.00 • 2026-12-12 – 2026-12-19
+
+| Pazar | İlk | Gün | Seçim | Eksik | Tutan / ölçülen | İsabet | Wilson | Tahmin | Havuz | Brier |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| MS 1 | 1 | 8 | 8 | 1 | 7 / 7 | %100.0 | %64.6 – %100.0 | %87.8 | %41.9 | 0.0163 |
+| MS 1 | 3 | 8 | 24 | 4 | 17 / 20 | %85.0 | %64.0 – %94.8 | %83.8 | %41.9 | 0.1213 |
+| MS 1 | 5 | 8 | 40 | 7 | 27 / 33 | %81.8 | %65.6 – %91.4 | %81.0 | %41.9 | 0.1301 |
+| MS 1 | 10 | 8 | 80 | 17 | 46 / 63 | %73.0 | %61.0 – %82.4 | %74.4 | %41.9 | 0.1629 |
+| MS X | 1 | 8 | 8 | 3 | 3 / 5 | %60.0 | %23.1 – %88.2 | %32.3 | %26.0 | 0.3320 |
+| MS X | 3 | 8 | 24 | 7 | 10 / 17 | %58.8 | %36.0 – %78.4 | %31.6 | %26.0 | 0.3218 |
+| MS X | 5 | 8 | 40 | 10 | 15 / 30 | %50.0 | %33.2 – %66.8 | %30.8 | %26.0 | 0.2874 |
+| MS X | 10 | 8 | 80 | 12 | 27 / 68 | %39.7 | %28.9 – %51.6 | %29.5 | %26.0 | 0.2480 |
+| MS 2 | 1 | 8 | 8 | 1 | 7 / 7 | %100.0 | %64.6 – %100.0 | %87.3 | %32.1 | 0.0195 |
+| MS 2 | 3 | 8 | 24 | 2 | 19 / 22 | %86.4 | %66.7 – %95.3 | %82.0 | %32.1 | 0.1169 |
+| MS 2 | 5 | 8 | 40 | 5 | 28 / 35 | %80.0 | %64.1 – %90.0 | %77.5 | %32.1 | 0.1363 |
+| MS 2 | 10 | 8 | 80 | 12 | 44 / 68 | %64.7 | %52.8 – %75.0 | %67.3 | %32.1 | 0.1899 |
+| 2.5 Üst | 1 | 8 | 8 | 1 | 5 / 7 | %71.4 | %35.9 – %91.8 | %81.1 | %55.7 | 0.2070 |
+| 2.5 Üst | 3 | 8 | 24 | 3 | 15 / 21 | %71.4 | %50.0 – %86.2 | %78.8 | %55.7 | 0.2036 |
+| 2.5 Üst | 5 | 8 | 40 | 4 | 24 / 36 | %66.7 | %50.3 – %79.8 | %76.5 | %55.7 | 0.2238 |
+| 2.5 Üst | 10 | 8 | 80 | 10 | 48 / 70 | %68.6 | %57.0 – %78.2 | %73.2 | %55.7 | 0.2139 |
+| KG Var | 1 | 8 | 8 | 2 | 3 / 6 | %50.0 | %18.8 – %81.2 | %71.6 | %53.9 | 0.2921 |
+| KG Var | 3 | 8 | 24 | 3 | 14 / 21 | %66.7 | %45.4 – %82.8 | %68.8 | %53.9 | 0.2293 |
+| KG Var | 5 | 8 | 40 | 5 | 18 / 35 | %51.4 | %35.6 – %67.0 | %67.4 | %53.9 | 0.2680 |
+| KG Var | 10 | 8 | 80 | 11 | 45 / 69 | %65.2 | %53.4 – %75.4 | %65.0 | %53.9 | 0.2319 |
+| 2.5 Üst & KG Var | 1 | 8 | 8 | 2 | 4 / 6 | %66.7 | %30.0 – %90.3 | %64.0 | %40.2 | 0.2467 |
+| 2.5 Üst & KG Var | 3 | 8 | 24 | 4 | 9 / 20 | %45.0 | %25.8 – %65.8 | %61.2 | %40.2 | 0.2722 |
+| 2.5 Üst & KG Var | 5 | 8 | 40 | 6 | 15 / 34 | %44.1 | %28.9 – %60.5 | %59.4 | %40.2 | 0.2681 |
+| 2.5 Üst & KG Var | 10 | 8 | 80 | 10 | 34 / 70 | %48.6 | %37.2 – %60.0 | %56.1 | %40.2 | 0.2577 |
+| MS 1 & 2.5 Üst | 1 | 8 | 8 | 1 | 4 / 7 | %57.1 | %25.0 – %84.2 | %70.2 | %25.9 | 0.2437 |
+| MS 1 & 2.5 Üst | 3 | 8 | 24 | 2 | 11 / 22 | %50.0 | %30.7 – %69.3 | %63.7 | %25.9 | 0.2505 |
+| MS 1 & 2.5 Üst | 5 | 8 | 40 | 6 | 18 / 34 | %52.9 | %36.7 – %68.5 | %60.3 | %25.9 | 0.2420 |
+| MS 1 & 2.5 Üst | 10 | 8 | 80 | 14 | 31 / 66 | %47.0 | %35.4 – %58.8 | %53.2 | %25.9 | 0.2283 |
+| MS X & 2.5 Üst | 1 | 8 | 8 | 2 | 2 / 6 | %33.3 | %9.7 – %70.0 | %11.6 | %7.4 | 0.2693 |
+| MS X & 2.5 Üst | 3 | 8 | 24 | 3 | 3 / 21 | %14.3 | %5.0 – %34.6 | %10.5 | %7.4 | 0.1209 |
+| MS X & 2.5 Üst | 5 | 8 | 40 | 5 | 5 / 35 | %14.3 | %6.3 – %29.4 | %10.0 | %7.4 | 0.1215 |
+| MS X & 2.5 Üst | 10 | 8 | 80 | 12 | 8 / 68 | %11.8 | %6.1 – %21.5 | %9.1 | %7.4 | 0.1015 |
+| MS 2 & 2.5 Üst | 1 | 8 | 8 | 1 | 6 / 7 | %85.7 | %48.7 – %97.4 | %69.9 | %22.3 | 0.1382 |
+| MS 2 & 2.5 Üst | 3 | 8 | 24 | 4 | 14 / 20 | %70.0 | %48.1 – %85.5 | %61.4 | %22.3 | 0.1751 |
+| MS 2 & 2.5 Üst | 5 | 8 | 40 | 6 | 22 / 34 | %64.7 | %47.9 – %78.5 | %55.2 | %22.3 | 0.2038 |
+| MS 2 & 2.5 Üst | 10 | 8 | 80 | 8 | 37 / 72 | %51.4 | %40.1 – %62.6 | %44.7 | %22.3 | 0.2184 |
+| İY 1 | 1 | 8 | 8 | 1 | 4 / 7 | %57.1 | %25.0 – %84.2 | %68.2 | %39.8 | 0.2619 |
+| İY 1 | 3 | 8 | 24 | 3 | 14 / 21 | %66.7 | %45.4 – %82.8 | %64.3 | %39.8 | 0.2300 |
+| İY 1 | 5 | 8 | 40 | 8 | 21 / 32 | %65.6 | %48.3 – %79.6 | %61.7 | %39.8 | 0.2351 |
+| İY 1 | 10 | 8 | 80 | 16 | 38 / 64 | %59.4 | %47.1 – %70.5 | %56.0 | %39.8 | 0.2356 |
+| İY X | 1 | 8 | 8 | 1 | 2 / 7 | %28.6 | %8.2 – %64.1 | %48.5 | %31.9 | 0.2333 |
+| İY X | 3 | 8 | 24 | 5 | 8 / 19 | %42.1 | %23.1 – %63.7 | %47.4 | %31.9 | 0.2373 |
+| İY X | 5 | 8 | 40 | 10 | 11 / 30 | %36.7 | %21.9 – %54.5 | %46.6 | %31.9 | 0.2365 |
+| İY X | 10 | 8 | 80 | 19 | 22 / 61 | %36.1 | %25.2 – %48.6 | %44.8 | %31.9 | 0.2312 |
+| İY 2 | 1 | 8 | 8 | 1 | 7 / 7 | %100.0 | %64.6 – %100.0 | %67.6 | %28.2 | 0.1108 |
+| İY 2 | 3 | 8 | 24 | 1 | 18 / 23 | %78.3 | %58.1 – %90.3 | %61.4 | %28.2 | 0.2098 |
+| İY 2 | 5 | 8 | 40 | 5 | 23 / 35 | %65.7 | %49.2 – %79.2 | %57.4 | %28.2 | 0.2232 |
+| İY 2 | 10 | 8 | 80 | 13 | 35 / 67 | %52.2 | %40.5 – %63.7 | %49.7 | %28.2 | 0.2265 |
+| İY 1.5 Üst | 1 | 8 | 8 | 1 | 2 / 7 | %28.6 | %8.2 – %64.1 | %57.9 | %34.1 | 0.2958 |
+| İY 1.5 Üst | 3 | 8 | 24 | 2 | 11 / 22 | %50.0 | %30.7 – %69.3 | %55.3 | %34.1 | 0.2555 |
+| İY 1.5 Üst | 5 | 8 | 40 | 5 | 15 / 35 | %42.9 | %28.0 – %59.1 | %53.7 | %34.1 | 0.2567 |
+| İY 1.5 Üst | 10 | 8 | 80 | 11 | 29 / 69 | %42.0 | %31.1 – %53.8 | %50.8 | %34.1 | 0.2495 |
+| İY KG Var | 1 | 8 | 8 | 2 | 2 / 6 | %33.3 | %9.7 – %70.0 | %32.7 | %15.6 | 0.2384 |
+| İY KG Var | 3 | 8 | 24 | 4 | 5 / 20 | %25.0 | %11.2 – %46.9 | %31.0 | %15.6 | 0.1927 |
+| İY KG Var | 5 | 8 | 40 | 7 | 8 / 33 | %24.2 | %12.8 – %41.0 | %29.9 | %15.6 | 0.1865 |
+| İY KG Var | 10 | 8 | 80 | 10 | 15 / 70 | %21.4 | %13.4 – %32.4 | %27.8 | %15.6 | 0.1694 |
+| İki Yarıda KG Var | 1 | 8 | 8 | 2 | 1 / 6 | %16.7 | %3.0 – %56.4 | %14.3 | %3.9 | 0.1375 |
+| İki Yarıda KG Var | 3 | 8 | 24 | 4 | 3 / 20 | %15.0 | %5.2 – %36.0 | %12.9 | %3.9 | 0.1298 |
+| İki Yarıda KG Var | 5 | 8 | 40 | 6 | 3 / 34 | %8.8 | %3.0 – %23.0 | %12.1 | %3.9 | 0.0814 |
+| İki Yarıda KG Var | 10 | 8 | 80 | 10 | 4 / 70 | %5.7 | %2.2 – %13.8 | %10.5 | %3.9 | 0.0564 |
+| 5.5 Üst | 1 | 8 | 8 | 1 | 1 / 7 | %14.3 | %2.6 – %51.3 | %26.2 | %8.0 | 0.1454 |
+| 5.5 Üst | 3 | 8 | 24 | 3 | 5 / 21 | %23.8 | %10.6 – %45.1 | %23.5 | %8.0 | 0.1800 |
+| 5.5 Üst | 5 | 8 | 40 | 5 | 7 / 35 | %20.0 | %10.0 – %35.9 | %21.3 | %8.0 | 0.1558 |
+| 5.5 Üst | 10 | 8 | 80 | 11 | 11 / 69 | %15.9 | %9.1 – %26.3 | %18.2 | %8.0 | 0.1321 |
+| İY/MS 1/1 | 1 | 8 | 8 | 1 | 4 / 7 | %57.1 | %25.0 – %84.2 | %65.8 | %28.5 | 0.2573 |
+| İY/MS 1/1 | 3 | 8 | 24 | 3 | 13 / 21 | %61.9 | %40.9 – %79.2 | %61.4 | %28.5 | 0.2453 |
+| İY/MS 1/1 | 5 | 8 | 40 | 9 | 18 / 31 | %58.1 | %40.8 – %73.6 | %58.8 | %28.5 | 0.2446 |
+| İY/MS 1/1 | 10 | 8 | 80 | 16 | 30 / 64 | %46.9 | %35.2 – %58.9 | %51.4 | %28.5 | 0.2282 |
+| İY/MS 1/0 | 1 | 8 | 8 | 3 | 0 / 5 | %0.0 | %0.0 – %43.4 | %6.3 | %7.1 | 0.0040 |
+| İY/MS 1/0 | 3 | 8 | 24 | 4 | 1 / 20 | %5.0 | %0.9 – %23.6 | %6.2 | %7.1 | 0.0478 |
+| İY/MS 1/0 | 5 | 8 | 40 | 8 | 1 / 32 | %3.1 | %0.6 – %15.7 | %6.2 | %7.1 | 0.0313 |
+| İY/MS 1/0 | 10 | 8 | 80 | 18 | 3 / 62 | %4.8 | %1.7 – %13.3 | %6.1 | %7.1 | 0.0463 |
+| İY/MS 1/2 | 1 | 8 | 8 | 3 | 2 / 5 | %40.0 | %11.8 – %76.9 | %4.9 | %4.2 | 0.3633 |
+| İY/MS 1/2 | 3 | 8 | 24 | 5 | 2 / 19 | %10.5 | %2.9 – %31.4 | %4.6 | %4.2 | 0.0971 |
+| İY/MS 1/2 | 5 | 8 | 40 | 6 | 3 / 34 | %8.8 | %3.0 – %23.0 | %4.4 | %4.2 | 0.0820 |
+| İY/MS 1/2 | 10 | 8 | 80 | 10 | 4 / 70 | %5.7 | %2.2 – %13.8 | %4.1 | %4.2 | 0.0538 |
+| İY/MS 0/1 | 1 | 8 | 8 | 1 | 2 / 7 | %28.6 | %8.2 – %64.1 | %21.5 | %10.7 | 0.2118 |
+| İY/MS 0/1 | 3 | 8 | 24 | 5 | 6 / 19 | %31.6 | %15.4 – %54.0 | %21.1 | %10.7 | 0.2290 |
+| İY/MS 0/1 | 5 | 8 | 40 | 10 | 6 / 30 | %20.0 | %9.5 – %37.3 | %20.5 | %10.7 | 0.1591 |
+| İY/MS 0/1 | 10 | 8 | 80 | 18 | 13 / 62 | %21.0 | %12.7 – %32.6 | %19.6 | %10.7 | 0.1658 |
+| İY/MS 0/0 | 1 | 8 | 8 | 1 | 1 / 7 | %14.3 | %2.6 – %51.3 | %21.5 | %11.3 | 0.1232 |
+| İY/MS 0/0 | 3 | 8 | 24 | 6 | 3 / 18 | %16.7 | %5.8 – %39.2 | %20.5 | %11.3 | 0.1373 |
+| İY/MS 0/0 | 5 | 8 | 40 | 10 | 4 / 30 | %13.3 | %5.3 – %29.7 | %19.8 | %11.3 | 0.1171 |
+| İY/MS 0/0 | 10 | 8 | 80 | 17 | 9 / 63 | %14.3 | %7.7 – %25.0 | %18.3 | %11.3 | 0.1211 |
+| İY/MS 0/2 | 1 | 8 | 8 | 1 | 1 / 7 | %14.3 | %2.6 – %51.3 | %22.5 | %9.9 | 0.1292 |
+| İY/MS 0/2 | 3 | 8 | 24 | 5 | 4 / 19 | %21.1 | %8.5 – %43.3 | %21.4 | %9.9 | 0.1688 |
+| İY/MS 0/2 | 5 | 8 | 40 | 7 | 7 / 33 | %21.2 | %10.7 – %37.8 | %20.8 | %9.9 | 0.1684 |
+| İY/MS 0/2 | 10 | 8 | 80 | 15 | 14 / 65 | %21.5 | %13.3 – %33.0 | %19.4 | %9.9 | 0.1696 |
+| İY/MS 2/1 | 1 | 8 | 8 | 2 | 0 / 6 | %0.0 | %0.0 – %39.0 | %4.7 | %2.8 | 0.0023 |
+| İY/MS 2/1 | 3 | 8 | 24 | 3 | 1 / 21 | %4.8 | %0.8 – %22.7 | %4.6 | %2.8 | 0.0460 |
+| İY/MS 2/1 | 5 | 8 | 40 | 6 | 2 / 34 | %5.9 | %1.6 – %19.1 | %4.4 | %2.8 | 0.0559 |
+| İY/MS 2/1 | 10 | 8 | 80 | 12 | 2 / 68 | %2.9 | %0.8 – %10.1 | %4.2 | %2.8 | 0.0287 |
+| İY/MS 2/0 | 1 | 8 | 8 | 2 | 0 / 6 | %0.0 | %0.0 – %39.0 | %6.1 | %7.1 | 0.0038 |
+| İY/MS 2/0 | 3 | 8 | 24 | 4 | 2 / 20 | %10.0 | %2.8 – %30.1 | %6.0 | %7.1 | 0.0915 |
+| İY/MS 2/0 | 5 | 8 | 40 | 9 | 4 / 31 | %12.9 | %5.1 – %28.9 | %6.0 | %7.1 | 0.1169 |
+| İY/MS 2/0 | 10 | 8 | 80 | 18 | 6 / 62 | %9.7 | %4.5 – %19.5 | %5.9 | %7.1 | 0.0888 |
+| İY/MS 2/2 | 1 | 8 | 8 | 1 | 6 / 7 | %85.7 | %48.7 – %97.4 | %65.2 | %18.4 | 0.1435 |
+| İY/MS 2/2 | 3 | 8 | 24 | 1 | 15 / 23 | %65.2 | %44.9 – %81.2 | %58.1 | %18.4 | 0.2314 |
+| İY/MS 2/2 | 5 | 8 | 40 | 5 | 19 / 35 | %54.3 | %38.2 – %69.5 | %53.5 | %18.4 | 0.2238 |
+| İY/MS 2/2 | 10 | 8 | 80 | 15 | 26 / 65 | %40.0 | %29.0 – %52.1 | %44.8 | %18.4 | 0.2041 |
+
+### 2026-12-19 • 18.00 listesinin ayrıntıları
+
+Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç durumu göstermez. Saatler TSİ, maç kimliğindeki tarih ve saat UTC olabilir.
+
+<details><summary>MS 1 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %85.5 | Eksik |
+| 2 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %83.8 | Tutmadı |
+| 3 | 202612191900-maghreb-as-de-fes-horoya-ac | 19.12 11.25 | 22.00 | %77.5 | Eksik |
+| 4 | 202612191900-far-rabat-azam | 19.12 13.55 | 22.00 | %71.4 | Eksik |
+| 5 | 202612191600-primeiro-de-agosto-asko-kara | 19.12 11.25 | 19.00 | %68.3 | Tuttu |
+| 6 | 202612191700-hnk-rijeka-nk-slaven-belupo | 19.12 11.25 | 20.00 | %68.2 | Eksik |
+| 7 | 202612191730-worthing-fc-gateshead-fc | 19.12 11.25 | 20.30 | %66.8 | Tuttu |
+| 8 | 202612191900-renaissance-de-berkane-simba-sc | 19.12 13.55 | 22.00 | %61.8 | Eksik |
+| 9 | 202612191900-rs-berkane-simba-sc | 19.12 13.55 | 22.00 | %60.2 | Eksik |
+| 10 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %59.8 | Eksik |
+
+</details>
+
+<details><summary>MS X • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192030-deportivo-madryn-colon-de-santa-fe | 19.12 11.41 | 23.30 | %37.0 | Eksik |
+| 2 | 202612191600-africain-mc-alger | 19.12 11.25 | 19.00 | %35.3 | Eksik |
+| 3 | 202612191600-ir-tanger-union-touarga-sports | 19.12 11.25 | 19.00 | %32.3 | Eksik |
+| 4 | 202612191630-vado-fc-asd-pineto-calcio | 19.12 11.25 | 19.30 | %31.5 | Tuttu |
+| 5 | 202612191600-maccabi-petah-tikva-fc-bnei-sakhnin-fc | 19.12 11.25 | 19.00 | %31.5 | Eksik |
+| 6 | 202612191800-alverca-vicente | 19.12 11.25 | 21.00 | %30.6 | Tutmadı |
+| 7 | 202612191730-burgos-cf-girona | 19.12 11.25 | 20.30 | %30.4 | Tutmadı |
+| 8 | 202612191630-us-livorno-1915-as-gubbio | 19.12 11.25 | 19.30 | %30.3 | Eksik |
+| 9 | 202612191615-empoli-fc-uc-sampdoria | 19.12 11.25 | 19.15 | %30.3 | Tutmadı |
+| 10 | 202612191600-zamalek-sc-young-africans-sc | 19.12 11.25 | 19.00 | %29.6 | Tutmadı |
+
+</details>
+
+<details><summary>MS 2 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-la-st-pierre-de-milizac-psg | 19.12 13.55 | 23.00 | %97.1 | Eksik |
+| 2 | 202612191700-lannion-le-mans-fc | 19.12 11.25 | 20.00 | %93.3 | Tuttu |
+| 3 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %75.4 | Eksik |
+| 4 | 202612191700-chateaubriant-brest | 19.12 11.25 | 20.00 | %75.4 | Tuttu |
+| 5 | 202612191900-durban-city-fc-al-ahly-tripoli | 19.12 13.55 | 22.00 | %64.0 | Eksik |
+| 6 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %61.6 | Eksik |
+| 7 | 202612191730-asteras-tripolis-paok | 19.12 11.25 | 20.30 | %61.1 | Tuttu |
+| 8 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %60.2 | Eksik |
+| 9 | 202612191600-durban-city-fc-al-ahly-tripoli | 19.12 11.25 | 19.00 | %59.1 | Eksik |
+| 10 | 202612191700-fc-botosani-fc-fcsb | 19.12 11.25 | 20.00 | %57.4 | Tutmadı |
+
+</details>
+
+<details><summary>2.5 Üst • 63 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %84.1 | Eksik |
+| 2 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %77.0 | Tutmadı |
+| 3 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %75.5 | Eksik |
+| 4 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %74.5 | Tuttu |
+| 5 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %69.5 | Tutmadı |
+| 6 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %69.5 | Eksik |
+| 7 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %69.0 | Tutmadı |
+| 8 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %68.5 | Tutmadı |
+| 9 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %66.7 | Eksik |
+| 10 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %65.5 | Eksik |
+
+</details>
+
+<details><summary>KG Var • 63 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %72.8 | Tutmadı |
+| 2 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %70.8 | Eksik |
+| 3 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %70.0 | Tuttu |
+| 4 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %66.9 | Eksik |
+| 5 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %66.5 | Eksik |
+| 6 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %65.8 | Tutmadı |
+| 7 | 202612191730-real-sociedad-b-cordoba-cf | 19.12 11.25 | 20.30 | %65.5 | Tuttu |
+| 8 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %65.3 | Tuttu |
+| 9 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %65.0 | Eksik |
+| 10 | 202612191730-liverpool-tottenham | 19.12 11.25 | 20.30 | %64.4 | Tuttu |
+
+</details>
+
+<details><summary>2.5 Üst &amp; KG Var • 63 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %65.8 | Tutmadı |
+| 2 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %63.7 | Eksik |
+| 3 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %62.6 | Tuttu |
+| 4 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %57.8 | Eksik |
+| 5 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %57.5 | Tutmadı |
+| 6 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %57.4 | Eksik |
+| 7 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %56.8 | Tutmadı |
+| 8 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %56.7 | Eksik |
+| 9 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %56.5 | Eksik |
+| 10 | 202612191730-real-sociedad-b-cordoba-cf | 19.12 11.25 | 20.30 | %55.4 | Tuttu |
+
+</details>
+
+<details><summary>MS 1 &amp; 2.5 Üst • 63 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %74.9 | Eksik |
+| 2 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %62.1 | Tutmadı |
+| 3 | 202612191730-worthing-fc-gateshead-fc | 19.12 11.25 | 20.30 | %48.9 | Tutmadı |
+| 4 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %46.0 | Eksik |
+| 5 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %45.9 | Tutmadı |
+| 6 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %45.1 | Tutmadı |
+| 7 | 202612191700-hnk-rijeka-nk-slaven-belupo | 19.12 11.25 | 20.00 | %45.1 | Eksik |
+| 8 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %44.3 | Tutmadı |
+| 9 | 202612191900-maghreb-as-de-fes-horoya-ac | 19.12 11.25 | 22.00 | %42.7 | Eksik |
+| 10 | 202612191730-liverpool-tottenham | 19.12 11.25 | 20.30 | %37.4 | Tuttu |
+
+</details>
+
+<details><summary>MS X &amp; 2.5 Üst • 63 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %12.4 | Tutmadı |
+| 2 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %11.1 | Eksik |
+| 3 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %10.9 | Tutmadı |
+| 4 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %10.7 | Eksik |
+| 5 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %10.5 | Eksik |
+| 6 | 202612191730-real-sociedad-b-cordoba-cf | 19.12 11.25 | 20.30 | %10.3 | Tuttu |
+| 7 | 202612191730-liverpool-tottenham | 19.12 11.25 | 20.30 | %10.2 | Tutmadı |
+| 8 | 202612191930-basel-fc-zurich | 19.12 11.25 | 22.30 | %10.0 | Eksik |
+| 9 | 202612191730-maccabi-netanya-fc-beitar-jerusalem-fc | 19.12 11.25 | 20.30 | %9.9 | Tutmadı |
+| 10 | 202612192000-fc-utrecht-heerenveen | 19.12 11.25 | 23.00 | %9.8 | Eksik |
+
+</details>
+
+<details><summary>MS 2 &amp; 2.5 Üst • 63 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %53.1 | Eksik |
+| 2 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %46.3 | Eksik |
+| 3 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %45.1 | Eksik |
+| 4 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %44.0 | Tutmadı |
+| 5 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %43.9 | Eksik |
+| 6 | 202612191700-fc-botosani-fc-fcsb | 19.12 11.25 | 20.00 | %39.8 | Tutmadı |
+| 7 | 202612191730-asteras-tripolis-paok | 19.12 11.25 | 20.30 | %37.4 | Tuttu |
+| 8 | 202612191530-sbv-excelsior-az | 19.12 11.25 | 18.30 | %36.9 | Tuttu |
+| 9 | 202612191700-racing-club-de-france-football-le-havre-ac | 19.12 11.25 | 20.00 | %35.2 | Tuttu |
+| 10 | 202612191700-lausanne-sport-st-gallen | 19.12 11.25 | 20.00 | %31.7 | Eksik |
+
+</details>
+
+<details><summary>İY 1 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %66.9 | Eksik |
+| 2 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %62.7 | Tuttu |
+| 3 | 202612191900-maghreb-as-de-fes-horoya-ac | 19.12 11.25 | 22.00 | %54.8 | Eksik |
+| 4 | 202612191900-far-rabat-azam | 19.12 13.55 | 22.00 | %51.3 | Eksik |
+| 5 | 202612191730-worthing-fc-gateshead-fc | 19.12 11.25 | 20.30 | %49.9 | Tutmadı |
+| 6 | 202612191700-hnk-rijeka-nk-slaven-belupo | 19.12 11.25 | 20.00 | %49.8 | Eksik |
+| 7 | 202612191600-primeiro-de-agosto-asko-kara | 19.12 11.25 | 19.00 | %48.1 | Tutmadı |
+| 8 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %46.3 | Eksik |
+| 9 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %45.1 | Tuttu |
+| 10 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %44.9 | Tutmadı |
+
+</details>
+
+<details><summary>İY X • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192030-deportivo-madryn-colon-de-santa-fe | 19.12 11.41 | 23.30 | %52.3 | Eksik |
+| 2 | 202612191600-africain-mc-alger | 19.12 11.25 | 19.00 | %51.7 | Eksik |
+| 3 | 202612191600-ir-tanger-union-touarga-sports | 19.12 11.25 | 19.00 | %48.6 | Eksik |
+| 4 | 202612191630-vado-fc-asd-pineto-calcio | 19.12 11.25 | 19.30 | %47.0 | Tutmadı |
+| 5 | 202612191600-maccabi-petah-tikva-fc-bnei-sakhnin-fc | 19.12 11.25 | 19.00 | %46.4 | Eksik |
+| 6 | 202612191900-rs-berkane-simba-sc | 19.12 13.55 | 22.00 | %46.2 | Eksik |
+| 7 | 202612191900-renaissance-de-berkane-simba-sc | 19.12 13.55 | 22.00 | %46.2 | Eksik |
+| 8 | 202612191600-zamalek-sc-young-africans-sc | 19.12 11.25 | 19.00 | %46.1 | Tutmadı |
+| 9 | 202612191800-alverca-vicente | 19.12 11.25 | 21.00 | %45.4 | Tuttu |
+| 10 | 202612191630-us-livorno-1915-as-gubbio | 19.12 11.25 | 19.30 | %45.1 | Eksik |
+
+</details>
+
+<details><summary>İY 2 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-la-st-pierre-de-milizac-psg | 19.12 13.55 | 23.00 | %82.9 | Eksik |
+| 2 | 202612191700-lannion-le-mans-fc | 19.12 11.25 | 20.00 | %77.3 | Tutmadı |
+| 3 | 202612191700-chateaubriant-brest | 19.12 11.25 | 20.00 | %55.0 | Tutmadı |
+| 4 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %54.0 | Eksik |
+| 5 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %45.7 | Eksik |
+| 6 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %44.7 | Eksik |
+| 7 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %44.0 | Eksik |
+| 8 | 202612191900-durban-city-fc-al-ahly-tripoli | 19.12 13.55 | 22.00 | %43.4 | Eksik |
+| 9 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %43.2 | Tutmadı |
+| 10 | 202612191730-asteras-tripolis-paok | 19.12 11.25 | 20.30 | %43.2 | Tuttu |
+
+</details>
+
+<details><summary>İY 1.5 Üst • 63 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %61.6 | Eksik |
+| 2 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %54.7 | Tutmadı |
+| 3 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %52.2 | Eksik |
+| 4 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %52.0 | Tutmadı |
+| 5 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %47.7 | Eksik |
+| 6 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %47.0 | Tutmadı |
+| 7 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %46.6 | Tutmadı |
+| 8 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %46.6 | Tutmadı |
+| 9 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %45.3 | Eksik |
+| 10 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %44.3 | Eksik |
+
+</details>
+
+<details><summary>İY KG Var • 63 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %34.2 | Tutmadı |
+| 2 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %32.0 | Eksik |
+| 3 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %31.7 | Tutmadı |
+| 4 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %28.6 | Eksik |
+| 5 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %28.2 | Eksik |
+| 6 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %27.8 | Eksik |
+| 7 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %27.7 | Eksik |
+| 8 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %27.6 | Tutmadı |
+| 9 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %27.4 | Tutmadı |
+| 10 | 202612191730-real-sociedad-b-cordoba-cf | 19.12 11.25 | 20.30 | %26.7 | Tuttu |
+
+</details>
+
+<details><summary>İki Yarıda KG Var • 63 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %15.4 | Tutmadı |
+| 2 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %13.9 | Eksik |
+| 3 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %13.5 | Tutmadı |
+| 4 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %10.9 | Eksik |
+| 5 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %10.7 | Tutmadı |
+| 6 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %10.6 | Eksik |
+| 7 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %10.5 | Eksik |
+| 8 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %10.5 | Tutmadı |
+| 9 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %10.5 | Eksik |
+| 10 | 202612191730-real-sociedad-b-cordoba-cf | 19.12 11.25 | 20.30 | %10.0 | Tutmadı |
+
+</details>
+
+<details><summary>5.5 Üst • 63 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %30.9 | Eksik |
+| 2 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %21.5 | Tutmadı |
+| 3 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %19.5 | Eksik |
+| 4 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %18.9 | Tutmadı |
+| 5 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %14.7 | Eksik |
+| 6 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %14.3 | Tutmadı |
+| 7 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %14.3 | Tutmadı |
+| 8 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %13.9 | Tutmadı |
+| 9 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %12.7 | Eksik |
+| 10 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %11.9 | Eksik |
+
+</details>
+
+<details><summary>İY/MS 1/1 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %63.7 | Eksik |
+| 2 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %59.8 | Tutmadı |
+| 3 | 202612191900-maghreb-as-de-fes-horoya-ac | 19.12 11.25 | 22.00 | %51.9 | Eksik |
+| 4 | 202612191900-far-rabat-azam | 19.12 13.55 | 22.00 | %46.9 | Eksik |
+| 5 | 202612191700-hnk-rijeka-nk-slaven-belupo | 19.12 11.25 | 20.00 | %44.6 | Eksik |
+| 6 | 202612191730-worthing-fc-gateshead-fc | 19.12 11.25 | 20.30 | %43.9 | Tutmadı |
+| 7 | 202612191600-primeiro-de-agosto-asko-kara | 19.12 11.25 | 19.00 | %43.7 | Tutmadı |
+| 8 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %38.9 | Eksik |
+| 9 | 202612191900-renaissance-de-berkane-simba-sc | 19.12 13.55 | 22.00 | %37.3 | Eksik |
+| 10 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %37.2 | Tutmadı |
+
+</details>
+
+<details><summary>İY/MS 1/0 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191830-ascoli-modena-fc-2018 | 19.12 11.25 | 21.30 | %6.3 | Eksik |
+| 2 | 202612191600-ironi-tiberias-hapoel-ironi-kiryat-shmona-fc | 19.12 11.25 | 19.00 | %6.3 | Tutmadı |
+| 3 | 202612191745-fortuna-sittard-sparta-rotterdam | 19.12 11.25 | 20.45 | %6.3 | Tutmadı |
+| 4 | 202612191730-maccabi-netanya-fc-beitar-jerusalem-fc | 19.12 11.25 | 20.30 | %6.3 | Tutmadı |
+| 5 | 202612191630-audace-cerignola-ssc-bari | 19.12 11.25 | 19.30 | %6.3 | Eksik |
+| 6 | 202612191715-cercle-brugge-zulte-waregem | 19.12 11.25 | 20.15 | %6.3 | Tutmadı |
+| 7 | 202612191930-basel-fc-zurich | 19.12 11.25 | 22.30 | %6.2 | Eksik |
+| 8 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %6.2 | Eksik |
+| 9 | 202612191630-campobasso-fc-reggiana-1919 | 19.12 11.25 | 19.30 | %6.2 | Eksik |
+| 10 | 202612191945-roma-juventus | 19.12 11.25 | 22.45 | %6.2 | Eksik |
+
+</details>
+
+<details><summary>İY/MS 1/2 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %5.0 | Eksik |
+| 2 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %4.7 | Tutmadı |
+| 3 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %4.4 | Eksik |
+| 4 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %4.3 | Eksik |
+| 5 | 202612191700-chateaubriant-brest | 19.12 11.25 | 20.00 | %4.3 | Tutmadı |
+| 6 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %4.0 | Eksik |
+| 7 | 202612191700-fc-botosani-fc-fcsb | 19.12 11.25 | 20.00 | %4.0 | Tutmadı |
+| 8 | 202612191530-sbv-excelsior-az | 19.12 11.25 | 18.30 | %3.8 | Tutmadı |
+| 9 | 202612191700-lausanne-sport-st-gallen | 19.12 11.25 | 20.00 | %3.8 | Eksik |
+| 10 | 202612191730-real-sociedad-b-cordoba-cf | 19.12 11.25 | 20.30 | %3.8 | Tutmadı |
+
+</details>
+
+<details><summary>İY/MS 0/1 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191900-maghreb-as-de-fes-horoya-ac | 19.12 11.25 | 22.00 | %23.2 | Eksik |
+| 2 | 202612191900-renaissance-de-berkane-simba-sc | 19.12 13.55 | 22.00 | %22.2 | Eksik |
+| 3 | 202612191600-primeiro-de-agosto-asko-kara | 19.12 11.25 | 19.00 | %21.9 | Tuttu |
+| 4 | 202612191900-rs-berkane-simba-sc | 19.12 13.55 | 22.00 | %21.4 | Eksik |
+| 5 | 202612191900-far-rabat-azam | 19.12 13.55 | 22.00 | %21.4 | Eksik |
+| 6 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %20.2 | Tutmadı |
+| 7 | 202612191700-hnk-rijeka-nk-slaven-belupo | 19.12 11.25 | 20.00 | %19.9 | Eksik |
+| 8 | 202612191600-zamalek-sc-young-africans-sc | 19.12 11.25 | 19.00 | %19.1 | Tutmadı |
+| 9 | 202612191730-worthing-fc-gateshead-fc | 19.12 11.25 | 20.30 | %18.6 | Tuttu |
+| 10 | 202612191600-amazulu-kruger-united-fc | 19.12 11.25 | 19.00 | %18.2 | Eksik |
+
+</details>
+
+<details><summary>İY/MS 0/0 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192030-deportivo-madryn-colon-de-santa-fe | 19.12 11.41 | 23.30 | %25.7 | Eksik |
+| 2 | 202612191600-africain-mc-alger | 19.12 11.25 | 19.00 | %24.7 | Eksik |
+| 3 | 202612191600-ir-tanger-union-touarga-sports | 19.12 11.25 | 19.00 | %21.4 | Eksik |
+| 4 | 202612191630-vado-fc-asd-pineto-calcio | 19.12 11.25 | 19.30 | %20.1 | Tutmadı |
+| 5 | 202612191600-maccabi-petah-tikva-fc-bnei-sakhnin-fc | 19.12 11.25 | 19.00 | %19.9 | Eksik |
+| 6 | 202612191600-zamalek-sc-young-africans-sc | 19.12 11.25 | 19.00 | %19.7 | Tutmadı |
+| 7 | 202612191900-rs-berkane-simba-sc | 19.12 13.55 | 22.00 | %19.1 | Eksik |
+| 8 | 202612191800-alverca-vicente | 19.12 11.25 | 21.00 | %19.0 | Tutmadı |
+| 9 | 202612191630-us-livorno-1915-as-gubbio | 19.12 11.25 | 19.30 | %18.9 | Eksik |
+| 10 | 202612191730-burgos-cf-girona | 19.12 11.25 | 20.30 | %18.6 | Tutmadı |
+
+</details>
+
+<details><summary>İY/MS 0/2 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191900-durban-city-fc-al-ahly-tripoli | 19.12 13.55 | 22.00 | %22.5 | Eksik |
+| 2 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %21.4 | Eksik |
+| 3 | 202612191600-durban-city-fc-al-ahly-tripoli | 19.12 11.25 | 19.00 | %21.3 | Eksik |
+| 4 | 202612191700-chateaubriant-brest | 19.12 11.25 | 20.00 | %20.4 | Tuttu |
+| 5 | 202612191730-asteras-tripolis-paok | 19.12 11.25 | 20.30 | %20.2 | Tutmadı |
+| 6 | 202612191700-racing-club-de-france-football-le-havre-ac | 19.12 11.25 | 20.00 | %18.3 | Tuttu |
+| 7 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %18.2 | Eksik |
+| 8 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %17.9 | Eksik |
+| 9 | 202612191700-fc-botosani-fc-fcsb | 19.12 11.25 | 20.00 | %17.8 | Tutmadı |
+| 10 | 202612191530-sbv-excelsior-az | 19.12 11.25 | 18.30 | %17.8 | Tuttu |
+
+</details>
+
+<details><summary>İY/MS 2/1 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-barcelona-real-sociedad | 19.12 11.25 | 23.00 | %4.9 | Eksik |
+| 2 | 202612191730-rb-leipzig-borussia-dortmund | 19.12 11.25 | 20.30 | %4.8 | Tutmadı |
+| 3 | 202612191530-vvv-venlo-jong-fc-utrecht | 19.12 11.25 | 18.30 | %4.8 | Tutmadı |
+| 4 | 202612191900-almere-city-fc-vitesse-arnhem | 19.12 11.25 | 22.00 | %4.5 | Eksik |
+| 5 | 202612191730-forest-green-rovers-fc-scunthorpe-united-fc | 19.12 11.25 | 20.30 | %4.5 | Tutmadı |
+| 6 | 202612191730-worthing-fc-gateshead-fc | 19.12 11.25 | 20.30 | %4.3 | Tutmadı |
+| 7 | 202612191730-liverpool-tottenham | 19.12 11.25 | 20.30 | %3.9 | Tutmadı |
+| 8 | 202612191600-al-qadisiyah-al-ahli-jeddah | 19.12 11.25 | 19.00 | %3.8 | Eksik |
+| 9 | 202612191600-galatasaray-sk-alanyaspor | 19.12 11.25 | 19.00 | %3.7 | Tutmadı |
+| 10 | 202612191700-hnk-rijeka-nk-slaven-belupo | 19.12 11.25 | 20.00 | %3.7 | Eksik |
+
+</details>
+
+<details><summary>İY/MS 2/0 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612191830-ascoli-modena-fc-2018 | 19.12 11.25 | 21.30 | %6.1 | Eksik |
+| 2 | 202612191600-ironi-tiberias-hapoel-ironi-kiryat-shmona-fc | 19.12 11.25 | 19.00 | %6.1 | Tutmadı |
+| 3 | 202612191745-fortuna-sittard-sparta-rotterdam | 19.12 11.25 | 20.45 | %6.1 | Tutmadı |
+| 4 | 202612191730-maccabi-netanya-fc-beitar-jerusalem-fc | 19.12 11.25 | 20.30 | %6.1 | Tutmadı |
+| 5 | 202612191630-audace-cerignola-ssc-bari | 19.12 11.25 | 19.30 | %6.0 | Eksik |
+| 6 | 202612191715-cercle-brugge-zulte-waregem | 19.12 11.25 | 20.15 | %6.0 | Tutmadı |
+| 7 | 202612191530-sv-meppen-1912-fc-ingolstadt-04 | 19.12 11.25 | 18.30 | %6.0 | Eksik |
+| 8 | 202612191930-basel-fc-zurich | 19.12 11.25 | 22.30 | %6.0 | Eksik |
+| 9 | 202612191900-club-nxt-royal-francs-borains | 19.12 11.25 | 22.00 | %6.0 | Eksik |
+| 10 | 202612191945-roma-juventus | 19.12 11.25 | 22.45 | %6.0 | Eksik |
+
+</details>
+
+<details><summary>İY/MS 2/2 • 71 aday</summary>
+
+| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
+|---:|---|---:|---:|---:|---|
+| 1 | 202612192000-la-st-pierre-de-milizac-psg | 19.12 13.55 | 23.00 | %82.2 | Eksik |
+| 2 | 202612191700-lannion-le-mans-fc | 19.12 11.25 | 20.00 | %75.7 | Tutmadı |
+| 3 | 202612191700-chateaubriant-brest | 19.12 11.25 | 20.00 | %50.7 | Tutmadı |
+| 4 | 202612191700-chateaubriant-stade-brestois-29 | 19.12 11.25 | 20.00 | %50.0 | Eksik |
+| 5 | 202612191730-ujpest-fc-ferencvarosi-tc | 19.12 11.25 | 20.30 | %39.1 | Eksik |
+| 6 | 202612191900-durban-city-fc-al-ahly-tripoli | 19.12 13.55 | 22.00 | %38.7 | Eksik |
+| 7 | 202612191730-ujpest-fc-budapest-ferencvarosi-budapest | 19.12 11.25 | 20.30 | %37.9 | Eksik |
+| 8 | 202612191730-asteras-tripolis-paok | 19.12 11.25 | 20.30 | %37.4 | Tuttu |
+| 9 | 202612191700-grasshopper-club-zurich-fc-luzern | 19.12 11.25 | 20.00 | %35.9 | Eksik |
+| 10 | 202612191730-altrincham-fc-boreham-wood-fc | 19.12 11.25 | 20.30 | %35.8 | Tutmadı |
+
+</details>
