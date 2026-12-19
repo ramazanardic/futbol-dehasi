@@ -17,11 +17,10 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `kapanis_tahmin.py`: Kapanış Motoru ile tek maç; Pinnacle fiyatından tüm varsayılan pazarlar.
 - `yari_tahmin.py`: Yarı Motoru; İY/MS, iki yarıda KG, 5.5 Üst, İY ve 2. yarı skoru (tek maç ya da bülten).
 - `nesine_deger.py`: günlük değer listesi; Nesine oranı keskin piyasanın adil oranından yüksek mi; önerilen miktar (`--kasa` ile TL).
-- `nesine_uyari.py`: anlık Nesine gecikme taraması; Nesine oranı taze borsa adil oranını %4 geçince yalnız deftere kayıt, hiçbir yere mesaj gönderilmez → `data/ileri_kayit/*/uyari.jsonl` (`nesine-uyari` işi, 10 dakikada bir; `docs/NESINE_UYARI.md`). Nesine ya da borsa fiyatı okunamayan tur 1 döner; bir çalıştırmada 3 tur böyle olursa iş kırmızı biter.
 - `nesine_geriye_doldur.py`: kayıt başlamadan önceki günlerin Nesine MS ve 2,5 oranı, açık iddaa arşivinin (`alibingul-dev/iddaa-scanner`) git geçmişinden → `data/ileri_kayit/*/nesine_geriye.jsonl` (`docs/ORAN_KAYDI.md`).
 - `nesine_hareket_ozeti.py` günün maçlarında ilk, son, en düşük ve en yüksek Nesine oranları ile yön değişimlerini raporlar.
-- `oran_kaydi.py`: yerel Nesine oran kaydı; birkaç dakikada bir, yalnız değişen oranlar → `tahminler/oran_kaydi/`, `--git-push` ile `data/nesine_kayit/` (`docs/ORAN_KAYDI.md`).
-- `reconcile_ledger.py`: Git push çakışmasında bekleyen Polymarket ve Nesine satırlarını silmeden yeniden uygular.
+- `oran_kaydi.py`: yerel Nesine oran kaydı; birkaç dakikada bir, yalnız değişen oranlar → `tahminler/oran_kaydi/`, `--git-push` ile `data/nesine_kayit/` (`docs/ORAN_KAYDI.md`). Bilgisayardaki zamanlanmış görev Aralık 2026'dan beri kapalı; elle çalıştırılabilir.
+- `reconcile_ledger.py`: Git push çakışmasında bekleyen Polymarket gölge satırlarını silmeden yeniden uygular.
 - `ev_toplama.py`: oran kaydının her turunda çalışan ek veri toplama (Nesine sonuçları, kapanış teyidi) → `data/ev_toplama/` (`docs/ORAN_KAYDI.md`).
 - `oran_kaydi_arkaplan.ps1`: oran kaydını Windows'ta pencere açmadan arka planda kurar / durdurur / kaldırır.
 - `tam_analiz.py`: oran dışı tam maç dosyası (eksikler, yoğunluk, form, karşılaşma geçmişi, keskin piyasa).
@@ -31,14 +30,10 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 
 - `fetch_global_odds.py`: keskin global fiyatlar → `data/global_odds/latest/` (`global-odds` işi).
 - `polymarket_takip.py`: maç önü Polymarket fiyatlarını listeler; `--steam` ve `--oi` ile fiyat hareketi ve açık pozisyonu sorgular. `--kaydet` isteğe bağlı gölge kayıt oluşturur; emir vermez.
-- `poly_kor.py` — Polymarket fiyatı ve işlem akışının maç önü karşılaştırması; yalnız araştırma, canlı seçimleri değiştirmez.
-- `poly_motivasyon.py`: Polymarket uzun vade piyasalarından (şampiyonluk, ilk 4, küme düşme, tur atlama) takım motivasyon skoru, `skor = max 4·p·(1−p)` → `data/poly_radar/motivasyon.json` (`poly-para-akisi` işinde 6 saatte bir; olasılığa karışmaz).
 - `poly_tarihce_topla.py`: kapanmış Polymarket (ve Kalshi) futbol maçlarının başlamadan önceki fiyat geçmişini salt okunur toplar (Data API `/v2/prices-history`) → `data/arsiv/polymarket_mac_oncesi.jsonl.gz`, `data/arsiv/kalshi_mac_oncesi.jsonl.gz`.
 - `poly_tarihce_degerlendir.py`: Polymarket ve Kalshi maç önü fiyatlarını Pinnacle ve Betfair borsası kapanışıyla sızıntısız karşılaştırır (karışım ağırlığı zaman ayrımlı) → `reports/research/polymarket_olcum.md`.
-- `poly_para_akisi.py`: Polymarket fiyat/hacim izleme ve koşullu Kalshi karşılaştırması. Çift borsa etiketi yalnız aynı tekil pazar ve doğrulanabilir ortak başlama saatiyle verilir. CLV yalnız maç öncesi son 15 dakikada gözlenen fiyatı kullanır; eksik fiyat sonuç sayılmaz. `--kuru` dosya yazmaz; hiçbir yere mesaj göndermez, işlem emri yoktur.
-- `kalshi_tarama.py`: Kalshi futbol fiyatı kaydı; hiçbir yere mesaj göndermez.
-- `gunluk_elo_xg.py`: ClubElo güncellemesi ve isteğe bağlı Understat; `--understat-atla` ayrı xG işini tekrarlamaz.
-- `avrupa_eksik_hakem.py`: ESPN üzerinden Avrupa kadro eksiği ve hakem kart kayıtlarını toplar.
+- `gunluk_elo_xg.py`: ClubElo güncellemesi ve isteğe bağlı Understat; `--understat-atla` ayrı xG işini tekrarlamaz. Yalnız elle (çalıştıran `v5-veri-akisi` işi Aralık 2026'da kaldırıldı; Club Elo GitHub'dan bağlantı kabul etmiyordu).
+- `avrupa_eksik_hakem.py`: ESPN üzerinden Avrupa kadro eksiği ve hakem kart kayıtlarını toplar. Yalnız elle (`v5-veri-akisi` işi Aralık 2026'da kaldırıldı; çıktısını canlı yol okumuyordu).
 - `elo_yerel_guncelle.py`: yerel kulüp Elo'sunu (`data/clubelo_fallback.json`) ESPN sonuçlarıyla günlük ilerletir (bir gün, ABD'deki son maçları bitince, ertesi gün 09:00 UTC'den sonra okunur); Tahminler bu yerel Elo'yu kullanır.
 - `ilk11_guncelle.py`: kesin ilk 11 açıklanınca eksik düzenli oyuncular ve güncel tahmin → `data/ileri_kayit/*/kadro.jsonl` (`ilk11-guncelle` işi; bakılacak maç varken `oran-tazele` döngüsü 15 dakikada bir başlatır, `--bekleyen`; yerelde `--dongu 10 --git-pull`).
 - `cron_yedek.py`: GitHub cron'u başlatmayan seyrek işlerin yedeği; `global-odds` 6 saattir tam çekim yapmadıysa (`references.json` `full_utc`; hafif çalıştırmalar sayılmaz), `xg-guncelle` 26 saattir çalışmadıysa, `haftalik-karne` pazartesi 02:30 UTC'den beri çalışmadıysa başlatır (`oran-tazele` döngüsünden saatte bir).
@@ -98,7 +93,6 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `backtest_score_archive.py`: İY ve MS kesin skor kıyası.
 - `skor_tahmin_olcum.py`: skor tahmini ve beraberlik ölçümü (2019-2022 öğren, 2023+ sına); 2.5 fiyatı yokken MS fiyatından gol katsayıları (`--fit`) → `reports/research/skor_tahmini.md`.
 - `ilk11_piyasa_testi.py`: ilk 11 fiyata bilgi ekliyor mu.
-- `espn_kadro_gecmisi.py`: ESPN maç kadrosu ve oyuncu istatistiği geçmişi (31 lig, 2020+) → `data/arsiv/kadro/` (Actions: `kadro-gecmisi`).
 - `kadro_gecmisi_testi.py`: kadro rotasyonu, oyuncu kalitesi ve xG formu Pinnacle açılış/kapanışına bilgi ekliyor mu → `reports/research/kadro_gecmisi.md`.
 - `xg_formu_olcum.py`: canlı xG formu kaydırmasının (`quantfoot.markets.xg_formu`) ileri yürüyen ölçümü; `--fit` canlı katsayıyı verir → `reports/research/xg_formu.md`.
 - `ilk11_guncelleme_dogrulama.py`: ilk 11 güncellemesinin üretim koduyla geçmiş testi (etkiler 2022 öncesinde öğrenilir) → `reports/research/ilk11_guncelleme.md`.
@@ -108,7 +102,6 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `ozellik_uret.py`: Faz 5 zamana sadık özellik tablosu (6 katman, gün kapanışlı) → `reports/research/ozellik_cache/ozellikler.pkl` (depoya girmez) ve kapsama raporu `reports/research/ozellik_katmani.md`.
 - `ozellik_ablasyon.py`: özellik katmanlarının walk-forward LightGBM ile örneklem dışı katkısı ve favori yanılgısı tablosu → `reports/research/ozellik_ablasyon.md`.
 - `faz7_dogrulama.py`: Faz 6 motoru (DC + LightGBM + piyasa stacking, ortak matris pazarları, güven kademesi, korner NB) için walk-forward öncesi/sonrası doğrulama; log-loss, Brier, ECE, kademe isabeti, CLV, ROI, düşüş, lig kırılımı → `reports/research/faz7_dogrulama.md`.
-- `faz6_golge.py`: Faz 6 fiyatsız maç motoru (DC + LightGBM stacking) canlı gölge kaydı. `--adim hazirla` günlük model paketini `.cache/faz6/` altına yazar (faz6-golge iş akışı, actions/cache); `kaydet` başlamamış ve pro kaydı olan maçları `faz6_golge.jsonl`ye ekler; `ozet` → `reports/ileri_kayit/FAZ6_GOLGE.md` (DC, DC+GBM, İlk Motor, Kapanış aynı maçlarda). Deney motorudur, seçim üretmez.
 - `gbm_kiyas.py`: Faz 6 tablo modeli seçimi; LightGBM, XGBoost ve CatBoost aynı walk-forward düzeninde, tek başına ve DC ile stacking → `reports/research/gbm_kiyas.md` (XGBoost/CatBoost ayrıca kurulur, üretim bağımlılığı değildir).
 - `hava_hakem_olcum.py`: hakem (football-data `Referee`) ve hava (Open-Meteo arşivi) bilgisinin kart, gol ve korner tahminine katkısı; sızıntısız sezon bazlı walk-forward → `reports/research/hava_hakem_olcum.md`.
 - `hakem_kart_tablo.py`: hakem kart tablosu ve çarpan katsayısı; üretim kart modelinin beklentisi üzerine sızıntısız Poisson ölçümü, yalnız t ≤ −2 ise katsayı yayımlanır → `data/calibration/hakem_kart.json`, `reports/research/hakem_kart.md`.
@@ -143,7 +136,6 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 
 ## 7. Arşiv denetimi ve özet
 
-- `deep_data_audit.py`: yerel 11footy SQLite dosyasında doğrulanmış erkek liglerinin xG, şut, kadro ve devre skoru kapsamını salt okunur denetler (araştırma; üretim entegrasyonu yok).
 - `arsiv_kapsam_denetimi.py`: arşiv kapsam raporu (kaynağı değiştirmez).
 - `arsiv_ozet.py`: ek arşiv özetini üretir veya doğrular.
 - `arsiv_iy_doldur.py`: arşivde boş ilk yarı skorlarını football-data'nın aynı maçından doldurur (`--kontrol` yalnız sayar).
@@ -159,10 +151,8 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `motor_kor_test.py` — Aynı maçlarda geçmişe dönük ağırlık, hata ve yarı denetimi.
 - `motor_kanit.py` — 2026/27 referans ve güven aralığı ölçümü. `python scripts/motor_kor_test.py --kanit` ile çalışır.
 
-- `nesine_2020_coverage.py`: salt okunur Nesine lig etiketi envanteri ve 2020+ yerel kaynak satırı kapsamı (eşleşme adayları, eksiksizlik iddiası yok).
 
 ## Araştırma kapsamı
 
-- `arastirma_kapsam.py` — GitHub’daki taze Nesine arşivinden maç başına araştırma ve motor girdi kapsamını denetler.
 - `arastirma_sirala.py` — araştırılmış maçlarda fiyat temelli, yeniden üretilebilir üç sıralama.
 - `son_bes_katkisi.py` — son beş maçın ek tahmin gücünü yıllık ileri testle ölçer; üretim ağırlıklarını değiştirmez.

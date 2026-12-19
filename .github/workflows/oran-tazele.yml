@@ -141,8 +141,6 @@ jobs:
             elif [ "$rc" -ne 3 ]; then
               echo "::warning::ilk11_guncelle --bekleyen çöktü (çıkış $rc); ilk 11 yedeği tetiklenemedi."
             fi
-            # The independent radar has its own cadence; never depend on a working price source.
-            python scripts/cron_yedek.py --radar-only || echo "Polymarket radar yedeği çalışmadı"
             # Cron'u başlamayan günlük/seyrek işlerin yedeği.
             if [ $(( $(date +%s) - son_yedek )) -ge $(( YEDEK_DK * 60 - 300 )) ]; then
               python scripts/cron_yedek.py && son_yedek=$(date +%s) || echo "cron yedeği çalışmadı"

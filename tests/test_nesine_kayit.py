@@ -11,7 +11,6 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 
 import pytest
 
@@ -107,33 +106,6 @@ def test_bulten_fallback_only_when_fresh(tmp_path):
     assert b["yari_odds"]["İY/MS 2/2"] == 9.0 and b["home"] == "Galatasaray"
     assert NK.bulten(tmp_path, NOW + dt.timedelta(minutes=40)) is None       # kayıt eski
     assert NK.bulten(tmp_path / "yok", NOW) is None
-
-
-def test_uyari_uses_fresh_record_when_nesine_unreachable(tmp_path, monkeypatch):
-    sys.path.insert(0, str(ROOT / "scripts"))
-    import nesine_uyari as S
-    from quantfoot.markets import nesine_deger as nd
-
-    def down(*a, **k):
-        raise RuntimeError("HTTP 403")
-
-    monkeypatch.setattr(nd, "fetch_prebulten", down)
-    ref = {"source": "Smarkets (borsa)", "home": "Galatasaray", "away": "Fenerbahce",
-           "kickoff_utc": "2026-12-12T17:00:00+00:00", "fetched_utc": "2026-12-12T13:55:00+00:00",
-           "x12": [2.10, 3.60, 3.70], "ou": [2.5, [1.85, 2.02]]}
-    r = tmp_path / "r.json"
-    r.write_text(json.dumps({"references": [ref]}), encoding="utf-8")
-    now = dt.datetime(2026, 12, 12, 14, 0, tzinfo=UTC)
-    args = S.build_parser().parse_args(["--referans", str(r), "--kok", str(tmp_path / "led"), "--rapor",
-                                        str(tmp_path / "rap"), "--kayit-kok", str(tmp_path / "kayit"), "--kuru"])
-    with pytest.raises(RuntimeError):  # kayıt yok: eskisi gibi hata
-        S.tur(args, now)
-    a = NK.Ayna(tmp_path / "kayit", now)
-    rows = [{**_row(now - dt.timedelta(minutes=8)), "x12": [2.40, 3.40, 3.00]}]
-    a.ekle(rows)
-    a.durum_yaz(now - dt.timedelta(minutes=8), rows, 1)
-    out = S.tur(args, now)
-    assert out["nesine_kaynak"] == "yerel kayıt" and out["nesine_mac"] == 1 and out["aday"] >= 1
 
 
 def test_wait_adds_a_turn_just_before_kickoff():

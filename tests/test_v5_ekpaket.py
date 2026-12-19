@@ -14,32 +14,6 @@ from quantfoot.data.clubelo_understat import (
     parse_clubelo_csv,
     parse_understat_teams_html,
 )
-from quantfoot.markets.kalshi_client import cross_confirm_polymarket, parse_kalshi_market
-
-
-def test_kalshi_parse_dollars_and_cross_confirm():
-    raw_dollar = {
-        "ticker": "KXEPL-ARS-CHE",
-        "event_ticker": "KXEPL",
-        "title": "Arsenal vs Chelsea - Arsenal to win",
-        "yes_bid_dollars": "0.5500",
-        "yes_ask_dollars": "0.5700",
-        "volume_24h": 450,
-        "game_start_time": "2026-12-17T18:00:00Z",
-    }
-    parsed = parse_kalshi_market(raw_dollar)
-    assert parsed is not None
-    assert parsed["prob"] == 0.56
-    assert parsed["spread"] == 0.02
-
-    pm_rows = [{"title": "Arsenal vs Chelsea - Arsenal to win", "yes_prob": 0.58, "kickoff_utc": raw_dollar["game_start_time"]}]
-    confirmed = cross_confirm_polymarket([parsed], pm_rows, max_prob_diff=0.04, min_kalshi_volume=100)
-    assert len(confirmed) == 1
-    assert confirmed[0]["consensus_prob"] == 0.57
-
-    # Fark eşiği aşarsa çift borsa onayı çıkmamalı
-    noisy = cross_confirm_polymarket([parsed], [{"title": "Arsenal vs Chelsea - Arsenal to win", "yes_prob": 0.70, "kickoff_utc": raw_dollar["game_start_time"]}])
-    assert noisy == []
 
 
 def test_clubelo_csv_and_fallback_merge():
@@ -111,36 +85,6 @@ def test_avrupa_eksik_hakem_extract_and_ledger():
     sig = classify_card_and_injury_signal(ledger["referees"]["Michael Oliver"], info["injuries"])
     assert sig["card_signal"] == "YUKSEK_KART"
     assert sig["injury_signal"] == "KRITIK_EKSIK"
-
-
-def test_kalshi_filters_unrelated_and_untradeable_rows():
-    from quantfoot.markets.kalshi_client import is_soccer_market
-
-    base = {"ticker": "KXEPLGAME-ARS-CHE", "title": "Will Arsenal win the soccer match vs Chelsea?",
-            "yes_bid_dollars": ".54", "yes_ask_dollars": ".56", "volume_24h_fp": "200.00"}
-    assert is_soccer_market(base)
-    assert parse_kalshi_market(base)["volume"] == 200
-    for title in ("yes UCLA", "NFL Football: Jets vs Bills", "NCAA College Football", "Arsenal Frauen soccer"):
-        assert not is_soccer_market({"ticker": "UNKNOWN", "title": title})
-    assert not is_soccer_market({**base, "ticker": "KXMVECROSSCATEGORY-123", "title": "yes UCLA; EPL soccer"})
-    for fields in ({"yes_bid_dollars": ".0034", "yes_ask_dollars": "1.0"}, {"volume_24h_fp": "0"},
-                   {"yes_bid_dollars": None, "yes_ask_dollars": None, "last_price_dollars": ".51"}):
-        assert parse_kalshi_market({**base, **fields}) is None
-    legacy = {**base, "yes_bid_dollars": None, "yes_ask_dollars": None, "yes_bid": 1, "yes_ask": 3}
-    assert parse_kalshi_market(legacy)["prob"] == .02
-
-
-def test_kalshi_cross_checks_clock_proposition_and_affirmative_side():
-    title = "Arsenal vs Chelsea - Arsenal to win"
-    k = {"ticker": "KXEPLGAME-ARS-CHE", "title": title, "prob": .55, "volume": 200,
-         "spread": .04, "kickoff_utc": "2026-12-17T18:00:00Z"}
-    p = {"title": title, "yes_prob": .57, "kickoff_utc": "2026-12-17T21:00:00+03:00"}
-    assert len(cross_confirm_polymarket([k], [p])) == 1
-    assert not cross_confirm_polymarket([k], [p | {"kickoff_utc": None, "close_time": k["kickoff_utc"]}])
-    assert not cross_confirm_polymarket([k], [p | {"kickoff_utc": "2026-12-18T18:00:00Z"}])
-    assert not cross_confirm_polymarket([k], [p | {"outcome": "No"}])
-    assert not cross_confirm_polymarket([k], [p | {"title": "Arsenal vs Chelsea - Arsenal to score"}])
-    assert not cross_confirm_polymarket([k, k | {"ticker": "other"}], [p])
 
 
 def test_role_and_regulation_status_gate_referee_ledger():

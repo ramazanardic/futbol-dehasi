@@ -1,4 +1,4 @@
-# Sistem haritası (11 Aralık 2026)
+# Sistem haritası (19 Aralık 2026)
 
 Bu belge sistemin uçtan uca nasıl çalıştığını kısaca anlatır: veri nereden gelir, hangi motor hangi pazarı hesaplar,
 rapor neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER.md](REHBER.md),
@@ -68,10 +68,14 @@ Yapay zekâ araştırmadan önce `oto_arastirma` adımı ücretsiz kaynaklardan 
 | `oran-tazele` | Sürekli: tek çalıştırma ~5,5 sa döner, sonunda kendini yeniden başlatır; zincir koparsa 3 sa'te bir cron | Başlamasına 8 saatten az kalan maçların Smarkets + Matchbook fiyatını yarım saatte bir yeniler, saatte bir `ileri-kayit`'i başlatır (GitHub cron'u güvenilmez: 11 Ara'da 15 global-odds cron'undan 3'ü çalıştı). Herkese açık repoda ücretsiz, oran API'lerinde kota yok |
 | `ileri-kayit` | Saatte bir: oran-tazele döngüsü fiyat yeniledikten sonra başlatır; :47 cron'u yedek | İleriye dönük tahmin defteri: maç öncesi tahmin, fiyat ve Nesine seçimlerini, maç sonrası ESPN skorunu yazar, özeti üretir, commit eder (bölüm 8) |
 | `ilk11-guncelle` | oran-tazele döngüsü bakılacak maç varken başlatır; 15 dk'lık cron yedek | ESPN ilk 11'inden eksik düzenli oyuncuları bulur, `kadro.jsonl`'e yazar (bölüm 8) |
-| `nesine-uyari` | Sürekli döngü (10 dk), 3 sa'te bir cron yeniden başlatır | Nesine oranı taze borsa adil oranını %4+ geçince GitHub konusuna yorum yazar (`docs/NESINE_UYARI.md`) |
 | `xg-guncelle` | Günlük 07:37 UTC (cron_yedek 26 sa'te bir dener) | Understat xG'sini dener, pazartesi arşivi yeniler |
+| `arsiv-guncelle` | Günlük 06:17 ve 22:41 UTC (cron_yedek 26 sa'te bir dener) | Oynanan maçları `data/matches.csv`'ye, ESPN maç özetlerini `data/arsiv/espn_istatistik.csv.gz`'ye ekler |
 | `haftalik-karne` | Pazartesi 02:41 UTC (cron_yedek yedek) | `reports/ileri_kayit/HAFTALIK.md` haftalık karne |
 | `dal-temizligi` | Yalnız elle | Eski dalları listeler; "sil" işaretliyse PR'ı birleşmiş dalları siler |
+
+Bu dokuz iş dışında zamanlanmış iş yoktur. 19 Aralık sadeleştirmesinde kaldırılanlar (bölüm 7): `nesine-uyari`,
+`poly-para-akisi`, `arastirma-kapsam`, `faz6-golge`, `v5-veri-akisi`, `kadro-gecmisi`, `deep-data-real-smoke`,
+`deep-data-recent-expansion`, `nesine-2020-coverage`.
 
 ## 7. Kod sağlığı notları
 
@@ -87,6 +91,14 @@ Yapay zekâ araştırmadan önce `oto_arastirma` adımı ücretsiz kaynaklardan 
   ESPN maç eşleştirme `data/espn_eslestir.py`'ye taşındı. Gerekirse git geçmişinden geri alınabilir.
 - `dal-temizligi` iş akışı (yalnız elle): PR'ı birleşmiş ya da main'de olmayan commit'i bulunmayan dalları önce listeler,
   "sil" işaretlenirse siler. Birleşmemiş iş taşıyan dallara dokunmaz.
+- 19 Aralık sadeleştirmesi (ölçüm: motor piyasa kadar iyi, piyasadan iyi değil): bahis odaklı ve tek seferlik dokuz
+  iş akışı ve yalnız onların kullandığı kod kaldırıldı. Nesine gecikme uyarısı (`scripts/nesine_uyari.py`; modülü
+  günün maçları kullandığı için kalır), Polymarket/Kalshi radarı (`poly_para_akisi`, `poly_kor`, `poly_motivasyon`,
+  `kalshi_tarama`, `kalshi_client`, `motivasyon`), maç başına giriş denetimi (`arastirma_kapsam`), Faz 6 gölge kaydı
+  (22 kayıt, 5 sonuç; İlk Motor'dan farkı sıfırdan ayrışmıyor; `docs/FAZ6_MOTOR.md`), v5 veri akışı (Club Elo
+  GitHub'dan hep zaman aşımına düşüyordu, sakat/hakem çıktısını canlı yol okumuyordu; betikler elle çalıştırılabilir)
+  ve tek seferlik kapsam/kadro geçmişi denetimleri (`espn_kadro_gecmisi`, `deep_data_audit`, `nesine_2020_coverage`).
+  Ürettikleri veri ve raporlar `data/` ve `reports/` altında kalır; kod git geçmişinden geri alınabilir.
 
 ## 8. İleriye dönük kayıt (motorun gerçek başarısı)
 
@@ -132,18 +144,9 @@ alınmışsa tahmin değişmez. Satır `kadro.jsonl`'e maç başına bir kez ekl
 
 **Yerel oran kaydı** (`scripts/oran_kaydi.py`, kendi bilgisayarında): Nesine MS, 2,5, İY ve İY/MS oranlarını birkaç dakikada bir
 okur, yalnız değişeni aynı defter biçiminde `tahminler/oran_kaydi/` altına yazar; `--git-push` ile kısa biçimini
-`data/nesine_kayit/` altına GitHub'a da gönderir (haftalık karne ve Nesine uyarısı kullanır). Kurulum: `docs/ORAN_KAYDI.md`.
+`data/nesine_kayit/` altına GitHub'a da gönderir (haftalık karne kullanır). Kurulum: `docs/ORAN_KAYDI.md`.
+Bilgisayardaki zamanlanmış görev Aralık 2026'dan beri kapalı; kayıt yalnız elle çalıştırılınca büyür.
 Her turda `scripts/ev_toplama.py` de çalışır: Nesine'nin kendi sonuç akışından maç sonu ve ilk yarı skorları ile
 kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` altına yazılıp aynı commit'le gönderilir.
 
 [14 Aralık 2026 sonuç denetimi ve araştırma dalları](SONUC_DENETIMI_2026_12_14.md)
-
-### Maç başına giriş denetimi (GitHub Actions)
-
-`arastirma-kapsam` son taze Nesine arşiv turundaki bugünkü, başlamamış ve 12 saat içindeki maçları
-üç saatte bir tarar; GitHub Actions çalıştırmasının `arastirma-kapsam` çıktısı maç başına eksikliği gösterir.
-Bilgisayarda araştırma başlatmaz, tahmin/tercih üretmez ve dosya commit etmez.
-İlk Motor için lig, takım, en az dört maç ve arşiv güncelliği; Kapanış için piyasa eşleşmesi
-ve ayrı sonuç/gol referansı durumları denetlenir. “Girdi hazır”, isabet veya onay değildir.
-Araştırma notları ayrı tutulur; yayımlanmamış veya doğrulanamayan alanlar doldurulmuş sayılmaz.
-Ortak skor arşiviyle bulunan kısmi örneklerden resmî lig tablosu ya da kadro notu çıkarılmaz.

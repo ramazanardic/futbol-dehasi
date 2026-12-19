@@ -10,7 +10,7 @@ Dosyalar ``data/ileri_kayit/<YYYY-AA>/`` altında, başlama ayına göre (TSİ) 
 * ``secimler.jsonl``   Nesine değer listesi ve maç başına tercih (alınan oran, o anki adil olasılık)
 * ``nesine.jsonl``     eşleşen maçın Nesine oranları (MS, 2,5, İY, İY/MS; yalnız değişince) ve motorun aynı andaki
                        olasılığı, adil oranı ve EV'si
-* ``uyari.jsonl``     anlık Nesine gecikme uyarıları (``scripts/nesine_uyari.py``; taze borsa fiyatına göre)
+* ``uyari.jsonl``     anlık Nesine gecikme uyarıları (kaldırılan ``nesine-uyari`` işi yazıyordu; geçmiş satırlar okunur)
 * ``sonuclar.jsonl``   ESPN veya LiveScore ile doğrulanmış tam maç (ve varsa ilk yarı) skoru
 * ``calisma.jsonl``    her çalışmanın özeti (kaç kayıt, hangi kaynak erişilemedi)
 
@@ -38,7 +38,7 @@ RESULT_WAIT_MINUTES = 90
 RESULT_LOOKBACK_DAYS = 10
 KINDS = ("meta_golge", "pro", "pro_golge", "pro_xg", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
          "nesine", "uyari", "mac_onu", "kor_pazar", "faz6_golge",
-         "global_secim")  # global_secim: global fiyat kuralının maç öncesi seçimleri (quantfoot.markets.global_fiyat)  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
+         "global_secim")  # global_secim: global fiyat kuralının maç öncesi seçimleri (quantfoot.markets.global_fiyat)  # uyari: geçmiş anlık Nesine uyarıları (yazan iş Aralık 2026'da kaldırıldı)
 DAILY_KINDS = frozenset({"kor_pazar"})  # günlük klasöre yazılabilen tek tür; diğerleri yalnız YYYY-AA
 FOLDER_MONTH = re.compile(r"\d{4}-\d{2}")
 FOLDER_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")

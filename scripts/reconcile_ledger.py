@@ -30,7 +30,7 @@ def snapshot(ledger: Path, backup: Path, kind: str) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("snapshot", "restore", "clear"))
-    parser.add_argument("kind", choices=("polymarket_golge", "uyari"))
+    parser.add_argument("kind", choices=("polymarket_golge",))
     parser.add_argument("backup", type=Path)
     args = parser.parse_args()
     ledger = ROOT / "data" / "ileri_kayit"

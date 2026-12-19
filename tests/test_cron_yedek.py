@@ -36,7 +36,6 @@ def test_main_dispatches_only_stale_workflows():
     calls = []
     runs = {"global-odds.yml": [{"run_started_at": "2026-12-11T10:00:00Z", "conclusion": "success"}],
             "xg-guncelle.yml": [{"run_started_at": "2026-12-11T18:54:04Z", "conclusion": "success"}],
-            "faz6-golge.yml": [{"run_started_at": "2026-12-11T03:17:00Z", "conclusion": "success"}],
             "arsiv-guncelle.yml": [{"run_started_at": "2026-12-11T06:20:00Z", "conclusion": "success"}],
             "haftalik-karne.yml": [{"run_started_at": "2026-12-07T02:41:00Z", "conclusion": "success"}]}
 
@@ -158,22 +157,3 @@ def test_full_fetch_marker_is_read_from_references(tmp_path, monkeypatch):
     assert m.son_tam_oku("global-odds.yml") == m._utc("2026-12-11T17:40:20Z")
     f.write_text("{", encoding="utf-8")
     assert m.son_tam_oku("global-odds.yml") is None
-
-
-def test_radar_backstop_only_dispatches_after_thirty_minutes_and_never_duplicates_queue():
-    m = _mod()
-    repo = "o/r"
-    calls = []
-
-    def run(rows):
-        def gh(args):
-            calls.append(args)
-            return json.dumps({"workflow_runs": rows}) if args[0] == "api" else ""
-        return m.main(["--repo", repo, "--radar-only"], now=NOW, gh=gh)
-
-    assert run([{"status": "in_progress", "created_at": (NOW-dt.timedelta(hours=2)).isoformat()}]) == 0
-    assert run([{"status": "completed", "conclusion": "failure",
-                 "created_at": (NOW-dt.timedelta(minutes=15)).isoformat()}]) == 0
-    assert not [a for a in calls if a[0] == "workflow"]
-    assert run([]) == 0
-    assert [a[2] for a in calls if a[0] == "workflow"] == ["poly-para-akisi.yml"]

@@ -91,23 +91,11 @@ Stacking motorunun kendisi üretime alınmadı (Faz 7 kanıtı):
 Fiyatsız maçta Dixon-Coles'a karşı ölçülen katkı Faz 7 raporundadır. Canlı kullanım için önce gölge kayıt
 gerekir; `AGENTS.md` deney motorunun otomatik üretime alınmasını yasaklar.
 
-## Canlı gölge kayıt (fiyatsız maç motoru)
+## Canlı gölge kayıt (kaldırıldı, Aralık 2026)
 
-Fiyatsız maç motoru (Dixon-Coles + LightGBM stacking) canlıda **yalnız kaydedilir**. Hiçbir rapora seçim, onay ya da
-olasılık olarak girmez. Amaç, İlk Motor (`pro`) ve Kapanış ile aynı maçlarda ileriye dönük ölçmek.
-
-- **Günlük paket** (`faz6-golge.yml`, `scripts/faz6_golge.py --adim hazirla`):
-  - Veri: `data/matches.csv` ve en yeni sezon dosyalarındaki daha yeni maçlar.
-  - Gün kapanışlı özellik durumu, son LightGBM modelleri (1X2, 2,5).
-  - 2024-07'den beri walk-forward DC ve GBM tahminleri üzerinde eğitilen stacking meta modelleri.
-  - Paket commit edilmez; actions/cache'e yazılır.
-- **Saatlik kayıt** (`ileri-kayit.yml`):
-  - `pro` kaydı olan ve başlamamış maçlar için DC ve DC+GBM olasılıkları `faz6_golge.jsonl` dosyasına eklenir.
-  - Paketin eğitim sınırı gününde ya da öncesinde başlayan maç yazılmaz (sızıntı yok).
-  - Ligde son iki yılda maçı olmayan takım için sayı uydurulmaz.
-  - Takım adı eşleşmezse de kayıt yapılmaz.
-- **Ölçüm** (`reports/ileri_kayit/FAZ6_GOLGE.md`): yalnız doğrulanmış sonuçlu ve bütün motorların kaydı olan ortak
-  maçlarda log-loss ve Brier.
-
-Üretime alma kararı en az 300 ortak maçtan sonra, örneklem dışı fayda ve kalibrasyon görüldüğünde ve yalnız insan
-onayıyla verilir.
+Fiyatsız maç motorunun (Dixon-Coles + LightGBM stacking) canlı gölge kaydı 18-19 Aralık 2026 arasında çalıştı:
+22 maç kaydı, 5'i doğrulanmış sonuçla eşleşti. MS 1X2 log-loss farkı DC+GBM − İlk Motor = −0,063 (%95 aralık
+−0,168 / +0,042, n=5): sıfırdan ayrışmıyor. Sadeleştirmede `faz6-golge` iş akışı, `scripts/faz6_golge.py`,
+`evaluation/faz6_golge.py` ve `ileri-kayit` içindeki gölge adımı kaldırıldı. Geçmiş kayıt
+`data/ileri_kayit/2026-12/faz6_golge.jsonl` ve son ölçüm `reports/ileri_kayit/FAZ6_GOLGE.md` arşivde kalır;
+kod gerekirse git geçmişinden geri alınabilir.

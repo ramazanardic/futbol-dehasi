@@ -3,16 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
-import json
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-
-import nesine_uyari as S  # noqa: E402
-
-from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
 from quantfoot.markets import nesine_deger as nd  # noqa: E402
 from quantfoot.markets import nesine_uyari as NU  # noqa: E402
 
@@ -92,67 +83,6 @@ def test_key_is_stable_when_odds_change():
     assert NU.anahtar(a) == NU.anahtar(b)
 
 
-def _run(tmp_path, monkeypatch, bulten=None):
-    tmp_path.mkdir(parents=True, exist_ok=True)
-    b = tmp_path / "b.json"
-    b.write_text(json.dumps(bulten or _payload()), encoding="utf-8")
-    r = tmp_path / "r.json"
-    r.write_text(json.dumps({"references": [_ref()]}), encoding="utf-8")
-    args = S.build_parser().parse_args(["--bulten", str(b), "--referans", str(r), "--kok", str(tmp_path / "led"),
-                                        "--rapor", str(tmp_path / "rap")])
-    return S.tur(args, NOW)
-
-
-def test_one_ledger_row_per_opportunity_and_nothing_sent(tmp_path, monkeypatch):
-    import requests
-
-    def no_network(*args, **kwargs):
-        raise AssertionError("tarama hiçbir yere mesaj göndermemeli")
-
-    monkeypatch.setattr(requests, "post", no_network)
-    monkeypatch.setattr(requests.Session, "post", no_network)
-    out = _run(tmp_path, monkeypatch)
-    assert out["yeni_uyari"] == 1 and out["kayit"] == 1 and "hata" not in out
-    [row] = IK.Ledger(tmp_path / "led").read("uyari")
-    assert row["tur"] == "uyari" and row["secim"] == "MS 1" and "bildirim" not in row
-    assert row["lig_adi"] == "Süper Lig" and row["anahtar"] == NU.anahtar({**row, "code": 101, "selection": "MS 1"})
-    # Oran biraz değişti: aynı fırsat, defterdeki anahtar ikinci kaydı önler.
-    out = _run(tmp_path, monkeypatch, _payload(ms=(2.50, 3.40, 2.90)))
-    assert out["yeni_uyari"] == 0 and len(IK.Ledger(tmp_path / "led").read("uyari")) == 1
-
-
-def test_parser_has_no_notification_options():
-    opts = {a for act in S.build_parser()._actions for a in act.option_strings}
-    assert "--bahset" not in opts and not any("telegram" in o for o in opts)
-    assert not hasattr(S, "GitHub") and not hasattr(S, "telegram")
-
-
-def test_live_round_reads_clock_after_fetching_prices(tmp_path, monkeypatch, freeze_module_clock):
-    # Canlı turda borsa fiyatları çekildiği anın saatini taşır; tur saati çekimden önce alınırsa fiyatlar "gelecekte"
-    # kalır ve hiç uyarı çıkmazdı.
-    real = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
-    ko = real + dt.timedelta(hours=3)
-    esd = ko.astimezone(NU.TSI).strftime("%Y-%m-%dT%H:%M:%S")
-    fetched = real + dt.timedelta(seconds=30)  # fiyat, tur başladıktan sonra çekildi
-    live = {**_ref(fetched=fetched.isoformat()), "kickoff_utc": ko.isoformat()}
-    current = real
-
-    def fetch(pencere):
-        nonlocal current
-        current = fetched
-        return [live], []
-
-    freeze_module_clock(S, lambda: current)
-    monkeypatch.setattr(S, "taze_fiyatlar", fetch)
-    b = tmp_path / "b.json"
-    b.write_text(json.dumps(_payload(ko=esd)), encoding="utf-8")
-    args = S.build_parser().parse_args(["--bulten", str(b), "--kok", str(tmp_path / "led"),
-                                        "--rapor", str(tmp_path / "rap"), "--kuru"])
-    out = S.tur(args, real)
-    assert out["aday"] == 1 and out["yeni_uyari"] == 1
-    assert IK.utc(out["kayit_utc"]) == fetched
-
-
 def test_small_clock_skew_is_tolerated_but_future_prices_are_not():
     ahead = _ref(fetched="2026-12-12T14:01:00+00:00")
     assert len(NU.taze([ahead], NOW)) == 1
@@ -177,26 +107,6 @@ def test_already_sent_alert_does_not_eat_the_day_cap_twice():
     [new] = NU.adaylar(bulten, refs, NOW, gun_kullanilan=used, haric={sent_key})
     assert NU.anahtar(new) != sent_key
     assert new["miktar_pay"] == min(rows[1]["miktar_pay"], 0.015)
-
-
-def test_round_problems_make_the_step_fail():
-    assert S.tur_sorunlari({"keskin": 5, "keskin_hata": ["smarkets: Timeout"]}) == []  # öbür borsa çalıştı
-    assert S.tur_sorunlari({"keskin": 0, "keskin_hata": []}) == []  # pencerede maç yok
-    assert S.tur_sorunlari({"keskin": 0, "keskin_hata": ["smarkets: x", "matchbook: y"]})
-    assert S.tur_sorunlari({"keskin": 3, "keskin_hata": [], "hata": ["github: HTTP 502"]}) == ["github: HTTP 502"]
-
-
-def test_main_returns_error_when_nesine_unreachable(monkeypatch, capsys, tmp_path):
-    def down(*a, **k):
-        raise RuntimeError("HTTP 403")
-
-    monkeypatch.setattr(S, "tur", down)
-    assert S.main(["--simdi", "2026-12-11T14:00:00+00:00", "--kok", str(tmp_path)]) == 1
-    assert "::error" in capsys.readouterr().out
-    monkeypatch.setattr(S, "tur", lambda args, now: {"keskin": 4, "keskin_hata": [], "aday": 0})
-    assert S.main(["--simdi", "2026-12-11T14:00:00+00:00", "--kok", str(tmp_path)]) == 0
-    # sabit saat gerçek deftere yazamaz (geçmiş tarihli kayıt)
-    assert S.main(["--simdi", "2026-12-11T14:00:00+00:00"]) == 2
 
 
 def test_source_quality_gate_and_single_exchange_warning():
@@ -247,27 +157,6 @@ def test_secondary_and_half_markets_enforce_five_percent_threshold():
     b[0]["yari_odds"]["İY 1"] = 2.70
     rows2 = NU.adaylar(b, [ref], NOW, ek_pazarlar=True)
     assert "İY 1" in {r["selection"] for r in rows2}
-
-
-def test_cli_flags_coklu_kaynak_and_onceki_referans(tmp_path, monkeypatch):
-    tmp_path.mkdir(parents=True, exist_ok=True)
-    b = tmp_path / "b.json"
-    b.write_text(json.dumps(_payload()), encoding="utf-8")
-    r_prev = tmp_path / "prev.json"
-    r_prev.write_text(json.dumps({"references": [_ref(x12=(2.40, 3.40, 3.15), fetched="2026-12-12T12:00:00+00:00")]}),
-                      encoding="utf-8")
-    r_curr = tmp_path / "curr.json"
-    r_curr.write_text(json.dumps({"references": [_ref(), _ref(source="Matchbook (borsa)", x12=(2.12, 3.60, 3.65))]}),
-                      encoding="utf-8")
-    args = S.build_parser().parse_args([
-        "--bulten", str(b), "--referans", str(r_curr), "--onceki-referans", str(r_prev),
-        "--coklu-kaynak", "--kok", str(tmp_path / "led"), "--rapor", str(tmp_path / "rap"),
-    ])
-    out = S.tur(args, NOW)
-    assert out["yeni_uyari"] == 1
-    [row] = IK.Ledger(tmp_path / "led").read("uyari")
-    assert row["kaynak_kalite"] == "coklu_borsa_konsensus"
-    assert row["steam_lag_signal"] is True and row["steam_delta"] >= 0.03
 
 
 def test_multisource_gate_does_not_invent_spreads_or_count_duplicate_exchange():
@@ -335,22 +224,6 @@ def test_single_exchange_above_six_percent_keeps_strict_source_and_custom_floors
     assert not NU.adaylar(b, [{**_ref(), "x12_spread": 0.10}], NOW)
 
 
-def test_alert_ledger_link_needs_exact_unambiguous_kickoff():
-    b = {"home": "Galatasaray", "away": "Fenerbahce", "kickoff_utc": KO}
-    assert S._ledger_id(b, [{**b, "id": "old", "kickoff_utc": "2026-12-12T16:45:00Z"}]) is None
-    assert S._ledger_id(b, [{**b, "id": "current"}]) == "current"
-    assert S._ledger_id(b, [{**b, "id": "a"}, {**b, "id": "b"}]) is None
-
-
-def test_alert_ledger_keeps_reference_evidence():
-    b = {"home": "Galatasaray", "away": "Fenerbahce", "kickoff_utc": KO, "selection": "MS 1",
-         "nesine_odds": 2.3, "fair_prob": .48, "ev": .104, "sharp_source": "Pinnacle",
-         "sharp_fetched_utc": IK.iso(NOW), "sharp_evidence": [{"t": IK.iso(NOW), "ko": KO}]}
-    r = S.kayit_satiri(b, NOW, "m")
-    assert r["referans_utc"] == IK.iso(NOW)
-    assert r["keskin_kanit"] == b["sharp_evidence"]
-
-
 def test_match_cap_counts_earlier_alerts_on_the_same_match():
     [r] = NU.adaylar(_bulten(), [_ref()], NOW)
     assert r["miktar_pay"] > 0
@@ -363,12 +236,6 @@ def test_match_cap_counts_earlier_alerts_on_the_same_match():
     # Başka maçın payı bu maçı etkilemez.
     [other] = NU.adaylar(_bulten(), [_ref()], NOW, mac_kullanilan={"2026-12-12|baska": 0.02})
     assert other["miktar_pay"] == r["miktar_pay"]
-
-
-def test_ledger_match_usage_sums_selections_of_the_same_match():
-    rows = [{"anahtar": "2026-12-12|101|MS 1", "miktar_pay": 0.01}, {"anahtar": "2026-12-12|101|2.5 Üst", "miktar_pay": 0.0075},
-            {"anahtar": "2026-12-12|202|MS 2", "miktar_pay": 0.02}, {"miktar_pay": 0.5}]
-    assert S._mac_kullanilan(rows) == {"2026-12-12|101": 0.0175, "2026-12-12|202": 0.02}
 
 
 def test_genc_lig_izleme_etiketi():
