@@ -1,6 +1,6 @@
 # Günün en güvenilir 5 seçimi (Nesine)
 
-Üretim: 19.12.2026 05:36 TSİ. Önümüzdeki 24 saatte başlayacak maçlar; her maçtan motorun en yüksek olasılık verdiği tek seçim, Nesine oranı ≥ 1,05. Sıralama motor olasılığıdır; olasılık değişmez, değer onayı değildir. Ölçüm: reports/research/guvenli_kupon.md.
+Üretim: 19.12.2026 05:44 TSİ. Önümüzdeki 24 saatte başlayacak maçlar; her maçtan motorun en yüksek olasılık verdiği tek seçim, Nesine oranı ≥ 1,05. Sıralama motor olasılığıdır; olasılık değişmez, değer onayı değildir. Ölçüm: reports/research/guvenli_kupon.md.
 
 1. Woking - Eastleigh (19.12 15:30, EC): İY ÇŞ 1X, olasılık %81,3, Nesine 1,05; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
 2. Kawasaki Frontale - Kashiwa Reysol (19.12 10:00, JAP): 4.5 Alt, olasılık %80,7, Nesine 1,05; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
