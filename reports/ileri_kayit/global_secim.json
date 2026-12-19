@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-19T14:45:03+00:00",
+ "uretim_utc": "2026-12-19T15:09:50+00:00",
  "kural": {
   "min_olasilik": 0.55,
   "taban_oran": 1.3
@@ -28,40 +28,7 @@
   }
  },
  "sonuc_bekleyen": 6,
- "yakin": [
-  {
-   "adil_p": 0.69548,
-   "away": "Coventry City FC",
-   "buro": "onexbet",
-   "fark": 0.01541,
-   "fetched_utc": "2026-12-19T14:38:39+00:00",
-   "home": "AFC Bournemouth",
-   "id": "202612191500-afc-bournemouth-coventry-city-fc",
-   "kayit_utc": "2026-12-19T14:39:44+00:00",
-   "kickoff_utc": "2026-12-19T15:00:00+00:00",
-   "kural": "p>=0.55, oran>=1.30, oran>adil",
-   "lig": "E0",
-   "oran": 1.46,
-   "pinnacle_oran": 1.42,
-   "secim": "MS 1"
-  },
-  {
-   "adil_p": 0.55732,
-   "away": "KV Mechelen",
-   "buro": "onexbet",
-   "fark": 0.01432,
-   "fetched_utc": "2026-12-19T14:38:40+00:00",
-   "home": "SK Beveren",
-   "id": "202612191500-sk-beveren-kv-mechelen",
-   "kayit_utc": "2026-12-19T14:39:44+00:00",
-   "kickoff_utc": "2026-12-19T15:00:00+00:00",
-   "kural": "p>=0.55, oran>=1.30, oran>adil",
-   "lig": "B1",
-   "oran": 1.82,
-   "pinnacle_oran": 1.76,
-   "secim": "MS 1"
-  }
- ],
+ "yakin": [],
  "son": [
   {
    "adil_p": 0.56586,
