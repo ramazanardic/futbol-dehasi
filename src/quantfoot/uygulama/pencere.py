@@ -1,7 +1,7 @@
 """Masaüstü penceresi: tek örnek, kendi görev çubuğu kimliği ve simgesi, konumu hatırlanan pywebview penceresi.
 
 Ön yüz yerel dosyadan (``file://``) yüklenir, Python işlevleri ``js_api`` ile doğrudan çağrılır: HTTP sunucusu ve
-ağ portu yoktur. Pencere kapanınca süreç biter.
+ağ portu yoktur. Pencere kapanınca süreç biter (simge durumuna küçülüp arka planda kalmaz).
 """
 
 from __future__ import annotations
@@ -49,9 +49,9 @@ def gorev_cubugu_kimligi() -> None:
 
 
 def _gunluk() -> None:
-    """pythonw altında stdout/stderr yoktur; hatalar uygulama klasöründeki günlüğe yazılır."""
+    """pythonw altında stdout/stderr yoktur; hatalar uygulama klasöründeki gunluk.txt'ye yazılır."""
     if sys.stdout is None or sys.stderr is None:
-        f = open(yollar.durum_klasoru() / "uygulama.log", "a", encoding="utf-8", buffering=1)  # noqa: SIM115
+        f = open(yollar.durum_klasoru() / "gunluk.txt", "a", encoding="utf-8", buffering=1)  # noqa: SIM115
         sys.stdout = sys.stdout or f
         sys.stderr = sys.stderr or f
 
@@ -102,6 +102,15 @@ def main() -> int:
     win.events.maximized += lambda *_: buyuk.update(on=True)
     win.events.restored += lambda *_: buyuk.update(on=False)
     win.events.closing += lambda *_: _durum_kaydet(win, buyuk)
+    win.events.closing += lambda *_: api._durdur()
+    basladi = threading.Event()
+
+    def otomatik(*_) -> None:  # ön yüz yüklenince bir kez: açılış güncellemesi, logolar, önceden hazırlama
+        if not basladi.is_set():
+            basladi.set()
+            api._otomatik_baslat()
+
+    win.events.loaded += otomatik
 
     def isit() -> None:  # bugünün ve yarının listesi önbelleğe; ilk ekran açılınca beklemesin
         for gun_ofs in (0, 1):

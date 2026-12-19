@@ -2,25 +2,27 @@
 
 Ağ portu açılmaz. Uzun işler (maç analizi, liste yenileme) ayrı iş parçacığında çalışır; ilerleme
 ``window.evaluate_js`` ile ön yüze itilir, ön yüz ayrıca ``is_durumu`` ile sorabilir.
+
+Pencere açılınca iki arka plan iş parçacığı başlar (``_otomatik_baslat``): zamanlayıcı (açılışta, aralıkla ve
+uykudan uyanınca ``git fetch`` + ileri sarma, yeni commit gelirse listeleri yeniden hesaplar) ve düşük öncelikli
+hazırlayıcı (önümüzdeki saatlerin maç analizlerini önceden yapıp ``hazir/`` önbelleğine yazar; geçmişe yazmaz).
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import json
-import subprocess
-import sys
 import threading
 import time
-import traceback
 import uuid
 from typing import Any, Callable
 
-from quantfoot.uygulama import motor, yollar
+from quantfoot.uygulama import motor, otomatik, yollar
 from quantfoot.uygulama.logolar import Logolar
 
 LISTE_TAZE_SN = 15 * 60
-_GIZLI = 0x08000000 if sys.platform == "win32" else 0  # CREATE_NO_WINDOW: pythonw altında konsol açılmasın
+HAZIRLIK_BEKLEME_SN = 2.0   # iki önceden hazırlama arasında: CPU'yu boğmasın
+ACILIS_BEKLEME_SN = 20      # önceden hazırlama açılıştan bu kadar sonra başlar
 
 
 class Api:
@@ -34,6 +36,13 @@ class Api:
         self._liste_yenilenen: set[str] = set()
         self._takimlar: list[dict[str, str]] | None = None
         self._logolar: Logolar | None = None
+        self._git: otomatik.Git | None = None
+        self._dur = threading.Event()
+        self._hazirla_uyandir = threading.Event()
+        self._kullanici_isi = 0  # çalışan kullanıcı analizi sayısı; varken hazırlayıcı bekler
+        self._durum: dict[str, Any] = {"durum": "bekliyor", "kontrol_utc": None, "veri_utc": None, "mesaj": "",
+                                       "calisiyor": False, "hazirlanan": None, "logo": None}
+        self._otomasyon: tuple[float, list] | None = None
 
     # ------------------------------------------------------------------------------------------ altyapı
     def _baglan(self, pencere) -> None:  # pywebview "_" ile başlamayan her özniteliği JS'e açar
@@ -47,6 +56,11 @@ class Api:
                                       f"{json.dumps(veri, ensure_ascii=False, default=str)})")
         except Exception:  # noqa: BLE001 - pencere kapanırken itme başarısız olabilir
             pass
+
+    def _git_al(self) -> otomatik.Git:
+        if self._git is None:
+            self._git = otomatik.Git(yollar.depo_koku())
+        return self._git
 
     def _logo_deposu(self) -> Logolar:
         if self._logolar is None:
@@ -63,7 +77,7 @@ class Api:
                 "simdi_utc": now.isoformat(timespec="seconds"), "fiyat_dosyasi_utc": meta,
                 "marka_klasoru": ayar.get("marka_klasoru"),
                 "marka_var": (yollar.Path(ayar.get("marka_klasoru") or "") / "logolar").is_dir(),
-                "karne": motor.karne_notlari().get("_ozet")}
+                "karne": motor.karne_notlari().get("_ozet"), "durum": self.otomatik_durum()}
 
     # ------------------------------------------------------------------------------------------ günün listesi
     def _liste_yolu(self, gun: str):
@@ -84,20 +98,38 @@ class Api:
             if not taze:
                 self._liste_arka_planda(gun)
             return {**eski, "yenileniyor": not taze}
-        return self._liste_hesapla(gun)
+        try:
+            return self._liste_hesapla(gun)
+        except Exception as exc:  # noqa: BLE001 - ön yüz anlaşılır mesaj ve "Yeniden dene" gösterir
+            return {"gun": gun, "maclar": [], "hata": yollar.anlasilir_hata(exc, "Liste hazırlanamadı")}
+
+    def _taze_liste(self, gun: str) -> dict[str, Any] | None:
+        """Başka iş parçacığının son 60 sn'de aynı veriyle hesapladığı liste."""
+        hazir = yollar.json_oku(self._liste_yolu(gun), None)
+        if isinstance(hazir, dict) and hazir.get("referans_imzasi") == motor.referans_imzasi():
+            try:
+                yas = (self._simdi() - dt.datetime.fromisoformat(hazir["hazirlanma_utc"])).total_seconds()
+                if 0 <= yas <= 60:
+                    return {**hazir, "yenileniyor": False}
+            except (KeyError, TypeError, ValueError):
+                pass
+        return None
 
     def _liste_hesapla(self, gun: str) -> dict[str, Any]:
-        with self._motor_kilidi:
-            hazir = yollar.json_oku(self._liste_yolu(gun), None)  # başka iş parçacığı az önce hesapladıysa
-            if isinstance(hazir, dict) and hazir.get("referans_imzasi") == motor.referans_imzasi():
-                try:
-                    yas = (self._simdi() - dt.datetime.fromisoformat(hazir["hazirlanma_utc"])).total_seconds()
-                    if 0 <= yas <= 60:
-                        return {**hazir, "yenileniyor": False}
-                except (KeyError, TypeError, ValueError):
-                    pass
+        # Motor meşgulse kilidi beklerken dosyaya bakılır: başka iş bu günü bitirdiyse ekran hemen açılır.
+        while not self._motor_kilidi.acquire(timeout=0.25):
+            if (hazir := self._taze_liste(gun)) is not None:
+                return hazir
+        try:
+            if (hazir := self._taze_liste(gun)) is not None:
+                return hazir
             veri = motor.gun_listesi(dt.date.fromisoformat(gun), self._simdi(), espn=self._ag)
-        yollar.json_yaz(self._liste_yolu(gun), veri)
+        finally:
+            self._motor_kilidi.release()
+        try:
+            yollar.json_yaz(self._liste_yolu(gun), veri)
+        except OSError as exc:  # önbelleğe yazılamasa da liste gösterilir
+            yollar.gunluge_yaz("Liste önbelleğe yazılamadı", exc)
         return {**veri, "yenileniyor": False}
 
     def _liste_arka_planda(self, gun: str) -> None:
@@ -110,7 +142,7 @@ class Api:
             try:
                 self._it("liste", self._liste_hesapla(gun))
             except Exception as exc:  # noqa: BLE001
-                self._it("liste_hata", {"gun": gun, "hata": f"{type(exc).__name__}: {exc}"})
+                self._it("liste_hata", {"gun": gun, "hata": yollar.anlasilir_hata(exc, "Liste yenilenemedi")})
             finally:
                 with self._is_kilidi:
                     self._liste_yenilenen.discard(gun)
@@ -118,12 +150,14 @@ class Api:
         threading.Thread(target=is_, daemon=True, name=f"liste-{gun}").start()
 
     # ------------------------------------------------------------------------------------------ işler
-    def _is_baslat(self, tur: str, baslik: str, fn: Callable[[Callable[[str, str], None]], dict]) -> str:
+    def _is_baslat(self, tur: str, baslik: str, fn: Callable[[Callable[[str, str], None]], dict],
+                   sonra: Callable[[dict], None] | None = None) -> str:
         kimlik = uuid.uuid4().hex[:10]
         kayit = {"kimlik": kimlik, "tur": tur, "baslik": baslik, "durum": "calisiyor", "adimlar": [],
                  "sonuc": None, "hata": None, "kapsam_disi": False, "basladi": time.time()}
         with self._is_kilidi:
             self._isler[kimlik] = kayit
+            self._kullanici_isi += 1
 
         def ilerleme(ad: str, durum: str) -> None:
             with self._is_kilidi:
@@ -139,16 +173,20 @@ class Api:
             try:
                 with self._motor_kilidi:
                     sonuc = fn(ilerleme)
-                sonuc["kimlik"] = motor.analiz_kimligi(sonuc)
+                sonuc.setdefault("kimlik", motor.analiz_kimligi(sonuc))
                 self._gecmise_yaz(sonuc)
+                if sonra:
+                    sonra(sonuc)
                 kayit.update(durum="tamam", sonuc=sonuc)
             except motor.KapsamDisi as exc:
                 kayit.update(durum="reddedildi", hata=str(exc), kapsam_disi=True)
             except LookupError as exc:
-                kayit.update(durum="hata", hata=str(exc))
+                kayit.update(durum="hata", hata=yollar.anlasilir_hata(exc, "Analiz tamamlanamadı"))
             except Exception as exc:  # noqa: BLE001 - hata ön yüzde açıkça gösterilir
-                traceback.print_exc()
-                kayit.update(durum="hata", hata=f"{type(exc).__name__}: {str(exc)[:300]}")
+                kayit.update(durum="hata", hata=yollar.anlasilir_hata(exc, "Analiz tamamlanamadı"))
+            finally:
+                with self._is_kilidi:
+                    self._kullanici_isi -= 1
             self._it("is_bitti", self.is_durumu(kimlik))
 
         threading.Thread(target=calis, daemon=True, name=f"is-{kimlik}").start()
@@ -162,9 +200,36 @@ class Api:
             return {k: v for k, v in kayit.items()}
 
     def mac_analizi(self, gun: str, anahtar: str) -> str:
-        """Listeden seçilen keskin fiyatlı maç (Kapanış + Yarı Motoru)."""
-        return self._is_baslat("liste", anahtar, lambda ilerleme: motor.fiyatli_analiz(
-            dt.date.fromisoformat(gun), anahtar, self._simdi(), ilerleme=ilerleme, ag=self._ag))
+        """Listeden seçilen keskin fiyatlı maç (Kapanış + Yarı Motoru). Önceden hazırlandıysa anında döner."""
+        hazir = self._hazir_sonuc(gun, anahtar)
+        if hazir is not None:
+            return self._hazir_is(anahtar, hazir)
+        hazirdan = {"evet": False}
+
+        def fn(ilerleme):
+            h = self._hazir_sonuc(gun, anahtar)  # hazırlayıcı bu maçı kullanıcı beklerken bitirdiyse
+            if h is not None:
+                hazirdan["evet"] = True
+                return h
+            return motor.fiyatli_analiz(dt.date.fromisoformat(gun), anahtar, self._simdi(), ilerleme=ilerleme,
+                                        ag=self._ag)
+
+        def sonra(sonuc):
+            if not hazirdan["evet"]:
+                self._hazira_kaydet(gun, anahtar, sonuc)
+
+        return self._is_baslat("liste", anahtar, fn, sonra)
+
+    def _hazir_is(self, anahtar: str, sonuc: dict[str, Any]) -> str:
+        """Hazır analiz için bitmiş bir iş kaydı; kullanıcı açtığı için geçmişe yazılır."""
+        kimlik = uuid.uuid4().hex[:10]
+        sonuc.setdefault("kimlik", motor.analiz_kimligi(sonuc))
+        self._gecmise_yaz(sonuc)
+        with self._is_kilidi:
+            self._isler[kimlik] = {"kimlik": kimlik, "tur": "liste", "baslik": anahtar, "durum": "tamam",
+                                   "adimlar": [], "sonuc": sonuc, "hata": None, "kapsam_disi": False,
+                                   "basladi": time.time(), "hazirdi": True}
+        return kimlik
 
     def elle_analiz(self, ev: str, dep: str) -> str:
         """Kullanıcının yazdığı iki takım; kapsam denetimi motor içinde, iş başlamadan da yapılır."""
@@ -272,32 +337,239 @@ class Api:
 
     # ------------------------------------------------------------------------------------------ veri güncelleme
     def yenile(self) -> dict[str, Any]:
-        """GitHub'daki güncel veriyi ``git pull --ff-only`` ile çeker; yerel değişiklik varsa çekmez ve söyler."""
-        root = yollar.depo_koku()
+        """Elle güncelleme: ``git fetch`` + ileri sarma; yerel değişiklik varsa çekmez ve söyler."""
+        r = self._guncelleme_turu("elle", hesapla=False)
+        return {"tamam": r["durum"] == "guncel", "degisti": bool(r.get("yeni")), "mesaj": r["mesaj"],
+                "fiyat_dosyasi_utc": motor.referanslar().get("generated_utc"), "durum": self.otomatik_durum()}
 
-        def git(*args: str, timeout: int = 30) -> subprocess.CompletedProcess:
-            return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=timeout,
-                                  creationflags=_GIZLI, encoding="utf-8", errors="replace")
+    def otomatik_durum(self) -> dict[str, Any]:
+        return {**self._durum, "oto_arastirma": bool(otomatik.ayar("oto_arastirma")),
+                "guncelleme_dk": int(otomatik.ayar("guncelleme_dk"))}
 
-        try:
-            durum = git("status", "--porcelain", "--untracked-files=no")
-            if durum.returncode != 0:
-                return {"tamam": False, "mesaj": f"git durumu okunamadı: {durum.stderr.strip()[:200]}"}
-            if durum.stdout.strip():
-                dosyalar = [s[3:] for s in durum.stdout.splitlines()[:5]]
-                return {"tamam": False, "mesaj": "Depoda kaydedilmemiş yerel değişiklik var; veri çekilmedi. "
-                                                 f"Değişen dosyalar: {', '.join(dosyalar)}"}
-            onceki = motor.referans_imzasi()
-            r = git("pull", "--ff-only", "-q", timeout=180)
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            return {"tamam": False, "mesaj": f"git çalıştırılamadı: {exc}"}
-        if r.returncode != 0:
-            return {"tamam": False, "mesaj": f"Veri çekilemedi: {(r.stderr or r.stdout).strip()[:300]}"}
-        degisti = motor.referans_imzasi() != onceki
-        if degisti:
+    def _guncelleme_turu(self, neden: str, *, hesapla: bool = True) -> dict[str, Any]:
+        self._durum["calisiyor"] = True
+        self._it("durum", self.otomatik_durum())
+        git = self._git_al()
+        r = git.guncelle()
+        self._durum["calisiyor"] = False
+        if r["durum"] == "mesgul":
+            return r
+        self._durum.update(durum=r["durum"], mesaj=r["mesaj"], neden=neden, veri_utc=git.son_veri_utc())
+        if r["durum"] == "guncel":
+            self._durum["kontrol_utc"] = self._simdi().isoformat(timespec="seconds")
+        if r.get("yeni"):
+            self._yeni_veri(hesapla=hesapla)
+        self._it("durum", self.otomatik_durum())
+        self._hazirla_uyandir.set()
+        return r
+
+    def _gunler(self) -> list[str]:
+        bugun = motor.tsi_gunu(self._simdi())
+        return [bugun.isoformat(), (bugun + dt.timedelta(days=1)).isoformat()]
+
+    def _yeni_veri(self, *, hesapla: bool = True) -> None:
+        """Yeni commit geldi: bugün/yarın yeniden hesaplanıp ön yüze itilir (o sırada eski liste ekranda kalır).
+        Elle güncellemede (``hesapla=False``) önbellek silinir, ön yüz listeyi kendisi yeniden ister."""
+        self._takimlar = None
+        if not hesapla:
             for p in yollar.alt_klasor("liste").glob("*.json"):
                 p.unlink(missing_ok=True)
-        self._takimlar = None
-        return {"tamam": True, "degisti": degisti,
-                "mesaj": "Güncel veri çekildi." if degisti else "Veri zaten güncel.",
-                "fiyat_dosyasi_utc": motor.referanslar().get("generated_utc")}
+            return
+        for gun in self._gunler():
+            try:
+                with self._motor_kilidi:  # eski dosya "taze" sayılmasın: doğrudan yeniden hesapla
+                    veri = motor.gun_listesi(dt.date.fromisoformat(gun), self._simdi(), espn=self._ag)
+                yollar.json_yaz(self._liste_yolu(gun), veri)
+                self._it("liste", {**veri, "yenileniyor": False})
+            except Exception as exc:  # noqa: BLE001
+                self._it("liste_hata", {"gun": gun, "hata": yollar.anlasilir_hata(exc, "Liste yenilenemedi")})
+
+    def _liste_satirlari(self, gun: str) -> list[dict[str, Any]]:
+        veri = yollar.json_oku(self._liste_yolu(gun), None)
+        if not isinstance(veri, dict):
+            veri = self._liste_hesapla(gun)
+        return list(veri.get("maclar") or [])
+
+    # ------------------------------------------------------------------------------------------ otomatik işler
+    def _otomatik_baslat(self) -> None:
+        threading.Thread(target=self._zamanlayici, daemon=True, name="zamanlayici").start()
+        threading.Thread(target=self._hazirlayici, daemon=True, name="hazirlayici").start()
+
+    def _durdur(self) -> None:
+        self._dur.set()
+        self._hazirla_uyandir.set()
+
+    def _zamanlayici(self) -> None:
+        son_kontrol: float | None = None
+        son_tik = time.time()
+        while not self._dur.is_set():
+            simdi = time.time()
+            neden = otomatik.kontrol_zamani(son_kontrol, son_tik, simdi, 60 * int(otomatik.ayar("guncelleme_dk")))
+            if neden:
+                try:
+                    self._guncelleme_turu(neden)
+                    if neden == "acilis":
+                        self._logolari_hazirla()
+                except Exception as exc:  # noqa: BLE001 - güncelleme düşerse uygulama yerel veriyle sürer
+                    yollar.gunluge_yaz("Otomatik güncelleme", exc)
+                son_kontrol = time.time()
+            son_tik = time.time()
+            if self._dur.wait(30):
+                break
+
+    def _logolari_hazirla(self) -> dict[str, Any] | None:
+        if not self._ag:
+            return None
+        ciftler = []
+        for gun in self._gunler():
+            for s in self._liste_satirlari(gun):
+                ciftler += [(s.get("ev"), s.get("logo_ev")), (s.get("dep"), s.get("logo_dep"))]
+        olcum = self._logo_deposu().onceden_indir(ciftler, es=6)
+        self._durum["logo"] = olcum
+        print(f"logolar: {olcum}", flush=True)
+        return olcum
+
+    def _hazirlayici(self) -> None:
+        otomatik.dusuk_oncelik()
+        if self._dur.wait(ACILIS_BEKLEME_SN):  # açılış ekranı ve ilk liste önce gelsin
+            return
+        while not self._dur.is_set():
+            self._hazirla_uyandir.wait(60)
+            self._hazirla_uyandir.clear()
+            if self._dur.is_set():
+                break
+            try:
+                self._hazirlik_turu()
+            except Exception as exc:  # noqa: BLE001 - hazırlık düşerse kullanıcı analizleri etkilenmez
+                yollar.gunluge_yaz("Önceden hazırlama", exc)
+
+    def _kullaniciyi_bekle(self) -> None:
+        while self._kullanici_isi > 0 and not self._dur.is_set():
+            time.sleep(0.3)
+
+    def _hazirlik_plani(self) -> list[dict[str, Any]]:
+        """Önceden hazırlanacak (ya da yenilenecek) maçlar, öncelik sırasıyla."""
+        now = self._simdi()
+        satirlar = [s for gun in self._gunler() for s in self._liste_satirlari(gun)]
+        sira = otomatik.oncelik_sirasi(satirlar, now, self._logo_deposu().markada_var)
+        return [s for s in sira if not self._satir_hazir(s, now)]
+
+    def _hazirlik_turu(self, bekleme: float = HAZIRLIK_BEKLEME_SN) -> int:
+        if not otomatik.ayar("oto_arastirma"):
+            return 0
+        t0 = time.perf_counter()
+        yapilan = 0
+        for s in self._hazirlik_plani():
+            if self._dur.is_set() or not otomatik.ayar("oto_arastirma"):
+                break
+            self._kullaniciyi_bekle()
+            if self._hazirla(s):
+                yapilan += 1
+            if self._dur.wait(bekleme):
+                break
+        if yapilan:
+            print(f"hazırlık: {yapilan} maç, {time.perf_counter() - t0:.0f} sn", flush=True)
+        return yapilan
+
+    def _hazirla(self, s: dict[str, Any]) -> bool:
+        if motor.kapsam_nedeni(s.get("ev"), s.get("dep"), s.get("lig")):
+            return False  # kadın maçı otomatik araştırmaya girmez (liste zaten süzülü; ikinci denetim)
+        self._durum["hazirlanan"] = f"{s.get('ev')} – {s.get('dep')}"
+        self._it("durum", self.otomatik_durum())
+        try:
+            with self._motor_kilidi:
+                now = self._simdi()
+                if self._satir_hazir(s, now):  # kullanıcı bu arada açtıysa
+                    return False
+                ilk11 = otomatik.ilk11_var(s["ev"], s["dep"], s["baslama_utc"])
+                sonuc = motor.fiyatli_analiz(dt.date.fromisoformat(s["gun"]), s["anahtar"], now, ag=self._ag)
+            sonuc["kimlik"] = motor.analiz_kimligi(sonuc)
+            otomatik.hazir_yaz(s, sonuc, now, ilk11)
+            self._it("hazir", {"gun": s["gun"], "anahtar": s["anahtar"]})
+            return True
+        except (motor.KapsamDisi, LookupError):
+            return False
+        finally:
+            self._durum["hazirlanan"] = None
+            self._it("durum", self.otomatik_durum())
+
+    def _satir_hazir(self, s: dict[str, Any], now: dt.datetime) -> bool:
+        kayit = otomatik.hazir_oku(s["anahtar"])
+        if kayit is None:
+            return False
+        return otomatik.hazir_gecerli(kayit, s, now, otomatik.ilk11_var(s["ev"], s["dep"], s["baslama_utc"]))
+
+    def _satir_bul(self, gun: str, anahtar: str) -> dict[str, Any] | None:
+        veri = yollar.json_oku(self._liste_yolu(gun), None)
+        if not isinstance(veri, dict):
+            return None
+        return next((s for s in veri.get("maclar") or [] if s.get("anahtar") == anahtar), None)
+
+    def _hazir_sonuc(self, gun: str, anahtar: str) -> dict[str, Any] | None:
+        s = self._satir_bul(gun, anahtar)
+        if s is None or motor.kapsam_nedeni(s.get("ev"), s.get("dep"), s.get("lig")):
+            return None
+        if not self._satir_hazir(s, self._simdi()):
+            return None
+        kayit = otomatik.hazir_oku(anahtar)
+        return dict(kayit["sonuc"]) if kayit else None
+
+    def _hazira_kaydet(self, gun: str, anahtar: str, sonuc: dict[str, Any]) -> None:
+        s = self._satir_bul(gun, anahtar)
+        if s is not None:
+            otomatik.hazir_yaz(s, sonuc, self._simdi(), otomatik.ilk11_var(s["ev"], s["dep"], s["baslama_utc"]))
+
+    def hazir_anahtarlar(self, gun: str) -> list[str]:
+        """Analizi önceden hazırlanmış (tıklanınca anında açılacak) maçlar."""
+        now = self._simdi()
+        return [s["anahtar"] for s in (yollar.json_oku(self._liste_yolu(gun), None) or {}).get("maclar") or []
+                if self._satir_hazir(s, now)]
+
+    # ------------------------------------------------------------------------------------------ ayarlar
+    def ayarlar_al(self) -> dict[str, Any]:
+        a = yollar.ayarlar()
+        return {"guncelleme_dk": int(otomatik.ayar("guncelleme_dk")), "aralik_secenekleri": list(otomatik.ARALIKLAR),
+                "oto_arastirma": bool(otomatik.ayar("oto_arastirma")), "windows_baslat": otomatik.baslangicta_acik(),
+                "marka_klasoru": a.get("marka_klasoru"),
+                "marka_var": (yollar.Path(a.get("marka_klasoru") or "") / "logolar").is_dir(),
+                "durum_klasoru": str(yollar.durum_klasoru())}
+
+    def ayar_degistir(self, ad: str, deger: Any) -> dict[str, Any]:
+        try:
+            if ad == "guncelleme_dk":
+                if int(deger) not in otomatik.ARALIKLAR:
+                    raise ValueError(f"aralık {otomatik.ARALIKLAR} içinden olmalı")
+                yollar.ayar_kaydet(guncelleme_dk=int(deger))
+            elif ad == "oto_arastirma":
+                yollar.ayar_kaydet(oto_arastirma=bool(deger))
+                if deger:
+                    self._hazirla_uyandir.set()
+            elif ad == "windows_baslat":
+                otomatik.baslangic_ayarla(bool(deger))
+            elif ad == "marka_klasoru":
+                self.marka_klasoru_ayarla(str(deger))
+            else:
+                raise ValueError(f"bilinmeyen ayar: {ad}")
+        except (OSError, ValueError, TypeError) as exc:
+            return {"tamam": False, "mesaj": str(exc), **self.ayarlar_al()}
+        return {"tamam": True, "mesaj": "", **self.ayarlar_al()}
+
+    def klasor_sec(self) -> str | None:
+        if self._pencere is None:
+            return None
+        import webview
+
+        secim = self._pencere.create_file_dialog(webview.FileDialog.FOLDER)
+        return str(secim[0]) if secim else None
+
+    def otomasyon_durumu(self) -> list[dict[str, Any]]:
+        """GitHub Actions işlerinin son çalışması (herkese açık API, salt okuma, 5 dk önbellek). Ağ yoksa boş."""
+        if not self._ag:
+            return []
+        if self._otomasyon and time.time() - self._otomasyon[0] < 300:
+            return self._otomasyon[1]
+        depo = self._git_al().depo_adi()
+        ozet = otomatik.otomasyon_ozeti(otomatik.github_calismalari(depo)) if depo else []
+        if ozet:
+            self._otomasyon = (time.time(), ozet)
+        return ozet

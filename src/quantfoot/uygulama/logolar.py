@@ -9,7 +9,9 @@ from __future__ import annotations
 import base64
 import re
 import threading
+import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -36,7 +38,8 @@ class Logolar:
         self.marka = Path(marka_klasoru) if marka_klasoru else yollar.MARKA_VARSAYILAN
         self.onbellek = onbellek or yollar.alt_klasor("logolar")
         self.indirici = indirici or _indir
-        self._kilit = threading.Lock()
+        self._kilit = threading.Lock()  # yalnız dosya başına kilit sözlüğünü korur; indirmeler paralel
+        self._dosya_kilitleri: dict[Path, threading.Lock] = {}
         self._marka_takim = self._dizin(self.marka / "logolar" / "takim")
         self._marka_lig = self._dizin(self.marka / "logolar" / "lig")
         self.kaynak: dict[str, str] = {}  # takım -> "marka" | "onbellek" | "espn" | "yok" (kapsam ölçümü için)
@@ -56,6 +59,9 @@ class Logolar:
             if key and key in dizin:
                 return dizin[key]
         return None
+
+    def markada_var(self, ad: str) -> bool:
+        return bool(ad) and self._marka_bul(ad, self._marka_takim) is not None
 
     def _veri(self, path: Path) -> str:
         return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
@@ -82,6 +88,8 @@ class Logolar:
             return self._veri(path)
         if url and _izinli(url):
             with self._kilit:
+                dosya_kilidi = self._dosya_kilitleri.setdefault(path, threading.Lock())
+            with dosya_kilidi:  # aynı logo iki kez indirilmez, farklı logolar aynı anda inebilir
                 if not path.is_file():
                     data = self.indirici(url)
                     if data:
@@ -93,6 +101,23 @@ class Logolar:
                 return self._veri(path)
         self.kaynak[ad] = "yok"
         return None
+
+    def onceden_indir(self, ciftler: list[tuple[str, str | None]], es: int = 6) -> dict[str, float | int]:
+        """Listede görünecek takım logolarını arka planda, ``es`` eşzamanlı indirir (marka kitinde ya da önbellekte
+        olanlar atlanır). Ölçüm için indirilen sayı ve süre döner."""
+        bekleyen: dict[str, str] = {}
+        for ad, url in ciftler:
+            if not ad or not url or not _izinli(url) or ad in bekleyen or self.markada_var(ad):
+                continue
+            path = self.onbellek / "takim" / f"{slug(ad) or 'adsiz'}.png"
+            if not (path.is_file() and path.stat().st_size > 0):
+                bekleyen[ad] = url
+        t0 = time.perf_counter()
+        if bekleyen:
+            with ThreadPoolExecutor(max_workers=max(1, es), thread_name_prefix="logo") as havuz:
+                list(havuz.map(lambda kv: self.takim(*kv), bekleyen.items()))
+        indirilen = sum(1 for ad in bekleyen if self.kaynak.get(ad) == "espn")
+        return {"aday": len(bekleyen), "indirilen": indirilen, "sn": round(time.perf_counter() - t0, 2)}
 
 
 def _izinli(url: str) -> bool:

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import gunun_maclari as gm  # noqa: E402
-from quantfoot.uygulama import kopru, motor  # noqa: E402
+from quantfoot.uygulama import kopru, motor, otomatik  # noqa: E402
 from quantfoot.uygulama.logolar import Logolar  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 19, 9, 0, tzinfo=dt.timezone.utc)
@@ -150,7 +150,7 @@ def test_yenile_yerel_degisiklikte_cekmez(monkeypatch):
         cagrilar.append(cmd)
         return subprocess.CompletedProcess(cmd, 0, stdout=" M data/x.csv\n", stderr="")
 
-    monkeypatch.setattr(kopru.subprocess, "run", sahte_run)
+    monkeypatch.setattr(otomatik.subprocess, "run", sahte_run)
     r = kopru.Api(simdi=lambda: NOW, ag=False).yenile()
     assert r["tamam"] is False and "yerel değişiklik" in r["mesaj"]
     assert all("pull" not in c for c in cagrilar)

@@ -3,7 +3,7 @@
 
 const durum = {
   ekran: "liste", gun: null, bugun: null, yarin: null, listeler: {}, filtre: "", sadeceGol: false,
-  aktifIs: null, sorgu: null, detayGeri: "liste", sonuc: null, baslangic: null,
+  aktifIs: null, sorgu: null, detayGeri: "liste", sonuc: null, baslangic: null, hazirlar: {}, oto: null,
 };
 const logoOnbellek = new Map();
 
@@ -60,17 +60,30 @@ function bildir(metin, risk) {
 
 /* ------------------------------------------------------------------ köprü */
 function api() { return window.pywebview && window.pywebview.api; }
+/* pywebview önce boş "api" nesnesini, sonra yöntemleri koyar: yalnız yöntemler gelince hazırız (yoksa ilk
+   çağrı "baslangic is not a function" ile düşer ve ekran boş kalır). */
+function apiHazir() { const a = api(); return !!(a && typeof a.baslangic === "function"); }
 const hazir = new Promise((coz) => {
-  if (api()) return coz();
-  window.addEventListener("pywebviewready", () => coz());
-  const t = setInterval(() => { if (api()) { clearInterval(t); coz(); } }, 50);
+  if (apiHazir()) return coz();
+  window.addEventListener("pywebviewready", () => { if (apiHazir()) coz(); });
+  const t = setInterval(() => { if (apiHazir()) { clearInterval(t); coz(); } }, 50);
 });
 
 window.uyg = {
   olay(ad, veri) {
     if (ad === "liste" && veri && veri.gun) {
       durum.listeler[veri.gun] = veri;
-      if (durum.ekran === "liste" && durum.gun === veri.gun) listeCiz();
+      if (durum.ekran === "liste" && durum.gun === veri.gun) {
+        // Arka planda gelen yeni liste: başlık, arama kutusu ve kaydırma yerinde kalır, yalnız gövde yenilenir.
+        const y = window.scrollY;
+        if ($("#liste-govde")) listeGovdesiCiz(); else listeCiz();
+        window.scrollTo(0, y);
+      }
+      hazirlariYukle(veri.gun);
+    } else if (ad === "durum" && veri) {
+      durumCiz(veri);
+    } else if (ad === "hazir" && veri && veri.gun) {
+      hazirIsaretle(veri.gun, veri.anahtar);
     } else if (ad === "liste_hata" && veri) {
       if (durum.gun === veri.gun) bildir("Liste yenilenemedi: " + veri.hata, true);
     } else if (ad === "ilerleme" && veri && durum.aktifIs === veri.kimlik) {
@@ -138,11 +151,32 @@ async function listeYukle(gun, zorla) {
     try {
       durum.listeler[durum.gun] = await api().gunun_listesi(durum.gun, !!zorla);
     } catch (err) {
-      durum.listeler[durum.gun] = { hata: String(err && err.message || err), maclar: [] };
+      durum.listeler[durum.gun] = { hata: "Liste hazırlanamadı: uygulama motoruna ulaşılamadı. Yeniden deneyin; sürerse uygulamayı kapatıp açın.", maclar: [] };
     }
   }
   listeCiz();
+  hazirlariYukle(durum.gun);
 }
+
+/* Önceden hazırlanmış analizler: satırda küçük kobalt nokta, tıklanınca anında açılır. */
+async function hazirlariYukle(gun) {
+  if (!gun) return;
+  await hazir;
+  try {
+    durum.hazirlar[gun] = new Set(await api().hazir_anahtarlar(gun));
+  } catch (err) { return; }
+  for (const anahtar of durum.hazirlar[gun]) hazirIsaretle(gun, anahtar, true);
+}
+function hazirIsaretle(gun, anahtar, yalnizCiz) {
+  if (!yalnizCiz) (durum.hazirlar[gun] = durum.hazirlar[gun] || new Set()).add(anahtar);
+  if (durum.gun !== gun) return;
+  for (const b of document.querySelectorAll(".satir[data-anahtar]")) {
+    if (b.dataset.anahtar !== anahtar) continue;
+    const saat = b.querySelector(".saat");
+    if (saat && !saat.querySelector(".hazir-nokta")) saat.append(hazirNokta());
+  }
+}
+function hazirNokta() { return h("span", { class: "hazir-nokta", title: "Analiz hazır: anında açılır" }); }
 
 function listeBasligi(veri) {
   const gunlerde = (g) => h("button", { type: "button", "aria-pressed": String(durum.gun === g),
@@ -262,9 +296,10 @@ function listeGovdesiCiz() {
 
 function satirEl(m) {
   const eski = m.eski_fiyat;
-  return h("button", { type: "button", class: "satir", onclick: () => macAc(m),
+  const hazirMi = durum.hazirlar[m.gun] && durum.hazirlar[m.gun].has(m.anahtar);
+  return h("button", { type: "button", class: "satir", "data-anahtar": m.anahtar, onclick: () => macAc(m),
     "aria-label": `${m.saat} ${m.ev} - ${m.dep}: ev ${yuzde(m.ms[0])}, beraberlik ${yuzde(m.ms[1])}, deplasman ${yuzde(m.ms[2])}` },
-    h("span", { class: "saat" }, m.saat),
+    h("span", { class: "saat" }, m.saat, hazirMi ? hazirNokta() : null),
     h("span", { class: "takim ev" }, h("span", { class: "ad" }, m.ev), logoEl(m.ev, m.logo_ev)),
     kiyasEl(m.ms, true),
     h("span", { class: "takim" }, logoEl(m.dep, m.logo_dep), h("span", { class: "ad" }, m.dep)),
@@ -301,7 +336,7 @@ async function isBaslat(baslatici) {
   try {
     durum.aktifIs = await baslatici();
   } catch (err) {
-    hataCiz(String(err && err.message || err));
+    hataCiz("Analiz başlatılamadı: uygulama motoruna ulaşılamadı. Yeniden deneyin; sürerse uygulamayı kapatıp açın.");
     return;
   }
   const kimlik = durum.aktifIs;
@@ -312,7 +347,7 @@ async function isBaslat(baslatici) {
     adimlariCiz(d.adimlar);
     if (d.durum === "calisiyor") setTimeout(yokla, 600); else isBitti(d);
   };
-  setTimeout(yokla, 400);
+  yokla();  // önceden hazırlanmış analiz ilk yoklamada döner
 }
 
 function adimlariCiz(adimlar) {
@@ -709,6 +744,7 @@ $("#yenile-dugmesi").addEventListener("click", async (e) => {
     await hazir;
     const r = await api().yenile();
     bildir(r.mesaj, !r.tamam);
+    if (r.durum) durumCiz(r.durum);
     if (r.tamam) {
       if (r.fiyat_dosyasi_utc) veriZamani(r.fiyat_dosyasi_utc);
       if (r.degisti) { durum.listeler = {}; if (durum.ekran === "liste") listeYukle(durum.gun, true); }
@@ -725,13 +761,101 @@ function veriZamani(utc) {
   $("#veri-zamani").textContent = `FİYAT DOSYASI ${d.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).toLocaleUpperCase("tr-TR")}`;
 }
 
+/* ------------------------------------------------------------------ otomatik güncelleme durumu */
+function saatYazi(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+}
+function saatEki(hhmm) {  // "12:40" -> "12:40'ta" (Türkçe ses uyumu, okunan son sayıya göre)
+  const [s, d] = hhmm.split(":").map(Number);
+  const n = d === 0 ? s : d;
+  const birler = { 1: "de", 2: "de", 3: "te", 4: "te", 5: "te", 6: "da", 7: "de", 8: "de", 9: "da" };
+  const onlar = { 0: "da", 10: "da", 20: "de", 30: "da", 40: "ta", 50: "de" };
+  return `${hhmm}'${n % 10 ? birler[n % 10] : onlar[n - (n % 10)]}`;
+}
+function durumCiz(d) {
+  durum.oto = d;
+  const el = $("#durum-satiri");
+  if (!el || !d) return;
+  const son = d.veri_utc ? ` · son veri ${saatYazi(d.veri_utc)}` : "";
+  let metin = "";
+  if (d.durum === "guncel" && d.kontrol_utc) metin = `Veri ${saatEki(saatYazi(d.kontrol_utc))} güncellendi`;
+  else if (d.durum === "cevrimdisi") metin = `Çevrimdışı${son}`;
+  else if (d.durum === "yerel") metin = `Yerel değişiklik var · veri çekilmedi${son}`;
+  else if (d.durum === "hata") metin = `Güncellenemedi${son}`;
+  else if (d.calisiyor) metin = "Veri denetleniyor";
+  if (d.hazirlanan) metin += `${metin ? " · " : ""}maçlar hazırlanıyor`;
+  el.textContent = metin;
+  el.title = [d.mesaj, d.hazirlanan ? `Hazırlanan: ${d.hazirlanan}` : ""].filter(Boolean).join("\n");
+  el.classList.toggle("calisiyor", !!(d.calisiyor || d.hazirlanan));
+}
+
+/* ------------------------------------------------------------------ ayarlar */
+function anahtarEl(id, acik, degisti) {
+  return h("label", { class: "anahtar" },
+    h("input", { type: "checkbox", id, role: "switch", checked: !!acik, onchange: (e) => degisti(e.target.checked) }),
+    h("span", { "aria-hidden": "true" }));
+}
+async function ayarDegistir(ad, deger) {
+  const r = await api().ayar_degistir(ad, deger);
+  if (!r.tamam) bildir(r.mesaj || "Ayar kaydedilemedi.", true);
+  ayarlarCiz(r);
+  if (ad === "marka_klasoru") { logoOnbellek.clear(); if (durum.ekran === "liste") listeGovdesiCiz(); }
+}
+function ayarlarCiz(a) {
+  const govde = $("#ayarlar-govde");
+  const secim = h("select", { id: "ayar-aralik", onchange: (e) => ayarDegistir("guncelleme_dk", Number(e.target.value)) },
+    (a.aralik_secenekleri || []).map((dk) => h("option", { value: dk, selected: dk === a.guncelleme_dk }, `${dk} DK`)));
+  govde.replaceChildren(
+    h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-aralik" }, "Otomatik güncelleme aralığı"), secim,
+      h("p", { class: "aciklama" }, "GitHub otomasyonunun ittiği yeni fiyat ve ilk 11 verisini çeker (yalnız okuma). Açılışta ve bilgisayar uykudan uyanınca da bakılır.")),
+    h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-arastirma" }, "Otomatik araştırma"),
+      anahtarEl("ayar-arastirma", a.oto_arastirma, (v) => ayarDegistir("oto_arastirma", v)),
+      h("p", { class: "aciklama" }, "Önümüzdeki 6 saatte başlayan maçları arka planda analiz eder; tıklayınca anında açılır. İlk 11 açıklanınca yeniden yapılır. Geçmişe yalnız sizin açtıklarınız yazılır.")),
+    h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-windows" }, "Bilgisayar açılınca başlat"),
+      anahtarEl("ayar-windows", a.windows_baslat, (v) => ayarDegistir("windows_baslat", v)),
+      h("p", { class: "aciklama" }, "Başlangıç klasörüne kısayol koyar. Pencereyi kapatınca uygulama tamamen kapanır.")),
+    h("div", { class: "ayar" }, h("span", { class: "ad" }, "Marka kiti klasörü"),
+      h("button", { type: "button", class: "dugme ikincil", onclick: async () => {
+        const yol = await api().klasor_sec(); if (yol) ayarDegistir("marka_klasoru", yol);
+      } }, "Değiştir"),
+      h("p", { class: "aciklama yol" }, `${a.marka_klasoru || ""}${a.marka_var ? "" : " · logolar klasörü bulunamadı"}`)),
+    h("div", { class: "ayar", id: "otomasyon-kutu", hidden: true }, h("span", { class: "ad" }, "GitHub otomasyonu"),
+      h("span", { class: "etiket" }, "SON ÇALIŞMA"), h("ul", { class: "otomasyon", id: "otomasyon-liste" })),
+    h("p", { class: "aciklama yol", style: { marginTop: "14px" } }, `Ayarlar ve önbellek: ${a.durum_klasoru || ""}`));
+}
+async function otomasyonCiz() {
+  let liste = [];
+  try { liste = await api().otomasyon_durumu(); } catch (err) { liste = []; }
+  const kutu = $("#otomasyon-kutu");
+  if (!kutu || !liste.length) return;
+  const yazi = { success: "başarılı", failure: "başarısız", cancelled: "iptal", skipped: "atlandı" };
+  $("#otomasyon-liste").replaceChildren(...liste.map((r) => h("li", { "data-sonuc": r.sonuc || r.durum },
+    h("span", { class: "isaret-n" }), h("span", { class: "ad-n" }, r.ad),
+    h("span", {}, `${r.sonuc ? (yazi[r.sonuc] || r.sonuc) : "sürüyor"} · ${saatYazi(r.zaman_utc)}`))));
+  kutu.hidden = false;
+}
+$("#ayarlar-dugmesi").addEventListener("click", async () => {
+  await hazir;
+  ayarlarCiz(await api().ayarlar_al());
+  $("#ayarlar").showModal();
+  otomasyonCiz();
+});
+
 (async function ac() {
   listeCiz();
   await hazir;
-  const b = await api().baslangic();
+  let b = null;
+  for (let deneme = 0; !b; deneme++) {
+    try { b = await api().baslangic(); } catch (err) {
+      if (deneme === 2) bildir("Uygulama motoru yanıt vermiyor; yeniden deneniyor.", true);
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+  }
   durum.baslangic = b;
   durum.bugun = b.bugun; durum.yarin = b.yarin; durum.gun = b.bugun;
   $("#tarih-etiketi").textContent = trUpper(tarihYazi(b.bugun));
   veriZamani(b.fiyat_dosyasi_utc);
+  durumCiz(b.durum);
   listeYukle(b.bugun);
 })();

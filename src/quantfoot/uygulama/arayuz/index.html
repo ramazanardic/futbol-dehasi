@@ -24,8 +24,10 @@
       <button type="button" class="sekme" data-git="gecmis">Geçmiş</button>
     </nav>
     <div class="kunye-sag">
+      <span class="durum-satiri" id="durum-satiri" role="status" aria-live="polite"></span>
       <span class="etiket" id="tarih-etiketi"></span>
       <button type="button" class="dugme ikincil" id="yenile-dugmesi">Veriyi güncelle</button>
+      <button type="button" class="dugme ikincil" id="ayarlar-dugmesi" aria-haspopup="dialog">Ayarlar</button>
     </div>
   </div>
   <div class="kalin-cizgi"></div>
@@ -37,6 +39,17 @@
   <section class="ekran" id="ekran-gecmis" aria-labelledby="gecmis-baslik" hidden></section>
   <section class="ekran" id="ekran-detay" aria-label="Maç analizi sonucu" hidden></section>
 </main>
+
+<dialog class="ayarlar" id="ayarlar" aria-labelledby="ayarlar-baslik">
+  <form method="dialog" class="ayarlar-ic">
+    <div class="ayarlar-ust">
+      <p class="kategori">AYARLAR</p>
+      <button type="submit" class="kapat" aria-label="Kapat">×</button>
+    </div>
+    <h2 class="ayarlar-baslik" id="ayarlar-baslik">Uygulama kendi kendine çalışır</h2>
+    <div id="ayarlar-govde"></div>
+  </form>
+</dialog>
 
 <div class="bildirim" id="bildirim" role="status" aria-live="polite" hidden></div>
 

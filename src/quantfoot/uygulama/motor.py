@@ -507,6 +507,13 @@ def _korner_paketi(m: Any, kaynak: str) -> dict[str, Any] | None:
 
 
 # ---------------------------------------------------------------------------------------------------- analizler
+def _arastirma_hatasi(exc: Exception) -> str:
+    from quantfoot.uygulama.yollar import gunluge_yaz
+
+    gunluge_yaz("Otomatik araştırma", exc)
+    return "kaynaklara ulaşılamadı; ayrıntı gunluk.txt'de"
+
+
 class KapsamDisi(Exception):
     """Analiz yapılmadı: kadın maçı ya da kadın maçı olmadığı doğrulanamadı."""
 
@@ -556,7 +563,7 @@ def fiyatli_analiz(day: dt.date, anahtar: str, now: dt.datetime | None = None, *
         _bildir(ilerleme, "arastirma", "tamam")
     except Exception as exc:  # noqa: BLE001 - araştırma düşerse olasılıklar yine gösterilir
         arastirma = {"basliklar": [], "kaynaklar": [], "bulunan": 0, "toplam": 0,
-                     "hata": f"{type(exc).__name__}: {str(exc)[:200]}"}
+                     "hata": _arastirma_hatasi(exc)}
         _bildir(ilerleme, "arastirma", "hata")
 
     age = m.price_age_h(now)
@@ -593,13 +600,14 @@ def fiyatli_analiz(day: dt.date, anahtar: str, now: dt.datetime | None = None, *
 
 
 _TARIH_ONBELLEK: dict[str, Any] = {}
+_TARIH_KILIT = threading.Lock()  # arşiv yüklemesi uzun sürer: referans okuyan açılış çağrısını bekletmesin
 
 
 def _arsiv_gruplari(day: dt.date, now: dt.datetime) -> dict:
     from quantfoot.data.engine_archive import history
 
     k = day.isoformat()
-    with _KILIT:
+    with _TARIH_KILIT:
         if k not in _TARIH_ONBELLEK:
             _TARIH_ONBELLEK.clear()
             _TARIH_ONBELLEK[k] = history(ROOT / "data", day, now)
@@ -700,7 +708,7 @@ def ilk_motor_analiz(ev: str, dep: str, day: dt.date, now: dt.datetime | None = 
         _bildir(ilerleme, "arastirma", "tamam")
     except Exception as exc:  # noqa: BLE001
         arastirma = {"basliklar": [], "kaynaklar": [], "bulunan": 0, "toplam": 0,
-                     "hata": f"{type(exc).__name__}: {str(exc)[:200]}"}
+                     "hata": _arastirma_hatasi(exc)}
         _bildir(ilerleme, "arastirma", "hata")
     eksikler = ["Keskin piyasa fiyatı yok: olasılıklar yalnız yerel arşivdeki gol ortalamaları ve Elo'dan; "
                 "fiyatlı maçlara göre güven düşük."]
