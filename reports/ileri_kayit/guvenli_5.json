@@ -1,43 +1,7 @@
 {
- "uretim_utc": "2026-12-19T03:36:25+00:00",
+ "uretim_utc": "2026-12-19T04:37:08+00:00",
  "taban": 1.05,
  "secimler": [
-  {
-   "id": "202612191230-woking-eastleigh",
-   "ev": "Woking",
-   "dep": "Eastleigh",
-   "lig": "EC",
-   "kickoff_utc": "2026-12-19T12:30:00+00:00",
-   "pazar": "İY ÇŞ 1X",
-   "p": 0.8132,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
-  {
-   "id": "202612190400-wellington-phoenix-auckland-fc",
-   "ev": "Wellington Phoenix",
-   "dep": "Auckland FC",
-   "lig": null,
-   "kickoff_utc": "2026-12-19T04:00:00+00:00",
-   "pazar": "Ev 0.5 Üst",
-   "p": 0.8075,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
   {
    "id": "202612190700-kawasaki-frontale-kashiwa-reysol",
    "ev": "Kawasaki Frontale",
@@ -83,6 +47,42 @@
    "pazar": "Ev 0.5 Üst",
    "p": 0.8049,
    "oran": 1.06,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
+  {
+   "id": "202612191300-jahn-regensburg-fortuna-cologne",
+   "ev": "Jahn Regensburg",
+   "dep": "Fortuna Cologne",
+   "lig": null,
+   "kickoff_utc": "2026-12-19T13:00:00+00:00",
+   "pazar": "Ev 0.5 Üst",
+   "p": 0.8028,
+   "oran": 1.06,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
+  {
+   "id": "202612191300-sevilla-racing-santander",
+   "ev": "Sevilla",
+   "dep": "Racing Santander",
+   "lig": "SP1",
+   "kickoff_utc": "2026-12-19T13:00:00+00:00",
+   "pazar": "İY 2.5 Alt",
+   "p": 0.8005,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.8,
