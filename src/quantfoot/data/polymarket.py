@@ -958,8 +958,7 @@ def append_shadow_snapshot(
             "open_interest_usd": meta.get("open_interest_usd"),
             "steam": meta.get("steam"),
             "url": meta.get("url"),
-            # Akıllı para özellikleri (likidite ağırlığı, derinlik, momentum). Keskin fiyat ve iç modelle sapma
-            # değerlendirmede (evaluation.akilli_para_olcum) aynı maçın kayıtlarıyla birleştirilerek hesaplanır.
+            # Akıllı para özellikleri (likidite ağırlığı, derinlik, momentum).
             "akilli_para": _akilli_para(r),
         }
         new_lines.append(json.dumps(row, ensure_ascii=False))

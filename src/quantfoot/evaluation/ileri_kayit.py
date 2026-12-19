@@ -44,46 +44,6 @@ FOLDER_MONTH = re.compile(r"\d{4}-\d{2}")
 FOLDER_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
-_RETRY_LEDGER_KEYS = {
-    "polymarket_golge": ("bucket_15m", "kickoff_utc", "home", "away"),
-    "uyari": ("anahtar",),
-}
-
-
-def append_distinct_lines(path: Path, incoming: bytes, kind: str) -> int:
-    """Append only unseen event identities, preserving already-published bytes."""
-    fields = _RETRY_LEDGER_KEYS[kind]
-
-    def key(line: bytes) -> tuple[str, ...]:
-        row = json.loads(line)
-        identity = tuple(str(row.get(f) or "") for f in fields)
-        if not all(identity):
-            # Preserve legacy incomplete rows without merging unrelated events.
-            return (json.dumps(row, sort_keys=True),)
-        return identity
-
-    old = path.read_bytes() if path.exists() else b""
-    known = {key(line) for line in old.splitlines() if line.strip()}
-    added = []
-    for line in incoming.splitlines():
-        if line.strip() and (identity := key(line)) not in known:
-            added.append(line)
-            known.add(identity)
-    if added:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("ab") as out:
-            separator = b"\n" if old and not old.endswith(b"\n") else b""
-            out.write(separator + b"\n".join(added) + b"\n")
-    return len(added)
-
-
-def restore_pending_appends(backup: Path, ledger: Path, kind: str) -> int:
-    """Replay unpublished appends on the latest main after a rejected Git push."""
-    if kind not in _RETRY_LEDGER_KEYS:
-        raise ValueError("Unknown retry ledger")
-    return sum(append_distinct_lines(ledger / p.parent.name / p.name, p.read_bytes(), kind)
-               for p in sorted(backup.glob(f"*/{kind}.jsonl"))
-               if re.fullmatch(r"\d{4}-\d{2}", p.parent.name))
 
 
 # Saklanan pazarlar. "Alt", "Yok" tümleyenidir; dosyayı küçük tutmak için yazılmaz.
@@ -1358,6 +1318,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
                  "Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.\n\n")
     from quantfoot.evaluation.performans_paneli import (
         PAIR_MAX_GAP_MINUTES, PAIR_MIN_LEAD_MINUTES, comparison, goal_comparison, movements, pair_coverage,
+        recent_movements,
     )
 
     forecasts = prematch(t)
@@ -1386,7 +1347,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
                  "Ham kayıt: `pro_golge.jsonl`.\n\n")
     latest = max((utc(r["kayit_utc"]) for r in c if r.get("kayit_utc")), default=None)
     panel = {"son_calisma": iso(latest) if latest else None, "kayit": len(forecasts), "sonuc": len(joined),
-             "motorlar": same_window, "ortak_gol_pazarlari": shared_goals, "hareketler": movements(nes, forecasts),
+             "motorlar": same_window, "ortak_gol_pazarlari": shared_goals, "hareketler": recent_movements(movements(nes, forecasts)),
              "eslesme_kapsami": pair_coverage(forecasts, pro),
              "motor_karsilastirma": {"pazar": "1X2", "en_az_mac_onu_dk": PAIR_MIN_LEAD_MINUTES,
                                     "en_cok_kayit_farki_dk": PAIR_MAX_GAP_MINUTES}}
@@ -1431,7 +1392,8 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     changes = panel["hareketler"]
     lines += ["", "## Nesine oran hareketleri", "",
               "Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt arasında en çok değişen "
-              "10 oran. Tüm değişimler ve iki gözlem saati [panel verisinde](panel.json).", "",
+              "10 oran. Son üç günün en büyük değişimleri (gün başına 300) ve iki gözlem saati "
+              "[panel verisinde](panel.json); ham oranlar `nesine.jsonl` defterinde.", "",
               "| Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |", "|---|---|---|---:|---:|---:|"]
     if changes:
         day = max(x["gun"] for x in changes)

@@ -1,5 +1,5 @@
 from quantfoot.evaluation import ileri_kayit as ik
-from quantfoot.evaluation.performans_paneli import KEYS, comparison, movements
+from quantfoot.evaluation.performans_paneli import KEYS, comparison, movements, recent_movements
 
 
 def test_training_uses_only_results_known_before_prediction():
@@ -100,3 +100,10 @@ def test_kucuk_orneklemde_ustunluk_etiketi_konmaz():
     assert better['karar'].startswith('Pro daha iyi') and better['alt'] < better['fark'] < better['ust'] < 0
     mixed = paired_gap([(-1) ** i * 0.3 for i in range(MIN_CLAIM_N)], days)
     assert mixed['karar'].startswith('fark belirsiz') and mixed['alt'] < 0 < mixed['ust']
+
+
+def test_recent_movements_keeps_latest_days_and_largest_changes():
+    rows = [{"gun": g, "yuzde": y} for g, y in
+            [("2026-12-01", 9), ("2026-12-03", 8), ("2026-12-02", 7), ("2026-12-03", 6), ("2026-12-04", 5)]]
+    assert recent_movements(rows, days=2, per_day=1) == [rows[1], rows[4]]
+    assert recent_movements([]) == []

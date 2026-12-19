@@ -88,7 +88,7 @@ def test_failed_stage_does_not_stop_the_rest_and_is_reported(tmp_path):
     path = G.st_rapor(ctx, done)
     text = path.read_text(encoding="utf-8")
     assert "## Eksik kalanlar" in text and "deger (hata): RuntimeError: Nesine kapalı" in text
-    assert "Tercih: bülten oranı yok" in text  # gerçek bülten oranı yoksa öneri verilmez
+    assert "Nesine: bülten oranı yok" in text  # gerçek bülten oranı yoksa öneri verilmez
     assert json.loads((path.parent / "rapor.json").read_text(encoding="utf-8"))["maclar"][0]["home"] == "Elche CF"
 
 
@@ -292,7 +292,7 @@ def test_stale_price_drops_the_pick(tmp_path):
     ctx, m = _priced_match(tmp_path, fetched="2026-12-11T07:02:00+00:00")  # 7 saat önce: 11 Ara Majadahonda
     note = G.st_eleme(ctx)
     assert m.tercih == {} and "eski" in m.elenen[0]["neden"] and "1 maçın" in note
-    assert "Tercih: Pas (fiyat eski)" in G.render(ctx, [])
+    assert "Fiyat eski: Nesine kıyası yapılmadı" in G.render(ctx, [])
 
 
 def test_research_contradiction_drops_only_named_picks(tmp_path):
@@ -464,7 +464,7 @@ def test_approval_rechecks_prices_and_exposes_missing_research(tmp_path):
         setattr(m, field, bad)
         row = G.report_match(m, ctx.now)
         assert row["karar"] == "PAS" and row["veri_kalitesi"]["fiyat_sorunlari"]
-        assert "Tercih (değerli)" not in G.render(ctx, [])
+        assert "Adil oranın üstündeki Nesine seçenekleri" not in G.render(ctx, [])
         setattr(m, field, original)
 
 
@@ -507,7 +507,7 @@ def test_confidence_rankings_compare_markets_without_promoting_model_only(tmp_pa
     assert [p["market"] for p in ranked["onayli_secimler"]] == ["İY X", "MS 1"]
     assert [p["market"] for p in ranked["model_tahminleri"]] == ["Korner 8.5 Üst"]
     m.tercih["degerli"] = []
-    assert "Pas: onaylı seçim yok." in G.render(ctx, [])
+    assert "Fiyat kontrolünden geçen seçenek yok." in G.render(ctx, [])
     m.nesine_ek.clear()
     assert not G.confidence_rankings(ctx.matches, ctx.now)["model_tahminleri"]
 
@@ -646,8 +646,8 @@ def test_render_shows_likeliest_only_as_information_not_a_pick(tmp_path):
     match.tercih["degerli"] = []
     txt = G.render(ctx, [])
     assert "En güvenli" not in txt and "en güvenli" not in txt
-    assert "beklenen değer eşiğini geçen seçim yok, Pas. Bilgi (öneri değil), en olası" in txt
-    assert "Tercih (değerli)" not in txt
+    assert "Adil oranın üstünde Nesine seçeneği yok. En olası" in txt
+    assert "Adil oranın üstündeki Nesine seçenekleri" not in txt
 
 
 def test_requested_goal_and_half_markets_come_from_one_distribution(tmp_path):

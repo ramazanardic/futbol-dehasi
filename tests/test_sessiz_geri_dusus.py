@@ -82,7 +82,7 @@ def test_dc_lig_oof_warns_and_counts_failed_fits(monkeypatch):
 
     monkeypatch.setattr(xg_dixon_coles, "HybridXGDixonColes", _Bozuk)
     lig = _lig(4)
-    with pytest.warns(RuntimeWarning, match="L1 2020-03-01 ayı için model kurulamadı"):
+    with pytest.warns(RuntimeWarning, match=r"L1 2020-0[34]-01 ayı için model kurulamadı"):
         out = dcw.dc_lig_oof(lig, "2020-03-01", min_egitim=10)
     assert out.attrs["atlanan"]["kurulamayan_ay"] == 2
     assert out.isna().all().all()

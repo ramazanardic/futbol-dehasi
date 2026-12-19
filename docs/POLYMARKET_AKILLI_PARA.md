@@ -1,7 +1,8 @@
 # Polymarket akıllı para motoru (Faz 3)
 
 > **Not (Aralık 2026):** `poly-para-akisi` radarı, kör test (`poly_kor`), motivasyon ve Kalshi kaydı sadeleştirmede
-> kaldırıldı; `data/poly_radar/` geçmiş veri olarak kalır. `polymarket_golge.jsonl` gölge kaydı (`global-odds` / `oran-tazele`) sürüyor.
+> kaldırıldı; `data/poly_radar/` geçmiş veri olarak kalır. `polymarket_golge.jsonl` gölge kaydı da durduruldu: Polymarket fiyatının motora katkısı hiç ölçülmedi, tek okuyan
+> ölçümde (`scripts/gec_fiyat_olcum.py`) yön sinyalinin CLV'si eksi çıktı. Geçmiş satırlar defterde kalır; `polymarket_takip.py --kaydet` elle yazabilir.
 
 Polymarket artık yalnız fiyat çeken bir kaynak değil; her maç için üç sinyal grubu üretir. Hiçbiri örneklem dışı
 fayda ölçülmeden olasılığa ya da tercihe karışmaz (AGENTS.md: deney motoru otomatik üretime alınmaz).
@@ -18,7 +19,7 @@ fayda ölçülmeden olasılığa ya da tercihe karışmaz (AGENTS.md: deney moto
   `poly-price-flow-v2` sürümü dört kolu aynı maçlarda kıyaslar: keskin fiyat modeli, sabit %20 Polymarket karışımı,
   para akışı kolu ve **likidite kolu** (Polymarket ağırlığı `0,4 × likidite ağırlığı`; 0,5 ağırlıkta sabit kolla
   aynı). Kayıt ayrıca çapraz sapmayı ve 24/6/1 saat momentumunu taşır. Rapor: `data/poly_radar/kor_rapor.md`.
-* **Gölge kayıt** (`data/ileri_kayit/<ay>/polymarket_golge.jsonl`): her 15 dakikalık dilimde `akilli_para`
+* **Gölge kayıt** (durduruldu; geçmiş `data/ileri_kayit/<ay>/polymarket_golge.jsonl`): her 15 dakikalık dilimde `akilli_para`
   alanı (likidite ağırlığı, derinlik, Polymarket olasılığı, momentum).
 * **Motivasyon** (kaldırıldı; geçmiş çıktı `data/poly_radar/motivasyon.json`).
 

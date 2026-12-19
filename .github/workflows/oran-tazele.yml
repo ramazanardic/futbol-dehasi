@@ -87,16 +87,16 @@ jobs:
               son_fiyat=$t0
               git fetch -q --depth=1 origin main
               git reset -q --hard origin/main
-              PYTHONPATH=src python scripts/reconcile_ledger.py restore polymarket_golge "$backup"
               keskin=0
               if python scripts/fetch_global_odds.py --light "$PENCERE_SAAT"; then
-                keskin=$(python -c 'import json; print(int((json.load(open("data/global_odds/latest/fetch_log.json")).get("counts") or {}).get("the_odds_api_references") or 0))' 2>/dev/null || echo 0)
-                PYTHONPATH=src python scripts/reconcile_ledger.py snapshot polymarket_golge "$backup"
+                # Pencerede maç yoksa betik dosyalara dokunmaz; eski günlükteki sayı yeni kapanış fiyatı sanılmasın.
+                if ! git diff --quiet -- data/global_odds/latest/fetch_log.json; then
+                  keskin=$(python -c 'import json; print(int((json.load(open("data/global_odds/latest/fetch_log.json")).get("counts") or {}).get("the_odds_api_references") or 0))' 2>/dev/null || echo 0)
+                fi
                 cp data/global_odds/latest/{references,fetch_log}.json "$backup/"
                 gonderildi=0
                 for i in 1 2 3 4; do
                   git add data/global_odds/latest/{references,fetch_log}.json
-                  git add data/ileri_kayit/*/polymarket_golge.jsonl 2>/dev/null || true
                   if git diff --cached --quiet; then
                     echo "yeni fiyat yok"
                     gonderildi=1
@@ -109,11 +109,9 @@ jobs:
                   git fetch -q --depth=1 origin main
                   git reset -q --hard origin/main
                   python scripts/fetch_global_odds.py --reconcile-refresh "$backup"
-                  PYTHONPATH=src python scripts/reconcile_ledger.py restore polymarket_golge "$backup"
                   sleep 5
                 done
                 if [ "$gonderildi" -eq 1 ]; then
-                  PYTHONPATH=src python scripts/reconcile_ledger.py clear polymarket_golge "$backup"
                   saglikli_tur=$((saglikli_tur + 1))
                 else
                   echo "::warning::Oranlar çekildi ama GitHub'a gönderilemedi."
@@ -159,7 +157,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          q=$(gh run list --workflow oran-tazele.yml --repo "$GITHUB_REPOSITORY" --status queued --json databaseId --jq 'length' 2>/dev/null || echo 0)
+          # concurrency'de bekleyen çalıştırma "pending" görünür, "queued" değil; ikisi de sayılmazsa yeni gönderim
+          # bekleyeni iptal eder (her 6 saatte bir "cancelled" çalıştırma).
+          q=$(gh run list --workflow oran-tazele.yml --repo "$GITHUB_REPOSITORY" --limit 20 --json status \
+                --jq '[.[] | select(.status == "queued" or .status == "pending" or .status == "waiting" or .status == "requested")] | length' 2>/dev/null || echo 0)
           if [ "${q:-0}" -gt 0 ]; then
             echo "Sırada bekleyen oran-tazele çalıştırması var ($q); çift kuyruk açılmadı."
           else
