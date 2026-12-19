@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-19T02:43:38+00:00.
-Maç öncesi tahmin 1013, doğrulanmış sonuç 827.
+Son kayıt turu (UTC) 2026-12-19T03:35:31+00:00.
+Maç öncesi tahmin 1014, doğrulanmış sonuç 827.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0105, gün kümeli bootstrap 95% aralığı -0.1141 / +0.0237, 71 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 821; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 21.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 822; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 21.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 0-4 | 77.00 | 99.00 | +28.57% |
-| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 1-4 | 53.00 | 64.00 | +20.75% |
-| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 0-3 | 26.50 | 31.50 | +18.87% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS 1 + 4.5 Üst | 14.40 | 17.10 | +18.75% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-1 | 54.00 | 64.00 | +18.52% |
-| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 4-0 | 63.00 | 52.00 | -17.46% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-0 | 63.00 | 74.00 | +17.46% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-2 | 94.00 | 110.00 | +17.02% |
-| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | 6+ Gol | 19.10 | 22.30 | +16.75% |
-| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | MS 2 + 4.5 Üst | 12.25 | 14.30 | +16.73% |
+| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 0-4 | 77.00 | 120.00 | +55.84% |
+| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 1-4 | 53.00 | 77.00 | +45.28% |
+| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 0-3 | 26.50 | 37.00 | +39.62% |
+| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 2-4 | 74.00 | 99.00 | +33.78% |
+| 2026-12-19 | Wellington Phoenix – Auckland FC | Skor 1-4 | 79.00 | 105.00 | +32.91% |
+| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | MS 2 + 3.5 Üst | 7.31 | 9.65 | +32.01% |
+| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | MS 2 + 4.5 Üst | 12.25 | 16.10 | +31.43% |
+| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 4-0 | 63.00 | 43.50 | -30.95% |
+| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Hnd(+1) 2 | 4.80 | 6.21 | +29.37% |
+| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 1-3 | 18.45 | 23.60 | +27.91% |

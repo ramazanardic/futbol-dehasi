@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-19T02:44:36+00:00",
+ "uretim_utc": "2026-12-19T03:36:25+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -10,6 +10,24 @@
    "kickoff_utc": "2026-12-19T12:30:00+00:00",
    "pazar": "İY ÇŞ 1X",
    "p": 0.8132,
+   "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
+  {
+   "id": "202612190400-wellington-phoenix-auckland-fc",
+   "ev": "Wellington Phoenix",
+   "dep": "Auckland FC",
+   "lig": null,
+   "kickoff_utc": "2026-12-19T04:00:00+00:00",
+   "pazar": "Ev 0.5 Üst",
+   "p": 0.8075,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -65,24 +83,6 @@
    "pazar": "Ev 0.5 Üst",
    "p": 0.8049,
    "oran": 1.06,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
-  {
-   "id": "202612190400-wellington-phoenix-auckland-fc",
-   "ev": "Wellington Phoenix",
-   "dep": "Auckland FC",
-   "lig": null,
-   "kickoff_utc": "2026-12-19T04:00:00+00:00",
-   "pazar": "Ev 2.5 Alt",
-   "p": 0.8038,
-   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.8,
