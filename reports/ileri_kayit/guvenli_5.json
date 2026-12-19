@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-19T05:07:55+00:00",
+ "uretim_utc": "2026-12-19T05:23:44+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -27,7 +27,7 @@
    "lig": "SP2",
    "kickoff_utc": "2026-12-19T13:00:00+00:00",
    "pazar": "Ev 0.5 Üst",
-   "p": 0.8046,
+   "p": 0.8049,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -62,9 +62,9 @@
    "dep": "Kashiwa Reysol",
    "lig": "JAP",
    "kickoff_utc": "2026-12-19T07:00:00+00:00",
-   "pazar": "Dep 2.5 Alt",
-   "p": 0.8032,
-   "oran": 1.06,
+   "pazar": "1.5 Üst",
+   "p": 0.8007,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.8,

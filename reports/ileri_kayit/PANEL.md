@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-19T05:06:42+00:00.
+Son kayıt turu (UTC) 2026-12-19T05:22:20+00:00.
 Maç öncesi tahmin 1023, doğrulanmış sonuç 828.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -45,10 +45,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 0-4 | 77.00 | 120.00 | +55.84% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 1-4 | 53.00 | 77.00 | +45.28% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 0-3 | 26.50 | 37.00 | +39.62% |
+| 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | 6+ Gol | 13.70 | 18.55 | +35.40% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 2-4 | 74.00 | 99.00 | +33.78% |
 | 2026-12-19 | Wellington Phoenix – Auckland FC | Skor 1-4 | 79.00 | 105.00 | +32.91% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | MS 2 + 3.5 Üst | 7.31 | 9.65 | +32.01% |
+| 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 2-4 | 63.00 | 83.00 | +31.75% |
+| 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 3-3 | 57.00 | 75.00 | +31.58% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | MS 2 + 4.5 Üst | 12.25 | 16.10 | +31.43% |
-| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 4-0 | 63.00 | 43.50 | -30.95% |
-| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Hnd(+1) 2 | 4.80 | 6.21 | +29.37% |
-| 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 1-3 | 18.45 | 23.60 | +27.91% |
