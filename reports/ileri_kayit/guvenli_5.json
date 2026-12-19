@@ -1,15 +1,33 @@
 {
- "uretim_utc": "2026-12-19T05:23:44+00:00",
+ "uretim_utc": "2026-12-19T06:23:41+00:00",
  "taban": 1.05,
  "secimler": [
+  {
+   "id": "202612191300-jahn-regensburg-fortuna-cologne",
+   "ev": "Jahn Regensburg",
+   "dep": "Fortuna Cologne",
+   "lig": null,
+   "kickoff_utc": "2026-12-19T13:00:00+00:00",
+   "pazar": "Ev 0.5 Üst",
+   "p": 0.807,
+   "oran": 1.06,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
   {
    "id": "202612191400-ss-juve-stabia-mantova-1911",
    "ev": "SS Juve Stabia",
    "dep": "Mantova 1911",
    "lig": "I2",
    "kickoff_utc": "2026-12-19T14:00:00+00:00",
-   "pazar": "Dep 0.5 Üst",
-   "p": 0.807,
+   "pazar": "1.5 Üst",
+   "p": 0.8059,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
@@ -27,7 +45,7 @@
    "lig": "SP2",
    "kickoff_utc": "2026-12-19T13:00:00+00:00",
    "pazar": "Ev 0.5 Üst",
-   "p": 0.8049,
+   "p": 0.8046,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -39,13 +57,13 @@
    }
   },
   {
-   "id": "202612191300-jahn-regensburg-fortuna-cologne",
-   "ev": "Jahn Regensburg",
-   "dep": "Fortuna Cologne",
-   "lig": null,
+   "id": "202612191300-sevilla-racing-santander",
+   "ev": "Sevilla",
+   "dep": "Racing Santander",
+   "lig": "SP1",
    "kickoff_utc": "2026-12-19T13:00:00+00:00",
-   "pazar": "Ev 0.5 Üst",
-   "p": 0.8041,
+   "pazar": "İY 0.5 Üst",
+   "p": 0.8015,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -57,32 +75,14 @@
    }
   },
   {
-   "id": "202612190700-kawasaki-frontale-kashiwa-reysol",
-   "ev": "Kawasaki Frontale",
-   "dep": "Kashiwa Reysol",
-   "lig": "JAP",
-   "kickoff_utc": "2026-12-19T07:00:00+00:00",
-   "pazar": "1.5 Üst",
-   "p": 0.8007,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
-  {
-   "id": "202612191230-bristol-city-cardiff",
-   "ev": "Bristol City",
-   "dep": "Cardiff",
-   "lig": "E1",
+   "id": "202612191230-brentford-newcastle",
+   "ev": "Brentford",
+   "dep": "Newcastle",
+   "lig": "E0",
    "kickoff_utc": "2026-12-19T12:30:00+00:00",
-   "pazar": "Ev 0.5 Üst",
-   "p": 0.8004,
-   "oran": 1.05,
+   "pazar": "4.5 Alt",
+   "p": 0.8005,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.8,
