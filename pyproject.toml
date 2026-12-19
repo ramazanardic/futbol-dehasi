@@ -31,12 +31,18 @@ opendata = [
     "understatapi>=0.6",
     "soccerdata @ git+https://github.com/probberechts/soccerdata.git",
 ]
+app = [
+    "pywebview>=5",
+]
 
 [project.scripts]
 quantfoot = "quantfoot.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"quantfoot.uygulama" = ["arayuz/*", "arayuz/fontlar/*", "simge.ico"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

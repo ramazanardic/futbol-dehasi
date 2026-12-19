@@ -45,6 +45,12 @@ maçları komutu ve ayrı scriptler kullanır.
 
 Eski web paneli ve statik sayfa 11 Aralık'ta kaldırıldı. [Güncel panel](../reports/ileri_kayit/PANEL.md) ileri kayıt verilerini gösterir.
 
+Masaüstü uygulaması (`src/quantfoot/uygulama/`, `scripts/uygulama_baslat.pyw`) yalnız bu bilgisayarda çalışır:
+pywebview penceresi, HTTP sunucusu yok. Günün listesi `gunun_maclari` mac_listesi + kapanis adımlarıyla; maç
+analizi fiyat varsa Kapanış + Yarı Motoru, yoksa İlk Motor ve otomatik araştırma. Motoru değiştirmez, depo
+verisini yerinde okur; önbellek, geçmiş ve logolar `%LOCALAPPDATA%\FutbolDehasi` altında, depoya girmez.
+Kadın futbolu kuralı listede ve yazılan maçta uygulanır (`tests/test_uygulama.py`).
+
 ## 5. Günün tüm maçları (tek komut + web araştırması)
 
 `python scripts/gunun_maclari.py` (ayrıntı: AGENTS.md). Herhangi bir yapay zekâ aracı ya da kişi çalıştırabilir.
