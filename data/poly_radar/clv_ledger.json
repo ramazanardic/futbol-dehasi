@@ -627,5 +627,35 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7773080",
+    "question": "Gamba Ōsaka vs. FC Machida Zelvia: O/U 2.5",
+    "horizon": "MAC",
+    "signal_prob": 0.435,
+    "direction": -1,
+    "confidence": 57,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-19T07:00:00+00:00",
+    "recorded_at": "2026-12-19T05:51:47.156061+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7748701",
+    "question": "CA Osasuna vs. Villarreal CF: O/U 2.5",
+    "horizon": "MAC",
+    "signal_prob": 0.605,
+    "direction": 1,
+    "confidence": 56,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-19T17:30:00+00:00",
+    "recorded_at": "2026-12-19T05:51:47.156061+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
