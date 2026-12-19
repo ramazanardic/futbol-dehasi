@@ -37,7 +37,7 @@ if str(ROOT / "src") not in sys.path:
 
 from quantfoot.data.fixture_scope import excluded  # noqa: E402
 from quantfoot.evaluation import nesine_kayit as nk  # noqa: E402
-from quantfoot.evaluation.ileri_kayit import devig_power  # noqa: E402
+from quantfoot.evaluation.ileri_kayit import devig_power, ledger_files  # noqa: E402
 
 PAZAR = {"x12": ("MS 1", "MS X", "MS 2"), "ou25": ("2.5 Üst", "2.5 Alt")}
 ESIKLER = (0.02, 0.04, 0.06, 0.08)
@@ -63,7 +63,7 @@ def jl(p: Path) -> Iterable[dict]:
 
 
 def kayitlar(ad: str, kok: Path) -> list[dict]:
-    return [r for p in sorted(kok.glob(f"*/{ad}")) for r in jl(p)]
+    return [r for p in ledger_files(kok, ad) for r in jl(p)]
 
 
 def kazandi(m: str, ft: list[int]) -> list[bool]:

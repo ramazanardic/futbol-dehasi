@@ -3,6 +3,7 @@
 
     python scripts/ileri_kayit.py                       # üç adım: kaydet + sonuc + ozet
     python scripts/ileri_kayit.py --adim kaydet --bulten nesine.json
+    python scripts/ileri_kayit.py --adim sikistir       # geçmiş kör pazar günleri ve Nesine arşivi
     python scripts/ileri_kayit.py --adim ozet           # yalnız raporları yeniden üret
 
 GitHub Actions'taki ``ileri-kayit`` işi bunu saatte bir çalıştırır ve ``data/ileri_kayit/`` ile
@@ -1001,6 +1002,7 @@ def main(argv: list[str] | None = None) -> int:
     if "sikistir" in args.adim:
         today_tsi = now.astimezone(IK.TSI).date().isoformat()
         changed = ledger.compress_old_days("kor_pazar", today_tsi)
+        changed.extend(ledger.compress_nesine(today_tsi[:7]))
         run["sikistirilan"] = [str(p.relative_to(args.kok)) if p.is_relative_to(args.kok) else str(p) for p in changed]
     print(json.dumps(run, ensure_ascii=False, indent=1))
     if str(run.get("nesine", "")).startswith("hata"):

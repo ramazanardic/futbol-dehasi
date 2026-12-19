@@ -8,7 +8,7 @@ Dosyalar ``data/ileri_kayit/<YYYY-AA>/`` altında, başlama ayına göre (TSİ) 
 * ``tahminler.jsonl``  maç başına tek satır: ilk kayıt anındaki keskin fiyat, Kapanış ve Yarı Motoru olasılıkları
 * ``fiyatlar.jsonl``   başlamadan önce keskin fiyatın her değişimi; başlamadan önceki son satır = kapanış fiyatı
 * ``secimler.jsonl``   Nesine değer listesi ve maç başına tercih (alınan oran, o anki adil olasılık)
-* ``nesine.jsonl``     eşleşen maçın Nesine oranları (MS, 2,5, İY, İY/MS; yalnız değişince) ve motorun aynı andaki
+* ``nesine.jsonl[.gz]``     eşleşen maçın Nesine oranları (MS, 2,5, İY, İY/MS; yalnız değişince) ve motorun aynı andaki
                        olasılığı, adil oranı ve EV'si
 * ``uyari.jsonl``     anlık Nesine gecikme uyarıları (kaldırılan ``nesine-uyari`` işi yazıyordu; geçmiş satırlar okunur)
 * ``sonuclar.jsonl``   ESPN veya LiveScore ile doğrulanmış tam maç (ve varsa ilk yarı) skoru
@@ -24,15 +24,18 @@ from quantfoot.data.fixture_scope import excluded
 from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H, valid_market_odds
 import datetime as dt
 import gzip
+import hashlib
 import json
 import math
 import re
 import tempfile
 from collections import defaultdict
+from contextlib import nullcontext
 from dataclasses import dataclass, field as dc_field
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
+NESINE_ROTATE_BYTES = 32 * 1024 * 1024
 TSI = dt.timezone(dt.timedelta(hours=3))
 RESULT_WAIT_MINUTES = 90
 RESULT_LOOKBACK_DAYS = 10
@@ -89,6 +92,73 @@ EPS = 1e-12
 
 
 # ------------------------------------------------------------------------------------------------ defter (yalnız ekleme)
+def ledger_files(root: Path, filename: str) -> list[Path]:
+    """Her bölümde önce arşiv, sonra sonradan eklenen düz satırlar."""
+    plain = list(root.glob(f"*/{filename}"))
+    if filename == "nesine.jsonl":
+        # A reader may be the first command after an interrupted rotation.
+        plain = [p for p in plain if not _already_archived(p)]
+    return sorted(
+        [*root.glob(f"*/{filename}.gz"), *plain],
+        key=lambda p: (p.parent.name, p.suffix != ".gz"),
+    )
+
+
+def _partition_lock(path: Path):
+    from filelock import FileLock
+
+    return FileLock(str(path) + ".lock", timeout=60)
+
+
+def _receipt(blob: bytes, raw: bytes) -> bytes:
+    return hashlib.sha256(blob).digest() + hashlib.sha256(raw).digest()
+
+
+def _already_archived(path: Path) -> bool:
+    pending = path.with_suffix(".rotate.tmp")
+    archive = path.with_suffix(".jsonl.gz")
+    return (pending.exists() and archive.exists()
+            and pending.read_bytes() == _receipt(archive.read_bytes(), path.read_bytes()))
+
+
+def _archive_nesine(path: Path) -> Path:
+    """Caller holds the writer lock. Preserve duplicate observations, including identical batches."""
+    archive = path.with_suffix(".jsonl.gz")
+    pending = path.with_suffix(".rotate.tmp")
+    raw = path.read_bytes()
+    if not raw.endswith(b"\n"):
+        raise ValueError(f"Eksik son satır: {path}")
+    old = archive.read_bytes() if archive.exists() else b""
+    previous = gzip.decompress(old) if old else b""
+    if previous and not previous.endswith(b"\n"):
+        raise ValueError(f"Eksik son satır: {archive}")
+
+    # A stop between replace and unlink leaves both files. Only a matching transaction
+    # proves a retry. Comparing suffixes would silently lose genuinely repeated rows.
+    if _already_archived(path) and previous.endswith(raw):
+        path.unlink()
+        pending.unlink()
+        return archive
+
+    with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False) as f:
+        stage = Path(f.name)
+    try:
+        with stage.open("wb") as f:
+            f.write(old)  # preserve existing gzip members byte-for-byte
+            with gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0, compresslevel=6) as member:
+                member.write(raw)
+        candidate = stage.read_bytes()
+        if gzip.decompress(candidate) != previous + raw:
+            raise OSError(f"Nesine arşivi doğrulanamadı: {path}")
+        pending.write_bytes(_receipt(candidate, raw))
+        stage.replace(archive)
+        path.unlink()
+        pending.unlink()
+    finally:
+        stage.unlink(missing_ok=True)
+    return archive
+
+
 class Ledger:
     """``root/<YYYY-AA>/<tür>.jsonl`` dosyaları. Yalnız ekler; var olan satırı değiştiren yöntem yoktur."""
 
@@ -115,10 +185,16 @@ class Ledger:
         for month, lines in sorted(by_month.items()):
             p = self.path(kind, month)
             p.parent.mkdir(parents=True, exist_ok=True)
-            with p.open("a", encoding="utf-8") as fh:
-                for line in lines:
-                    fh.write(line + "\n")
-                    n += 1
+            with _partition_lock(p) if kind == "nesine" else nullcontext():
+                if kind == "nesine" and p.with_suffix(".rotate.tmp").exists():
+                    if p.exists():
+                        _archive_nesine(p)
+                    else:
+                        p.with_suffix(".rotate.tmp").unlink()
+                with p.open("a", encoding="utf-8") as fh:
+                    for line in lines:
+                        fh.write(line + "\n")
+                        n += 1
         return n
 
     def read(self, kind: str) -> list[dict[str, Any]]:
@@ -126,11 +202,7 @@ class Ledger:
         self.bad_lines[kind] = 0
         if not self.root.exists():
             return out
-        files = sorted(
-            [*self.root.glob(f"*/{kind}.jsonl.gz"), *self.root.glob(f"*/{kind}.jsonl")],
-            key=lambda p: (p.parent.name, p.suffix != ".gz"),
-        )
-        for p in files:
+        for p in ledger_files(self.root, f"{kind}.jsonl"):
             opener = gzip.open if p.suffix == ".gz" else open
             try:
                 with opener(p, "rt", encoding="utf-8") as fh:
@@ -163,6 +235,22 @@ class Ledger:
                 self.bad_lines[kind] += 1  # okunamayan dosya (bozuk gzip): sessizce kaybolmasın
                 continue
         return out
+
+    def compress_nesine(self, current_month: str) -> list[Path]:
+        """Biten ayları ve 32 MiB büyüklüğe ulaşan Nesine bölümlerini kayıpsız arşivle."""
+        if not FOLDER_MONTH.fullmatch(current_month):
+            raise ValueError(current_month)
+        changed = []
+        for p in sorted(self.root.glob("*/nesine.jsonl")):
+            month = p.parent.name
+            if not FOLDER_MONTH.fullmatch(month):
+                continue
+            with _partition_lock(p):
+                if not p.exists() or not p.stat().st_size:
+                    continue
+                if month < current_month or p.stat().st_size >= NESINE_ROTATE_BYTES or p.with_suffix(".rotate.tmp").exists():
+                    changed.extend([p, _archive_nesine(p)])
+        return changed
 
     def compress_old_days(self, kind: str, before_day: str) -> list[Path]:
         """``before_day`` (YYYY-MM-DD) öncesi günlük klasörlerdeki düz ``.jsonl`` dosyalarını ``.jsonl.gz`` yapar."""

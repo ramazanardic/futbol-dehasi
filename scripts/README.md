@@ -28,14 +28,12 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `uygulama_kisayol.ps1`: uygulama için Masaüstü ve Başlat menüsü kısayolu oluşturur (`-Kaldir` ile siler).
 - `uygulama_simge.py`: uygulama simgesini (`src/quantfoot/uygulama/simge.ico`) logo işaretinden yeniden üretir.
 
-## 2. GitHub Actions'ın çalıştırdıkları
+## 2. Veri toplama ve otomasyon
 
 - `fetch_global_odds.py`: keskin global fiyatlar → `data/global_odds/latest/` (`global-odds` işi).
 - `polymarket_takip.py`: maç önü Polymarket fiyatlarını listeler; `--steam` ve `--oi` ile fiyat hareketi ve açık pozisyonu sorgular. `--kaydet` isteğe bağlı gölge kayıt oluşturur; emir vermez.
 - `poly_tarihce_topla.py`: kapanmış Polymarket (ve Kalshi) futbol maçlarının başlamadan önceki fiyat geçmişini salt okunur toplar (Data API `/v2/prices-history`) → `data/arsiv/polymarket_mac_oncesi.jsonl.gz`, `data/arsiv/kalshi_mac_oncesi.jsonl.gz`.
 - `poly_tarihce_degerlendir.py`: Polymarket ve Kalshi maç önü fiyatlarını Pinnacle ve Betfair borsası kapanışıyla sızıntısız karşılaştırır (karışım ağırlığı zaman ayrımlı) → `reports/research/polymarket_olcum.md`.
-- `gunluk_elo_xg.py`: ClubElo güncellemesi ve isteğe bağlı Understat; `--understat-atla` ayrı xG işini tekrarlamaz. Yalnız elle (çalıştıran `v5-veri-akisi` işi Aralık 2026'da kaldırıldı; Club Elo GitHub'dan bağlantı kabul etmiyordu).
-- `avrupa_eksik_hakem.py`: ESPN üzerinden Avrupa kadro eksiği ve hakem kart kayıtlarını toplar. Yalnız elle (`v5-veri-akisi` işi Aralık 2026'da kaldırıldı; çıktısını canlı yol okumuyordu).
 - `elo_yerel_guncelle.py`: yerel kulüp Elo'sunu (`data/clubelo_fallback.json`) ESPN sonuçlarıyla günlük ilerletir (bir gün, ABD'deki son maçları bitince, ertesi gün 09:00 UTC'den sonra okunur); Tahminler bu yerel Elo'yu kullanır.
 - `ilk11_guncelle.py`: kesin ilk 11 açıklanınca eksik düzenli oyuncular ve güncel tahmin → `data/ileri_kayit/*/kadro.jsonl` (`ilk11-guncelle` işi; bakılacak maç varken `oran-tazele` döngüsü 15 dakikada bir başlatır, `--bekleyen`; yerelde `--dongu 10 --git-pull`).
 - `cron_yedek.py`: GitHub cron'u başlatmayan seyrek işlerin yedeği; `global-odds` 6 saattir tam çekim yapmadıysa (`references.json` `full_utc`; hafif çalıştırmalar sayılmaz), `xg-guncelle` 26 saattir çalışmadıysa, `haftalik-karne` pazartesi 02:30 UTC'den beri çalışmadıysa başlatır (`oran-tazele` döngüsünden saatte bir).
@@ -84,8 +82,6 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `milli_turnuva_agirligi_olcumu.py`: milli maç modellerinde eski elle turnuva ağırlıklarını eşit ağırlığa karşı 2022+ ileriye dönük 1X2 log-loss ile ölçer.
 - `milli_dc_pencere_olcumu.py`: milli maç Dixon-Coles ve çift değişkenli Poisson için 900 günlük pencereyi 2020+ geçmişin tamamına karşı (xi taramasıyla) 2024+ ileriye dönük 1X2 log-loss ile ölçer.
 - `fiyatsiz_tablo_kalibre.py`: fiyatı olmayan maçlarda üretim İlk Motor'unu ay ay yeniden oynatır, skor tablosu düzeltmesini (2,5 Üst ve KG logit kalibrasyonu + skor çarpanları) sezon sezon ileri yürüyerek 18 pazarda ölçer (`reports/research/fiyatsiz_tablo.md`); `--fit` canlı parametreyi `data/calibration/fiyatsiz_tablo.json`'a yazar.
-- `iyms_motor_kiyasi.py`: Yarı Motoru ile eski İY/MS yollarının (İlk Motor IPF, omni pazar ağacı, yarı KG, Kapanış köprüsü) aynı maçlarda ileri yürüyen log-loss ve hücre kalibrasyon kıyası (`reports/research/iyms_tek_motor.md`).
-- `yuksek_oran_kalibre.py`: (araştırma; İY/MS artık Yarı Motoru'ndan) eski İlk Motor İY/MS tohumunun parametre dosyasını (`data/calibration/yuksek_oran_kalibrasyon.json`) sızıntısız walk-forward ölçümle yeniden kurar; `--yayimla` yalnız testte piyasa türevini geçerse yazar → `reports/research/yuksek_oran_kalibre.md`.
 - `nesine_deger_backtest.py`: Nesine–Pinnacle değer mantığının arşivde vekil ölçümü (`reports/research/nesine_deger.md`).
 - `gec_fiyat_olcum.py`: geç kalan Nesine fiyatı; global piyasa oynadığı halde Nesine eski fiyattayken oynamanın CLV ve getirisi, ilk 11 sonrası Nesine tepkisi, Polymarket yön sinyali (`reports/research/gec_nesine.md`). Kayıtlar biriktikçe yeniden çalıştırılır.
 - `oran_kaymasi.py`: oran kayması modeli; ölçüm ve canlı model dosyaları (`reports/research/oran_kaymasi.md`).
@@ -104,7 +100,6 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `ozellik_uret.py`: Faz 5 zamana sadık özellik tablosu (6 katman, gün kapanışlı) → `reports/research/ozellik_cache/ozellikler.pkl` (depoya girmez) ve kapsama raporu `reports/research/ozellik_katmani.md`.
 - `ozellik_ablasyon.py`: özellik katmanlarının walk-forward LightGBM ile örneklem dışı katkısı ve favori yanılgısı tablosu → `reports/research/ozellik_ablasyon.md`.
 - `faz7_dogrulama.py`: Faz 6 motoru (DC + LightGBM + piyasa stacking, ortak matris pazarları, güven kademesi, korner NB) için walk-forward öncesi/sonrası doğrulama; log-loss, Brier, ECE, kademe isabeti, CLV, ROI, düşüş, lig kırılımı → `reports/research/faz7_dogrulama.md`.
-- `gbm_kiyas.py`: Faz 6 tablo modeli seçimi; LightGBM, XGBoost ve CatBoost aynı walk-forward düzeninde, tek başına ve DC ile stacking → `reports/research/gbm_kiyas.md` (XGBoost/CatBoost ayrıca kurulur, üretim bağımlılığı değildir).
 - `hava_hakem_olcum.py`: hakem (football-data `Referee`) ve hava (Open-Meteo arşivi) bilgisinin kart, gol ve korner tahminine katkısı; sızıntısız sezon bazlı walk-forward → `reports/research/hava_hakem_olcum.md`.
 - `hakem_kart_tablo.py`: hakem kart tablosu ve çarpan katsayısı; üretim kart modelinin beklentisi üzerine sızıntısız Poisson ölçümü, yalnız t ≤ −2 ise katsayı yayımlanır → `data/calibration/hakem_kart.json`, `reports/research/hakem_kart.md`.
 - `xg_etki_olcum.py`: gerçek xG, şut tahminine göre ilk motoru iyileştiriyor mu (walk-forward) → `reports/research/xg_etki.md`.
@@ -143,18 +138,20 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `arsiv_iy_doldur.py`: arşivde boş ilk yarı skorlarını football-data'nın aynı maçından doldurur (`--kontrol` yalnız sayar).
 - `arsiv_tekrar_temizle.py`: arşivdeki aynı maçın tekrarlarını ve çelişen skorlarını ayıklar (`--kontrol` yalnız sayar).
 
-## Gözden geçirilecekler
 
-Şu script'ler ne testlerden, ne iş akışlarından çağrılıyor; veri yeniden kurulurken ya da elle ölçümde kullanılır
-(11 Ara 2026): `arsiv_espn_ligler.py`, `arsiv_yari_oranlari.py`.
-11 Ara üçüncü denetimde emekli kupon sistemine ve biten deneylere ait `ai_history_audit.py`,
-`historical_coupon_summary.py`, `post_lineup_recheck.py`, `ortak_skor_deneyi.py`, `yuksek_oran_yeni_pazar.py`,
-`form_etki_olcum.py` silindi (git geçmişinde duruyor).
+## Elle çalıştırılan yardımcılar
+
+Eski veri akışının bu iki komutu zamanlanmış görevlerden bağımsızdır. Avrupa taramasının raporu ve hakem defteri yerelde saklanır.
+
+- `gunluk_elo_xg.py`: ClubElo güncellemesi ve isteğe bağlı Understat; `--understat-atla` ayrı xG işini tekrarlamaz. Yalnız elle (çalıştıran `v5-veri-akisi` işi Aralık 2026'da kaldırıldı; Club Elo GitHub'dan bağlantı kabul etmiyordu).
+- `avrupa_eksik_hakem.py`: ESPN üzerinden Avrupa kadro eksiği ve hakem kart kayıtlarını toplar. Yalnız elle (`v5-veri-akisi` işi Aralık 2026'da kaldırıldı; çıktısını canlı yol okumuyordu).
+
+## Araştırma ve eski modellerle karşılaştırma
+
+Günlük tahmin için çalıştırmanız gerekmez. Önceki deneyleri tekrarlayabilmek için komut yolları korunur.
+
+- `iyms_motor_kiyasi.py`: Yarı Motoru ile eski İY/MS yollarının (İlk Motor IPF, omni pazar ağacı, yarı KG, Kapanış köprüsü) aynı maçlarda ileri yürüyen log-loss ve hücre kalibrasyon kıyası (`reports/research/iyms_tek_motor.md`).
+- `yuksek_oran_kalibre.py`: (araştırma; İY/MS artık Yarı Motoru'ndan) eski İlk Motor İY/MS tohumunun parametre dosyasını (`data/calibration/yuksek_oran_kalibrasyon.json`) sızıntısız walk-forward ölçümle yeniden kurar; `--yayimla` yalnız testte piyasa türevini geçerse yazar → `reports/research/yuksek_oran_kalibre.md`.
+- `gbm_kiyas.py`: Faz 6 tablo modeli seçimi; LightGBM, XGBoost ve CatBoost aynı walk-forward düzeninde, tek başına ve DC ile stacking → `reports/research/gbm_kiyas.md` (XGBoost/CatBoost ayrıca kurulur, üretim bağımlılığı değildir).
 - `motor_kor_test.py` — Aynı maçlarda geçmişe dönük ağırlık, hata ve yarı denetimi.
 - `motor_kanit.py` — 2026/27 referans ve güven aralığı ölçümü. `python scripts/motor_kor_test.py --kanit` ile çalışır.
-
-
-## Araştırma kapsamı
-
-- `arastirma_sirala.py` — araştırılmış maçlarda fiyat temelli, yeniden üretilebilir üç sıralama.
-- `son_bes_katkisi.py` — son beş maçın ek tahmin gücünü yıllık ileri testle ölçer; üretim ağırlıklarını değiştirmez.

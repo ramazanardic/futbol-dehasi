@@ -43,3 +43,17 @@ def test_workflow_and_helper_are_referenced(tmp_path):
         "scripts/helper.py": "pass",
     }
     assert scan(tmp_path, files) == ([], [])
+
+
+def test_research_archive_pairs_and_module_map(tmp_path):
+    files = {"docs/research/2026-11-degerlendirme/2026-11-20.md": "Özet",
+             "src/quantfoot/models/model.py": "pass",
+             "src/quantfoot/models/__init__.py": "",
+             "docs/KOD_HARITASI.md": "# Kod haritası"}
+    errors, _ = scan(tmp_path, files)
+    assert len(errors) == 2
+    assert any("eksik modül" in error for error in errors)
+    assert any("eş dosyası eksik" in error for error in errors)
+    files["docs/research/2026-11-degerlendirme/2026-11-20.json"] = '{"matches": [1]}'
+    files["docs/KOD_HARITASI.md"] = "[model](../src/quantfoot/models/model.py)"
+    assert scan(tmp_path, files) == ([], [])
