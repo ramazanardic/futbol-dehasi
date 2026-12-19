@@ -1,16 +1,16 @@
 {
- "uretim_utc": "2026-12-19T01:06:25+00:00",
+ "uretim_utc": "2026-12-19T01:37:03+00:00",
  "taban": 1.05,
  "secimler": [
   {
-   "id": "202612190530-v-varen-nagasaki-urawa-red-diamonds",
-   "ev": "V-Varen Nagasaki",
-   "dep": "Urawa Red Diamonds",
-   "lig": "JAP",
-   "kickoff_utc": "2026-12-19T05:30:00+00:00",
-   "pazar": "1.5 Üst",
-   "p": 0.8077,
-   "oran": 1.06,
+   "id": "202612191230-woking-eastleigh",
+   "ev": "Woking",
+   "dep": "Eastleigh",
+   "lig": "EC",
+   "kickoff_utc": "2026-12-19T12:30:00+00:00",
+   "pazar": "İY ÇŞ 1X",
+   "p": 0.8132,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.8,
@@ -39,6 +39,24 @@
    }
   },
   {
+   "id": "202612191300-ce-sabadell-fc-ud-las-palmas",
+   "ev": "CE Sabadell FC",
+   "dep": "UD Las Palmas",
+   "lig": "SP2",
+   "kickoff_utc": "2026-12-19T13:00:00+00:00",
+   "pazar": "Ev 0.5 Üst",
+   "p": 0.8049,
+   "oran": 1.07,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
+  {
    "id": "202612190400-wellington-phoenix-auckland-fc",
    "ev": "Wellington Phoenix",
    "dep": "Auckland FC",
@@ -57,39 +75,21 @@
    }
   },
   {
-   "id": "202612190400-jef-united-ichihara-chiba-cerezo-osaka",
-   "ev": "JEF United Ichihara Chiba",
-   "dep": "Cerezo Ōsaka",
-   "lig": "JAP",
-   "kickoff_utc": "2026-12-19T04:00:00+00:00",
-   "pazar": "İY KG Yok",
-   "p": 0.7948,
+   "id": "202612191300-jahn-regensburg-fortuna-cologne",
+   "ev": "Jahn Regensburg",
+   "dep": "Fortuna Cologne",
+   "lig": null,
+   "kickoff_utc": "2026-12-19T13:00:00+00:00",
+   "pazar": "Ev 0.5 Üst",
+   "p": 0.8028,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
-     0.75,
-     0.8
+     0.8,
+     0.85
     ],
-    "n": 154752,
-    "gercek": 0.7761
-   }
-  },
-  {
-   "id": "202612190400-kyoto-sanga-fagiano-okayama",
-   "ev": "Kyoto Sanga",
-   "dep": "Fagiano Okayama",
-   "lig": "JAP",
-   "kickoff_utc": "2026-12-19T04:00:00+00:00",
-   "pazar": "3.5 Alt",
-   "p": 0.7932,
-   "oran": 1.07,
-   "gecmis_dilim": {
-    "aralik": [
-     0.75,
-     0.8
-    ],
-    "n": 154752,
-    "gercek": 0.7761
+    "n": 107677,
+    "gercek": 0.8202
    }
   }
  ]

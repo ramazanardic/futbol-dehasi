@@ -1,6 +1,6 @@
 # Faz 6 fiyatsız maç motoru · canlı gölge kaydı
 
-faz6-dcgbm-v1 · 5 maç kaydı · 5 maç doğrulanmış sonuçla eşleşti.
+faz6-dcgbm-v1 · 18 maç kaydı · 5 maç doğrulanmış sonuçla eşleşti.
 
 Deney motorudur: seçim, onay ya da olasılık düzeltmesi üretmez. Yalnız maç öncesinde dondurulan ilk kayıt ölçülür. Karşılaştırma, ilgili bütün motorların kaydı olan ortak maçlarda yapılır. Log-loss ve Brier'de küçük değer daha iyidir. Üretime alma kararı en az 300 ortak maçtan sonra ve yalnız insan onayıyla verilir.
 

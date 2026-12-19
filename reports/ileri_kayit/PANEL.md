@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-19T01:05:39+00:00.
-Maç öncesi tahmin 948, doğrulanmış sonuç 827.
+Son kayıt turu (UTC) 2026-12-19T01:35:40+00:00.
+Maç öncesi tahmin 996, doğrulanmış sonuç 827.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0105, gün kümeli bootstrap 95% aralığı -0.1141 / +0.0237, 71 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 773; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 4.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 808; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 17.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -46,9 +46,9 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS 1 + 4.5 Üst | 14.40 | 16.60 | +15.28% |
 | 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-1 | 54.00 | 62.00 | +14.81% |
 | 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 3-3 | 75.00 | 86.00 | +14.67% |
+| 2026-12-19 | V-Varen Nagasaki – Urawa Red Diamonds | Skor 3-3 | 51.00 | 44.50 | -12.75% |
 | 2026-12-19 | Kyoto Sanga – Fagiano Okayama | MS 1 + 3.5 Üst | 7.80 | 8.75 | +12.18% |
 | 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-2 | 94.00 | 105.00 | +11.70% |
 | 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 3-2 | 31.00 | 34.50 | +11.29% |
-| 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | 6+ Gol | 13.70 | 15.15 | +10.58% |
-| 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 3-3 | 57.00 | 63.00 | +10.53% |
-| 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 2-4 | 63.00 | 69.00 | +9.52% |
+| 2026-12-19 | V-Varen Nagasaki – Urawa Red Diamonds | 6+ Gol | 10.10 | 9.09 | -10.00% |
+| 2026-12-19 | Kyoto Sanga – Fagiano Okayama | Skor 4-0 | 63.00 | 69.00 | +9.52% |
