@@ -1,55 +1,55 @@
 {
- "started_utc": "2026-12-19T20:21:15+00:00",
+ "started_utc": "2026-12-19T20:51:16+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 11,
-  "smarkets_markets": 884,
-  "smarkets_contracts": 1121,
-  "smarkets_markets_illiquid": 282,
-  "smarkets_references": 4,
+  "smarkets_events": 9,
+  "smarkets_markets": 654,
+  "smarkets_contracts": 871,
+  "smarkets_markets_illiquid": 231,
+  "smarkets_references": 3,
   "smarkets_references_ah": 1,
-  "matchbook_events": 151,
-  "matchbook_references": 4,
-  "matchbook_references_ah": 3,
-  "polymarket_events": 97,
-  "polymarket_references": 2,
-  "the_odds_api_references": 1,
-  "references_total": 597,
-  "usable_refreshed": 11
+  "matchbook_events": 153,
+  "matchbook_references": 2,
+  "matchbook_references_ah": 2,
+  "polymarket_events": 85,
+  "polymarket_references": 0,
+  "the_odds_api_references": 0,
+  "references_total": 598,
+  "usable_refreshed": 5
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-13T15:44:11.447628Z",
+   "created": "2026-12-14T18:35:36.489670Z",
    "description": null,
-   "display_order": -8,
+   "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/portugal-primeira-liga/2026/12/19/20-30/futebol-clube-de-arouca-vs-casa-pia",
+   "full_slug": "/sport/football/argentina-liga-profesional-champions-trophy/2026/12/19/22-30/river-plate-vs-belgrano",
    "hidden": false,
-   "id": "45500557",
-   "inplay_enabled": true,
-   "modified": "2026-12-19T20:16:06.580131Z",
-   "name": "Arouca vs Casa Pia",
-   "parent_id": "29398187",
+   "id": "45502297",
+   "inplay_enabled": false,
+   "modified": "2026-12-19T20:23:28.828925Z",
+   "name": "River Plate vs Belgrano",
+   "parent_id": "45502296",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "FUT vs. CAS",
-   "slug": "futebol-clube-de-arouca-vs-casa-pia",
+   "short_name": "RIV vs. BEL",
+   "slug": "river-plate-vs-belgrano",
    "special_rules": null,
    "start_date": "2026-12-19",
-   "start_datetime": "2026-12-19T20:30:00Z",
+   "start_datetime": "2026-12-19T22:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 5000,
-    "city": "Portugal",
-    "country_code": "PRT",
-    "country_name": "Portugal",
-    "latitude": 40.932998,
-    "longitude": -8.250347,
-    "name": "Estádio Municipal de Arouca",
+    "capacity": 46083,
+    "city": "Argentina",
+    "country_code": "ARG",
+    "country_name": "Argentina",
+    "latitude": -31.368936,
+    "longitude": -64.246159,
+    "name": "Mario Alberto Kempes",
     "neutral": false
    }
   },
@@ -64,141 +64,129 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-13T15:44:11.797Z",
+   "created": "2026-12-14T18:35:36.635Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45500557",
+   "event_id": "45502297",
    "hidden": false,
-   "id": "185486826",
+   "id": "185713061",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-19T19:55:29.972Z",
+   "modified": "2026-12-17T22:30:04.102Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 11,
-   "CORRECT_SCORE | Correct score": 11,
-   "BTTS | Both teams to score": 11,
-   "OVER_UNDER | Over/under 0.5": 11,
-   "OVER_UNDER | Over/under 1.5": 11,
-   "OVER_UNDER | Over/under 2.5": 11,
-   "OVER_UNDER | Over/under 3.5": 11,
-   "OVER_UNDER | Over/under 4.5": 11,
-   "OVER_UNDER | Over/under 5.5": 11,
-   "OVER_UNDER | Over/under 6.5": 11,
-   "WINNER_AND_BTTS | Winner and both teams to score": 11,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 11,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 11,
-   "DOUBLE_CHANCE | Double chance": 11,
-   "WINNER_DNB | Draw No Bet": 11,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 9,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 9,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 9,
-   "HALF_FULL | Half-time/full-time": 9,
-   "SCORE_RANGE | Goal range": 9,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 9,
-   "EXACT_GOALS | Exact goals": 9,
-   "ODD_EVEN | Odd or even score": 9,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 9,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 9,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 9,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 9,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 9,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 9,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 9,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 9,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 9,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 9,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 9,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 9,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 9,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 9,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 9,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 9,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 9,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 9,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 9,
-   "TO_QUALIFY | To qualify": 2,
-   "ANYTIME_GOALSCORER | Anytime goalscorer": 1,
-   "PLAYER_CARDED | Player to be carded": 1,
-   "FIRST_GOALSCORER | First goalscorer": 1,
-   "LAST_GOALSCORER | Last goalscorer": 1,
-   "PLAYER_SENT_OFF | Player to be sent off": 1,
-   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 1,
-   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 1,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 1,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arouca -2.5 / Casa Pia +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arouca -2.0 / Casa Pia +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arouca -1.5 / Casa Pia +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arouca -1.0 / Casa Pia +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arouca -0.5 / Casa Pia +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arouca +0.5 / Casa Pia -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arouca +1.0 / Casa Pia -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arouca +1.5 / Casa Pia -1.5": 1
+   "WINNER_3_WAY | Full-time result": 9,
+   "CORRECT_SCORE | Correct score": 9,
+   "BTTS | Both teams to score": 9,
+   "OVER_UNDER | Over/under 0.5": 9,
+   "OVER_UNDER | Over/under 1.5": 9,
+   "OVER_UNDER | Over/under 2.5": 9,
+   "OVER_UNDER | Over/under 3.5": 9,
+   "OVER_UNDER | Over/under 4.5": 9,
+   "OVER_UNDER | Over/under 5.5": 9,
+   "OVER_UNDER | Over/under 6.5": 9,
+   "WINNER_AND_BTTS | Winner and both teams to score": 9,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 9,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 9,
+   "DOUBLE_CHANCE | Double chance": 9,
+   "WINNER_DNB | Draw No Bet": 9,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 7,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 7,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 7,
+   "HALF_FULL | Half-time/full-time": 7,
+   "SCORE_RANGE | Goal range": 7,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 7,
+   "EXACT_GOALS | Exact goals": 7,
+   "ODD_EVEN | Odd or even score": 7,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 7,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 7,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 7,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 7,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 7,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 7,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 7,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 7,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 7,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 7,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 7,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 7,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 7,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 7,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 7,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 7,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 7,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 7,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 7,
+   "METHOD_OF_QUALIFICATION | Method of victory": 1,
+   "ASIAN_HANDICAP | Asian Handicap River Plate -2.5 / Belgrano +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap River Plate -2.0 / Belgrano +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap River Plate -1.5 / Belgrano +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap River Plate -1.0 / Belgrano +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap River Plate -0.5 / Belgrano +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap River Plate +0.5 / Belgrano -0.5": 1,
+   "HANDICAP_3_WAY | Handicap River Plate -2.0 / Belgrano +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap River Plate -1.0 / Belgrano +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap River Plate +1.0 / Belgrano -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap River Plate +2.0 / Belgrano -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap River Plate -1.5 / Belgrano +1.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap River Plate -1.0 / Belgrano +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap River Plate -0.5 / Belgrano +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap River Plate +0.5 / Belgrano -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap River Plate -2.0 / Belgrano +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap River Plate -1.0 / Belgrano +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap River Plate +1.0 / Belgrano -1.0 (3-way)": 1
   },
   "smarkets_contract": {
-   "competitor_id": 1707437,
+   "competitor_id": 197334,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-13T15:44:11.839Z",
+   "created": "2026-12-14T18:35:36.666Z",
    "display_order": 0,
    "hidden": false,
-   "id": "510533347",
+   "id": "511074042",
    "info": {},
-   "market_id": "185486826",
-   "modified": "2026-12-13T15:44:11.839Z",
-   "name": "Arouca",
+   "market_id": "185713061",
+   "modified": "2026-12-14T18:35:36.666Z",
+   "name": "River Plate",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "510533347": {
+   "511074042": {
     "bids": [
      {
-      "price": 4310,
-      "quantity": 5906638
+      "price": 5464,
+      "quantity": 111284
      },
      {
-      "price": 4237,
-      "quantity": 2360160
+      "price": 5405,
+      "quantity": 12390100
      },
      {
-      "price": 4167,
-      "quantity": 14468305
+      "price": 4673,
+      "quantity": 2139953
      }
     ],
     "offers": [
      {
-      "price": 4348,
-      "quantity": 1015195
+      "price": 5780,
+      "quantity": 17378036
      },
      {
-      "price": 4386,
-      "quantity": 13115785
-     },
-     {
-      "price": 4425,
-      "quantity": 1793722
-     },
-     {
-      "price": 4587,
-      "quantity": 12737066
-     },
-     {
-      "price": 4762,
-      "quantity": 209995
+      "price": 6250,
+      "quantity": 2666667
      }
     ]
    }
@@ -220,8 +208,18 @@
    "runners": [
     {
      "withdrawn": false,
-     "prices": [],
-     "last-price-update-time": "2026-12-19T20:02:40.179Z",
+     "prices": [
+      {
+       "available-amount": 567.5825,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 5.5,
+       "decimal-odds": 5.5,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022032900002,
      "market-id": 35068022032700002,
@@ -232,8 +230,18 @@
     },
     {
      "withdrawn": false,
-     "prices": [],
-     "last-price-update-time": "2026-12-19T20:02:53.847Z",
+     "prices": [
+      {
+       "available-amount": 456.09399,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 6.6,
+       "decimal-odds": 6.6,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022033300002,
      "market-id": 35068022032700002,
@@ -244,8 +252,18 @@
     },
     {
      "withdrawn": false,
-     "prices": [],
-     "last-price-update-time": "2026-12-19T20:02:15.689Z",
+     "prices": [
+      {
+       "available-amount": 364.87264,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 8.0,
+       "decimal-odds": 8.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022033601002,
      "market-id": 35068022032700002,
@@ -256,8 +274,18 @@
     },
     {
      "withdrawn": false,
-     "prices": [],
-     "last-price-update-time": "2026-12-19T20:02:23.353Z",
+     "prices": [
+      {
+       "available-amount": 212.84982,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 13.0,
+       "decimal-odds": 13.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022033801002,
      "market-id": 35068022032700002,
@@ -268,8 +296,18 @@
     },
     {
      "withdrawn": false,
-     "prices": [],
-     "last-price-update-time": "2026-12-19T20:02:27.737Z",
+     "prices": [
+      {
+       "available-amount": 255.41468,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 11.0,
+       "decimal-odds": 11.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022034100002,
      "market-id": 35068022032700002,
@@ -280,8 +318,18 @@
     },
     {
      "withdrawn": false,
-     "prices": [],
-     "last-price-update-time": "2026-12-19T20:02:51.634Z",
+     "prices": [
+      {
+       "available-amount": 182.44271,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 15.0,
+       "decimal-odds": 15.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022034301002,
      "market-id": 35068022032700002,
@@ -737,81 +785,115 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35125576740500002,
-   "id": 35125579265300002,
+   "event-id": 35143671704700023,
+   "id": 35143673097700023,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-19T20:30:00.000Z",
+   "start": "2026-12-19T23:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": 0.5,
+   "asian-handicap": "+0.5/1.0",
    "in-running-flag": false,
-   "allow-live-betting": true,
+   "allow-live-betting": false,
    "volume": 0.0,
+   "back-overround": 104.79599,
+   "lay-overround": 95.47008,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
-     "prices": [],
-     "event-id": 35125576740500002,
-     "id": 35125579266901002,
-     "market-id": 35125579265300002,
-     "name": "Deportivo Madryn +0.5",
+     "prices": [
+      {
+       "available-amount": 1201.43237,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.11,
+       "decimal-odds": 1.11,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 51.08592,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.17,
+       "decimal-odds": 1.17,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-19T20:28:19.753Z",
+     "event-id": 35143671704700023,
+     "id": 35143673098400023,
+     "market-id": 35143673097700023,
+     "name": "Once Caldas (+0.5/1.0)",
      "status": "open",
-     "handicap": 0.5,
+     "asian-handicap": "+0.5/1.0",
      "volume": 0.0,
-     "event-participant-id": 35125576746000002
+     "event-participant-id": 35143671710100023
     },
     {
-     "withdrawn": false,
-     "prices": [],
-     "event-id": 35125576740500002,
-     "id": 35125579267300002,
-     "market-id": 35125579265300002,
-     "name": "Colon de Santa Fe -0.5",
+     "prices": [
+      {
+       "available-amount": 17.49693,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 6.8,
+       "decimal-odds": 6.8,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 66.40782,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 10.0,
+       "decimal-odds": 10.0,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-19T20:28:19.753Z",
+     "event-id": 35143671704700023,
+     "id": 35143673098701023,
+     "market-id": 35143673097700023,
+     "name": "América de Cali (-0.5/1.0)",
      "status": "open",
-     "handicap": -0.5,
+     "asian-handicap": "-0.5/1.0",
      "volume": 0.0,
-     "event-participant-id": 35125576746900002
+     "event-participant-id": 35143671710700023
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 64,
-   "total | Total": 31,
-   "total | 1st Half Total": 12,
-   "one_x_two | Match Odds": 4,
-   "both_to_score | Both Teams To Score": 4,
-   "correct_score | Correct Score": 4,
-   "other | Double Chance": 4,
-   "other | Draw No Bet": 4,
-   "other | Half-time Result": 4,
-   "to_qualify | To Qualify": 3,
-   "total | Away Team Total Goals": 3,
-   "total | Home Team Total Goals": 3,
-   "half_time_full_time | Half Time/Full Time": 2,
-   "other | Match Result and Total Goals": 2,
-   "other | Odd or Even Total": 1,
-   "other | Match Result and Both Teams To Score": 1
+   "handicap | Handicap": 32,
+   "total | Total": 16,
+   "total | 1st Half Total": 6,
+   "one_x_two | Match Odds": 2,
+   "both_to_score | Both Teams To Score": 2,
+   "correct_score | Correct Score": 2,
+   "to_qualify | To Qualify": 2,
+   "other | Draw No Bet": 2,
+   "other | Double Chance": 2,
+   "other | Half-time Result": 2
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-19T20:22:01+00:00",
+  "last_seen_utc": "2026-12-19T20:51:56+00:00",
   "last_used": 304,
   "last_remaining": 196
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 1,
-  "allowance": 1,
+  "credits_spent": 0,
+  "allowance": 0,
   "remaining": 196,
   "markets": "h2h,totals",
-  "leagues_due": 1,
-  "leagues_priced": 1,
-  "matches_priced": 1,
+  "leagues_due": 0,
+  "leagues_priced": 0,
+  "matches_priced": 0,
   "window_min": [
    2.0,
    45.0
@@ -820,6 +902,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-19T20:22:01+00:00",
+ "finished_utc": "2026-12-19T20:51:56+00:00",
  "refresh_status": "published"
 }
