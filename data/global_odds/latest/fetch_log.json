@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-19T22:21:15+00:00",
+ "started_utc": "2026-12-19T22:51:16+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 10,
-  "smarkets_markets": 745,
-  "smarkets_contracts": 984,
-  "smarkets_markets_illiquid": 260,
+  "smarkets_events": 8,
+  "smarkets_markets": 634,
+  "smarkets_contracts": 831,
+  "smarkets_markets_illiquid": 214,
   "smarkets_references": 2,
   "smarkets_references_ah": 1,
-  "matchbook_events": 142,
+  "matchbook_events": 141,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
-  "polymarket_events": 47,
+  "polymarket_events": 20,
   "polymarket_references": 0,
   "the_odds_api_references": 0,
   "references_total": 599,
@@ -22,34 +22,34 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-14T18:35:36.489670Z",
-   "description": null,
+   "created": "2026-12-16T03:59:48.011986Z",
+   "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/argentina-liga-profesional-champions-trophy/2026/12/19/22-30/river-plate-vs-belgrano",
+   "full_slug": "/sport/football/colombia-cup/2026/12/19/23-00/once-caldas-vs-america-de-cali",
    "hidden": false,
-   "id": "45502297",
+   "id": "45504578",
    "inplay_enabled": true,
-   "modified": "2026-12-19T22:14:59.928142Z",
-   "name": "River Plate vs Belgrano",
-   "parent_id": "45502296",
+   "modified": "2026-12-19T22:49:41.859355Z",
+   "name": "Once Caldas vs América de Cali",
+   "parent_id": "41593859",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "RIV vs. BEL",
-   "slug": "river-plate-vs-belgrano",
-   "special_rules": null,
+   "short_name": "ONC vs. AMR",
+   "slug": "once-caldas-vs-america-de-cali",
+   "special_rules": "",
    "start_date": "2026-12-19",
-   "start_datetime": "2026-12-19T22:30:00Z",
+   "start_datetime": "2026-12-19T23:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 46083,
-    "city": "Argentina",
-    "country_code": "ARG",
-    "country_name": "Argentina",
-    "latitude": -31.368936,
-    "longitude": -64.246159,
-    "name": "Mario Alberto Kempes",
+    "capacity": 36553,
+    "city": "Colombia",
+    "country_code": "COL",
+    "country_name": "Colombia",
+    "latitude": 5.0572139,
+    "longitude": -75.4923249,
+    "name": "Estadio Palogrande",
     "neutral": false
    }
   },
@@ -64,13 +64,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-14T18:35:36.635Z",
+   "created": "2026-12-16T03:59:48.178Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45502297",
+   "event_id": "45504578",
    "hidden": false,
-   "id": "185713061",
+   "id": "185985937",
    "info": {
     "reason": ""
    },
@@ -78,123 +78,131 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-19T21:57:01.111Z",
+   "modified": "2026-12-19T22:21:02.492Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 10,
-   "CORRECT_SCORE | Correct score": 10,
-   "BTTS | Both teams to score": 10,
-   "OVER_UNDER | Over/under 0.5": 10,
-   "OVER_UNDER | Over/under 1.5": 10,
-   "OVER_UNDER | Over/under 2.5": 10,
-   "OVER_UNDER | Over/under 3.5": 10,
-   "OVER_UNDER | Over/under 4.5": 10,
-   "OVER_UNDER | Over/under 5.5": 10,
-   "OVER_UNDER | Over/under 6.5": 10,
-   "WINNER_AND_BTTS | Winner and both teams to score": 10,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 10,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 10,
-   "DOUBLE_CHANCE | Double chance": 10,
-   "WINNER_DNB | Draw No Bet": 10,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 9,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 8,
-   "HALF_FULL | Half-time/full-time": 8,
-   "SCORE_RANGE | Goal range": 8,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 8,
-   "EXACT_GOALS | Exact goals": 8,
-   "ODD_EVEN | Odd or even score": 8,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 8,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 8,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 8,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 8,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 8,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 8,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 8,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 8,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 8,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 8,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 8,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 8,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 8,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 8,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 8,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 8,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 8,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 8,
+   "WINNER_3_WAY | Full-time result": 8,
+   "CORRECT_SCORE | Correct score": 8,
+   "BTTS | Both teams to score": 8,
+   "OVER_UNDER | Over/under 0.5": 8,
+   "OVER_UNDER | Over/under 1.5": 8,
+   "OVER_UNDER | Over/under 2.5": 8,
+   "OVER_UNDER | Over/under 3.5": 8,
+   "OVER_UNDER | Over/under 4.5": 8,
+   "OVER_UNDER | Over/under 5.5": 8,
+   "OVER_UNDER | Over/under 6.5": 8,
+   "WINNER_AND_BTTS | Winner and both teams to score": 8,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 8,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 8,
+   "DOUBLE_CHANCE | Double chance": 8,
+   "WINNER_DNB | Draw No Bet": 8,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 7,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 7,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 7,
+   "HALF_FULL | Half-time/full-time": 7,
+   "SCORE_RANGE | Goal range": 7,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 7,
+   "EXACT_GOALS | Exact goals": 7,
+   "ODD_EVEN | Odd or even score": 7,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 7,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 7,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 7,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 7,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 7,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 7,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 7,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 7,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 7,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 7,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 7,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 7,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 7,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 7,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 7,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 7,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 7,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 7,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 7,
    "TO_QUALIFY | To qualify": 2,
-   "METHOD_OF_QUALIFICATION | Method of victory": 1,
-   "ASIAN_HANDICAP | Asian Handicap River Plate -2.5 / Belgrano +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap River Plate -2.0 / Belgrano +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap River Plate -1.5 / Belgrano +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap River Plate -1.0 / Belgrano +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap River Plate -0.5 / Belgrano +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap River Plate +0.5 / Belgrano -0.5": 1,
-   "HANDICAP_3_WAY | Handicap River Plate -2.0 / Belgrano +2.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap River Plate -1.0 / Belgrano +1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap River Plate +1.0 / Belgrano -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap River Plate +2.0 / Belgrano -2.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap River Plate -1.5 / Belgrano +1.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap River Plate -1.0 / Belgrano +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap River Plate -0.5 / Belgrano +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap River Plate +0.5 / Belgrano -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap River Plate -2.0 / Belgrano +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap River Plate -1.0 / Belgrano +1.0 (3-way)": 1
+   "ASIAN_HANDICAP | Asian Handicap Once Caldas -2.5 / América de Cali +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Once Caldas -2.0 / América de Cali +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Once Caldas -1.5 / América de Cali +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Once Caldas -1.0 / América de Cali +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Once Caldas -0.5 / América de Cali +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Once Caldas +0.5 / América de Cali -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Once Caldas +1.0 / América de Cali -1.0": 1,
+   "HANDICAP_3_WAY | Handicap Once Caldas -1.0 / América de Cali +1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Once Caldas -1.0 / América de Cali +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Once Caldas -0.5 / América de Cali +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Once Caldas +0.5 / América de Cali -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Once Caldas -2.0 / América de Cali +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Once Caldas -1.0 / América de Cali +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Once Caldas +1.0 / América de Cali -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Once Caldas +2.0 / América de Cali -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Once Caldas over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Once Caldas over/under 1.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 197334,
+   "competitor_id": 277776,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-14T18:35:36.666Z",
+   "created": "2026-12-16T03:59:48.362Z",
    "display_order": 0,
    "hidden": false,
-   "id": "511074042",
+   "id": "511702858",
    "info": {},
-   "market_id": "185713061",
-   "modified": "2026-12-14T18:35:36.666Z",
-   "name": "River Plate",
+   "market_id": "185985937",
+   "modified": "2026-12-16T03:59:48.362Z",
+   "name": "Once Caldas",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "511074042": {
+   "511702858": {
     "bids": [
      {
-      "price": 5525,
-      "quantity": 5142900
+      "price": 5128,
+      "quantity": 1410709
      },
      {
-      "price": 5263,
-      "quantity": 2385729
+      "price": 5102,
+      "quantity": 1910200
      },
      {
-      "price": 5181,
-      "quantity": 2423488
+      "price": 5076,
+      "quantity": 13009000
      },
      {
-      "price": 4950,
-      "quantity": 2020202
+      "price": 5051,
+      "quantity": 1979806
      }
     ],
     "offers": [
      {
-      "price": 6135,
-      "quantity": 1635847
+      "price": 5155,
+      "quantity": 454082
      },
      {
-      "price": 6173,
-      "quantity": 8341000
+      "price": 5236,
+      "quantity": 2099076
      },
      {
-      "price": 6579,
-      "quantity": 2923122
+      "price": 5263,
+      "quantity": 1513091
+     },
+     {
+      "price": 5348,
+      "quantity": 6505830
+     },
+     {
+      "price": 5405,
+      "quantity": 99020
      }
     ]
    }
@@ -805,23 +813,23 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 103.99161,
-   "lay-overround": 96.10837,
+   "back-overround": 101.24225,
+   "lay-overround": 98.98359,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 913.92616,
+       "available-amount": 200.26498,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.12,
-       "decimal-odds": 1.12,
+       "odds": 1.15,
+       "decimal-odds": 1.15,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 51.08592,
+       "available-amount": 388.43493,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.17,
@@ -830,7 +838,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-19T22:19:39.567Z",
+     "last-price-update-time": "2026-12-19T22:51:11.051Z",
      "event-id": 35143671704700023,
      "id": 35143673098400023,
      "market-id": 35143673097700023,
@@ -843,25 +851,25 @@
     {
      "prices": [
       {
-       "available-amount": 17.49693,
+       "available-amount": 20.76728,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 6.8,
-       "decimal-odds": 6.8,
+       "odds": 7.0,
+       "decimal-odds": 7.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 219.34432,
+       "available-amount": 2.5544,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 9.4,
-       "decimal-odds": 9.4,
+       "odds": 7.4,
+       "decimal-odds": 7.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-19T22:19:39.567Z",
+     "last-price-update-time": "2026-12-19T22:51:11.051Z",
      "event-id": 35143671704700023,
      "id": 35143673098701023,
      "market-id": 35143673097700023,
@@ -889,7 +897,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-19T22:21:52+00:00",
+  "last_seen_utc": "2026-12-19T22:51:52+00:00",
   "last_used": 304,
   "last_remaining": 196
  },
@@ -910,6 +918,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-19T22:21:52+00:00",
+ "finished_utc": "2026-12-19T22:51:56+00:00",
  "refresh_status": "published"
 }
