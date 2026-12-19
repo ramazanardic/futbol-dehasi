@@ -612,5 +612,20 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7748244",
+    "question": "Will RB Leipzig win on 2026-12-19?",
+    "horizon": "MAC",
+    "signal_prob": 0.555,
+    "direction": 1,
+    "confidence": 74,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-19T17:30:00+00:00",
+    "recorded_at": "2026-12-19T04:35:33.547968+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
