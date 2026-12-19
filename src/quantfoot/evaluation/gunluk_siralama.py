@@ -1,0 +1,153 @@
+"""Fixed-clock, per-market precision@k on the frozen forecast ledger."""
+from __future__ import annotations
+
+import datetime as dt
+import math
+from html import escape
+from collections import defaultdict
+from dataclasses import dataclass
+
+from quantfoot.evaluation import ileri_kayit as ik
+from quantfoot.evaluation.kor_pazar import _verified_pairs
+from quantfoot.evaluation.metrics import wilson_interval
+from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
+
+# A separate list per event. Never replace a rare positive with its common complement.
+CLOSING = ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var", "2.5 Üst & KG Var",
+           *(f"MS {side} & 2.5 Üst" for side in "1X2"))
+HALVES = ("İY 1", "İY X", "İY 2", "İY 1.5 Üst", "İY KG Var", "İki Yarıda KG Var", "5.5 Üst",
+          *(f"İY {side} & İY 1.5 Üst" for side in "1X2"), *(f"İY/MS {s}" for s in ik.HTFT))
+MARKETS = {**dict.fromkeys(CLOSING, "Kapanış"), **dict.fromkeys(HALVES, "Yarı")}
+HOURS = (12, 18)
+DEPTHS = (1, 3, 5, 10)
+
+
+@dataclass(frozen=True)
+class Candidate:
+    mid: str
+    p: float
+    kickoff: dt.datetime
+    stamp: dt.datetime
+
+
+def rankings(records, *, now):
+    """The candidate list has no dependency on results, even for missing HT or conflicting scores."""
+    groups = defaultdict(list)
+    first = ik.prematch(r for r in records if isinstance(r.get("markets"), dict) and r["markets"])
+    for mid, row in first.items():
+        try:
+            ko = ik.utc(row["kickoff_utc"]).astimezone(ik.TSI)
+            stamp = ik.utc(row["kayit_utc"])
+            model_ko = ik.utc(row.get("model_kickoff_utc", row["kickoff_utc"]))
+            if abs(ko - model_ko) > dt.timedelta(minutes=5):
+                continue
+            stamps = [ik.utc(row["fetched_utc"])]
+            if row.get("ou25") is not None or row.get("ou25_fetched_utc") is not None:
+                stamps.append(ik.utc(row["ou25_fetched_utc"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if any(not dt.timedelta(0) <= stamp - t <= dt.timedelta(hours=MAX_SHARP_AGE_H) for t in stamps):
+            continue
+        for hour in HOURS:
+            cutoff = ko.replace(hour=hour, minute=0, second=0, microsecond=0)
+            if not (stamp <= cutoff <= now and cutoff < min(ko, model_ko)):
+                continue
+            for label, motor in MARKETS.items():
+                book = row["markets"].get(motor)
+                p = book.get(label) if isinstance(book, dict) else None
+                if type(p) in (int, float) and math.isfinite(p) and 0 <= p <= 1:
+                    groups[hour, label, ko.date()].append(Candidate(mid, p, ko, stamp.astimezone(ik.TSI)))
+    return {key: sorted(rows, key=lambda x: (-x.p, x.kickoff, x.mid)) for key, rows in groups.items()}
+
+
+def summarize(groups, results):
+    """Accumulate only complete candidate pools for each K. Unknown grades retain their slots."""
+    stats = defaultdict(list)
+    baselines = defaultdict(list)
+    for (hour, label, _day), rows in sorted(groups.items()):
+        graded = []
+        for item in rows:
+            result = results.get(item.mid, {})
+            won = ik.outcome(label, result.get("ft"), result.get("ht"))
+            graded.append((item.p, won))
+        for k in DEPTHS:
+            if len(rows) >= k:
+                key = (hour, label, k)
+                stats[key].extend(graded[:k])
+                baselines[key].extend(w for _, w in graded if w is not None)
+    output = {}
+    for key, picks in stats.items():
+        known = [(p, w) for p, w in picks if w is not None]
+        n = len(known)
+        hits = sum(w for _, w in known)
+        pool = baselines[key]
+        output[key] = dict(selected=len(picks), n=n, hits=hits,
+                           rate=hits / n if n else None,
+                           expected=sum(p for p, _ in known) / n if n else None,
+                           brier=sum((p - w)**2 for p, w in known) / n if n else None,
+                           base=sum(pool) / len(pool) if pool else None,
+                           interval=wilson_interval(hits, n) if n else None)
+    return output
+
+
+def _pct(value):
+    return "—" if value is None else f"%{100*value:.1f}"
+
+
+def render(records, results, *, now=None):
+    records = list(records)
+    groups = rankings(records, now=now or dt.datetime.now(dt.timezone.utc))
+    verified = {row["id"]: result for row, result in _verified_pairs(records, results)}
+    stats = summarize(groups, verified)
+    lines = [
+        "# Günlük tahmin sıralaması", "",
+        "Her pazar kendi içinde sıralanır. Örneğin 5.5 Üst için yalnızca en az altı gol çıkan maçlar isabettir. "
+        "Yüzdeler seçilen maçlardaki başarıyı gösterir. Oran ve getiri ölçülmez.", "",
+        "TSİ 12.00 ve 18.00 listeleri bağımsızdır. Her biri o saatte kaydı bulunan, aynı gün daha sonra "
+        "başlayacak maçları içerir. Aynı maç iki listede de bulunabilir. Satırları toplamayın.", "",
+        "İlk maç önü tahmini kullanılır. Eşitlikte önce başlama saati, sonra maç kimliği belirleyicidir. "
+        "K aday yoksa gün o K için sayılmaz. Sonucu eksik maçın yerine alt sıradan maç alınmaz.", "",
+        "İsabet, tahmin ortalaması ve Brier yalnız doğrulanmış seçimlere aittir. Havuz, aynı günlerdeki "
+        "tüm doğrulanmış adaylarda olayın gerçekleşme sıklığıdır. Düşük Brier daha iyidir. "
+        "Wilson aralığı yaklaşık %95 düzeyindedir ve aynı gündeki maçların bağımlılığını hesaba katmaz.", "",
+        "MS, KG ve 2.5 pazarları Kapanış motorundan, 5.5 ve yarı pazarları Yarı motorundan alınır. "
+        "Önceden kaydı olmayan birleşik pazarlar için geçmişe tahmin yazılmaz.", "",
+    ]
+    if not stats:
+        return "\n".join(lines + ["Henüz uygun maç yok.", ""])
+    for hour in HOURS:
+        dates = [day for h, _, day in groups if h == hour]
+        if not dates:
+            continue
+        lines += [f"## {hour}.00 • {min(dates)} – {max(dates)}", "",
+                  "| Pazar | İlk | Gün | Seçim | Eksik | Tutan / ölçülen | İsabet | Wilson | Tahmin | Havuz | Brier |",
+                  "|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|"]
+        for label in MARKETS:
+            for k in DEPTHS:
+                r = stats.get((hour, label, k))
+                if not r:
+                    continue
+                count, n = r["selected"], r["n"]
+                ci = " – ".join(map(_pct, r["interval"])) if n else "—"
+                loss = f"{r['brier']:.4f}" if n else "—"
+                lines.append(f"| {label} | {k} | {count//k} | {count} | {count-n} | {r['hits']} / {n} | "
+                             f"{_pct(r['rate'])} | {ci} | {_pct(r['expected'])} | {_pct(r['base'])} | {loss} |")
+        lines += ["", f"### {max(dates)} • {hour}.00 listesinin ayrıntıları", "",
+                  "Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç durumu göstermez. "
+                  "Saatler TSİ, maç kimliğindeki tarih ve saat UTC olabilir.", ""]
+        for label in MARKETS:
+            items = groups.get((hour, label, max(dates)), [])
+            if not items:
+                continue
+            lines += [f"<details><summary>{escape(label)} • {len(items)} aday</summary>", "",
+                      "| Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |",
+                      "|---:|---|---:|---:|---:|---|"]
+            for rank, item in enumerate(items[:max(DEPTHS)], 1):
+                score = verified.get(item.mid, {})
+                outcome = ik.outcome(label, score.get("ft"), score.get("ht"))
+                status = "Eksik" if outcome is None else ("Tuttu" if outcome else "Tutmadı")
+                name = escape(item.mid).replace("|", "&#124;").replace("\n", " ")
+                lines.append(f"| {rank} | {name} | {item.stamp:%d.%m %H.%M} | {item.kickoff:%H.%M} | "
+                             f"{_pct(item.p)} | {status} |")
+            lines += ["", "</details>", ""]
+    return "\n".join(lines)

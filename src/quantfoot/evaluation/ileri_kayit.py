@@ -1259,6 +1259,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     """Haftalık dosyalar (başlama haftası, TSİ) + GENEL.md. Yalnız içerik değiştiyse yazar."""
     from quantfoot.evaluation.ileri_piyasa import render as render_piyasa
     from quantfoot.evaluation.kor_pazar import render as render_kor
+    from quantfoot.evaluation.gunluk_siralama import render as render_ranks
     from quantfoot.evaluation.yari_kapanis import render as render_yari_kapanis
 
     out_dir = Path(out_dir)
@@ -1288,7 +1289,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     head = ("Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: "
             "`data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: "
             "`haftalik/`. Aynı anda kaydedilen oran kıyası: [PIYASA.md](PIYASA.md). "
-            "Pazar pazar kör test: [KOR_PAZAR.md](KOR_PAZAR.md). "
+            "[Günlük ilk 1, 3, 5 ve 10](GUNLUK_SIRALAMA.md). Pazar pazar kör test: [KOR_PAZAR.md](KOR_PAZAR.md). "
             "Yarı pazarlarında Nesine oranının kapanışa göre değeri: [YARI_KAPANIS.md](YARI_KAPANIS.md).\n\n")
     obs, = ledger.read_canonical("mac_onu")
     if obs:
@@ -1409,4 +1410,5 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     _write(out_dir / "YARI_KAPANIS.md", render_yari_kapanis(nes, t, f))
     broad, = ledger.read_canonical("kor_pazar")
     _write(out_dir / "KOR_PAZAR.md", render_kor(broad, s))
+    _write(out_dir / "GUNLUK_SIRALAMA.md", render_ranks(broad, s))
     return written
