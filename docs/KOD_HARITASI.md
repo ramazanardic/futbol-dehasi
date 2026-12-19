@@ -1,174 +1,191 @@
-# Kod haritası (Faz 1 denetimi, 2026-12-16)
+# Kod haritası
 
-Bu belge `src/quantfoot` modüllerini ve `scripts/` giriş noktalarını listeler. **Rol** sütunu, GitHub iş akışları,
-Makefile, `server.js`, terminal ve paket komutlarından başlayan içe aktarma grafiğine göre hesaplanmıştır:
+Modül adına tıklayarak kaynak dosyasını açabilirsiniz. Paket başlatıcıları (`__init__.py`) listelenmez.
+Çalışma akışı için [sistem haritasına](SISTEM_HARITASI.md), komutlar ve araştırma araçları için [betik kataloğuna](../scripts/README.md) bakın.
+Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetimi eksik ve kaldırılmış modülleri bildirir.
 
-- **üretim**: zamanlanmış iş akışı ya da kullanıcı komutu bu modülü çalıştırır.
-- **araştırma betiği**: yalnız `scripts/` altındaki ölçüm/yeniden üretim betikleri kullanır.
-- **yalnız test/araştırma**: üretim yolunda yok; testler ve araştırma betikleri kullanır (ölçülmüş katkısı olmayan atıl modeller 2026-12-17 temizliğinde silindi: club_half_dna, score_calibrator, balanced_residual, polymarket_alarm).
+## quantfoot
 
-Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe aktarma grafiği betiği (AST) ile
-`git ls-files` üzerinden; ölü (hiç içe aktarılmayan) `src` modülü sayısı **0**.
+| Modül | Görevi |
+| --- | --- |
+| [`quantfoot.cli`](../src/quantfoot/cli.py) | Command-line interface for QuantFoot backtesting, matchup analysis, and portfolio Kelly. |
+| [`quantfoot.config`](../src/quantfoot/config.py) | Centralized, immutable default hyperparameters for the QuantFoot Pro 5-model engine. |
+| [`quantfoot.paths`](../src/quantfoot/paths.py) | AI output paths. Every writer must resolve the area through this module. |
+| [`quantfoot.predictor`](../src/quantfoot/predictor.py) | Unified bookmaker-agnostic match forecasting pipeline (QuantFoot Pro Engine). |
+| [`quantfoot.settings`](../src/quantfoot/settings.py) | Shared operational settings for QuantFoot daily / Nesine flows. |
 
-## (kök) (5 modül)
+## quantfoot.data
 
-| Modül | Satır | Rol | Açıklama |
-|---|---:|---|---|
-| `quantfoot.cli` | 1019 | üretim | Command-line interface for QuantFoot backtesting, matchup analysis, and portfolio Kelly. |
-| `quantfoot.config` | 147 | üretim | Centralized, immutable default hyperparameters for the QuantFoot Pro 5-model engine. |
-| `quantfoot.paths` | 176 | üretim | AI output paths. Every writer must resolve the area through this module. |
-| `quantfoot.predictor` | 665 | üretim | Unified bookmaker-agnostic match forecasting pipeline (QuantFoot Pro Engine). |
-| `quantfoot.settings` | 28 | üretim | Shared operational settings for QuantFoot daily / Nesine flows. |
+| Modül | Görevi |
+| --- | --- |
+| [`quantfoot.data.ad_anahtari`](../src/quantfoot/data/ad_anahtari.py) | Takım/oyuncu adları için tek ortak ASCII katlama. |
+| [`quantfoot.data.api_budget`](../src/quantfoot/data/api_budget.py) | Daily request budget for API-Football (free plan: 100 requests/day, shared by every script and every AI). |
+| [`quantfoot.data.archive_quality`](../src/quantfoot/data/archive_quality.py) | Non-destructive quality gate for match archives used as model inputs. |
+| [`quantfoot.data.archive_team_aliases`](../src/quantfoot/data/archive_team_aliases.py) | Exact provider renames that refer to the same club in the same division. |
+| [`quantfoot.data.arsiv`](../src/quantfoot/data/arsiv.py) | Geniş maç arşivi: açık/izinli kaynaklardan ayrıştırıcılar, ortak şema, tekrar ayıklama. |
+| [`quantfoot.data.avrupa_eksik_hakem`](../src/quantfoot/data/avrupa_eksik_hakem.py) | Avrupa geneli sakat/cezalı oyuncu ve hakem kart ortalaması toplayıcısı (0 TL). |
+| [`quantfoot.data.clubelo_understat`](../src/quantfoot/data/clubelo_understat.py) | Günlük ücretsiz ClubElo CSV ve Understat 5 büyük lig xG/xGA akışı. |
+| [`quantfoot.data.disabled_sources`](../src/quantfoot/data/disabled_sources.py) | Source exclusions for current analysis. historical files are left intact. |
+| [`quantfoot.data.elo_context`](../src/quantfoot/data/elo_context.py) | Live Cross-League ClubElo Bridge. |
+| [`quantfoot.data.engine_archive`](../src/quantfoot/data/engine_archive.py) | League-scoped history for independent daily estimates. |
+| [`quantfoot.data.espn_eslestir`](../src/quantfoot/data/espn_eslestir.py) | ESPN günlük maç listesi ve kayıtlı maçla eşleştirme (ileri kayıt sonuçları ve ilk 11 güncellemesi için). |
+| [`quantfoot.data.espn_goal_timeline`](../src/quantfoot/data/espn_goal_timeline.py) | Cross-check ESPN regulation half scores against observed goal events. |
+| [`quantfoot.data.espn_istatistik`](../src/quantfoot/data/espn_istatistik.py) | ESPN maç özetlerinden arşiv istatistiklerini toplar. |
+| [`quantfoot.data.espn_prior_features`](../src/quantfoot/data/espn_prior_features.py) | Verified regulation player facts and optional reconciled half shots from ESPN. |
+| [`quantfoot.data.ev_toplama`](../src/quantfoot/data/ev_toplama.py) | Yerel Nesine sonuçlarını ve kapanış teyitlerini işler. |
+| [`quantfoot.data.fixture_identity`](../src/quantfoot/data/fixture_identity.py) | Provider aliases and kickoff tolerance for fixture matching. |
+| [`quantfoot.data.fixture_scope`](../src/quantfoot/data/fixture_scope.py) | Shared eligibility rule for football research, predictions and reporting. |
+| [`quantfoot.data.fixture_time`](../src/quantfoot/data/fixture_time.py) | Fixture clocks: source timezone is not the calendar used for user-facing days. |
+| [`quantfoot.data.free_absences`](../src/quantfoot/data/free_absences.py) | Ücretsiz ve izinli kaynaklardan sakat/cezalı ve kadro bilgisi. |
+| [`quantfoot.data.iki_ayak`](../src/quantfoot/data/iki_ayak.py) | Kupa / iki ayaklı eşleşme bağlamı (5 Ara, Ramazan onayı). |
+| [`quantfoot.data.kadro_kontrol`](../src/quantfoot/data/kadro_kontrol.py) | Maç öncesi sakat/kadro kontrolü: yalnız uyarı notu. |
+| [`quantfoot.data.live_espn`](../src/quantfoot/data/live_espn.py) | Live ESPN international + club fixture/odds fetcher and match history synchronizer. |
+| [`quantfoot.data.livescore_pairs`](../src/quantfoot/data/livescore_pairs.py) | Reviewed provider spellings. Both clubs and exact kickoff must match. |
+| [`quantfoot.data.loader`](../src/quantfoot/data/loader.py) | Dataset fetching, caching, and hygiene for historical football matches and odds. |
+| [`quantfoot.data.match_dossier`](../src/quantfoot/data/match_dossier.py) | Tam maç dosyası (dossier): bir maçın oran dışındaki bütün bilgisini güvenilir kaynaklardan toplar. |
+| [`quantfoot.data.match_research`](../src/quantfoot/data/match_research.py) | Match research from ESPN's free keyless site API: form, rest, head-to-head, table, line-ups, absences. |
+| [`quantfoot.data.match_results`](../src/quantfoot/data/match_results.py) | Bookmaker-agnostic match result validation, score parsing, and timezone helpers. |
+| [`quantfoot.data.oddsmath`](../src/quantfoot/data/oddsmath.py) | Live OddsMath sharp bookmaker odds, verified O/U totals, and opening-to-live steam feed. |
+| [`quantfoot.data.open_matchday`](../src/quantfoot/data/open_matchday.py) | Adapter for `oladeeayo/open-matchday` (100+ leagues daily CSVs: results, fixtures, odds, shots, corners, cards |
+| [`quantfoot.data.oto_arastirma`](../src/quantfoot/data/oto_arastirma.py) | Günün maçları için ücretsiz yerel arşiv ve açık kaynaklardan otomatik ön araştırma. |
+| [`quantfoot.data.polymarket`](../src/quantfoot/data/polymarket.py) | Polymarket futbol piyasaları çekici (Gamma API + CLOB emir defteri + Data API). |
+| [`quantfoot.data.protected_team_names`](../src/quantfoot/data/protected_team_names.py) | Exact aliases for high-risk team-name collisions across model inputs. |
+| [`quantfoot.data.recent_form`](../src/quantfoot/data/recent_form.py) | Son ~120 günün sonuç havuzu ve takım formu (küçük/özel Nesine ligleri dahil). |
+| [`quantfoot.data.rfef_fixture_evidence`](../src/quantfoot/data/rfef_fixture_evidence.py) | Audited Spanish men's U19 calendar links, kept separate from odds and scores. |
+| [`quantfoot.data.rfef_referees`](../src/quantfoot/data/rfef_referees.py) | Reviewed RFEF appointments. Exact one-day evidence, never a selection input. |
+| [`quantfoot.data.sema`](../src/quantfoot/data/sema.py) | Maç ve arşiv satırlarını Pydantic şemalarıyla doğrular. |
+| [`quantfoot.data.sezon`](../src/quantfoot/data/sezon.py) | Tarihe göre kulüp sezon kodunu belirler. |
+| [`quantfoot.data.sharp_sources`](../src/quantfoot/data/sharp_sources.py) | Unified sharp odds aggregation: The Odds API v4, football-data fixtures, and freshness merging. |
+| [`quantfoot.data.shot_xg_lineup`](../src/quantfoot/data/shot_xg_lineup.py) | Shot-level geometric xG model, confirmed lineup/fatigue impact, and open-data adapters. |
+| [`quantfoot.data.soccerdata_bridge`](../src/quantfoot/data/soccerdata_bridge.py) | Integration bridge for probberechts/soccerdata (https://github.com/probberechts/soccerdata). |
+| [`quantfoot.data.takim_karantina`](../src/quantfoot/data/takim_karantina.py) | Eşleşmeyen takım adları için hafif karantina kuyruğu. |
+| [`quantfoot.data.understat`](../src/quantfoot/data/understat.py) | Understat gerçek xG — sayfadaki gömülü ``JSON.parse('...')`` bloklarını çözer (resmî API yok). |
+| [`quantfoot.data.veri_kesimi`](../src/quantfoot/data/veri_kesimi.py) | Ortak veri başlangıcından eski maç ve sezonları eler. |
+| [`quantfoot.data.verified_fixture_pairs`](../src/quantfoot/data/verified_fixture_pairs.py) | Source-checked exceptions for exact provider pairs, never global aliases. |
+| [`quantfoot.data.verified_results`](../src/quantfoot/data/verified_results.py) | Secondary FT evidence for fixtures absent from the ESPN scoreboard. |
+| [`quantfoot.data.weather`](../src/quantfoot/data/weather.py) | Free, zero-key Open-Meteo match-time severe weather checker (heavy rain, high wind, snow). |
+| [`quantfoot.data.web_research`](../src/quantfoot/data/web_research.py) | Maç başına web-araştırma adımı: herkese açık kaynaklardan takım bilgisi toplar. |
+| [`quantfoot.data.xg_arsiv`](../src/quantfoot/data/xg_arsiv.py) | Ücretsiz maç xG arşivi: Understat (EPL, La Liga, Bundesliga, Serie A, Ligue 1, RFPL), 2014/15'ten bugüne. |
+| [`quantfoot.data.xg_proxy`](../src/quantfoot/data/xg_proxy.py) | Causal box-score Expected Goals (xG) estimator trained strictly on past matches. |
 
-## data (44 modül)
+## quantfoot.evaluation
 
-| Modül | Satır | Rol | Açıklama |
-|---|---:|---|---|
-| `quantfoot.data.ad_anahtari` | 37 | üretim | Takım/oyuncu adları için tek ortak ASCII katlama. |
-| `quantfoot.data.api_budget` | 97 | üretim | Daily request budget for API-Football (free plan: 100 requests/day, shared by every script and every AI). |
-| `quantfoot.data.archive_quality` | 75 | üretim | Non-destructive quality gate for match archives used as model inputs. |
-| `quantfoot.data.archive_team_aliases` | 15 | yalnız test/araştırma | Exact provider renames that refer to the same club in the same division. |
-| `quantfoot.data.arsiv` | 513 | üretim | Geniş maç arşivi: açık/izinli kaynaklardan ayrıştırıcılar, ortak şema, tekrar ayıklama. |
-| `quantfoot.data.avrupa_eksik_hakem` | 225 | üretim | Avrupa geneli sakat/cezalı oyuncu ve hakem kart ortalaması toplayıcısı (0 TL). |
-| `quantfoot.data.clubelo_understat` | 172 | üretim | Günlük ücretsiz ClubElo CSV ve Understat 5 büyük lig xG/xGA akışı. |
-| `quantfoot.data.disabled_sources` | 70 | üretim | Source exclusions for current analysis; historical files are left intact. |
-| `quantfoot.data.elo_context` | 897 | üretim | Live Cross-League ClubElo Bridge. |
-| `quantfoot.data.engine_archive` | 579 | üretim | League-scoped history for independent daily estimates. |
-| `quantfoot.data.espn_eslestir` | 84 | üretim | ESPN günlük maç listesi ve kayıtlı maçla eşleştirme (ileri kayıt sonuçları ve ilk 11 güncellemesi için). |
-| `quantfoot.data.espn_goal_timeline` | 109 | üretim | Cross-check ESPN regulation half scores against observed goal events. |
-| `quantfoot.data.espn_prior_features` | 118 | üretim | Verified regulation player facts and optional reconciled half shots from ESPN. |
-| `quantfoot.data.fixture_identity` | 67 | üretim | Provider aliases and kickoff tolerance for fixture matching. |
-| `quantfoot.data.fixture_scope` | 120 | üretim | Shared eligibility rule for football research, predictions and reporting. |
-| `quantfoot.data.fixture_time` | 119 | üretim | Fixture clocks: source timezone is not the calendar used for user-facing days. |
-| `quantfoot.data.free_absences` | 575 | üretim | Ücretsiz ve izinli kaynaklardan sakat/cezalı ve kadro bilgisi. |
-| `quantfoot.data.iki_ayak` | 149 | üretim | Kupa / iki ayaklı eşleşme bağlamı (5 Ara, Ramazan onayı). |
-| `quantfoot.data.kadro_kontrol` | 289 | üretim | Maç öncesi sakat/kadro kontrolü: yalnız uyarı notu. |
-| `quantfoot.data.live_espn` | 554 | üretim | Live ESPN international + club fixture/odds fetcher and match history synchronizer. |
-| `quantfoot.data.livescore_pairs` | 179 | üretim | Reviewed provider spellings. Both clubs and exact kickoff must match. |
-| `quantfoot.data.loader` | 193 | üretim | Dataset fetching, caching, and hygiene for historical football matches and odds. |
-| `quantfoot.data.match_dossier` | 908 | üretim | Tam maç dosyası (dossier): bir maçın oran dışındaki bütün bilgisini güvenilir kaynaklardan toplar. |
-| `quantfoot.data.match_research` | 628 | üretim | Match research from ESPN's free keyless site API: form, rest, head-to-head, table, line-ups, absences. |
-| `quantfoot.data.match_results` | 63 | üretim | Bookmaker-agnostic match result validation, score parsing, and timezone helpers. |
-| `quantfoot.data.oddsmath` | 713 | üretim | Live OddsMath sharp bookmaker odds, verified O/U totals, and opening-to-live steam feed. |
-| `quantfoot.data.open_matchday` | 1026 | üretim | Adapter for `oladeeayo/open-matchday` (100+ leagues daily CSVs: results, fixtures, odds, shots, corners, cards |
-| `quantfoot.data.oto_arastirma` | 635 | üretim | Günün maçları için ücretsiz yerel arşiv ve açık kaynaklardan otomatik ön araştırma. |
-| `quantfoot.data.polymarket` ⓟ | 862 | üretim | Polymarket futbol piyasaları çekici (Gamma API + CLOB emir defteri + Data API). |
-| `quantfoot.data.protected_team_names` | 117 | üretim | Exact aliases for high-risk team-name collisions across model inputs. |
-| `quantfoot.data.recent_form` | 302 | üretim | Son ~120 günün sonuç havuzu ve takım formu (küçük/özel Nesine ligleri dahil). |
-| `quantfoot.data.rfef_fixture_evidence` | 124 | üretim | Audited Spanish men's U19 calendar links, kept separate from odds and scores. |
-| `quantfoot.data.rfef_referees` | 47 | üretim | Reviewed RFEF appointments. Exact one-day evidence, never a selection input. |
-| `quantfoot.data.sharp_sources` | 565 | üretim | Unified sharp odds aggregation: The Odds API v4, football-data fixtures, and freshness merging. |
-| `quantfoot.data.shot_xg_lineup` | 370 | üretim | Shot-level geometric xG model, confirmed lineup/fatigue impact, and open-data adapters. |
-| `quantfoot.data.soccerdata_bridge` | 1703 | üretim | Integration bridge for probberechts/soccerdata (https://github.com/probberechts/soccerdata). |
-| `quantfoot.data.takim_karantina` | 64 | yalnız test/araştırma | Eşleşmeyen takım adları için hafif karantina kuyruğu. |
-| `quantfoot.data.understat` | 90 | üretim | Understat gerçek xG — sayfadaki gömülü ``JSON.parse('...')`` bloklarını çözer (resmî API yok). |
-| `quantfoot.data.verified_fixture_pairs` | 42 | üretim | Source-checked exceptions for exact provider pairs, never global aliases. |
-| `quantfoot.data.verified_results` | 97 | üretim | Secondary FT evidence for fixtures absent from the ESPN scoreboard. |
-| `quantfoot.data.weather` | 268 | üretim | Free, zero-key Open-Meteo match-time severe weather checker (heavy rain, high wind, snow). |
-| `quantfoot.data.web_research` | 745 | üretim | Maç başına web-araştırma adımı: herkese açık kaynaklardan takım bilgisi toplar. |
-| `quantfoot.data.xg_arsiv` | 525 | üretim | Ücretsiz maç xG arşivi: Understat (EPL, La Liga, Bundesliga, Serie A, Ligue 1, RFPL), 2014/15'ten bugüne. |
-| `quantfoot.data.xg_proxy` | 90 | üretim | Causal box-score Expected Goals (xG) estimator trained strictly on past matches. |
+| Modül | Görevi |
+| --- | --- |
+| [`quantfoot.evaluation.backtest`](../src/quantfoot/evaluation/backtest.py) | Strict zero-leakage walk-forward v4 backtester across Pyramid club leagues and Pinnacle 2026 feeds. |
+| [`quantfoot.evaluation.espn_score_cache`](../src/quantfoot/evaluation/espn_score_cache.py) | Read legacy ESPN results safely, without changing regulation scores or receipts. |
+| [`quantfoot.evaluation.forecast_timing`](../src/quantfoot/evaluation/forecast_timing.py) | Classify reported publication timing without treating missing metadata as evidence. |
+| [`quantfoot.evaluation.gunluk_siralama`](../src/quantfoot/evaluation/gunluk_siralama.py) | Sabit saatlerde ilk 1, 3, 5 ve 10 seçimin gerçekleşen isabetini ölçer. |
+| [`quantfoot.evaluation.haftalik_karne`](../src/quantfoot/evaluation/haftalik_karne.py) | Haftalık karne: ileri kayıttan geçen haftanın (pazartesi–pazar, TSİ) kısa özeti. |
+| [`quantfoot.evaluation.hata_analizi`](../src/quantfoot/evaluation/hata_analizi.py) | Tutmayan seçimlerin hata analizi: her kaybın olası nedeni ve tekrarlayan hata kalıpları. |
+| [`quantfoot.evaluation.ileri_kayit`](../src/quantfoot/evaluation/ileri_kayit.py) | İleriye dönük tahmin defteri: motorun gerçek (maç öncesi kaydedilmiş) başarısı. |
+| [`quantfoot.evaluation.ileri_piyasa`](../src/quantfoot/evaluation/ileri_piyasa.py) | İleri defterdeki tek satırdan motor–Nesine kıyası. tahmin veya seçim üretmez. |
+| [`quantfoot.evaluation.konformal`](../src/quantfoot/evaluation/konformal.py) | Kayan pencereyle konformal tahmin kümeleri kurar. |
+| [`quantfoot.evaluation.kor_pazar`](../src/quantfoot/evaluation/kor_pazar.py) | Forward-only evaluation of goal-market selections from a frozen prematch forecast. |
+| [`quantfoot.evaluation.lig_karnesi`](../src/quantfoot/evaluation/lig_karnesi.py) | Lig karnesi: ileriye dönük kayıttaki Nesine değer seçimlerinin lig lig ölçümü ve kaybettiren ligi dışlama kura |
+| [`quantfoot.evaluation.market_benchmark`](../src/quantfoot/evaluation/market_benchmark.py) | Does the model add information to the market? Pooling-weight test and closing-line value. |
+| [`quantfoot.evaluation.meta_shadow`](../src/quantfoot/evaluation/meta_shadow.py) | Prospective, research-only calibration. Does not create or approve picks. |
+| [`quantfoot.evaluation.metrics`](../src/quantfoot/evaluation/metrics.py) | Strictly proper scoring rules, calibration diagnostics, and betting risk-return metrics. |
+| [`quantfoot.evaluation.nesine_kayit`](../src/quantfoot/evaluation/nesine_kayit.py) | Sık Nesine oran kaydının GitHub kopyası (``data/nesine_kayit``): yazma, okuma, kapanış oranı. |
+| [`quantfoot.evaluation.performans_paneli`](../src/quantfoot/evaluation/performans_paneli.py) | Shared-fixture forward comparison and first-to-last observed Nesine movements. |
+| [`quantfoot.evaluation.pro_expanded`](../src/quantfoot/evaluation/pro_expanded.py) | Separate prospective Pro ledger for explicitly verified calendar-year leagues. |
+| [`quantfoot.evaluation.pro_forward`](../src/quantfoot/evaluation/pro_forward.py) | Freeze native Pro market probabilities using only earlier league results. |
+| [`quantfoot.evaluation.pro_xg_shadow`](../src/quantfoot/evaluation/pro_xg_shadow.py) | Research-only, pre-match Pro 1X2 and goal markets with vs without historical xG. |
+| [`quantfoot.evaluation.reporting`](../src/quantfoot/evaluation/reporting.py) | Publication-grade analytics plots for model validation, calibration, and equity curves. |
+| [`quantfoot.evaluation.settlement`](../src/quantfoot/evaluation/settlement.py) | Result fetching and bet settlement shared by the daily pipeline and the bet ledger. |
+| [`quantfoot.evaluation.walk_forward`](../src/quantfoot/evaluation/walk_forward.py) | Chronological Walk-Forward Backtester & Out-of-Sample Calibration Learner. |
+| [`quantfoot.evaluation.yari_kapanis`](../src/quantfoot/evaluation/yari_kapanis.py) | Yarı pazarı oranlarını kapanış fiyatıyla karşılaştırır. |
+| [`quantfoot.evaluation.yuksek_oran_backtest`](../src/quantfoot/evaluation/yuksek_oran_backtest.py) | Yüksek oranlı pazarlar için sızıntısız ileri-yürüyen (walk-forward) geriye dönük test. |
+| [`quantfoot.evaluation.zaman_kapisi`](../src/quantfoot/evaluation/zaman_kapisi.py) | Zaman kapısı: eğitim ve tahmin girdilerinde geleceğe bakma (look-ahead) sızıntısını otomatik durdurur. |
 
-## evaluation (23 modül)
+## quantfoot.features
 
-| Modül | Satır | Rol | Açıklama |
-|---|---:|---|---|
-| `quantfoot.evaluation.backtest` | 726 | üretim | Strict zero-leakage walk-forward v4 backtester across Pyramid club leagues and Pinnacle 2026 feeds. |
-| `quantfoot.evaluation.espn_score_cache` | 58 | üretim | Read legacy ESPN results safely, without changing regulation scores or receipts. |
-| `quantfoot.evaluation.forecast_timing` | 44 | üretim | Classify reported publication timing without treating missing metadata as evidence. |
-| `quantfoot.evaluation.haftalik_karne` | 423 | üretim | Haftalık karne: ileri kayıttan geçen haftanın (pazartesi–pazar, TSİ) kısa özeti. |
-| `quantfoot.evaluation.hata_analizi` | 388 | üretim | Tutmayan seçimlerin hata analizi: her kaybın olası nedeni ve tekrarlayan hata kalıpları. |
-| `quantfoot.evaluation.ileri_kayit` | 1250 | üretim | İleriye dönük tahmin defteri: motorun gerçek (maç öncesi kaydedilmiş) başarısı. |
-| `quantfoot.evaluation.ileri_piyasa` | 190 | üretim | İleri defterdeki tek satırdan motor–Nesine kıyası; tahmin veya seçim üretmez. |
-| `quantfoot.evaluation.kor_pazar` | 398 | üretim | Forward-only evaluation of goal-market selections from a frozen prematch forecast. |
-| `quantfoot.evaluation.lig_karnesi` | 153 | üretim | Lig karnesi: ileriye dönük kayıttaki Nesine değer seçimlerinin lig lig ölçümü ve kaybettiren ligi dışlama kura |
-| `quantfoot.evaluation.market_benchmark` | 101 | yalnız test/araştırma | Does the model add information to the market? Pooling-weight test and closing-line value. |
-| `quantfoot.evaluation.meta_shadow` | 491 | üretim | Prospective, research-only calibration. Does not create or approve picks. |
-| `quantfoot.evaluation.metrics` | 196 | üretim | Strictly proper scoring rules, calibration diagnostics, and betting risk-return metrics. |
-| `quantfoot.evaluation.nesine_kayit` | 617 | üretim | Sık Nesine oran kaydının GitHub kopyası (``data/nesine_kayit``): yazma, okuma, kapanış oranı. |
-| `quantfoot.evaluation.performans_paneli` | 186 | üretim | Shared-fixture forward comparison and first-to-last observed Nesine movements. |
-| `quantfoot.evaluation.pro_expanded` | 164 | üretim | Separate prospective Pro ledger for explicitly verified calendar-year leagues. |
-| `quantfoot.evaluation.pro_forward` | 223 | üretim | Freeze native Pro market probabilities using only earlier league results. |
-| `quantfoot.evaluation.pro_xg_shadow` | 126 | üretim | Research-only, pre-match Pro 1X2 and goal markets with vs without historical xG. |
-| `quantfoot.evaluation.reporting` | 168 | üretim | Publication-grade analytics plots for model validation, calibration, and equity curves. |
-| `quantfoot.evaluation.settlement` | 675 | üretim | Result fetching and bet settlement shared by the daily pipeline and the bet ledger. |
-| `quantfoot.evaluation.walk_forward` | 326 | üretim | Chronological Walk-Forward Backtester & Out-of-Sample Calibration Learner. |
-| `quantfoot.evaluation.yuksek_oran_backtest` | 368 | yalnız test/araştırma | Yüksek oranlı pazarlar için sızıntısız ileri-yürüyen (walk-forward) geriye dönük test. |
-| `quantfoot.evaluation.zaman_kapisi` | 72 | üretim | Zaman kapısı: eğitim ve tahmin girdilerinde geleceğe bakma (look-ahead) sızıntısını otomatik durdurur. |
+| Modül | Görevi |
+| --- | --- |
+| [`quantfoot.features.ozellik_katmani`](../src/quantfoot/features/ozellik_katmani.py) | Her gün için yalnız önceki günlerden gelen maç özelliklerini üretir. |
+| [`quantfoot.features.sezon_sonu`](../src/quantfoot/features/sezon_sonu.py) | Ligin son haftalarındaki gol fiyatlarını araştırır. |
 
-## markets (24 modül)
+## quantfoot.markets
 
-| Modül | Satır | Rol | Açıklama |
-|---|---:|---|---|
-| `quantfoot.markets.bet_builder` | 228 | üretim | Same-game combinations (Bet Builder / Kombine) priced from one coherent model. |
-| `quantfoot.markets.corners_cards` | 322 | üretim | Corner and card markets with team ratings calibrated on `data/matches.csv`. |
-| `quantfoot.markets.devig` | 184 | üretim | Bookmaker overround removal (devigging) solvers. |
-| `quantfoot.markets.gfi_priors` | 315 | üretim | GLOBAL FOOTBALL INTELLIGENCE türetilmiş öncülleri (data/gfi/*.csv, scripts/gfi_turet.py). |
-| `quantfoot.markets.goal_markets` | 310 | üretim | Every goal-based betting market priced exactly from one coherent joint distribution. |
-| `quantfoot.markets.goal_timing` | 158 | üretim | Goal-timing markets (İlk gol, son gol, gol dakikası aralığı) from a non-homogeneous Poisson model. |
-| `quantfoot.markets.halves_btts` | 201 | yalnız test/araştırma | Correlated Gamma-Poisson half-split pricing for 1H BTTS, 2H BTTS, and Both-Halves BTTS (fiyatlamada kullanılmıyor; yarı KG Yarı Motoru ortak dağılımından). |
-| `quantfoot.markets.ilk11_guncelleme` | 347 | üretim | Kesin ilk 11 açıklanınca Kapanış ve Yarı Motoru tahminlerini güncelleme. |
-| `quantfoot.markets.kadro_haber` | 153 | üretim | Eksik oyuncunun fiyata etkisi: ilk 11 güncellemesinin kullandığı hesaplar. |
-| `quantfoot.markets.hakem_kart` | 159 | üretim | Hakem kart çarpanı: sızıntısız hakem tablosu ve `fixtures.csv` hakem ataması. |
-| `quantfoot.markets.korner_kart_piyasa` | 326 | üretim | Piyasa bilgili korner ve kart modeli. |
-| `quantfoot.markets.league_halves` | 167 | üretim | League first-half goal share from data/lig_yari_oranlari.csv (scripts/gfi_yari_oranlari.py). |
-| `quantfoot.markets.market_book` | 227 | üretim | One call that prices all 20 market families for a match. |
-| `quantfoot.markets.nesine_deger` | 545 | üretim | Nesine oranlarını keskin piyasanın (Pinnacle / borsa) marjsız adil olasılığıyla karşılaştırır. |
-| `quantfoot.markets.nesine_uyari` | 479 | üretim | Borsa adil fiyatı ve kaynak kalitesi yardımcıları (günün maçları değer listesi); uyarı işi Aralık 2026'da kaldırıldı. |
-| `quantfoot.markets.omni_markets` | 330 | üretim | Omni-market probability engine covering all FT, 1H, 2H, HT/FT, Goal Band, BTTS, and Exact Score markets (yarılar Yarı Motoru tablosundan). |
-| `quantfoot.markets.oran_kaymasi` | 202 | üretim | Erken oran → kapanış oranı kaymasını tahmin eder ve erken giriş sinyali verir. |
-| `quantfoot.markets.player_markets` | 163 | üretim | Goalscorer and player-prop markets (golcü, asist, şut, isabetli şut, pas, kart). |
-| `quantfoot.markets.pricing` | 221 | üretim | Unified bivariate score-matrix pricing, Skellam goal-difference distribution, and AH settlement. |
-| `quantfoot.markets.selection_policy` | 52 | üretim | Common selection thresholds; these never alter a motor's probabilities. |
-| `quantfoot.markets.tail_goals` | 676 | üretim | Overdispersed bivariate tail-goal pricing for high-total (5.5+ / 6+ goals) research. |
-| `quantfoot.markets.yuksek_oran_modeli` | 484 | yalnız test/araştırma | Yüksek oranlı pazarlar için yarı-bazlı skor modeli (İY/MS fiyatlamada artık kullanılmıyor; araştırma/kıyas). |
+| Modül | Görevi |
+| --- | --- |
+| [`quantfoot.markets.akilli_para`](../src/quantfoot/markets/akilli_para.py) | Polymarket likiditesini, fiyat değişimini ve piyasalar arası farkı ölçer. |
+| [`quantfoot.markets.bet_builder`](../src/quantfoot/markets/bet_builder.py) | Same-game combinations (Bet Builder / Kombine) priced from one coherent model. |
+| [`quantfoot.markets.corners_cards`](../src/quantfoot/markets/corners_cards.py) | Corner and card markets with team ratings calibrated on `data/matches.csv`. |
+| [`quantfoot.markets.devig`](../src/quantfoot/markets/devig.py) | Bookmaker overround removal (devigging) solvers. |
+| [`quantfoot.markets.gfi_priors`](../src/quantfoot/markets/gfi_priors.py) | GLOBAL FOOTBALL INTELLIGENCE türetilmiş öncülleri (data/gfi/*.csv, scripts/gfi_turet.py). |
+| [`quantfoot.markets.global_fiyat`](../src/quantfoot/markets/global_fiyat.py) | Global fiyatları Pinnacle'ın marjı çıkarılmış olasılıklarıyla karşılaştırır. |
+| [`quantfoot.markets.goal_markets`](../src/quantfoot/markets/goal_markets.py) | Every goal-based betting market priced exactly from one coherent joint distribution. |
+| [`quantfoot.markets.goal_timing`](../src/quantfoot/markets/goal_timing.py) | Goal-timing markets (İlk gol, son gol, gol dakikası aralığı) from a non-homogeneous Poisson model. |
+| [`quantfoot.markets.hakem_kart`](../src/quantfoot/markets/hakem_kart.py) | Hakem kart çarpanı: sızıntısız hakem tablosu ve `fixtures.csv` hakem ataması. |
+| [`quantfoot.markets.halves_btts`](../src/quantfoot/markets/halves_btts.py) | Correlated Gamma-Poisson half-split pricing for 1H BTTS, 2H BTTS, and Both-Halves BTTS (fiyatlamada kullanılmıyor. yarı KG Yarı Motoru ortak dağılımından). |
+| [`quantfoot.markets.ilk11_guncelleme`](../src/quantfoot/markets/ilk11_guncelleme.py) | Kesin ilk 11 açıklanınca Kapanış ve Yarı Motoru tahminlerini güncelleme. |
+| [`quantfoot.markets.kadro_haber`](../src/quantfoot/markets/kadro_haber.py) | Eksik oyuncunun fiyata etkisi: ilk 11 güncellemesinin kullandığı hesaplar. |
+| [`quantfoot.markets.korner_kart_piyasa`](../src/quantfoot/markets/korner_kart_piyasa.py) | Piyasa bilgili korner ve kart modeli. |
+| [`quantfoot.markets.league_halves`](../src/quantfoot/markets/league_halves.py) | League first-half goal share from data/lig_yari_oranlari.csv (scripts/gfi_yari_oranlari.py). |
+| [`quantfoot.markets.market_book`](../src/quantfoot/markets/market_book.py) | One call that prices all 20 market families for a match. |
+| [`quantfoot.markets.nesine_deger`](../src/quantfoot/markets/nesine_deger.py) | Nesine oranlarını keskin piyasanın (Pinnacle / borsa) marjsız adil olasılığıyla karşılaştırır. |
+| [`quantfoot.markets.nesine_uyari`](../src/quantfoot/markets/nesine_uyari.py) | Borsa adil fiyatı ve kaynak kalitesi yardımcıları (günün maçları değer listesi). uyarı işi Aralık 2026'da kaldırıldı. |
+| [`quantfoot.markets.omni_markets`](../src/quantfoot/markets/omni_markets.py) | Omni-market probability engine covering all FT, 1H, 2H, HT/FT, Goal Band, BTTS, and Exact Score markets (yarılar Yarı Motoru tablosundan). |
+| [`quantfoot.markets.oran_kaymasi`](../src/quantfoot/markets/oran_kaymasi.py) | Erken oran → kapanış oranı kaymasını tahmin eder ve erken giriş sinyali verir. |
+| [`quantfoot.markets.player_markets`](../src/quantfoot/markets/player_markets.py) | Goalscorer and player-prop markets (golcü, asist, şut, isabetli şut, pas, kart). |
+| [`quantfoot.markets.pricing`](../src/quantfoot/markets/pricing.py) | Unified bivariate score-matrix pricing, Skellam goal-difference distribution, and AH settlement. |
+| [`quantfoot.markets.selection_policy`](../src/quantfoot/markets/selection_policy.py) | Common selection thresholds. these never alter a motor's probabilities. |
+| [`quantfoot.markets.tail_goals`](../src/quantfoot/markets/tail_goals.py) | Overdispersed bivariate tail-goal pricing for high-total (5.5+ / 6+ goals) research. |
+| [`quantfoot.markets.xg_formu`](../src/quantfoot/markets/xg_formu.py) | Geçmiş xG farkının 1X2 tahminine etkisini hesaplar. |
+| [`quantfoot.markets.yuksek_oran_modeli`](../src/quantfoot/markets/yuksek_oran_modeli.py) | Yüksek oranlı pazarlar için yarı-bazlı skor modeli (İY/MS fiyatlamada artık kullanılmıyor. araştırma/kıyas). |
 
-## models (23 modül)
+## quantfoot.models
 
-| Modül | Satır | Rol | Açıklama |
-|---|---:|---|---|
-| `quantfoot.models.bivariate_poisson` | 414 | üretim | Bivariate Poisson & Diagonal-Inflated Football Goal Model (Karlis & Ntzoufras 2003). |
-| `quantfoot.models.consensus_engine` | 287 | üretim | Source-weighted price diagnostics, causal log-pool and model-risk diagnostics. |
-| `quantfoot.models.dixon_coles` | 272 | üretim | Vectorized Time-Decayed Dixon-Coles (1997) model with optional xG-blended likelihood. |
-| `quantfoot.models.dynamic_gas_poisson` | 196 | üretim | Pure-Python Score-Driven Dynamic GAS-Poisson Football Model (Koopman & Lit 2019). |
-| `quantfoot.models.ensemble` | 393 | üretim | Probability calibration (Temperature & Dirichlet ODIR) and v4 Pyramid Super-Ensemble. |
-| `quantfoot.models.fiyatsiz_tablo` | 125 | üretim | Fiyatı olmayan maçta İlk Motor skor tablosunun 2,5 Üst/KG kalibrasyonu ve skor çarpanları. |
-| `quantfoot.models.gap_ratings` | 79 | üretim | Edward Wheatcroft (2020) Generalised Attacking Performance (GAP) Ratings. |
-| `quantfoot.models.gas_poisson` | 160 | üretim | Koopman & Lit (2015, 2019) Dual-Signal Score-Driven (GAS) Poisson State-Space Goal Model. |
-| `quantfoot.models.glicko2` | 137 | üretim | Adaptive Glicko-2 rating system for association football with off-season RD inflation. |
-| `quantfoot.models.kalman` | 281 | üretim | Laplace-Extended Kalman Filter State-Space Poisson Goal/xG/SOT Model. |
-| `quantfoot.models.kapanis_motoru` | 296 | üretim | Kapanış Motoru: closing-anchored market engine with calibrated derived markets and honest pick selection. |
-| `quantfoot.models.kapanis_site` | 106 | üretim | Panel (site) tahmini için Kapanış Motoru + Yarı Motoru köprüsü. |
-| `quantfoot.models.market_ratings` | 177 | üretim | Market-implied team ratings: a Dixon-Coles model fitted to the goal rates past sharp prices implied. |
-| `quantfoot.models.ordinal` | 65 | üretim | Proportional-odds Ordered Logistic Regression for ordinal football outcomes (H < D < A). |
-| `quantfoot.models.pi_ratings` | 163 | üretim | Football Pi-Ratings (Constantinou & Fenton 2013, Journal of Quantitative Analysis in Sports). |
-| `quantfoot.models.probability_fusion` | 421 | üretim | Multi-model Logarithmic Opinion Pool, out-of-sample calibration, proper scoring & uncertainty. |
-| `quantfoot.models.pyramid` | 94 | üretim | Cross-division football pyramid constants and promotion/relegation regression helpers. |
-| `quantfoot.models.ratings` | 270 | üretim | Strictly causal match-by-match Elo, Pi-Ratings (Constantinou & Fenton), and rolling stats. |
-| `quantfoot.models.season_market_form` | 45 | üretim | Pre-match 1X2 challenger. State is scoped to one league and one season. |
-| `quantfoot.models.sklearn_compat` | 28 | üretim | Version-neutral constructors for scikit-learn estimators whose arguments are being renamed. |
-| `quantfoot.models.weibull_copula` | 129 | üretim | Boshnakov, Kharrat & McHale (2017) Bivariate Weibull Count + Frank Copula Model. |
-| `quantfoot.models.xg_dixon_coles` | 438 | üretim | Hybrid Goals + xG Time-Decayed Dixon-Coles model with empirical Bayes shrinkage. |
-| `quantfoot.models.yari_motoru` | 403 | üretim | Yarı Motoru: İY/MS, iki yarıda KG, 5.5 / 6.5 Üst, İY skoru ve 2. yarı skoru tek ortak dağılımdan. |
+| Modül | Görevi |
+| --- | --- |
+| [`quantfoot.models.baslangic_durumu`](../src/quantfoot/models/baslangic_durumu.py) | Millî maç modelleri için başlangıç durumunu yükler. |
+| [`quantfoot.models.bivariate_poisson`](../src/quantfoot/models/bivariate_poisson.py) | Bivariate Poisson & Diagonal-Inflated Football Goal Model (Karlis & Ntzoufras 2003). |
+| [`quantfoot.models.consensus_engine`](../src/quantfoot/models/consensus_engine.py) | Source-weighted price diagnostics, causal log-pool and model-risk diagnostics. |
+| [`quantfoot.models.dc_walk_forward`](../src/quantfoot/models/dc_walk_forward.py) | Dixon–Coles modelini lig bazında geçmiş aylarla eğitir. |
+| [`quantfoot.models.dixon_coles`](../src/quantfoot/models/dixon_coles.py) | Vectorized Time-Decayed Dixon-Coles (1997) model with optional xG-blended likelihood. |
+| [`quantfoot.models.dynamic_gas_poisson`](../src/quantfoot/models/dynamic_gas_poisson.py) | Pure-Python Score-Driven Dynamic GAS-Poisson Football Model (Koopman & Lit 2019). |
+| [`quantfoot.models.ensemble`](../src/quantfoot/models/ensemble.py) | Probability calibration (Temperature & Dirichlet ODIR) and v4 Pyramid Super-Ensemble. |
+| [`quantfoot.models.fiyatsiz_tablo`](../src/quantfoot/models/fiyatsiz_tablo.py) | Fiyatı olmayan maçta İlk Motor skor tablosunun 2,5 Üst/KG kalibrasyonu ve skor çarpanları. |
+| [`quantfoot.models.gap_ratings`](../src/quantfoot/models/gap_ratings.py) | Edward Wheatcroft (2020) Generalised Attacking Performance (GAP) Ratings. |
+| [`quantfoot.models.gas_poisson`](../src/quantfoot/models/gas_poisson.py) | Koopman & Lit (2015, 2019) Dual-Signal Score-Driven (GAS) Poisson State-Space Goal Model. |
+| [`quantfoot.models.glicko2`](../src/quantfoot/models/glicko2.py) | Adaptive Glicko-2 rating system for association football with off-season RD inflation. |
+| [`quantfoot.models.guven_kademesi`](../src/quantfoot/models/guven_kademesi.py) | Ölçülen isabete göre güven kademesini belirler. |
+| [`quantfoot.models.kalman`](../src/quantfoot/models/kalman.py) | Laplace-Extended Kalman Filter State-Space Poisson Goal/xG/SOT Model. |
+| [`quantfoot.models.kapanis_motoru`](../src/quantfoot/models/kapanis_motoru.py) | Kapanış Motoru: closing-anchored market engine with calibrated derived markets and honest pick selection. |
+| [`quantfoot.models.kapanis_site`](../src/quantfoot/models/kapanis_site.py) | Panel (site) tahmini için Kapanış Motoru + Yarı Motoru köprüsü. |
+| [`quantfoot.models.llm_baglam`](../src/quantfoot/models/llm_baglam.py) | Araştırma bulgularını ve risk işaretlerini işler. |
+| [`quantfoot.models.market_ratings`](../src/quantfoot/models/market_ratings.py) | Market-implied team ratings: a Dixon-Coles model fitted to the goal rates past sharp prices implied. |
+| [`quantfoot.models.ordinal`](../src/quantfoot/models/ordinal.py) | Proportional-odds Ordered Logistic Regression for ordinal football outcomes (H < D < A). |
+| [`quantfoot.models.ortak_matris`](../src/quantfoot/models/ortak_matris.py) | Gol ve sonuç pazarlarını ortak skor dağılımından hesaplar. |
+| [`quantfoot.models.ozellik_gbm`](../src/quantfoot/models/ozellik_gbm.py) | Özellik tablosunda kronolojik LightGBM tahminleri üretir. |
+| [`quantfoot.models.pi_ratings`](../src/quantfoot/models/pi_ratings.py) | Football Pi-Ratings (Constantinou & Fenton 2013, Journal of Quantitative Analysis in Sports). |
+| [`quantfoot.models.probability_fusion`](../src/quantfoot/models/probability_fusion.py) | Multi-model Logarithmic Opinion Pool, out-of-sample calibration, proper scoring & uncertainty. |
+| [`quantfoot.models.pyramid`](../src/quantfoot/models/pyramid.py) | Cross-division football pyramid constants and promotion/relegation regression helpers. |
+| [`quantfoot.models.ratings`](../src/quantfoot/models/ratings.py) | Strictly causal match-by-match Elo, Pi-Ratings (Constantinou & Fenton), and rolling stats. |
+| [`quantfoot.models.season_market_form`](../src/quantfoot/models/season_market_form.py) | Pre-match 1X2 challenger. State is scoped to one league and one season. |
+| [`quantfoot.models.sklearn_compat`](../src/quantfoot/models/sklearn_compat.py) | Version-neutral constructors for scikit-learn estimators whose arguments are being renamed. |
+| [`quantfoot.models.stacking`](../src/quantfoot/models/stacking.py) | Taban modellerin tahminlerini birleştirip kalibre eder. |
+| [`quantfoot.models.weibull_copula`](../src/quantfoot/models/weibull_copula.py) | Boshnakov, Kharrat & McHale (2017) Bivariate Weibull Count + Frank Copula Model. |
+| [`quantfoot.models.xg_dixon_coles`](../src/quantfoot/models/xg_dixon_coles.py) | Hybrid Goals + xG Time-Decayed Dixon-Coles model with empirical Bayes shrinkage. |
+| [`quantfoot.models.yari_motoru`](../src/quantfoot/models/yari_motoru.py) | Yarı Motoru: İY/MS, iki yarıda KG, 5.5 / 6.5 Üst, İY skoru ve 2. yarı skoru tek ortak dağılımdan. |
 
-## strategy (4 modül)
+## quantfoot.strategy
 
-| Modül | Satır | Rol | Açıklama |
-|---|---:|---|---|
-| `quantfoot.strategy.bahis_miktari` | 97 | üretim | Değer listesi için bahis miktarı kuralı: çeyrek Kelly, sıkı tavanlar, aşağı yuvarlama. |
-| `quantfoot.strategy.clv_filter` | 55 | üretim | Causal Closing Line Value (CLV) Preservation Filter for soft-book alpha selection. |
-| `quantfoot.strategy.kelly` | 295 | üretim | Fractional Kelly criterion, correlated portfolio optimization, and MacLean-Thorp-Ziemba risk metrics. |
-| `quantfoot.strategy.value` | 353 | üretim | Value bet identification across sharp-reference and multi-market fundamental modes. |
+| Modül | Görevi |
+| --- | --- |
+| [`quantfoot.strategy.bahis_miktari`](../src/quantfoot/strategy/bahis_miktari.py) | Değer listesi için bahis miktarı kuralı: çeyrek Kelly, sıkı tavanlar, aşağı yuvarlama. |
+| [`quantfoot.strategy.clv_filter`](../src/quantfoot/strategy/clv_filter.py) | Causal Closing Line Value (CLV) Preservation Filter for soft-book alpha selection. |
+| [`quantfoot.strategy.kelly`](../src/quantfoot/strategy/kelly.py) | Fractional Kelly criterion, correlated portfolio optimization, and MacLean-Thorp-Ziemba risk metrics. |
+| [`quantfoot.strategy.value`](../src/quantfoot/strategy/value.py) | Value bet identification across sharp-reference and multi-market fundamental modes. |
 
-## Giriş betikleri (iş akışı / komut)
+## quantfoot.uygulama
 
-`quantfoot.cli`, `scripts.avrupa_eksik_hakem`, `scripts.backtest_karsilastir`, `scripts.cron_yedek`, `scripts.elo_yerel_guncelle`, `scripts.fetch_global_odds`, `scripts.gunluk_elo_xg`, `scripts.gunun_maclari`, `scripts.haftalik_karne`, `scripts.hata_analizi`, `scripts.ileri_kayit`, `scripts.ilk11_guncelle`, `scripts.mac_tahmin`, `scripts.motor_kor_test`, `scripts.nesine_hareket_ozeti`, `scripts.open_matchday_tahmin`, `scripts.repo_denetimi`, `scripts.sezon_oran_karnesi`, `scripts.xg_guncelle`
-
-## Giriş dışı betikler
-
-Belgelerde ve raporlarda yeniden üretim komutu olarak anılan araştırma betikleridir; hiçbiri
-üretim tahminini değiştirmez:
-
-`scripts.arsiv_2020_tamamla`, `scripts.arsiv_2526_2627_tamamla`, `scripts.arsiv_derin_tamamla`, `scripts.arsiv_ek_kaynak`, `scripts.arsiv_espn_ligler`, `scripts.arsiv_guncelle`, `scripts.arsiv_kapsam_denetimi`, `scripts.arsiv_kur`, `scripts.arsiv_ozet`, `scripts.arsiv_wiki_tara`, `scripts.arsiv_yari_oranlari`, `scripts.backtest_htft`, `scripts.backtest_score_archive`, `scripts.espn_detay_tara`, `scripts.espn_devre_teyit`, `scripts.espn_lig_tara`, `scripts.evaluate_corner_card_models`, `scripts.form_turet`, `scripts.gfi_turet`, `scripts.gfi_yari_oranlari`, `scripts.ilk11_guncelleme_dogrulama`, `scripts.ilk11_piyasa_testi`, `scripts.kapanis_motoru_backtest`, `scripts.kapanis_tahmin`, `scripts.model_piyasa_karsilastirma`, `scripts.motor_denetimi`, `scripts.nesine_deger`, `scripts.nesine_deger_backtest`, `scripts.nesine_geriye_doldur`, `scripts.oran_kaydi`, `scripts.oran_kaymasi`, `scripts.pazar_kapsami_denetimi`, `scripts.polymarket_takip`, `scripts.skor_tahmin_olcum`, `scripts.takim_karantina`, `scripts.tam_analiz`, `scripts.xg_etki_olcum`, `scripts.yari_tahmin`
-
-Toplam `src` satırı: 38996.
+| Modül | Görevi |
+| --- | --- |
+| [`quantfoot.uygulama.kopru`](../src/quantfoot/uygulama/kopru.py) | Masaüstü arayüzünden Python işlemlerini çağırır. |
+| [`quantfoot.uygulama.logolar`](../src/quantfoot/uygulama/logolar.py) | Takım ve lig logolarını yükler ve önbelleğe alır. |
+| [`quantfoot.uygulama.motor`](../src/quantfoot/uygulama/motor.py) | Arayüzden mevcut tahmin motorlarını çalıştırır. |
+| [`quantfoot.uygulama.otomatik`](../src/quantfoot/uygulama/otomatik.py) | Veri güncellemesini ve analizlerin önceden hazırlanmasını yönetir. |
+| [`quantfoot.uygulama.pencere`](../src/quantfoot/uygulama/pencere.py) | Masaüstü penceresini açar ve konumunu saklar. |
+| [`quantfoot.uygulama.yollar`](../src/quantfoot/uygulama/yollar.py) | Yerel uygulama klasörlerini ve ayarlarını yönetir. |

@@ -59,7 +59,7 @@ precision = 1
 [tool.ruff]
 target-version = "py311"
 line-length = 120
-extend-exclude = ["data", "tahminler", "degerlendirme"]
+extend-exclude = ["data", "tahminler", "docs/research/2026-11-degerlendirme"]
 
 [tool.ruff.lint]
 # Correctness gate: syntax/runtime errors, undefined names, unused imports/variables, mutable defaults.

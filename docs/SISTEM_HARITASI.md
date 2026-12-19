@@ -4,6 +4,8 @@ Bu belge sistemin uçtan uca nasıl çalıştığını kısaca anlatır: veri ne
 rapor neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER.md](REHBER.md),
 [MIMARI_VE_MODELLER.md](MIMARI_VE_MODELLER.md), script listesi için `scripts/README.md`.
 
+[Kaynak dosyalarının dizini](KOD_HARITASI.md) · [Araştırma arşivi](research/README.md)
+
 ## 1. Veri çekimi
 
 | Kaynak | Ne getirir | Nereye yazar | Kim çalıştırır |
@@ -116,7 +118,7 @@ Bu dokuz iş dışında zamanlanmış iş yoktur. 19 Aralık sadeleştirmesinde 
   geçmiş satırlar defterde. Hiçbir yerden çağrılmayan dört araştırma modülü (`archive_day_coverage`,
   `fixture_count_audit`, `psl_archive_research`, `psl_pro_settlement`) silindi. `references.json` maç başına tek satır
   yazılır (commit başına ~13 bin yerine değişen maç sayısı kadar satır); `panel.json` son üç günün en büyük oran
-  hareketlerini taşır (3,6 MB yerine ~0,2 MB; ham oranlar `nesine.jsonl`'da). Günün maçları raporunda "Tercih/Pas"
+  hareketlerini taşır (3,6 MB yerine ~0,2 MB; ham oranlar `nesine.jsonl.gz` ve `nesine.jsonl` dosyalarında). Günün maçları raporunda "Tercih/Pas"
   dili kaldırıldı; olasılık ve Nesine kıyası öneri olmadan yazılır.
 
 ## 8. İleriye dönük kayıt (motorun gerçek başarısı)
@@ -169,3 +171,11 @@ Her turda `scripts/ev_toplama.py` de çalışır: Nesine'nin kendi sonuç akış
 kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` altına yazılıp aynı commit'le gönderilir.
 
 [14 Aralık 2026 sonuç denetimi ve araştırma dalları](SONUC_DENETIMI_2026_12_14.md)
+
+## Nesine kayıtlarının saklanması
+
+`ileri-kayit` işinin `python scripts/ileri_kayit.py --adim sikistir` adımı, TSİ ile kapanmış ayları ve 32 MiB'a ulaşan düz Nesine dosyalarını arşivler. Günlük kör pazar arşivi ayrı çalışır.
+
+Her ay için önce `data/ileri_kayit/YYYY-AA/nesine.jsonl.gz`, ardından varsa yeni `nesine.jsonl` okunur. Yeni gözlemler düz dosyaya eklenir. Sıkıştırma eski gzip bölümlerini korur, geçici çıktıyı açıp tüm baytları karşılaştırır ve başarıdan sonra düz dosyayı kaldırır. Kesinti durumunda aynı komut yeniden çalıştırılabilir. Yayından önce `python scripts/defter_ekleme_denetimi.py` geçmiş satırların içeriğini ve sırasını denetler.
+
+Analiz için `Ledger(kok).read("nesine")` kullanın. Yalnız düz dosyayı okuyan harici araçlar arşivlenmiş satırları göremez.

@@ -41,12 +41,13 @@ reports/DURUM.md
 .secrets/
 data/soccerdata/
 
-# Legacy local AI workspace outputs stay private and untracked if generated locally.
-# Exception: four raw bulletin snapshots (21-22 Nov, ~43 MB, ~4 MB compressed) are already tracked. They stay:
-# untracking them would delete them from every clone on the next pull and would not shrink history.
+# Günlük çalışma alanı ve elle çalıştırılan Avrupa taramasının yerel çıktıları
 tahminler/
+data/avrupa_eksik_hakem/latest.json
+data/hakem_kart_defteri.json
+reports/avrupa_eksik_hakem.md
 
-# ESPN responses cached by scripts/derin_arastirma.py
+# Yerel veri önbelleği
 data/cache/
 .cache/
 data/xg/*

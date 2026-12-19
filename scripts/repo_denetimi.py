@@ -23,7 +23,7 @@ def audit(root: Path, files: set[str]) -> tuple[list[str], list[str]]:
         if not path.is_file():
             errors.append(f"{name} diskte yok")
             continue
-        if re.fullmatch(r"degerlendirme/\d{4}-\d{2}-\d{2}\.(json|md)", name):
+        if re.fullmatch(r"(?:degerlendirme|docs/research/2026-11-degerlendirme)/\d{4}-\d{2}-\d{2}\.(json|md)", name):
             other = path.with_suffix(".md" if path.suffix == ".json" else ".json")
             if other.relative_to(root).as_posix() not in files:
                 errors.append(f"{name} eş dosyası eksik")
@@ -57,6 +57,14 @@ def audit(root: Path, files: set[str]) -> tuple[list[str], list[str]]:
                         errors.append(f"{name} eksik betik → {ref}")
         for word in set(re.findall(r"\b\w+\b", body)):
             callers.setdefault(word, set()).add(name)
+    code_map = "docs/KOD_HARITASI.md"
+    if code_map in files and (root / code_map).is_file():
+        modules = {f for f in files if f.startswith("src/quantfoot/") and f.endswith(".py")
+                   and not f.endswith("/__init__.py")}
+        links = {m[1] for m in re.finditer(r"\]\(\.\./(src/quantfoot/[\w/]+\.py)\)",
+                                         (root / code_map).read_text(encoding="utf-8"))}
+        for missing in sorted(modules - links):
+            errors.append(f"{code_map} eksik modül → {missing}")
     for name in sorted(files):
         p = Path(name)
         if name.startswith("scripts/") and p.suffix in {".py", ".ps1"} and not callers.get(p.stem, set()) - {name}:
