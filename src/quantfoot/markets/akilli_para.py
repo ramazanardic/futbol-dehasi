@@ -10,7 +10,7 @@ Polymarket kaydı (``data.polymarket.parse_event_to_reference``) zaten emir deft
 3. **Momentum**: son 24/6/1 saatte Polymarket olasılık kayması (``delta_24h/6h/1h``) ve yönün tutarlılığı.
 
 **Üretim kuralı (AGENTS.md):** bu sinyaller örneklem dışı fayda ölçülene kadar olasılığa ya da tercihe karışmaz;
-``polymarket_golge.jsonl`` kaydına yazılır ve ``evaluation.akilli_para_olcum`` ile sonuçlara karşı ölçülür.
+``polymarket_golge.jsonl`` kaydına yazılırdı (Aralık 2026'da durduruldu; ölçüm modülü hiç yazılmadı).
 """
 
 from __future__ import annotations

@@ -367,6 +367,19 @@ def test_light_cli_propagates_empty_snapshot_failure(isolated, monkeypatch):
     assert fgo.LOG["refresh_status"] == "no_usable_quotes_snapshot_preserved"
 
 
+def test_light_without_fixtures_in_window_is_not_a_failure(isolated, monkeypatch):
+    later = quote(kickoff_utc=(NOW + dt.timedelta(hours=10)).isoformat())
+    snapshot = json.dumps({"references": [later], "full_utc": RECENT})
+    isolated.joinpath("references.json").write_text(snapshot)
+    monkeypatch.setattr(sys, "argv", ["fetch_global_odds.py", "--light", "4"])
+    monkeypatch.setattr(fgo, "smarkets", lambda **_: [])
+    monkeypatch.setattr(fgo, "matchbook", lambda **_: [])
+    assert fgo.main() == 0
+    assert isolated.joinpath("references.json").read_text() == snapshot
+    assert not (isolated / "fetch_log.json").exists()
+    assert fgo.LOG["refresh_status"] == "no_fixtures_in_window"
+
+
 def test_light_replay_respects_fixture_set_of_a_newer_full_run(isolated):
     def at(minutes):
         return (NOW + dt.timedelta(minutes=minutes)).isoformat()

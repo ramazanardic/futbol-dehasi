@@ -794,7 +794,7 @@ def polymarket(window_hours: float = 7 * 24.0, *, include_history: bool = False,
     src = str(ROOT / "src")
     if src not in sys.path:
         sys.path.insert(0, src)
-    from quantfoot.data.polymarket import append_shadow_snapshot, fetch_polymarket_references
+    from quantfoot.data.polymarket import fetch_polymarket_references
 
     budget = max(10.0, min(45.0, _time_left() - 20.0))
     refs, meta = fetch_polymarket_references(
@@ -809,8 +809,8 @@ def polymarket(window_hours: float = 7 * 24.0, *, include_history: bool = False,
     LOG["counts"]["polymarket_references"] = len(refs)
     for err in meta.get("errors", [])[:10]:
         LOG["errors"].append(f"polymarket {err}")
-    if refs:
-        append_shadow_snapshot(refs, ledger_root=ROOT / "data" / "ileri_kayit")
+    # Gölge kayıt (polymarket_golge.jsonl) Aralık 2026'da durduruldu: Polymarket fiyatının motora katkısı ölçülmedi,
+    # tek okuyan ölçümde (gec_fiyat_olcum.py) yön sinyalinin CLV'si eksi çıktı. Geçmiş satırlar defterde kalır.
     return refs
 
 
@@ -855,11 +855,22 @@ def the_odds_api() -> list[dict]:
     return refs
 
 
+def _dumps(value) -> str:
+    """references.json: one fixture per line, so a price refresh changes only the refreshed fixtures' lines in git
+    (indented output changed ~13,000 lines per commit). Other files keep the indented form."""
+    refs = value.get("references") if isinstance(value, dict) else None
+    if not isinstance(refs, list):
+        return json.dumps(value, ensure_ascii=False, indent=1, default=str)
+    head = json.dumps({k: v for k, v in value.items() if k != "references"}, ensure_ascii=False, default=str)
+    rows = ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":"), default=str) for r in refs)
+    return (head[:-1] + (", " if head != "{}" else "") + '"references": [\n' + rows + "\n]}\n")
+
+
 def _atomic_json(path: Path, value) -> None:
-    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, encoding="utf-8", delete=False) as fd:
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, encoding="utf-8", newline="\n", delete=False) as fd:
         tmp = Path(fd.name)
         try:
-            json.dump(value, fd, ensure_ascii=False, indent=1, default=str)
+            fd.write(_dumps(value))
             fd.flush()
         except Exception:
             tmp.unlink(missing_ok=True)
@@ -1005,8 +1016,19 @@ def light(window_hours: float) -> bool:
     except Exception as exc:
         LOG["errors"].append(f"light the_odds_api: {type(exc).__name__}: {exc}")
         logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
-    merged = _merge_prices(old, fresh, dt.datetime.now(dt.timezone.utc))
+    now = dt.datetime.now(dt.timezone.utc)
+    if not fresh and old and not _in_window(old, now, window_hours):
+        # Gece penceresinde maç yoksa yenilenecek fiyat da yoktur: hata değil, dosyalar olduğu gibi kalır.
+        LOG["refresh_status"] = "no_fixtures_in_window"
+        _say(f"no fixtures within {window_hours:g} h; previous odds snapshot unchanged")
+        return True
+    merged = _merge_prices(old, fresh, now)
     return _write(merged, full_utc=full_utc, fresh=fresh)
+
+
+def _in_window(refs: list[dict], now: dt.datetime, window_hours: float) -> bool:
+    end = now + dt.timedelta(hours=window_hours)
+    return any(now < kickoff <= end for r in refs if (kickoff := _timestamp(r.get("kickoff_utc"))) is not None)
 
 
 def _preserve_degraded_prices(refs: list[dict], degraded: set[str], now: dt.datetime) -> list[dict]:

@@ -214,3 +214,19 @@ def movements(rows, forecasts):
                         "gun": ik.utc(t["kickoff_utc"]).astimezone(ik.TSI).date().isoformat(),
                         "yuzde": round(100 * (last / first - 1), 2)})
     return sorted(changes, key=lambda x: (-abs(x["yuzde"]), x["mac"], x["pazar"]))
+
+
+def recent_movements(changes, days=3, per_day=300):
+    """Panel copy of ``movements``: the latest ``days`` kick-off days, ``per_day`` largest changes each.
+
+    The full list grew by ~3,000 rows a day and the 3.6 MB panel.json was rewritten every hour; raw odds stay in
+    ``nesine.jsonl``. Input order (largest change first) is kept.
+    """
+    keep = set(sorted({x["gun"] for x in changes})[-days:])
+    seen = {}
+    out = []
+    for x in changes:
+        if x["gun"] in keep and seen.get(x["gun"], 0) < per_day:
+            seen[x["gun"]] = seen.get(x["gun"], 0) + 1
+            out.append(x)
+    return out
