@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-19T01:37:03+00:00",
+ "uretim_utc": "2026-12-19T02:36:59+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -39,6 +39,24 @@
    }
   },
   {
+   "id": "202612191400-ss-juve-stabia-mantova-1911",
+   "ev": "SS Juve Stabia",
+   "dep": "Mantova 1911",
+   "lig": "I2",
+   "kickoff_utc": "2026-12-19T14:00:00+00:00",
+   "pazar": "Dep 0.5 Üst",
+   "p": 0.807,
+   "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
+  {
    "id": "202612191300-ce-sabadell-fc-ud-las-palmas",
    "ev": "CE Sabadell FC",
    "dep": "UD Las Palmas",
@@ -46,7 +64,7 @@
    "kickoff_utc": "2026-12-19T13:00:00+00:00",
    "pazar": "Ev 0.5 Üst",
    "p": 0.8049,
-   "oran": 1.07,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.8,
@@ -65,24 +83,6 @@
    "pazar": "Ev 2.5 Alt",
    "p": 0.8038,
    "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
-  {
-   "id": "202612191300-jahn-regensburg-fortuna-cologne",
-   "ev": "Jahn Regensburg",
-   "dep": "Fortuna Cologne",
-   "lig": null,
-   "kickoff_utc": "2026-12-19T13:00:00+00:00",
-   "pazar": "Ev 0.5 Üst",
-   "p": 0.8028,
-   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.8,
