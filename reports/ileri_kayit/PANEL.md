@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-19T13:24:35+00:00.
-Maç öncesi tahmin 1185, doğrulanmış sonuç 845.
+Son kayıt turu (UTC) 2026-12-19T13:54:40+00:00.
+Maç öncesi tahmin 1186, doğrulanmış sonuç 850.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,14 +12,14 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 72 | %62.5 | 0.5288 | 0.9013 |
-| Kapanış | 72 | %55.6 | 0.5327 | 0.9091 |
-| Öğrenen karışım | 72 | %58.3 | 0.5283 | 0.9020 |
-| Log-Pool karışım | 72 | %55.6 | 0.5318 | 0.9076 |
+| Pro | 73 | %63.0 | 0.5279 | 0.9001 |
+| Kapanış | 73 | %56.2 | 0.5325 | 0.9086 |
+| Öğrenen karışım | 73 | %58.9 | 0.5276 | 0.9011 |
+| Log-Pool karışım | 73 | %56.2 | 0.5315 | 0.9071 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0078, gün kümeli bootstrap 95% aralığı -0.0998 / +0.0487, 72 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0085, gün kümeli bootstrap 95% aralığı -0.0984 / +0.0324, 73 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 951; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 63.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 952; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 63.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 5 | 3/2 | 3/2 | 0.7011 / 0.8134 |
-| 2.5 Üst | 5 | 2/3 | 2/3 | 0.6771 / 0.7049 |
-| 3.5 Üst | 5 | 4/1 | 5/0 | 0.4450 / 0.4502 |
-| 4.5 Üst | 5 | 4/1 | 4/1 | 0.3832 / 0.3753 |
-| KG Var | 5 | 2/3 | 2/3 | 0.7029 / 0.6472 |
-| Ev 1.5 Üst | 5 | 1/4 | 3/2 | 0.6798 / 0.7085 |
-| Dep 1.5 Üst | 5 | 5/0 | 4/1 | 0.4402 / 0.4760 |
+| 1.5 Üst | 6 | 4/2 | 4/2 | 0.6272 / 0.7090 |
+| 2.5 Üst | 6 | 3/3 | 3/3 | 0.6698 / 0.6700 |
+| 3.5 Üst | 6 | 4/2 | 5/1 | 0.5626 / 0.5330 |
+| 4.5 Üst | 6 | 4/2 | 4/2 | 0.6287 / 0.5730 |
+| KG Var | 6 | 3/3 | 3/3 | 0.6842 / 0.6156 |
+| Ev 1.5 Üst | 6 | 2/4 | 4/2 | 0.6381 / 0.6848 |
+| Dep 1.5 Üst | 6 | 5/1 | 5/1 | 0.4908 / 0.5116 |
 
 ## Nesine oran hareketleri
 
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2026-12-19 | Esenler Erokspor – Bandirmaspor | 6+ Gol | 10.05 | 16.35 | +62.69% |
+| 2026-12-19 | L.R. Vicenza – FC Südtirol | Skor 4-0 | 73.00 | 115.00 | +57.53% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | 6+ Gol | 13.70 | 21.40 | +56.20% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 0-4 | 77.00 | 120.00 | +55.84% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 2-4 | 63.00 | 94.00 | +49.21% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 3-3 | 57.00 | 85.00 | +49.12% |
+| 2026-12-19 | Africain – MC Alger | Skor 0-3 | 42.50 | 63.00 | +48.24% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 1-4 | 53.00 | 77.00 | +45.28% |
 | 2026-12-19 | Sutton United FC – Kidderminster Harriers FC | Skor 4-0 | 30.00 | 43.50 | +45.00% |
-| 2026-12-19 | L.R. Vicenza – FC Südtirol | Skor 4-0 | 73.00 | 105.00 | +43.84% |
 | 2026-12-19 | Millwall – Charlton | Skor 5-1 | 73.00 | 105.00 | +43.84% |
-| 2026-12-19 | Africain – MC Alger | Skor 0-3 | 42.50 | 60.00 | +41.18% |
