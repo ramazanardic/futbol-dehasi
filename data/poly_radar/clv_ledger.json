@@ -639,11 +639,12 @@
     "kalshi_confirmed": false,
     "kickoff_utc": "2026-12-19T07:00:00+00:00",
     "recorded_at": "2026-12-19T05:51:47.156061+00:00",
-    "closing_prob": null,
-    "clv": null,
-    "closed_at": null,
+    "closing_prob": 0.405,
+    "clv": 0.03,
+    "closed_at": "2026-12-19T07:24:00.320265+00:00",
     "closing_candidate": 0.405,
-    "closing_observed_utc": "2026-12-19T06:51:54.038325+00:00"
+    "closing_observed_utc": "2026-12-19T06:51:54.038325+00:00",
+    "closing_status": "prematch_snapshot"
   },
   {
     "id": "7748701",
