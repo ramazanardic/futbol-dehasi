@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-19T21:21:15+00:00",
+ "started_utc": "2026-12-19T21:51:15+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 10,
   "smarkets_markets": 743,
   "smarkets_contracts": 965,
-  "smarkets_markets_illiquid": 253,
+  "smarkets_markets_illiquid": 251,
   "smarkets_references": 3,
   "smarkets_references_ah": 1,
-  "matchbook_events": 151,
+  "matchbook_events": 145,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
-  "polymarket_events": 80,
+  "polymarket_events": 66,
   "polymarket_references": 0,
   "the_odds_api_references": 0,
   "references_total": 599,
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45502297",
    "inplay_enabled": false,
-   "modified": "2026-12-19T20:23:28.828925Z",
+   "modified": "2026-12-19T21:36:58.696820Z",
    "name": "River Plate vs Belgrano",
    "parent_id": "45502296",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -167,16 +167,12 @@
    "511074042": {
     "bids": [
      {
-      "price": 5405,
-      "quantity": 12118400
+      "price": 5525,
+      "quantity": 12857100
      },
      {
       "price": 4950,
       "quantity": 2002961
-     },
-     {
-      "price": 4630,
-      "quantity": 2159827
      }
     ],
     "offers": [
@@ -185,16 +181,12 @@
       "quantity": 1736116
      },
      {
-      "price": 5814,
-      "quantity": 13084700
-     },
-     {
       "price": 5848,
       "quantity": 2646824
      },
      {
-      "price": 6329,
-      "quantity": 2724053
+      "price": 6024,
+      "quantity": 14551900
      }
     ]
    }
@@ -889,14 +881,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-19T21:21:54+00:00",
+  "last_seen_utc": "2026-12-19T21:51:54+00:00",
   "last_used": 304,
   "last_remaining": 196
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 0,
+  "allowance": 1,
   "remaining": 196,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -910,6 +902,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-19T21:21:54+00:00",
+ "finished_utc": "2026-12-19T21:51:54+00:00",
  "refresh_status": "published"
 }
