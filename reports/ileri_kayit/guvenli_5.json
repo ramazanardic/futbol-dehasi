@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-19T08:26:09+00:00",
+ "uretim_utc": "2026-12-19T08:42:34+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -39,24 +39,6 @@
    }
   },
   {
-   "id": "202612191300-usm-khenchela-mb-rouissat",
-   "ev": "USM Khenchela",
-   "dep": "MB Rouissat",
-   "lig": null,
-   "kickoff_utc": "2026-12-19T13:00:00+00:00",
-   "pazar": "ÇŞ 1X",
-   "p": 0.8134,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
-  {
    "id": "202612191300-jahn-regensburg-fortuna-cologne",
    "ev": "Jahn Regensburg",
    "dep": "Fortuna Cologne",
@@ -83,6 +65,24 @@
    "pazar": "1.5 Üst",
    "p": 0.8059,
    "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
+  {
+   "id": "202612191300-ce-sabadell-fc-ud-las-palmas",
+   "ev": "CE Sabadell FC",
+   "dep": "UD Las Palmas",
+   "lig": "SP2",
+   "kickoff_utc": "2026-12-19T13:00:00+00:00",
+   "pazar": "Ev 0.5 Üst",
+   "p": 0.8046,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.8,
