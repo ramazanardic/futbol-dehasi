@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-19T12:24:44+00:00.
-Maç öncesi tahmin 1184, doğrulanmış sonuç 842.
+Son kayıt turu (UTC) 2026-12-19T13:24:35+00:00.
+Maç öncesi tahmin 1185, doğrulanmış sonuç 845.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0078, gün kümeli bootstrap 95% aralığı -0.0998 / +0.0487, 72 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 950; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 63.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 951; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 63.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -49,6 +49,6 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 3-3 | 57.00 | 85.00 | +49.12% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 1-4 | 53.00 | 77.00 | +45.28% |
 | 2026-12-19 | Sutton United FC – Kidderminster Harriers FC | Skor 4-0 | 30.00 | 43.50 | +45.00% |
+| 2026-12-19 | L.R. Vicenza – FC Südtirol | Skor 4-0 | 73.00 | 105.00 | +43.84% |
 | 2026-12-19 | Millwall – Charlton | Skor 5-1 | 73.00 | 105.00 | +43.84% |
-| 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | MS 1 + 4.5 Üst | 18.15 | 25.50 | +40.50% |
-| 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | MS 2 + 4.5 Üst | 9.90 | 13.85 | +39.90% |
+| 2026-12-19 | Africain – MC Alger | Skor 0-3 | 42.50 | 60.00 | +41.18% |
