@@ -46,10 +46,53 @@ def json_oku(path: Path, varsayilan: Any) -> Any:
 
 def json_yaz(path: Path, veri: Any) -> None:
     """Önce geçici dosyaya yazıp değiştirir: yarım kalan yazım eski dosyayı bozmaz."""
+    import threading
+    import time
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".yaziliyor")
+    # İş parçacığı başına geçici ad: aynı dosyayı aynı anda yazan iki iş birbirinin geçici dosyasını ezmez.
+    tmp = path.with_suffix(f"{path.suffix}.{os.getpid()}-{threading.get_ident()}.yaziliyor")
     tmp.write_text(json.dumps(veri, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    os.replace(tmp, path)
+    for deneme in range(6):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:  # Windows: hedef o an başka iş parçacığınca okunuyor/değiştiriliyor
+            if deneme == 5:
+                tmp.unlink(missing_ok=True)
+                raise
+            time.sleep(0.05 * (deneme + 1))
+
+
+GUNLUK_EN_BUYUK = 1_000_000
+
+
+def gunluge_yaz(baslik: str, exc: BaseException | None = None) -> None:
+    """Uygulama içi hata ayrıntısı ``gunluk.txt``'ye; ekranda yalnız anlaşılır Türkçe mesaj gösterilir."""
+    import datetime as dt
+    import traceback
+
+    try:
+        path = durum_klasoru() / "gunluk.txt"
+        if path.is_file() and path.stat().st_size > GUNLUK_EN_BUYUK:
+            os.replace(path, path.with_suffix(".eski.txt"))
+        ayrinti = "".join(traceback.format_exception(exc)) if exc is not None else ""
+        with path.open("a", encoding="utf-8") as f:
+            f.write(f"[{dt.datetime.now():%Y-%m-%d %H:%M:%S}] {baslik}\n{ayrinti}")
+    except OSError:
+        pass
+
+
+def anlasilir_hata(exc: BaseException, ne: str) -> str:
+    """Ham Python hatası yerine kullanıcıya gösterilecek Türkçe cümle; ayrıntı günlüğe yazılır."""
+    gunluge_yaz(ne, exc)
+    if isinstance(exc, LookupError) and str(exc) and not isinstance(exc, KeyError):
+        return str(exc)  # motorun kendi Türkçe açıklaması ("Maç güncel fiyat listesinde yok ...")
+    if isinstance(exc, (ConnectionError, TimeoutError)) or type(exc).__module__.startswith(("requests", "urllib3")):
+        return f"{ne}: internete ulaşılamadı. Bağlantı gelince kendiliğinden yeniden denenir."
+    if isinstance(exc, (OSError, ValueError)):
+        return f"{ne}: veri dosyası okunamadı. Veri güncellenince düzelir; sürerse ayrıntı gunluk.txt'de."
+    return f"{ne}: beklenmeyen bir sorun oluştu. Ayrıntı gunluk.txt dosyasına yazıldı."
 
 
 def ayarlar() -> dict[str, Any]:

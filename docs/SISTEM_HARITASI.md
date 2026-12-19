@@ -50,6 +50,11 @@ pywebview penceresi, HTTP sunucusu yok. Günün listesi `gunun_maclari` mac_list
 analizi fiyat varsa Kapanış + Yarı Motoru, yoksa İlk Motor ve otomatik araştırma. Motoru değiştirmez, depo
 verisini yerinde okur; önbellek, geçmiş ve logolar `%LOCALAPPDATA%\FutbolDehasi` altında, depoya girmez.
 Kadın futbolu kuralı listede ve yazılan maçta uygulanır (`tests/test_uygulama.py`).
+Kendiliğinden çalışır (`otomatik.py`): açılışta, 15 dakikada bir (ayarlanabilir) ve uykudan uyanınca yalnız
+`git fetch` + ileri sarma (yerel değişiklik varsa çekmez, push etmez); yeni commit gelirse listeyi yeniden hesaplar.
+Önümüzdeki 6 saatin maç analizlerini düşük öncelikle önceden hazırlar (ilk 11 gelince yeniler, geçmişe yazmaz,
+kadın maçı girmez), logoları 6 eşzamanlı indirir. "Bilgisayar açılınca başlat" isteğe bağlıdır (varsayılan kapalı).
+Hata ayrıntısı `%LOCALAPPDATA%\FutbolDehasi\gunluk.txt`'ye yazılır (`tests/test_uygulama_otomatik.py`).
 
 ## 5. Günün tüm maçları (tek komut + web araştırması)
 
