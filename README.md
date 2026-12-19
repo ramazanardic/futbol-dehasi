@@ -64,6 +64,18 @@ make test
 - `data/arsiv/maclar.csv.gz` (yaklaşık 380 bin ayrık kulüp maçı arşivi), `data/international_results.csv`, `data/global_odds/latest/` (keskin piyasa anlıkları).
 - İsteğe bağlı açık veri kütüphaneleri: `pip install -e ".[opendata]"` (`soccerdata`, `statsbombpy`, `understatapi`).
 
+## Günlük sıralamanın ölçümü
+
+`python scripts/ileri_kayit.py --adim ozet` yerel defterden `reports/ileri_kayit/GUNLUK_SIRALAMA.md` dosyasını üretir.
+Aynı rapor otomatik ileri kayıt turunda yenilenir. TSİ 12.00 ve 18.00 için ayrı ayrı, o gün henüz başlamamış
+maçların pazar başına ilk 1, 3, 5 ve 10 tahmini ölçülür. Her liste, kesim saatine kadar kaydedilen ilk
+tahminlerden oluşur. Eksik sonuçlar sıralamadan düşmez. En son listenin maç kimlikleri ayrıntılarda bulunur.
+
+İY 1, X veya 2 ile İY 1.5 Üst birleşimleri ortak devre skor dağılımından hesaplanır.
+Örneğin 1-1 yalnızca X ve Üst birleşimini tutturur. 6+ gol ile iki yarıda KG için gerçekleşen olaylar sayılır.
+Bu ölçümler seçim eşiğini değiştirmez. Özellikle az örnekli listelerde isabeti Wilson aralığı ve eksik sonuç
+sayısıyla beraber okuyun.
+
 ## Motor performansı ve oran hareketleri
 
 [Performans paneli](reports/ileri_kayit/PANEL.md) · [2026/27 dönem dışı test](reports/research/sezon_2627_oran_karnesi.md) · [Motorların hata dağılımı](reports/ileri_kayit/HATALAR.md) · [Nesine gün içi hareketleri](reports/ileri_kayit/nesine_hareket/)

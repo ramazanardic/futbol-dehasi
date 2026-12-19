@@ -332,6 +332,9 @@ def half_markets(j: np.ndarray) -> dict[str, float]:
         out[f"{line} Üst"] = over
         out[f"{line} Alt"] = 1.0 - over
     ht = j.sum(axis=(0, 1))  # (h1, a1)
+    # Partition the same HT distribution; multiplying the two margins loses dependence.
+    for side, mask in (("1", _H > _A), ("X", _H == _A), ("2", _H < _A)):
+        out[f"İY {side} & İY 1.5 Üst"] = float(ht[mask & (_TOT >= 2)].sum())
     h2 = np.zeros((N, N))
     np.add.at(h2, (_H2[_VALID], _A2[_VALID]), j[_VALID])
     for name, m in (("İY", ht), ("2Y", h2)):
