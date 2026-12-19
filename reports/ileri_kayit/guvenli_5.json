@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-19T00:07:09+00:00",
+ "uretim_utc": "2026-12-19T01:06:25+00:00",
  "taban": 1.05,
  "secimler": [
   {
@@ -9,7 +9,7 @@
    "lig": "JAP",
    "kickoff_utc": "2026-12-19T05:30:00+00:00",
    "pazar": "1.5 Üst",
-   "p": 0.8089,
+   "p": 0.8077,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -75,14 +75,14 @@
    }
   },
   {
-   "id": "202612190700-gamba-osaka-fc-machida-zelvia",
-   "ev": "Gamba Ōsaka",
-   "dep": "FC Machida Zelvia",
+   "id": "202612190400-kyoto-sanga-fagiano-okayama",
+   "ev": "Kyoto Sanga",
+   "dep": "Fagiano Okayama",
    "lig": "JAP",
-   "kickoff_utc": "2026-12-19T07:00:00+00:00",
-   "pazar": "Dep 0.5 Üst",
-   "p": 0.7937,
-   "oran": 1.08,
+   "kickoff_utc": "2026-12-19T04:00:00+00:00",
+   "pazar": "3.5 Alt",
+   "p": 0.7932,
+   "oran": 1.07,
    "gecmis_dilim": {
     "aralik": [
      0.75,
