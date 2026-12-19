@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-19T23:21:16+00:00",
+ "started_utc": "2026-12-19T23:51:15+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 8,
   "smarkets_markets": 635,
   "smarkets_contracts": 829,
-  "smarkets_markets_illiquid": 208,
+  "smarkets_markets_illiquid": 205,
   "smarkets_references": 2,
   "smarkets_references_ah": 0,
-  "matchbook_events": 148,
-  "matchbook_references": 2,
-  "matchbook_references_ah": 2,
-  "polymarket_events": 12,
+  "matchbook_events": 152,
+  "matchbook_references": 1,
+  "matchbook_references_ah": 1,
+  "polymarket_events": 23,
   "polymarket_references": 0,
   "the_odds_api_references": 0,
   "references_total": 601,
-  "usable_refreshed": 4
+  "usable_refreshed": 3
  },
  "samples": {
   "smarkets_event": {
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45507686",
    "inplay_enabled": true,
-   "modified": "2026-12-19T23:06:43.364496Z",
+   "modified": "2026-12-19T23:50:07.480114Z",
    "name": "Olimpia vs Marathón",
    "parent_id": "41995303",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -165,18 +165,34 @@
    "512412587": {
     "bids": [
      {
+      "price": 5495,
+      "quantity": 137579
+     },
+     {
+      "price": 5464,
+      "quantity": 194100
+     },
+     {
       "price": 5405,
-      "quantity": 109343
+      "quantity": 4065600
      },
      {
       "price": 5319,
-      "quantity": 4222801
+      "quantity": 75201
      }
     ],
     "offers": [
      {
-      "price": 5917,
-      "quantity": 2426063
+      "price": 5714,
+      "quantity": 1416108
+     },
+     {
+      "price": 5780,
+      "quantity": 2548800
+     },
+     {
+      "price": 6098,
+      "quantity": 3755100
      }
     ]
    }
@@ -871,7 +887,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-19T23:21:52+00:00",
+  "last_seen_utc": "2026-12-19T23:51:51+00:00",
   "last_used": 304,
   "last_remaining": 196
  },
@@ -892,6 +908,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-19T23:21:52+00:00",
+ "finished_utc": "2026-12-19T23:51:51+00:00",
  "refresh_status": "published"
 }
