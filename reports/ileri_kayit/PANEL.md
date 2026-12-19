@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-19T21:22:30+00:00.
-Maç öncesi tahmin 1193, doğrulanmış sonuç 997.
+Son kayıt turu (UTC) 2026-12-19T22:22:41+00:00.
+Maç öncesi tahmin 1193, doğrulanmış sonuç 1007.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 121 | %60.3 | 0.5558 | 0.9399 |
-| Kapanış | 121 | %57.0 | 0.5583 | 0.9446 |
-| Öğrenen karışım | 121 | %57.0 | 0.5544 | 0.9390 |
-| Log-Pool karışım | 121 | %56.2 | 0.5572 | 0.9430 |
+| Pro | 126 | %57.9 | 0.5695 | 0.9591 |
+| Kapanış | 126 | %54.8 | 0.5692 | 0.9605 |
+| Öğrenen karışım | 126 | %54.8 | 0.5672 | 0.9571 |
+| Log-Pool karışım | 126 | %54.0 | 0.5684 | 0.9592 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0047, gün kümeli bootstrap 95% aralığı -0.0749 / +0.0094, 121 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0014, gün kümeli bootstrap 95% aralığı -0.0749 / +0.0126, 126 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 959; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 63.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 49 | 39/10 | 39/10 | 0.5257 / 0.5343 |
-| 2.5 Üst | 49 | 24/25 | 26/23 | 0.7024 / 0.7078 |
-| 3.5 Üst | 49 | 32/17 | 33/16 | 0.6262 / 0.6374 |
-| 4.5 Üst | 49 | 38/11 | 38/11 | 0.5216 / 0.5178 |
-| KG Var | 49 | 31/18 | 32/17 | 0.6693 / 0.6476 |
-| Ev 1.5 Üst | 49 | 21/28 | 25/24 | 0.7133 / 0.7132 |
-| Dep 1.5 Üst | 49 | 37/12 | 35/14 | 0.5597 / 0.5919 |
+| 1.5 Üst | 54 | 43/11 | 43/11 | 0.5281 / 0.5355 |
+| 2.5 Üst | 54 | 28/26 | 30/24 | 0.6999 / 0.7040 |
+| 3.5 Üst | 54 | 34/20 | 35/19 | 0.6488 / 0.6581 |
+| 4.5 Üst | 54 | 41/13 | 41/13 | 0.5554 / 0.5481 |
+| KG Var | 54 | 34/20 | 35/19 | 0.6714 / 0.6535 |
+| Ev 1.5 Üst | 54 | 22/32 | 26/28 | 0.7109 / 0.7166 |
+| Dep 1.5 Üst | 54 | 37/17 | 35/19 | 0.6095 / 0.6270 |
 
 ## Nesine oran hareketleri
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-20 | Olimpia – Marathón | MS 2 | 3.88 | 3.62 | -6.70% |
-| 2026-12-20 | Olimpia – Marathón | 2Y 2 | 3.79 | 3.64 | -3.96% |
-| 2026-12-20 | Olimpia – Marathón | MS 1 | 1.53 | 1.58 | +3.27% |
-| 2026-12-20 | Once Caldas – América de Cali | MS 2 | 3.95 | 3.84 | -2.78% |
-| 2026-12-20 | Olimpia – Marathón | 2Y 1 | 1.89 | 1.94 | +2.65% |
-| 2026-12-20 | Once Caldas – América de Cali | MS 1 | 1.53 | 1.57 | +2.61% |
-| 2026-12-20 | Once Caldas – América de Cali | Hnd(-1) 1 | 2.77 | 2.84 | +2.53% |
-| 2026-12-20 | Once Caldas – América de Cali | 2Y 2 | 4.01 | 3.91 | -2.49% |
-| 2026-12-20 | Olimpia – Marathón | 2.5 Alt | 1.53 | 1.50 | -1.96% |
-| 2026-12-20 | Once Caldas – América de Cali | Hnd(-1) 2 | 1.65 | 1.62 | -1.82% |
+| 2026-12-20 | River Plate – Belgrano | İY/MS 2/2 | 8.05 | 8.92 | +10.81% |
+| 2026-12-20 | River Plate – Belgrano | İY/MS 0/2 | 9.13 | 10.10 | +10.62% |
+| 2026-12-20 | River Plate – Belgrano | MS 2 | 4.24 | 4.67 | +10.14% |
+| 2026-12-20 | River Plate – Belgrano | İY/MS 0/0 | 3.98 | 4.36 | +9.55% |
+| 2026-12-20 | Once Caldas – América de Cali | MS 2 | 3.95 | 3.59 | -9.11% |
+| 2026-12-20 | River Plate – Belgrano | İY/MS 1/1 | 2.34 | 2.14 | -8.55% |
+| 2026-12-20 | Once Caldas – América de Cali | 2Y 2 | 4.01 | 3.68 | -8.23% |
+| 2026-12-20 | River Plate – Belgrano | MS X | 2.81 | 3.04 | +8.19% |
+| 2026-12-20 | Once Caldas – América de Cali | Dep 0.5 Alt | 1.78 | 1.92 | +7.87% |
+| 2026-12-20 | River Plate – Belgrano | MS 1 | 1.52 | 1.41 | -7.24% |
