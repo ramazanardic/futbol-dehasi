@@ -38,7 +38,7 @@ Fiyat tazeliği: fiyatlar GitHub Actions'ta oran-tazele işiyle (yarım saatte b
 maçlar raporda işaretlenir; yenilemek için ``gh workflow run oran-tazele.yml`` çalıştırılıp birkaç dakika sonra komut
 tekrarlanır.
 
-Rapordaki hiçbir olasılık garanti değildir; bahis tavsiyesi değildir. Tercih yalnız gerçek bülten oranıyla verilir.
+Rapordaki hiçbir olasılık garanti değildir; bahis tavsiyesi değildir. Nesine kıyası yalnız gerçek bülten oranıyla yapılır.
 """
 
 from __future__ import annotations
@@ -1548,7 +1548,9 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
     if not gaps and not todo and not stale:
         lines.append("- Yok.")
 
-    lines += ["", "## Değer listesi (Nesine oranı keskin adil oranın üstünde)", ""]
+    lines += ["", "## Nesine oranı keskin adil oranın üstünde kalan seçenekler", "",
+              "Ölçüm bilgisidir, öneri değildir. Bu listenin canlı sonucu ileri kayıtta ölçülür "
+              "(`reports/ileri_kayit/GENEL.md`); Nesine'nin marjı yüzünden beklenen getiri çoğunlukla eksidir.", ""]
     if any(s.name == "deger" and s.status == "tamam" for s in stages):
         if ctx.value_rows:
             for r in ctx.value_rows[:15]:
@@ -1557,18 +1559,18 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                 lines.append(f"- {r['home']} - {r['away']}: {r['selection']} @ {r['nesine_odds']:.2f} (adil "
                              f"{r['fair_odds']:.2f}, avantaj %{100 * r['ev']:.1f}, {r['sharp_source']}{k_not})")
         else:
-            lines.append("- Eşiği geçen seçim yok: Pas.")
+            lines.append("- Eşiği geçen seçenek yok.")
     else:
-        lines.append("- Bülten oranı okunamadı; değer listesi ve tercih yok.")
+        lines.append("- Bülten oranı okunamadı; Nesine kıyası yok.")
 
     ranked = confidence_rankings(ctx.matches, ctx.now)
-    lines += ["", "## En yüksek olasılıklı onaylı seçimler (tüm uygun pazarlar)", ""]
+    lines += ["", "## En yüksek olasılıklı seçenekler (fiyat kontrolünden geçen, tüm uygun pazarlar)", ""]
     lines.extend(
         f"- {p['home']} - {p['away']}: {p['market']} @ {p['odds']:.2f} (olasılık %{100 * p['probability']:.2f})"
         for p in ranked["onayli_secimler"][:15]
     )
     if not ranked["onayli_secimler"]:
-        lines.append("- Pas: onaylı seçim yok.")
+        lines.append("- Fiyat kontrolünden geçen seçenek yok.")
     if ranked["model_tahminleri"]:
         lines += ["", "## Yüksek olasılıklı model tahminleri (onay değil)", ""]
         lines.extend(
@@ -1585,7 +1587,7 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         lines.append(f"- {row['home']} - {row['away']}: {row['market']} @ {row['odds']:.2f}; "
                      f"İlk %{100 * ps['ilk']:.2f} / Kapanış %{100 * ps['kapanis']:.2f}")
     if not strongest:
-        lines.append("- Ortak onaylı seçim yok: Pas.")
+        lines.append("- Ortak onaylı seçenek yok.")
     model_shortlist = strongest_shared_matches(comparable, approved=False)
     if model_shortlist:
         lines += ["", "### En güçlü ortak model tahminleri (onay değil)", ""]
@@ -1693,26 +1695,26 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             if issues:
                 likeliest = None
             if m.elenen:
-                lines.append("- Tercihten çıkarılan: " + "; ".join(f"{e['secim']} ({e['neden']})" for e in m.elenen))
+                lines.append("- Listeden çıkarılan: " + "; ".join(f"{e['secim']} ({e['neden']})" for e in m.elenen))
             if m.elenen and not m.tercih:
-                lines.append("- Tercih: Pas (fiyat eski).")
+                lines.append("- Fiyat eski: Nesine kıyası yapılmadı.")
             elif value:
-                lines.append("- Tercih (değerli): " + "; ".join(
+                lines.append("- Adil oranın üstündeki Nesine seçenekleri (öneri değil): " + "; ".join(
                     f"{p['market']} @ {p['odds']:.2f} (olasılık {_pct(p['probability'])}, avantaj "
                     f"%{100 * p['edge']:.1f})" for p in value))
                 if report["konsensus_kapisi"].get("neden") == "tek_borsa_fiyati":
                     lines.append("- Kaynak kapısı: tek borsa kaynağı veya doğrulanmamış iki-borsa uyumu "
                                  "(1X2 tanısı; onay durumunu değiştirmez).")
             elif issues:
-                lines.append("- Tercih: Pas (fiyat kontrolü).")
+                lines.append("- Fiyat kontrolü geçmedi: Nesine kıyası yapılmadı.")
             elif likeliest:
-                lines.append(f"- Tercih: beklenen değer eşiğini geçen seçim yok, Pas. Bilgi (öneri değil), en olası "
+                lines.append(f"- Adil oranın üstünde Nesine seçeneği yok. En olası "
                              f"seçenek: {likeliest['market']} @ {likeliest['odds']:.2f} "
                              f"({_pct(likeliest['probability'])}, beklenen getiri %{100 * likeliest['edge']:.1f})")
             else:
-                lines.append("- Tercih: gerçek oranla seçenek yok, Pas.")
+                lines.append("- Gerçek oranla seçenek yok.")
         else:
-            lines.append("- Tercih: bülten oranı yok, öneri yok.")
+            lines.append("- Nesine: bülten oranı yok.")
         if m.model_adaylari:
             lines.append("- Ek pazar adayları (Model tahmini, çoklu büro doğrulaması yok): " + "; ".join(
                 f"{p['market']} @ {p['odds']:.2f} ({_pct(p['probability'])}, avantaj %{100 * p['edge']:.1f})"

@@ -99,6 +99,14 @@ Bu dokuz iş dışında zamanlanmış iş yoktur. 19 Aralık sadeleştirmesinde 
   GitHub'dan hep zaman aşımına düşüyordu, sakat/hakem çıktısını canlı yol okumuyordu; betikler elle çalıştırılabilir)
   ve tek seferlik kapsam/kadro geçmişi denetimleri (`espn_kadro_gecmisi`, `deep_data_audit`, `nesine_2020_coverage`).
   Ürettikleri veri ve raporlar `data/` ve `reports/` altında kalır; kod git geçmişinden geri alınabilir.
+- 19 Aralık gürültü temizliği: saatlik "Günün en güvenilir 5 seçimi (Nesine)" listesi (`guvenli_kupon.py --gunluk`,
+  `GUVENLI_5.md`) kaldırıldı, ölçüm raporu `reports/research/guvenli_kupon.md` kalır. Polymarket gölge kaydı
+  (`polymarket_golge.jsonl`, 30 dakikada ~120 satır) durduruldu: motora katkısı ölçülmedi, tek okuyan ölçümde CLV eksi;
+  geçmiş satırlar defterde. Hiçbir yerden çağrılmayan dört araştırma modülü (`archive_day_coverage`,
+  `fixture_count_audit`, `psl_archive_research`, `psl_pro_settlement`) silindi. `references.json` maç başına tek satır
+  yazılır (commit başına ~13 bin yerine değişen maç sayısı kadar satır); `panel.json` son üç günün en büyük oran
+  hareketlerini taşır (3,6 MB yerine ~0,2 MB; ham oranlar `nesine.jsonl`'da). Günün maçları raporunda "Tercih/Pas"
+  dili kaldırıldı; olasılık ve Nesine kıyası öneri olmadan yazılır.
 
 ## 8. İleriye dönük kayıt (motorun gerçek başarısı)
 
