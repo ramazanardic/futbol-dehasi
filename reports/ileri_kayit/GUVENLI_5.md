@@ -1,11 +1,11 @@
 # Günün en güvenilir 5 seçimi (Nesine)
 
-Üretim: 19.12.2026 10:25 TSİ. Önümüzdeki 24 saatte başlayacak maçlar; her maçtan motorun en yüksek olasılık verdiği tek seçim, Nesine oranı ≥ 1,05. Sıralama motor olasılığıdır; olasılık değişmez, değer onayı değildir. Ölçüm: reports/research/guvenli_kupon.md.
+Üretim: 19.12.2026 11:26 TSİ. Önümüzdeki 24 saatte başlayacak maçlar; her maçtan motorun en yüksek olasılık verdiği tek seçim, Nesine oranı ≥ 1,05. Sıralama motor olasılığıdır; olasılık değişmez, değer onayı değildir. Ölçüm: reports/research/guvenli_kupon.md.
 
-1. Leeds United FC - Fulham FC (19.12 18:00, E0): Ev 0.5 Üst, olasılık %81,0, Nesine 1,07; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
-2. Jahn Regensburg - Fortuna Cologne (19.12 16:00): Ev 0.5 Üst, olasılık %80,7, Nesine 1,06; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
-3. CE Sabadell FC - UD Las Palmas (19.12 16:00, SP2): Ev 0.5 Üst, olasılık %80,5, Nesine 1,06; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
-4. Manchester City FC - Hull City AFC (19.12 18:00, E0): İY 0.5 Üst, olasılık %80,4, Nesine 1,05; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
-5. Hibernian FC - St Johnstone FC (19.12 18:00, SC0): 1.5 Üst, olasılık %80,3, Nesine 1,05; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
+1. Galatasaray SK - Alanyaspor (19.12 19:00, T1): MS 1, olasılık %83,8, Nesine 1,06; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
+2. Bochum - 1. FC Magdeburg (19.12 22:30, D2): 4.5 Alt, olasılık %81,5, Nesine 1,05; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
+3. USM Khenchela - MB Rouissat (19.12 16:00): ÇŞ 1X, olasılık %81,3, Nesine 1,05; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
+4. Jahn Regensburg - Fortuna Cologne (19.12 16:00): Ev 0.5 Üst, olasılık %80,6, Nesine 1,06; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
+5. SS Juve Stabia - Mantova 1911 (19.12 17:00, I2): 1.5 Üst, olasılık %80,6, Nesine 1,05; arşivde bu olasılık dilimindeki isabet %82,0 (107677 seçim)
 
-5'li kupon: oran 1,33, hepsinin tutma olasılığı %33,9, beklenen getiri -55,0%
+5'li kupon: oran 1,30, hepsinin tutma olasılığı %36,1, beklenen getiri -53,0%

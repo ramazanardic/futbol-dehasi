@@ -1,16 +1,52 @@
 {
- "uretim_utc": "2026-12-19T07:25:40+00:00",
+ "uretim_utc": "2026-12-19T08:26:09+00:00",
  "taban": 1.05,
  "secimler": [
   {
-   "id": "202612191500-leeds-united-fc-fulham-fc",
-   "ev": "Leeds United FC",
-   "dep": "Fulham FC",
-   "lig": "E0",
-   "kickoff_utc": "2026-12-19T15:00:00+00:00",
-   "pazar": "Ev 0.5 Üst",
-   "p": 0.8098,
-   "oran": 1.07,
+   "id": "202612191600-galatasaray-sk-alanyaspor",
+   "ev": "Galatasaray SK",
+   "dep": "Alanyaspor",
+   "lig": "T1",
+   "kickoff_utc": "2026-12-19T16:00:00+00:00",
+   "pazar": "MS 1",
+   "p": 0.8376,
+   "oran": 1.06,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
+  {
+   "id": "202612191930-bochum-1-fc-magdeburg",
+   "ev": "Bochum",
+   "dep": "1. FC Magdeburg",
+   "lig": "D2",
+   "kickoff_utc": "2026-12-19T19:30:00+00:00",
+   "pazar": "4.5 Alt",
+   "p": 0.8155,
+   "oran": 1.05,
+   "gecmis_dilim": {
+    "aralik": [
+     0.8,
+     0.85
+    ],
+    "n": 107677,
+    "gercek": 0.8202
+   }
+  },
+  {
+   "id": "202612191300-usm-khenchela-mb-rouissat",
+   "ev": "USM Khenchela",
+   "dep": "MB Rouissat",
+   "lig": null,
+   "kickoff_utc": "2026-12-19T13:00:00+00:00",
+   "pazar": "ÇŞ 1X",
+   "p": 0.8134,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.8,
@@ -27,7 +63,7 @@
    "lig": null,
    "kickoff_utc": "2026-12-19T13:00:00+00:00",
    "pazar": "Ev 0.5 Üst",
-   "p": 0.807,
+   "p": 0.8062,
    "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
@@ -39,49 +75,13 @@
    }
   },
   {
-   "id": "202612191300-ce-sabadell-fc-ud-las-palmas",
-   "ev": "CE Sabadell FC",
-   "dep": "UD Las Palmas",
-   "lig": "SP2",
-   "kickoff_utc": "2026-12-19T13:00:00+00:00",
-   "pazar": "Ev 0.5 Üst",
-   "p": 0.8046,
-   "oran": 1.06,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
-  {
-   "id": "202612191500-manchester-city-fc-hull-city-afc",
-   "ev": "Manchester City FC",
-   "dep": "Hull City AFC",
-   "lig": "E0",
-   "kickoff_utc": "2026-12-19T15:00:00+00:00",
-   "pazar": "İY 0.5 Üst",
-   "p": 0.8038,
-   "oran": 1.05,
-   "gecmis_dilim": {
-    "aralik": [
-     0.8,
-     0.85
-    ],
-    "n": 107677,
-    "gercek": 0.8202
-   }
-  },
-  {
-   "id": "202612191500-hibernian-fc-st-johnstone-fc",
-   "ev": "Hibernian FC",
-   "dep": "St Johnstone FC",
-   "lig": "SC0",
-   "kickoff_utc": "2026-12-19T15:00:00+00:00",
+   "id": "202612191400-ss-juve-stabia-mantova-1911",
+   "ev": "SS Juve Stabia",
+   "dep": "Mantova 1911",
+   "lig": "I2",
+   "kickoff_utc": "2026-12-19T14:00:00+00:00",
    "pazar": "1.5 Üst",
-   "p": 0.803,
+   "p": 0.8059,
    "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [

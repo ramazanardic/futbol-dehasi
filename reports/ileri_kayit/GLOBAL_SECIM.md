@@ -1,6 +1,6 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 19.12 10:25 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 19.12 11:26 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
@@ -8,7 +8,7 @@ Güncelleme: 19.12 10:25 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 - MS: 4 seçim, isabet %50,0, oran 1,45, getiri -35,0%.
 - Örnek küçük: birkaç yüz seçim olmadan getiri şanstan ayrılmaz.
 - Arşiv beklentisi: 4414 seçim, isabet %64,1, oran 1,62, getiri +3,1% (± 2,3 puan).
-- Sonucu beklenen seçim: 1.
+- Sonucu beklenen seçim: 0.
 
 ## Önümüzdeki 24 saat
 
