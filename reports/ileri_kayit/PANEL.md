@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-19T08:41:01+00:00.
-Maç öncesi tahmin 1170, doğrulanmış sonuç 838.
+Son kayıt turu (UTC) 2026-12-19T08:54:37+00:00.
+Maç öncesi tahmin 1172, doğrulanmış sonuç 838.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0105, gün kümeli bootstrap 95% aralığı -0.1141 / +0.0237, 71 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 936; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 63.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 938; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 63.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -38,7 +38,7 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 ## Nesine oran hareketleri
 
-Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt arasında en çok değişen 10 oran. Tüm değişimler ve iki gözlem saati [panel verisinde](panel.json).
+Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt arasında en çok değişen 10 oran. Son üç günün en büyük değişimleri (gün başına 300) ve iki gözlem saati [panel verisinde](panel.json); ham oranlar `nesine.jsonl` defterinde.
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
@@ -47,8 +47,8 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-19 | Esenler Erokspor – Bandirmaspor | 6+ Gol | 10.05 | 15.55 | +54.73% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 2-4 | 63.00 | 94.00 | +49.21% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | Skor 3-3 | 57.00 | 85.00 | +49.12% |
+| 2026-12-19 | Forest Green Rovers FC – Scunthorpe United FC | Skor 0-3 | 55.00 | 82.00 | +49.09% |
+| 2026-12-19 | Forest Green Rovers FC – Scunthorpe United FC | Skor 1-4 | 78.00 | 115.00 | +47.44% |
 | 2026-12-19 | JEF United Ichihara Chiba – Cerezo Ōsaka | Skor 1-4 | 53.00 | 77.00 | +45.28% |
-| 2026-12-19 | Forest Green Rovers FC – Scunthorpe United FC | Skor 1-4 | 78.00 | 110.00 | +41.03% |
+| 2026-12-19 | Forest Green Rovers FC – Scunthorpe United FC | Skor 2-4 | 70.00 | 99.00 | +41.43% |
 | 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | MS 1 + 4.5 Üst | 18.15 | 25.50 | +40.50% |
-| 2026-12-19 | Forest Green Rovers FC – Scunthorpe United FC | Skor 0-3 | 55.00 | 77.00 | +40.00% |
-| 2026-12-19 | Gamba Ōsaka – FC Machida Zelvia | MS 2 + 4.5 Üst | 9.90 | 13.85 | +39.90% |
