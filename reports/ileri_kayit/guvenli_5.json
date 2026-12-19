@@ -1,16 +1,16 @@
 {
- "uretim_utc": "2026-12-19T06:23:41+00:00",
+ "uretim_utc": "2026-12-19T07:25:40+00:00",
  "taban": 1.05,
  "secimler": [
   {
-   "id": "202612191300-jahn-regensburg-fortuna-cologne",
-   "ev": "Jahn Regensburg",
-   "dep": "Fortuna Cologne",
-   "lig": null,
-   "kickoff_utc": "2026-12-19T13:00:00+00:00",
+   "id": "202612191500-leeds-united-fc-fulham-fc",
+   "ev": "Leeds United FC",
+   "dep": "Fulham FC",
+   "lig": "E0",
+   "kickoff_utc": "2026-12-19T15:00:00+00:00",
    "pazar": "Ev 0.5 Üst",
-   "p": 0.807,
-   "oran": 1.06,
+   "p": 0.8098,
+   "oran": 1.07,
    "gecmis_dilim": {
     "aralik": [
      0.8,
@@ -21,14 +21,14 @@
    }
   },
   {
-   "id": "202612191400-ss-juve-stabia-mantova-1911",
-   "ev": "SS Juve Stabia",
-   "dep": "Mantova 1911",
-   "lig": "I2",
-   "kickoff_utc": "2026-12-19T14:00:00+00:00",
-   "pazar": "1.5 Üst",
-   "p": 0.8059,
-   "oran": 1.05,
+   "id": "202612191300-jahn-regensburg-fortuna-cologne",
+   "ev": "Jahn Regensburg",
+   "dep": "Fortuna Cologne",
+   "lig": null,
+   "kickoff_utc": "2026-12-19T13:00:00+00:00",
+   "pazar": "Ev 0.5 Üst",
+   "p": 0.807,
+   "oran": 1.06,
    "gecmis_dilim": {
     "aralik": [
      0.8,
@@ -57,14 +57,14 @@
    }
   },
   {
-   "id": "202612191300-sevilla-racing-santander",
-   "ev": "Sevilla",
-   "dep": "Racing Santander",
-   "lig": "SP1",
-   "kickoff_utc": "2026-12-19T13:00:00+00:00",
+   "id": "202612191500-manchester-city-fc-hull-city-afc",
+   "ev": "Manchester City FC",
+   "dep": "Hull City AFC",
+   "lig": "E0",
+   "kickoff_utc": "2026-12-19T15:00:00+00:00",
    "pazar": "İY 0.5 Üst",
-   "p": 0.8015,
-   "oran": 1.06,
+   "p": 0.8038,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.8,
@@ -75,14 +75,14 @@
    }
   },
   {
-   "id": "202612191230-brentford-newcastle",
-   "ev": "Brentford",
-   "dep": "Newcastle",
-   "lig": "E0",
-   "kickoff_utc": "2026-12-19T12:30:00+00:00",
-   "pazar": "4.5 Alt",
-   "p": 0.8005,
-   "oran": 1.06,
+   "id": "202612191500-hibernian-fc-st-johnstone-fc",
+   "ev": "Hibernian FC",
+   "dep": "St Johnstone FC",
+   "lig": "SC0",
+   "kickoff_utc": "2026-12-19T15:00:00+00:00",
+   "pazar": "1.5 Üst",
+   "p": 0.803,
+   "oran": 1.05,
    "gecmis_dilim": {
     "aralik": [
      0.8,
