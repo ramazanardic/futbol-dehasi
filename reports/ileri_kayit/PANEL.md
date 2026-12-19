@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-19T20:23:10+00:00.
-Maç öncesi tahmin 1192, doğrulanmış sonuç 991.
+Son kayıt turu (UTC) 2026-12-19T21:22:30+00:00.
+Maç öncesi tahmin 1193, doğrulanmış sonuç 997.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0047, gün kümeli bootstrap 95% aralığı -0.0749 / +0.0094, 121 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 958; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 63.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 959; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 63.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-20 | Olimpia – Marathón | MS 2 | 3.88 | 3.62 | -6.70% |
+| 2026-12-20 | Olimpia – Marathón | 2Y 2 | 3.79 | 3.64 | -3.96% |
+| 2026-12-20 | Olimpia – Marathón | MS 1 | 1.53 | 1.58 | +3.27% |
 | 2026-12-20 | Once Caldas – América de Cali | MS 2 | 3.95 | 3.84 | -2.78% |
+| 2026-12-20 | Olimpia – Marathón | 2Y 1 | 1.89 | 1.94 | +2.65% |
 | 2026-12-20 | Once Caldas – América de Cali | MS 1 | 1.53 | 1.57 | +2.61% |
 | 2026-12-20 | Once Caldas – América de Cali | Hnd(-1) 1 | 2.77 | 2.84 | +2.53% |
 | 2026-12-20 | Once Caldas – América de Cali | 2Y 2 | 4.01 | 3.91 | -2.49% |
+| 2026-12-20 | Olimpia – Marathón | 2.5 Alt | 1.53 | 1.50 | -1.96% |
 | 2026-12-20 | Once Caldas – América de Cali | Hnd(-1) 2 | 1.65 | 1.62 | -1.82% |
-| 2026-12-20 | Once Caldas – América de Cali | 2Y 1 | 1.93 | 1.96 | +1.55% |
-| 2026-12-20 | Once Caldas – América de Cali | MS X | 2.90 | 2.86 | -1.38% |
-| 2026-12-20 | Once Caldas – América de Cali | Dep 0.5 Üst | 1.46 | 1.44 | -1.37% |
-| 2026-12-20 | Once Caldas – América de Cali | Dep 0.5 Alt | 1.78 | 1.80 | +1.12% |
-| 2026-12-20 | Once Caldas – América de Cali | Ev 1.5 Üst | 1.82 | 1.84 | +1.10% |
