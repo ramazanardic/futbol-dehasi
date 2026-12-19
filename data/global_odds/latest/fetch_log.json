@@ -1,52 +1,50 @@
 {
- "started_utc": "2026-12-19T08:19:18+00:00",
+ "started_utc": "2026-12-19T08:49:49+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 202,
-  "smarkets_markets": 19970,
-  "smarkets_contracts": 22484,
-  "smarkets_markets_illiquid": 5434,
-  "smarkets_references": 148,
-  "smarkets_references_ah": 44,
-  "matchbook_events": 302,
-  "matchbook_references": 124,
-  "matchbook_references_ah": 121,
-  "polymarket_events": 600,
-  "polymarket_references": 128,
-  "the_odds_api_references": 1,
-  "references_total": 959,
-  "usable_refreshed": 401
+  "smarkets_markets": 20106,
+  "smarkets_contracts": 22630,
+  "smarkets_markets_illiquid": 5438,
+  "smarkets_references": 143,
+  "smarkets_references_ah": 48,
+  "matchbook_events": 301,
+  "matchbook_references": 123,
+  "matchbook_references_ah": 120,
+  "polymarket_events": 654,
+  "polymarket_references": 133,
+  "the_odds_api_references": 0,
+  "references_total": 961,
+  "usable_refreshed": 399
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-16T23:18:41.343954Z",
+   "created": "2026-12-18T09:00:02.755626Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/malaysia-liga-super/2026/12/19/08-30/pulau-pinang-vs-negeri-sembilan-fa",
+   "full_slug": "/sport/football/myanmar-national-league/2026/12/19/09-00/ayeyawady-united-fc-vs-sagaing-united-fc",
    "hidden": false,
-   "id": "45506307",
+   "id": "45508515",
    "inplay_enabled": true,
-   "modified": "2026-12-19T07:49:42.788106Z",
-   "name": "Pulau Pinang vs Negeri Sembilan FA",
-   "parent_id": "42109619",
+   "modified": "2026-12-19T08:46:48.443605Z",
+   "name": "Ayeyawady United FC vs Sagaing United FC",
+   "parent_id": "41615964",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "PUL vs. NEG",
-   "slug": "pulau-pinang-vs-negeri-sembilan-fa",
+   "short_name": "AYE vs. SAG",
+   "slug": "ayeyawady-united-fc-vs-sagaing-united-fc",
    "special_rules": "",
    "start_date": "2026-12-19",
-   "start_datetime": "2026-12-19T08:30:00Z",
+   "start_datetime": "2026-12-19T09:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "city": "Malaysia",
-    "country_code": "MYS",
-    "country_name": "Malaysia",
-    "name": "City Stadium, Penang",
+    "country_code": "MMR",
+    "country_name": "Myanmar",
     "neutral": false
    }
   },
@@ -61,13 +59,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-11-29T19:33:55.793Z",
+   "created": "2026-11-30T13:03:27.099Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45473267",
+   "event_id": "45474378",
    "hidden": false,
-   "id": "182348198",
+   "id": "182497603",
    "info": {
     "reason": ""
    },
@@ -75,7 +73,7 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-19T08:06:46.151Z",
+   "modified": "2026-12-18T07:34:20.639Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -97,33 +95,33 @@
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 198,
    "DOUBLE_CHANCE | Double chance": 198,
    "WINNER_DNB | Draw No Bet": 198,
-   "EXACT_GOALS | Exact goals": 190,
-   "ODD_EVEN | Odd or even score": 190,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 189,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 189,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 189,
-   "SCORE_RANGE | Goal range": 189,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 185,
-   "HALF_FULL | Half-time/full-time": 183,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 183,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 183,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 183,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 183,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 183,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 183,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 183,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 183,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 183,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 182,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 182,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 182,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 182,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 182,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 182,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 182,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 182,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 182,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 179,
+   "EXACT_GOALS | Exact goals": 192,
+   "ODD_EVEN | Odd or even score": 192,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 191,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 191,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 191,
+   "SCORE_RANGE | Goal range": 191,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 188,
+   "HALF_FULL | Half-time/full-time": 185,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 185,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 185,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 185,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 185,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 185,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 185,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 185,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 185,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 185,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 184,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 184,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 184,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 184,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 184,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 184,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 184,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 184,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 184,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 181,
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 67,
    "BTTS_AND_OVER | Both teams to score and over/under 4.5": 67,
    "LAST_TEAM_TO_SCORE | Last team to score": 60,
@@ -144,54 +142,54 @@
    "CORNERS_OVER_UNDER | Over/under 10.5 corners": 45
   },
   "smarkets_contract": {
-   "competitor_id": 209190,
+   "competitor_id": 200249,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-11-29T19:33:55.830Z",
+   "created": "2026-11-30T13:03:27.351Z",
    "display_order": 0,
    "hidden": false,
-   "id": "502244998",
+   "id": "502623737",
    "info": {},
-   "market_id": "182348198",
-   "modified": "2026-11-29T19:33:55.830Z",
-   "name": "Melbourne City",
+   "market_id": "182497603",
+   "modified": "2026-11-30T13:03:27.351Z",
+   "name": "Konyaspor",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "502244998": {
+   "502623737": {
     "bids": [
      {
-      "price": 4237,
-      "quantity": 2360391
+      "price": 7692,
+      "quantity": 2013911
      },
      {
-      "price": 4132,
-      "quantity": 2420136
+      "price": 7634,
+      "quantity": 9478283
      },
      {
-      "price": 4098,
-      "quantity": 1493652
+      "price": 7519,
+      "quantity": 6267464
      },
      {
-      "price": 4032,
-      "quantity": 13078087
+      "price": 7463,
+      "quantity": 117110
      }
     ],
     "offers": [
      {
-      "price": 4310,
-      "quantity": 12363388
+      "price": 7752,
+      "quantity": 44584529
      },
      {
-      "price": 4348,
-      "quantity": 1769285
+      "price": 7812,
+      "quantity": 4570384
      },
      {
-      "price": 4425,
-      "quantity": 11929600
+      "price": 7874,
+      "quantity": 4702500
      }
     ]
    }
@@ -1009,82 +1007,62 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35153933719400002,
-   "id": 35161962237100002,
+   "event-id": 35143337631500023,
+   "id": 35143338929800023,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-19T08:30:00.000Z",
+   "start": "2026-12-19T10:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "+1.5/2.0",
+   "asian-handicap": "+0.5/1.0",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
    "number-of-winners": 1,
    "runners": [
     {
-     "prices": [
-      {
-       "available-amount": 102.15947,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.23,
-       "decimal-odds": 1.23,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-19T07:58:33.093Z",
-     "event-id": 35153933719400002,
-     "id": 35161962239301002,
-     "market-id": 35161962237100002,
-     "name": "Abahani Limited (+1.5/2.0)",
+     "prices": [],
+     "last-price-update-time": "2026-12-19T08:06:38.760Z",
+     "event-id": 35143337631500023,
+     "id": 35143338931400023,
+     "market-id": 35143338929800023,
+     "name": "Araz-Naxçivan PFK (+0.5/1.0)",
      "status": "open",
-     "asian-handicap": "+1.5/2.0",
+     "asian-handicap": "+0.5/1.0",
      "volume": 0.0,
-     "event-participant-id": 35153933722800002
+     "event-participant-id": 35143337636600023
     },
     {
-     "prices": [
-      {
-       "available-amount": 11.60845,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 5.4,
-       "decimal-odds": 5.4,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-19T07:58:33.093Z",
-     "event-id": 35153933719400002,
-     "id": 35161962239600002,
-     "market-id": 35161962237100002,
-     "name": "Mohammedan Dhaka (-1.5/2.0)",
+     "prices": [],
+     "last-price-update-time": "2026-12-19T08:06:38.760Z",
+     "event-id": 35143337631500023,
+     "id": 35143338931701023,
+     "market-id": 35143338929800023,
+     "name": "Shamakhi FK (-0.5/1.0)",
      "status": "open",
-     "asian-handicap": "-1.5/2.0",
+     "asian-handicap": "-0.5/1.0",
      "volume": 0.0,
-     "event-participant-id": 35153933723100002
+     "event-participant-id": 35143337637000023
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 2380,
-   "total | Total": 1296,
-   "total | 1st Half Total": 497,
-   "other | Match Result and Total Goals": 178,
-   "one_x_two | Match Odds": 164,
-   "both_to_score | Both Teams To Score": 164,
-   "correct_score | Correct Score": 164,
-   "other | Double Chance": 164,
-   "other | Draw No Bet": 164,
-   "other | Half-time Result": 156,
-   "total | Home Team Total Goals": 141,
-   "total | Away Team Total Goals": 141,
-   "half_time_full_time | Half Time/Full Time": 97,
-   "other | Match Result and Both Teams To Score": 67,
-   "other | Odd or Even Total": 67,
+   "handicap | Handicap": 2416,
+   "total | Total": 1312,
+   "total | 1st Half Total": 503,
+   "other | Match Result and Total Goals": 176,
+   "one_x_two | Match Odds": 166,
+   "both_to_score | Both Teams To Score": 166,
+   "correct_score | Correct Score": 166,
+   "other | Draw No Bet": 166,
+   "other | Double Chance": 166,
+   "other | Half-time Result": 158,
+   "total | Away Team Total Goals": 138,
+   "total | Home Team Total Goals": 138,
+   "half_time_full_time | Half Time/Full Time": 95,
+   "other | Match Result and Both Teams To Score": 66,
+   "other | Odd or Even Total": 66,
    "other | Away Team To Win To Nil": 18,
    "other | Home Team To Win To Nil": 18,
    "to_qualify | To Qualify": 8,
@@ -1105,19 +1083,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-19T08:23:25+00:00",
+  "last_seen_utc": "2026-12-19T08:53:54+00:00",
   "last_used": 220,
   "last_remaining": 280
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 2,
-  "allowance": 77,
+  "credits_spent": 0,
+  "allowance": 76,
   "remaining": 280,
-  "markets": "h2h,totals,spreads",
-  "leagues_due": 1,
-  "leagues_priced": 1,
-  "matches_priced": 1,
+  "markets": "h2h,totals",
+  "leagues_due": 0,
+  "leagues_priced": 0,
+  "matches_priced": 0,
   "window_min": [
    2.0,
    45.0
@@ -1126,6 +1104,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-19T08:23:25+00:00",
+ "finished_utc": "2026-12-19T08:54:00+00:00",
  "refresh_status": "published"
 }
