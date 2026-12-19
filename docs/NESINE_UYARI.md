@@ -2,7 +2,7 @@
 
 ## Gecikme taraması kaldırıldı (Aralık 2026)
 
-`nesine-uyari` iş akışı ve `scripts/nesine_uyari.py` sadeleştirmede kaldırıldı: ölçümler motorun piyasa kadar iyi
+`nesine-uyari` iş akışı ve `nesine_uyari.py` betiği sadeleştirmede kaldırıldı: ölçümler motorun piyasa kadar iyi
 olduğunu ama piyasadan iyi olmadığını gösterdi. Eski uyarı satırları `data/ileri_kayit/<YYYY-AA>/uyari.jsonl`
 defterinde kalır; ileri kayıt özeti, haftalık karne ve lig karnesi onları `uyari` türüyle okumaya devam eder.
 `src/quantfoot/markets/nesine_uyari.py` modülü kalır, çünkü günün maçları komutu değer listesinde kaynak kalitesini

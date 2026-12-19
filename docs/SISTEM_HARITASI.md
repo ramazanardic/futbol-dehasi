@@ -92,7 +92,7 @@ Bu dokuz iş dışında zamanlanmış iş yoktur. 19 Aralık sadeleştirmesinde 
 - `dal-temizligi` iş akışı (yalnız elle): PR'ı birleşmiş ya da main'de olmayan commit'i bulunmayan dalları önce listeler,
   "sil" işaretlenirse siler. Birleşmemiş iş taşıyan dallara dokunmaz.
 - 19 Aralık sadeleştirmesi (ölçüm: motor piyasa kadar iyi, piyasadan iyi değil): bahis odaklı ve tek seferlik dokuz
-  iş akışı ve yalnız onların kullandığı kod kaldırıldı. Nesine gecikme uyarısı (`scripts/nesine_uyari.py`; modülü
+  iş akışı ve yalnız onların kullandığı kod kaldırıldı. Nesine gecikme uyarısı (`nesine_uyari.py` betiği; modülü
   günün maçları kullandığı için kalır), Polymarket/Kalshi radarı (`poly_para_akisi`, `poly_kor`, `poly_motivasyon`,
   `kalshi_tarama`, `kalshi_client`, `motivasyon`), maç başına giriş denetimi (`arastirma_kapsam`), Faz 6 gölge kaydı
   (22 kayıt, 5 sonuç; İlk Motor'dan farkı sıfırdan ayrışmıyor; `docs/FAZ6_MOTOR.md`), v5 veri akışı (Club Elo

@@ -95,7 +95,7 @@ gerekir; `AGENTS.md` deney motorunun otomatik üretime alınmasını yasaklar.
 
 Fiyatsız maç motorunun (Dixon-Coles + LightGBM stacking) canlı gölge kaydı 18-19 Aralık 2026 arasında çalıştı:
 22 maç kaydı, 5'i doğrulanmış sonuçla eşleşti. MS 1X2 log-loss farkı DC+GBM − İlk Motor = −0,063 (%95 aralık
-−0,168 / +0,042, n=5): sıfırdan ayrışmıyor. Sadeleştirmede `faz6-golge` iş akışı, `scripts/faz6_golge.py`,
+−0,168 / +0,042, n=5): sıfırdan ayrışmıyor. Sadeleştirmede `faz6-golge` iş akışı, `faz6_golge.py` betiği,
 `evaluation/faz6_golge.py` ve `ileri-kayit` içindeki gölge adımı kaldırıldı. Geçmiş kayıt
 `data/ileri_kayit/2026-12/faz6_golge.jsonl` ve son ölçüm `reports/ileri_kayit/FAZ6_GOLGE.md` arşivde kalır;
 kod gerekirse git geçmişinden geri alınabilir.
