@@ -1,14 +1,14 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 19.12 20:08 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 19.12 20:38 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
-- 9 seçim sonuçlandı, 5 tuttu (%55,6). Ortalama oran 1,58. Getiri -17,2% (± 52,3 puan), toplam -1,55 birim.
-- MS: 9 seçim, isabet %55,6, oran 1,58, getiri -17,2%.
+- 10 seçim sonuçlandı, 5 tuttu (%50,0). Ortalama oran 1,57. Getiri -25,5% (± 49,5 puan), toplam -2,55 birim.
+- MS: 10 seçim, isabet %50,0, oran 1,57, getiri -25,5%.
 - Örnek küçük: birkaç yüz seçim olmadan getiri şanstan ayrılmaz.
 - Arşiv beklentisi: 4414 seçim, isabet %64,1, oran 1,62, getiri +3,1% (± 2,3 puan).
-- Sonucu beklenen seçim: 1.
+- Sonucu beklenen seçim: 0.
 
 ## Önümüzdeki 24 saat
 
@@ -16,6 +16,7 @@ Güncelleme: 19.12 20:08 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 
 ## Son sonuçlananlar
 
+- 19.12 18:00 AFC Bournemouth - Coventry City FC: MS 1 1,46, tutmadı
 - 19.12 18:00 SK Beveren - KV Mechelen: MS 1 1,82, tutmadı
 - 19.12 17:30 Bayer Leverkusen - Eintracht Frankfurt: MS 1 1,47, tuttu
 - 19.12 17:30 SV Elversberg - Hamburger SV: MS 1 1,75, tutmadı

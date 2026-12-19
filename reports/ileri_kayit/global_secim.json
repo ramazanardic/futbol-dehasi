@@ -1,33 +1,33 @@
 {
- "uretim_utc": "2026-12-19T17:08:49+00:00",
+ "uretim_utc": "2026-12-19T17:38:11+00:00",
  "kural": {
   "min_olasilik": 0.55,
   "taban_oran": 1.3
  },
  "toplam": {
-  "secim": 9,
+  "secim": 10,
   "tuttu": 5,
-  "isabet": 0.5556,
-  "oran": 1.581,
-  "getiri": -0.1722,
-  "aralik": 0.5227,
-  "kar_birim": -1.55
+  "isabet": 0.5,
+  "oran": 1.569,
+  "getiri": -0.255,
+  "aralik": 0.4948,
+  "kar_birim": -2.55
  },
  "pazar": {
   "MS": {
-   "secim": 9,
+   "secim": 10,
    "tuttu": 5,
-   "isabet": 0.5556,
-   "oran": 1.581,
-   "getiri": -0.1722,
-   "aralik": 0.5227,
-   "kar_birim": -1.55
+   "isabet": 0.5,
+   "oran": 1.569,
+   "getiri": -0.255,
+   "aralik": 0.4948,
+   "kar_birim": -2.55
   },
   "2.5": {
    "secim": 0
   }
  },
- "sonuc_bekleyen": 1,
+ "sonuc_bekleyen": 0,
  "yakin": [],
  "son": [
   {
@@ -180,6 +180,23 @@
    "lig": "B1",
    "oran": 1.82,
    "pinnacle_oran": 1.76,
+   "secim": "MS 1",
+   "tuttu": 0
+  },
+  {
+   "adil_p": 0.69548,
+   "away": "Coventry City FC",
+   "buro": "onexbet",
+   "fark": 0.01541,
+   "fetched_utc": "2026-12-19T14:38:39+00:00",
+   "home": "AFC Bournemouth",
+   "id": "202612191500-afc-bournemouth-coventry-city-fc",
+   "kayit_utc": "2026-12-19T14:39:44+00:00",
+   "kickoff_utc": "2026-12-19T15:00:00+00:00",
+   "kural": "p>=0.55, oran>=1.30, oran>adil",
+   "lig": "E0",
+   "oran": 1.46,
+   "pinnacle_oran": 1.42,
    "secim": "MS 1",
    "tuttu": 0
   }
