@@ -1,24 +1,24 @@
 {
- "started_utc": "2026-12-19T07:24:24+00:00",
+ "started_utc": "2026-12-19T07:31:46+00:00",
  "errors": [],
  "counts": {
   "fixtures.csv": 179,
   "new_league_fixtures.csv": 25,
-  "matchbook_events": 306,
+  "matchbook_events": 304,
   "matchbook_references": 205,
-  "matchbook_references_ah": 196,
-  "polymarket_events": 1455,
+  "matchbook_references_ah": 198,
+  "polymarket_events": 1454,
   "polymarket_references": 294,
   "the_odds_api_references": 0,
   "smarkets_events": 375,
-  "smarkets_markets": 37195,
-  "smarkets_contracts": 37475,
-  "smarkets_markets_illiquid": 9473,
-  "smarkets_references": 247,
-  "smarkets_references_ah": 55,
+  "smarkets_markets": 37198,
+  "smarkets_contracts": 37473,
+  "smarkets_markets_illiquid": 9447,
+  "smarkets_references": 244,
+  "smarkets_references_ah": 58,
   "usable_carried": 0,
-  "references_total": 948,
-  "usable_refreshed": 746,
+  "references_total": 945,
+  "usable_refreshed": 743,
   "season_2627_files": 22,
   "season_2627_rows": 3288,
   "new_league_files": 16,
@@ -1161,8 +1161,8 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 3961,
-   "total | Total": 2177,
+   "handicap | Handicap": 3967,
+   "total | Total": 2180,
    "total | 1st Half Total": 851,
    "other | Match Result and Total Goals": 396,
    "total | Home Team Total Goals": 323,
@@ -1293,7 +1293,7 @@
    "SECOND_HALF_EXACT_GOALS | Second half exact goals": 329,
    "WINNER_AND_OVER | Winner and over/under 1.5": 322,
    "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 322,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 322,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 321,
    "FIRST_HALF_EXACT_GOALS | First half exact goals": 316,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 309,
    "EXACT_GOALS | Exact goals": 302,
@@ -1373,7 +1373,7 @@
  },
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-19T07:25:07+00:00",
+  "last_seen_utc": "2026-12-19T07:32:30+00:00",
   "last_used": 218,
   "last_remaining": 282
  },
@@ -1394,6 +1394,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-19T07:30:39+00:00",
+ "finished_utc": "2026-12-19T07:38:08+00:00",
  "refresh_status": "published"
 }
