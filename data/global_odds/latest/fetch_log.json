@@ -1,20 +1,20 @@
 {
- "started_utc": "2026-12-19T22:51:16+00:00",
+ "started_utc": "2026-12-19T23:21:16+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 8,
-  "smarkets_markets": 634,
-  "smarkets_contracts": 831,
-  "smarkets_markets_illiquid": 214,
+  "smarkets_markets": 635,
+  "smarkets_contracts": 829,
+  "smarkets_markets_illiquid": 208,
   "smarkets_references": 2,
-  "smarkets_references_ah": 1,
-  "matchbook_events": 141,
+  "smarkets_references_ah": 0,
+  "matchbook_events": 148,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
-  "polymarket_events": 20,
+  "polymarket_events": 12,
   "polymarket_references": 0,
   "the_odds_api_references": 0,
-  "references_total": 599,
+  "references_total": 601,
   "usable_refreshed": 4
  },
  "samples": {
@@ -22,34 +22,32 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-16T03:59:48.011986Z",
+   "created": "2026-12-17T13:34:39.230529Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/colombia-cup/2026/12/19/23-00/once-caldas-vs-america-de-cali",
+   "full_slug": "/sport/football/honduras-liga-nacional-de-futbol/2026/12/20/00-00/olimpia-vs-marathon",
    "hidden": false,
-   "id": "45504578",
+   "id": "45507686",
    "inplay_enabled": true,
-   "modified": "2026-12-19T22:49:41.859355Z",
-   "name": "Once Caldas vs América de Cali",
-   "parent_id": "41593859",
+   "modified": "2026-12-19T23:06:43.364496Z",
+   "name": "Olimpia vs Marathón",
+   "parent_id": "41995303",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ONC vs. AMR",
-   "slug": "once-caldas-vs-america-de-cali",
+   "short_name": "OLI vs. MAR",
+   "slug": "olimpia-vs-marathon",
    "special_rules": "",
-   "start_date": "2026-12-19",
-   "start_datetime": "2026-12-19T23:00:00Z",
+   "start_date": "2026-12-20",
+   "start_datetime": "2026-12-20T00:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 36553,
-    "city": "Colombia",
-    "country_code": "COL",
-    "country_name": "Colombia",
-    "latitude": 5.0572139,
-    "longitude": -75.4923249,
-    "name": "Estadio Palogrande",
+    "capacity": 35000,
+    "city": "Honduras",
+    "country_code": "HND",
+    "country_name": "Honduras",
+    "name": "Estadio Tiburcio Carías Andino",
     "neutral": false
    }
   },
@@ -64,13 +62,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-16T03:59:48.178Z",
+   "created": "2026-12-17T13:34:39.357Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45504578",
+   "event_id": "45507686",
    "hidden": false,
-   "id": "185985937",
+   "id": "186276034",
    "info": {
     "reason": ""
    },
@@ -78,7 +76,7 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-19T22:21:02.492Z",
+   "modified": "2026-12-19T22:53:14.523Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -100,6 +98,7 @@
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 8,
    "DOUBLE_CHANCE | Double chance": 8,
    "WINNER_DNB | Draw No Bet": 8,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 8,
    "WINNER_AND_OVER | Winner and over/under 1.5": 7,
    "WINNER_AND_OVER | Winner and over/under 3.5": 7,
    "WINNER_AND_OVER | Winner and over/under 4.5": 7,
@@ -110,7 +109,6 @@
    "ODD_EVEN | Odd or even score": 7,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 7,
    "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 7,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 7,
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 7,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 7,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 7,
@@ -119,7 +117,6 @@
    "FIRST_HALF_ODD_EVEN | First half odd or even score": 7,
    "FIRST_HALF_EXACT_GOALS | First half exact goals": 7,
    "SECOND_HALF_WINNER_3_WAY | Second half result": 7,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 7,
    "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 7,
    "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 7,
    "SECOND_HALF_ODD_EVEN | Second half odd or even score": 7,
@@ -127,82 +124,59 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 7,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 7,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 7,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 6,
    "TO_QUALIFY | To qualify": 2,
-   "ASIAN_HANDICAP | Asian Handicap Once Caldas -2.5 / América de Cali +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Once Caldas -2.0 / América de Cali +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Once Caldas -1.5 / América de Cali +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Once Caldas -1.0 / América de Cali +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Once Caldas -0.5 / América de Cali +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Once Caldas +0.5 / América de Cali -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Once Caldas +1.0 / América de Cali -1.0": 1,
-   "HANDICAP_3_WAY | Handicap Once Caldas -1.0 / América de Cali +1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Once Caldas -1.0 / América de Cali +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Once Caldas -0.5 / América de Cali +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Once Caldas +0.5 / América de Cali -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Once Caldas -2.0 / América de Cali +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Once Caldas -1.0 / América de Cali +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Once Caldas +1.0 / América de Cali -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Once Caldas +2.0 / América de Cali -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Once Caldas over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Once Caldas over/under 1.5 goals": 1
+   "ASIAN_HANDICAP | Asian Handicap Olimpia -2.5 / Marathón +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Olimpia -2.0 / Marathón +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Olimpia -1.5 / Marathón +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Olimpia -1.0 / Marathón +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Olimpia -0.5 / Marathón +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Olimpia +0.5 / Marathón -0.5": 1,
+   "HANDICAP_3_WAY | Handicap Olimpia -1.0 / Marathón +1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Olimpia -1.5 / Marathón +1.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Olimpia -1.0 / Marathón +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Olimpia -0.5 / Marathón +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Olimpia +0.5 / Marathón -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Olimpia -2.0 / Marathón +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Olimpia -1.0 / Marathón +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Olimpia +1.0 / Marathón -1.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Olimpia over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Olimpia over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Olimpia over/under 2.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 277776,
+   "competitor_id": 805927,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-16T03:59:48.362Z",
+   "created": "2026-12-17T13:34:39.394Z",
    "display_order": 0,
    "hidden": false,
-   "id": "511702858",
+   "id": "512412587",
    "info": {},
-   "market_id": "185985937",
-   "modified": "2026-12-16T03:59:48.362Z",
-   "name": "Once Caldas",
+   "market_id": "186276034",
+   "modified": "2026-12-17T13:34:39.394Z",
+   "name": "Olimpia",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "511702858": {
+   "512412587": {
     "bids": [
      {
-      "price": 5128,
-      "quantity": 1410709
+      "price": 5405,
+      "quantity": 109343
      },
      {
-      "price": 5102,
-      "quantity": 1910200
-     },
-     {
-      "price": 5076,
-      "quantity": 13009000
-     },
-     {
-      "price": 5051,
-      "quantity": 1979806
+      "price": 5319,
+      "quantity": 4222801
      }
     ],
     "offers": [
      {
-      "price": 5155,
-      "quantity": 454082
-     },
-     {
-      "price": 5236,
-      "quantity": 2099076
-     },
-     {
-      "price": 5263,
-      "quantity": 1513091
-     },
-     {
-      "price": 5348,
-      "quantity": 6505830
-     },
-     {
-      "price": 5405,
-      "quantity": 99020
+      "price": 5917,
+      "quantity": 2426063
      }
     ]
    }
@@ -801,110 +775,110 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35143671704700023,
-   "id": 35143673097700023,
+   "event-id": 35170752246600002,
+   "id": 35170796871300002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-19T23:00:00.000Z",
+   "start": "2026-12-20T01:30:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "+0.5/1.0",
+   "handicap": 1,
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 101.24225,
-   "lay-overround": 98.98359,
+   "back-overround": 105.57645,
+   "lay-overround": 94.46721,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 200.26498,
+       "available-amount": 722.47022,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.15,
-       "decimal-odds": 1.15,
+       "odds": 1.14,
+       "decimal-odds": 1.14,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 388.43493,
+       "available-amount": 102.19753,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.17,
-       "decimal-odds": 1.17,
+       "odds": 1.22,
+       "decimal-odds": 1.22,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-19T22:51:11.051Z",
-     "event-id": 35143671704700023,
-     "id": 35143673098400023,
-     "market-id": 35143673097700023,
-     "name": "Once Caldas (+0.5/1.0)",
+     "last-price-update-time": "2026-12-19T21:15:26.238Z",
+     "event-id": 35170752246600002,
+     "id": 35170796873500002,
+     "market-id": 35170796871300002,
+     "name": "CD Fas +1.0",
      "status": "open",
-     "asian-handicap": "+0.5/1.0",
+     "handicap": 1,
      "volume": 0.0,
-     "event-participant-id": 35143671710100023
+     "event-participant-id": 35170752251200002
     },
     {
      "prices": [
       {
-       "available-amount": 20.76728,
+       "available-amount": 11.11122,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 7.0,
-       "decimal-odds": 7.0,
+       "odds": 5.6,
+       "decimal-odds": 5.6,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.5544,
+       "available-amount": 51.08414,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 7.4,
-       "decimal-odds": 7.4,
+       "odds": 8.0,
+       "decimal-odds": 8.0,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-19T22:51:11.051Z",
-     "event-id": 35143671704700023,
-     "id": 35143673098701023,
-     "market-id": 35143673097700023,
-     "name": "América de Cali (-0.5/1.0)",
+     "last-price-update-time": "2026-12-19T21:15:26.238Z",
+     "event-id": 35170752246600002,
+     "id": 35170796873701002,
+     "market-id": 35170796871300002,
+     "name": "Internacional Santa Tecla -1.0",
      "status": "open",
-     "asian-handicap": "-0.5/1.0",
+     "handicap": -1,
      "volume": 0.0,
-     "event-participant-id": 35143671710700023
+     "event-participant-id": 35170752251700002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 32,
+   "handicap | Handicap": 35,
    "total | Total": 16,
    "total | 1st Half Total": 6,
    "one_x_two | Match Odds": 2,
    "both_to_score | Both Teams To Score": 2,
    "correct_score | Correct Score": 2,
-   "to_qualify | To Qualify": 2,
    "other | Draw No Bet": 2,
+   "other | Half-time Result": 2,
    "other | Double Chance": 2,
-   "other | Half-time Result": 2
+   "to_qualify | To Qualify": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-19T22:51:52+00:00",
+  "last_seen_utc": "2026-12-19T23:21:52+00:00",
   "last_used": 304,
   "last_remaining": 196
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 1,
+  "allowance": 2,
   "remaining": 196,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -918,6 +892,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-19T22:51:56+00:00",
+ "finished_utc": "2026-12-19T23:21:52+00:00",
  "refresh_status": "published"
 }
