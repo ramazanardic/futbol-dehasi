@@ -1114,8 +1114,10 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
     return "\n".join(lines)
 
 
+KADRO_JOINT = "2.5 Üst + KG Var"
 KADRO_GROUPS = (("MS (1X2)", "kapanis", ("MS 1", "MS X", "MS 2")), ("2.5 Alt/Üst", "kapanis", ("2.5 Üst",)),
-                ("KG", "kapanis", ("KG Var",)), ("İY (1X2)", "yari", ("İY 1", "İY X", "İY 2")))
+                ("KG", "kapanis", ("KG Var",)), (KADRO_JOINT, "kapanis", (KADRO_JOINT,)),
+                ("İY (1X2)", "yari", ("İY 1", "İY X", "İY 2")))
 
 
 def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
@@ -1154,18 +1156,36 @@ def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
             reasons[why or "neden kaydı yok"] += 1
     out: dict[str, Any] = {"kayit": len(first), "haric": len(excluded.difference(first)), "uygulanan": len(applied),
                            "nedenler": dict(reasons), "gruplar": []}
+    out["kaleci"] = []
     for name, field, keys in KADRO_GROUPS:
         diffs = []
+        keeper = []
         for k in applied:
             s = res.get(k["id"])
             if s is None:
                 continue
+            if name == KADRO_JOINT:
+                # The joint event must be frozen on both sides with its own timely goal quote.
+                cutoff = fixture_time(k.get("ilk11_kabul_utc"))
+                goal = fixture_time(k.get("ou25_fiyat_utc"))
+                if not k.get("ou25") or not goal or not cutoff or goal >= cutoff or not k.get("fiyat_utc"):
+                    continue
+                pair = [(k.get(side) or {}).get(field, {}).get(name) for side in ("once", "sonra")]
+                if any(type(v) not in (int, float) or not 0 <= v <= 1 for v in pair):
+                    continue
             a = _vector((k.get("sonra") or {}).get(field) or {}, keys)
             b = _vector((k.get("once") or {}).get(field) or {}, keys)
             i = _index(keys, s.get("ft"), s.get("ht"))
             if a is None or b is None or i is None:
                 continue
             diffs.append(math.log(max(b[i], EPS)) - math.log(max(a[i], EPS)))
+            if len(keys) == 1:
+                groups = k.get("eksik_grup") or {}
+                gk = [(groups.get(side) or {}).get("GK") for side in ("ev", "dep")]
+                if all(type(v) in (int, float) and math.isfinite(v) and v >= 0 for v in gk) and any(gk):
+                    keeper.append(diffs[-1])
+        if keeper:
+            out["kaleci"].append({"pazar": name, "n": len(keeper), "fark": sum(keeper) / len(keeper)})
         if diffs:
             m = sum(diffs) / len(diffs)
             sd = math.sqrt(sum((d - m) ** 2 for d in diffs) / max(len(diffs) - 1, 1))
@@ -1202,7 +1222,7 @@ def kadro_trial_valid(row: dict) -> bool:
 
 
 def kadro_trial_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
-    trials = [{**row, **row["erken_fiyat_deneyi"], "uygulandi": True} for row in kadro if kadro_trial_valid(row)]
+    trials = [{**row, "ou25": None, "ou25_fiyat_utc": None, **row["erken_fiyat_deneyi"], "uygulandi": True} for row in kadro if kadro_trial_valid(row)]
     known = [row for row in sonuclar if result_known_at(row) is not None]
     stats = kadro_scores(trials, known)
     stats["sonuclanan"] = next((g["n"] for g in stats["gruplar"] if g["pazar"] == "MS (1X2)"), 0)
@@ -1233,6 +1253,15 @@ def _kadro_section(kadro: list[dict], sonuclar: list[dict]) -> list[str]:
     if trial["gruplar"]:
         lines += ["| Pazar | Maç | Log-loss farkı |", "| --- | ---: | ---: |"]
         lines += [f"| {g['pazar']} | {g['n']} | {g['fark']:+.4f} ±{g['ci']:.4f} |" for g in trial["gruplar"]]
+    lines += ["", "Birleşik pazar yalnız ilk 11 öncesi gol fiyatı ve iki kayıtlı ortak olasılık varsa ölçülür. "
+              "Eski kayıtlar tekil olasılıkların çarpımıyla tamamlanmaz."]
+    if ks["kaleci"] or trial["kaleci"]:
+        lines += ["", "### Düzenli kalecisi eksik takımların maçları", "",
+                  "Aynı maçta başka eksikler de olabilir. Fark tüm kadro güncellemesini ölçer. "
+                  "Küçük örneklemlerden kaleci etkisi çıkarılamaz.", "",
+                  "| Kayıt | Pazar | Maç | Log-loss farkı |", "|---|---|---:|---:|"]
+        for source, stats in (("Ana", ks), ("Erken fiyat", trial)):
+            lines.extend(f"| {source} | {g['pazar']} | {g['n']} | {g['fark']:+.4f} |" for g in stats["kaleci"])
     return lines + [""]
 
 

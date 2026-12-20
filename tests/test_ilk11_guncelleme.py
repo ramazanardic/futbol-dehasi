@@ -442,7 +442,8 @@ def test_unverifiable_legacy_cache_is_refetched(tmp_path, monkeypatch):
     assert espn.past_starters("77")["event_id"] == "77" and calls == ["77"]
 
 
-def test_early_price_trial_is_frozen_separately_and_graded(tmp_path, monkeypatch):
+@pytest.mark.parametrize("with_goal_source", [True, False])
+def test_early_price_trial_is_frozen_separately_and_graded(tmp_path, monkeypatch, with_goal_source):
     mod = _script()
     mod._ISLENEN.clear()
     monkeypatch.setattr(M.kh, "load_effects", lambda: EFFECTS)
@@ -451,6 +452,8 @@ def test_early_price_trial_is_frozen_separately_and_graded(tmp_path, monkeypatch
     early = {**rec, "x12_kickoff_utc": rec["kickoff_utc"],
              "ou25_kickoff_utc": rec["kickoff_utc"], "ou25_fetched_utc": "2026-12-11T18:44Z",
              "fetched_utc": "2026-12-11T18:30Z", "kayit_utc": "2026-12-11T18:44:30Z"}
+    if with_goal_source:
+        early["ou25_source"] = "Pinnacle"
     led.append("fiyatlar", [early])
     args = argparse.Namespace(kok=led.root, cikti=tmp_path / "c", ufuk=100, defter=True)
     now = IK.utc("2026-12-11T19:00Z")
@@ -461,6 +464,22 @@ def test_early_price_trial_is_frozen_separately_and_graded(tmp_path, monkeypatch
     assert staged["once"] != staged["sonra"] and led.read("kadro") == [row]
     result = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": "2026-12-11T22:00Z",
               "ft": [0, 2]}
+    joint = IK.KADRO_JOINT
+    if not with_goal_source:
+        assert joint not in staged["once"]["kapanis"] and joint not in staged["sonra"]["kapanis"]
+        assert IK.kadro_trial_scores([row], [result])["sonuclanan"] == 1
+        return
+    for side in ("once", "sonra"):
+        book = staged[side]["kapanis"]
+        assert 0 < book[joint] <= min(book["2.5 Üst"], book["KG Var"])
+        assert abs(book[joint] - book["2.5 Üst"] * book["KG Var"]) > .001
+    def joint_rows(trial):
+        stats = IK.kadro_trial_scores([{**row, "erken_fiyat_deneyi": trial}], [result])
+        return [g for g in stats["gruplar"] if g["pazar"] == joint]
+    assert joint_rows(staged)[0]["n"] == 1
+    assert not joint_rows({**staged, "ou25_fiyat_utc": "2026-12-11T18:46Z"})
+    assert not joint_rows({k: v for k, v in staged.items() if k != "ou25"})
+    assert not joint_rows({**staged, "once": {"kapanis": {"KG Var": .6, "2.5 Üst": .6}}})
     assert IK.kadro_trial_scores([row], [result])["sonuclanan"] == 1
     assert IK.kadro_trial_scores([row], [result])["gruplar"][0]["fark"] < 0
 
@@ -476,3 +495,18 @@ def test_early_price_trial_requires_fixture_proof_and_will_not_borrow_late_total
     for invalid in ({"x12_kickoff_utc": None}, {"fetched_utc": "2026-12-11T16:59Z"},
                     {"kayit_utc": "2026-12-11T19:01Z"}, {"fetched_utc": "2026-12-11T18:45Z"}):
         assert mod.early_lineup_price(rec, [{**early, **invalid}], now) == {}
+
+
+def test_lineup_goalkeeper_subgroup_grades_joint_once_and_requires_both_roles():
+    joint = IK.KADRO_JOINT
+    row = dict(id="gk", kickoff_utc="2026-12-11T20:00Z", kayit_utc="2026-12-11T19:02Z",
+               fiyat_utc="2026-12-11T18:30Z", ilk11_kabul_utc="2026-12-11T18:45Z",
+               ou25_fiyat_utc="2026-12-11T18:30Z", ou25=[1.9, 1.9], uygulandi=True,
+               eksik_grup={"ev": {"GK": 1}, "dep": {"GK": 0}},
+               once={"kapanis": {joint: .4}}, sonra={"kapanis": {joint: .5}})
+    final = dict(id="gk", kickoff_utc=row["kickoff_utc"], kayit_utc="2026-12-11T22:00Z", ft=[2, 1])
+    stats = IK.kadro_scores([row, row], [final])
+    assert stats["kaleci"][0]["n"] == 1 and stats["kaleci"][0]["fark"] < 0
+    assert IK.kadro_scores([row], [{**final, "ft": [1, 1]}])["kaleci"][0]["fark"] > 0
+    assert not IK.kadro_scores([{**row, "eksik_grup": {"ev": {"GK": 1}}}], [final])["kaleci"]
+    assert not IK.kadro_scores([{**row, "ou25_fiyat_utc": None}], [final])["kaleci"]
