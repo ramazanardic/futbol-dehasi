@@ -96,7 +96,8 @@ def _pct(value):
 
 def render(records, results, *, now=None):
     records = list(records)
-    groups = rankings(records, now=now or dt.datetime.now(dt.timezone.utc))
+    now = now or dt.datetime.now(dt.timezone.utc)
+    groups = rankings(records, now=now)
     verified = {row["id"]: result for row, result in _verified_pairs(records, results)}
     stats = summarize(groups, verified)
     lines = [
@@ -150,4 +151,53 @@ def render(records, results, *, now=None):
                 lines.append(f"| {rank} | {name} | {item.stamp:%d.%m %H.%M} | {item.kickoff:%H.%M} | "
                              f"{_pct(item.p)} | {status} |")
             lines += ["", "</details>", ""]
+    lines.extend(_shadow(records, verified, now))
     return "\n".join(lines)
+
+
+def _shadow(records, verified, now):
+    """Compare the models on identical prematch pools, without filling missing results."""
+    from quantfoot.models.gol_uzmani import LABELS, NAME
+
+    first = ik.prematch(r for r in records if isinstance(r.get("markets"), dict) and r["markets"])
+    engines = ("Kapanış", NAME)
+    pools = {engine: [] for engine in engines}
+    for row in first.values():
+        books = row["markets"]
+        if not all(isinstance(books.get(m), dict) and all(
+                type(books[m].get(k)) in (float, int) and 0 <= books[m][k] <= 1
+                for k in LABELS) for m in engines):
+            continue
+        for engine in engines:
+            book = {k: books[engine][k] for k in LABELS}
+            pools[engine].append(dict(row, markets={"Kapanış": book}))
+    groups = [rankings(pools[m], now=now) for m in engines]
+    if not groups[0]:
+        return []
+    stats = [summarize(g, verified) for g in groups]
+    lines = ["## Gol uzmanı · gölge karşılaştırması", "",
+             "İki model aynı maç havuzundan seçer. İlk değer Kapanış, ikinci değer adaydır. "
+             "Eksik sonuçlar isabet hesabına girmez. Canlı seçimler değişmez.", "",
+             "| TSİ | Pazar | İlk K | Seçim/model | İsabet / sonuçlanan | Brier |",
+             "|---|---|---:|---:|---|---|"]
+    for key, row in sorted(stats[0].items()):
+        hour, label, k = key
+        pair = [s[key] for s in stats]
+        hits = " · ".join(f"{r['hits']}/{r['n']}" for r in pair)
+        loss = " · ".join(f"{r['brier']:.4f}" if r["n"] else "—" for r in pair)
+        lines.append(f"| {hour} | {label} | {k} | {row['selected']} | {hits} | {loss} |")
+    lines.extend(["", "Birleşik pazarda günlük ilk beşin doğrulanan sonuçları", "",
+                  "| TSİ | Model | Tuttu | Yalnız üst | 1-1 | İkisi de olmadı |",
+                  "|---|---|---:|---:|---:|---:|"])
+    for hour in HOURS:
+        for engine, group in zip(engines, groups):
+            counts = [0]*4
+            for (h, label, _), items in group.items():
+                if h != hour or label != LABELS[2] or len(items) < 5:
+                    continue
+                for item in items[:5]:
+                    ft = verified.get(item.mid, {}).get("ft")
+                    if ft is not None:
+                        counts[int(ik.outcome(LABELS[0], ft, None)) + 2*int(ik.outcome(LABELS[1], ft, None))] += 1
+            lines.append(f"| {hour} | {engine} | {counts[3]} | {counts[1]} | {counts[2]} | {counts[0]} |")
+    return lines + [""]

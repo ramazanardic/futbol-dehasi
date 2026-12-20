@@ -381,6 +381,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
            *, clock=None, bulten_gozlem: dt.datetime | None = None, stat_forecast=None,
            research: dict[str, list[tuple[str | None, dict]]] | None = None) -> dict[str, int]:
     from quantfoot.evaluation.ileri_piyasa import verified_at
+    from quantfoot.models import gol_uzmani
     from quantfoot.evaluation.kor_pazar import forecasts as broad_forecasts
     from quantfoot.markets import nesine_deger as nd
     from quantfoot.models.kapanis_motoru import select_picks
@@ -466,6 +467,13 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                     wide_half, wide_full = {}, {}
                 if wide_half or wide_full:
                     broad = broad_forecasts(prices["x12"], prices["ou25"], league, wide_full, wide_half)
+                    if league and prices["ou25"] is not None:
+                        try:
+                            goals = gol_uzmani.forecast(league, rec["home"], rec["away"], now, ko, broad["Kapanış"])
+                            if goals:
+                                broad[gol_uzmani.NAME] = goals
+                        except (ValueError, OSError, KeyError, TypeError, OverflowError) as exc:
+                            print(f"Gol uzmanı atlandı ({exc})", file=sys.stderr)
                     if stat_forecast is not None and league:
                         context = stat_forecast(rec["home"], rec["away"], league, prices["x12"], prices["ou25"],
                                                 tarih=IK.utc(rec["kickoff_utc"]).date())

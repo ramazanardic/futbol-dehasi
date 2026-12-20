@@ -1148,3 +1148,19 @@ def test_defter_tek_klasor_duzenini_zorlar(tmp_path):
     assert led.append("kor_pazar", [row], month_of=lambda r: "2026-12-11") == 1
     with pytest.raises(ValueError):
         led.append("kor_pazar", [row], month_of=lambda r: "../disari")
+
+
+def test_goal_shadow_is_frozen_once_without_changing_primary_book(tmp_path, monkeypatch):
+    from quantfoot.models import gol_uzmani as g
+
+    led = IK.Ledger(tmp_path)
+    refs = _refs(dict(_ref(), league="TR1"))
+    trial = dict(zip(g.LABELS, [.61, .58, .47]))
+    monkeypatch.setattr(g, "forecast", lambda *args: trial)
+    S.kaydet(led, refs, T0, None, clock=lambda: T0 + dt.timedelta(seconds=5))
+    (row,) = led.read("kor_pazar")
+    assert row["markets"][g.NAME] == trial
+    assert row["markets"]["Kapanış"]["2.5 Üst"] != trial["2.5 Üst"]
+    monkeypatch.setattr(g, "forecast", lambda *args: {})
+    S.kaydet(led, refs, T0, None, clock=lambda: T0 + dt.timedelta(seconds=10))
+    assert led.read("kor_pazar") == [row]

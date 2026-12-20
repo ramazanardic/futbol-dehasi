@@ -152,6 +152,7 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 | [`quantfoot.models.glicko2`](../src/quantfoot/models/glicko2.py) | Adaptive Glicko-2 rating system for association football with off-season RD inflation. |
 | [`quantfoot.models.guven_kademesi`](../src/quantfoot/models/guven_kademesi.py) | Ölçülen isabete göre güven kademesini belirler. |
 | [`quantfoot.models.kalman`](../src/quantfoot/models/kalman.py) | Laplace-Extended Kalman Filter State-Space Poisson Goal/xG/SOT Model. |
+| [`quantfoot.models.gol_uzmani`](../src/quantfoot/models/gol_uzmani.py) | Üst, KG ve ortak olay için gölge model. |
 | [`quantfoot.models.kapanis_motoru`](../src/quantfoot/models/kapanis_motoru.py) | Kapanış Motoru: closing-anchored market engine with calibrated derived markets and honest pick selection. |
 | [`quantfoot.models.kapanis_site`](../src/quantfoot/models/kapanis_site.py) | Panel (site) tahmini için Kapanış Motoru + Yarı Motoru köprüsü. |
 | [`quantfoot.models.llm_baglam`](../src/quantfoot/models/llm_baglam.py) | Araştırma bulgularını ve risk işaretlerini işler. |

@@ -179,3 +179,19 @@ kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` al
 Her ay için önce `data/ileri_kayit/YYYY-AA/nesine.jsonl.gz`, ardından varsa yeni `nesine.jsonl` okunur. Yeni gözlemler düz dosyaya eklenir. Sıkıştırma eski gzip bölümlerini korur, geçici çıktıyı açıp tüm baytları karşılaştırır ve başarıdan sonra düz dosyayı kaldırır. Kesinti durumunda aynı komut yeniden çalıştırılabilir. Yayından önce `python scripts/defter_ekleme_denetimi.py` geçmiş satırların içeriğini ve sırasını denetler.
 
 Analiz için `Ledger(kok).read("nesine")` kullanın. Yalnız düz dosyayı okuyan harici araçlar arşivlenmiş satırları göremez.
+
+### Gol uzmanı v1 (gölge)
+
+[Geçmiş sezon karşılaştırması](../reports/research/gol_uzmani.md) için `python scripts/gol_uzmani.py`
+çalıştırılır. Komut yerel katsayıları ve raporu yeniler. Aylık deneme aynı çıktıları GitHub Actions
+üzerinde incelemeye hazırlar. Yeni ağırlıklar otomatik olarak yayına alınmaz.
+
+Kapanış olasılıkları dört ayrık sonuca ayrılır. Bunlar iki koşulun da sağlanmaması, yalnızca 2,5 Üst,
+yalnızca KG Var (1-1) ve her ikisinin gerçekleşmesidir. Son 5 ve 15 lig maçıyla iç veya dış sahadaki son
+10 maçtan hücum, savunma ve gol atamama bilgisi çıkarılır. Aynı ligde son 240 gün içinde iki ekip için
+de en az beş maç gerekir. Kayıt günü ve bir önceki gün hesaba katılmaz.
+
+İleri kayıtta güncel 1X2 ve alt/üst fiyatı bulunan uygun maçlar için üç olasılık ayrı saklanır.
+Günlük sıralama raporu saat 12 ve 18'de her iki motorun kapsadığı aynı maçlarda ilk 1, 3, 5 ve 10'u
+karşılaştırır. İlk beşteki birleşik pazar hatalarını skor türüne göre ayırır. Geçmiş testteki sezonluk
+ilk %10 günlük seçimlerle eşdeğer değildir. Canlı listeler ve seçim eşikleri değişmez.

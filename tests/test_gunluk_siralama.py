@@ -97,3 +97,20 @@ def test_report_is_automatic_and_does_not_impute_historical_combinations(tmp_pat
     body = gs.render([row("a", .12)], [result("a")], now=NOW)
     assert RARE in body and "İY X & İY 1.5 Üst" not in body
     assert report not in ik.write_reports(ledger, report.parent)
+
+
+def test_goal_shadow_uses_same_pool_and_preserves_first_ungraded_selection():
+    from quantfoot.models.gol_uzmani import LABELS, NAME
+
+    records = []
+    for i in range(6):
+        r = row(str(i), .5)
+        r["markets"]["Kapanış"] = dict.fromkeys(LABELS, .5 + .05*i)
+        if i < 5:
+            r["markets"][NAME] = dict.fromkeys(LABELS, .6 - .05*i)
+        records.append(r)
+    scores = [result(str(i), ft, (0, 0)) for i, ft in enumerate([(2, 1), (1, 1), (3, 0), (0, 0)])]
+    report = gs.render(records, scores, now=NOW)
+    assert "| 12 | KG Var | 1 | 1 | 0/0 · 1/1 |" in report
+    assert f"| 12 | {NAME} | 1 | 1 | 1 | 1 |" in report
+    assert gs.rankings(records, now=NOW)[12, "KG Var", DAY][0].mid == "5"
