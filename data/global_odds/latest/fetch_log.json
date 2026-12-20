@@ -1,55 +1,55 @@
 {
- "started_utc": "2026-12-20T19:25:36+00:00",
+ "started_utc": "2026-12-20T19:53:29+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 11,
-  "smarkets_markets": 1095,
-  "smarkets_contracts": 1231,
-  "smarkets_markets_illiquid": 243,
-  "smarkets_references": 4,
+  "smarkets_events": 12,
+  "smarkets_markets": 1026,
+  "smarkets_contracts": 1247,
+  "smarkets_markets_illiquid": 239,
+  "smarkets_references": 8,
   "smarkets_references_ah": 4,
-  "matchbook_events": 86,
-  "matchbook_references": 8,
-  "matchbook_references_ah": 7,
-  "polymarket_events": 126,
-  "polymarket_references": 6,
+  "matchbook_events": 83,
+  "matchbook_references": 9,
+  "matchbook_references_ah": 9,
+  "polymarket_events": 105,
+  "polymarket_references": 4,
   "the_odds_api_references": 0,
-  "references_total": 389,
-  "usable_refreshed": 18
+  "references_total": 390,
+  "usable_refreshed": 21
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-06T21:33:47.248085Z",
+   "created": "2026-12-06T21:35:26.647103Z",
    "description": null,
-   "display_order": -12,
+   "display_order": -13,
    "end_date": null,
-   "full_slug": "/sport/football/italy-serie-a/2026/12/20/19-45/atalanta-vs-napoli",
+   "full_slug": "/sport/football/spain-la-liga/2026/12/20/20-00/deportivo-la-coruna-vs-real-madrid",
    "hidden": false,
-   "id": "45487640",
+   "id": "45487647",
    "inplay_enabled": true,
-   "modified": "2026-12-20T19:25:21.804767Z",
-   "name": "Atalanta vs Napoli",
-   "parent_id": "30371165",
+   "modified": "2026-12-20T19:53:17.569990Z",
+   "name": "Deportivo La Coruña vs Real Madrid",
+   "parent_id": "41842975",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ATA vs. NAP",
-   "slug": "atalanta-vs-napoli",
+   "short_name": "DEP vs. REA",
+   "slug": "deportivo-la-coruna-vs-real-madrid",
    "special_rules": null,
    "start_date": "2026-12-20",
-   "start_datetime": "2026-12-20T19:45:00Z",
+   "start_datetime": "2026-12-20T20:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": true,
    "type": "football_match",
    "venue": {
-    "capacity": 26562,
-    "city": "Italy",
-    "country_code": "ITA",
-    "country_name": "Italy",
-    "latitude": 45.708889,
-    "longitude": 9.680833,
-    "name": "Stadio Atleti Azzurri d'Italia",
+    "capacity": 34600,
+    "city": "Spain",
+    "country_code": "ESP",
+    "country_name": "Spain",
+    "latitude": 43.368714,
+    "longitude": -8.417516,
+    "name": "Estadio Municipal de Riazor",
     "neutral": false
    }
   },
@@ -64,13 +64,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-06T21:33:47.599Z",
+   "created": "2026-12-06T21:35:27.171Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45487640",
+   "event_id": "45487647",
    "hidden": false,
-   "id": "183986365",
+   "id": "183990005",
    "info": {
     "reason": ""
    },
@@ -78,28 +78,28 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-13T23:56:21.367Z",
+   "modified": "2026-12-13T23:58:33.010Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 11,
-   "CORRECT_SCORE | Correct score": 11,
-   "BTTS | Both teams to score": 11,
-   "OVER_UNDER | Over/under 0.5": 11,
-   "OVER_UNDER | Over/under 1.5": 11,
-   "OVER_UNDER | Over/under 2.5": 11,
-   "OVER_UNDER | Over/under 3.5": 11,
-   "OVER_UNDER | Over/under 4.5": 11,
-   "OVER_UNDER | Over/under 5.5": 11,
-   "OVER_UNDER | Over/under 6.5": 11,
-   "WINNER_AND_BTTS | Winner and both teams to score": 11,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 11,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 11,
-   "DOUBLE_CHANCE | Double chance": 11,
-   "WINNER_DNB | Draw No Bet": 11,
+   "WINNER_3_WAY | Full-time result": 12,
+   "CORRECT_SCORE | Correct score": 12,
+   "BTTS | Both teams to score": 12,
+   "OVER_UNDER | Over/under 0.5": 12,
+   "OVER_UNDER | Over/under 1.5": 12,
+   "OVER_UNDER | Over/under 2.5": 12,
+   "OVER_UNDER | Over/under 3.5": 12,
+   "OVER_UNDER | Over/under 4.5": 12,
+   "OVER_UNDER | Over/under 5.5": 12,
+   "OVER_UNDER | Over/under 6.5": 12,
+   "WINNER_AND_BTTS | Winner and both teams to score": 12,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 12,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 12,
+   "DOUBLE_CHANCE | Double chance": 12,
+   "WINNER_DNB | Draw No Bet": 12,
    "HALF_FULL | Half-time/full-time": 10,
    "SCORE_RANGE | Goal range": 10,
    "HIGHEST_SCORING_HALF | Highest scoring half": 10,
@@ -127,86 +127,82 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 9,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 9,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 9,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 5,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 5,
-   "ANYTIME_GOALSCORER | Anytime goalscorer": 4,
-   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 4,
-   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 4,
-   "WIN_MARGIN | Winning margin": 4,
-   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 4,
-   "LAST_TEAM_TO_SCORE | Last team to score": 4,
-   "NEXT_TEAM_TO_SCORE | Team to score first goal": 4,
-   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 4,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 4,
-   "CORNER_RANGE | Total corners in range": 4,
-   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 4,
-   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 4,
-   "PLAYER_CARDED | Player to be carded": 3,
-   "FIRST_GOALSCORER | First goalscorer": 3,
-   "LAST_GOALSCORER | Last goalscorer": 3,
-   "PLAYER_SENT_OFF | Player to be sent off": 3
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 4,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 4,
+   "ANYTIME_GOALSCORER | Anytime goalscorer": 3,
+   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 3,
+   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 3,
+   "WIN_MARGIN | Winning margin": 3,
+   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 3,
+   "LAST_TEAM_TO_SCORE | Last team to score": 3,
+   "NEXT_TEAM_TO_SCORE | Team to score first goal": 3,
+   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 3,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 3,
+   "CORNER_RANGE | Total corners in range": 3,
+   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 3,
+   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 3,
+   "PLAYER_CARDED | Player to be carded": 2,
+   "FIRST_GOALSCORER | First goalscorer": 2,
+   "LAST_GOALSCORER | Last goalscorer": 2,
+   "PLAYER_SENT_OFF | Player to be sent off": 2
   },
   "smarkets_contract": {
-   "competitor_id": 203181,
+   "competitor_id": 201779,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-06T21:33:47.626Z",
+   "created": "2026-12-06T21:35:27.367Z",
    "display_order": 0,
    "hidden": false,
-   "id": "506546797",
+   "id": "506564073",
    "info": {},
-   "market_id": "183986365",
-   "modified": "2026-12-06T21:33:47.626Z",
-   "name": "Atalanta",
+   "market_id": "183990005",
+   "modified": "2026-12-06T21:35:27.367Z",
+   "name": "Deportivo La Coruña",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "506546797": {
+   "506564073": {
     "bids": [
      {
-      "price": 3731,
-      "quantity": 51089551
+      "price": 645,
+      "quantity": 27458852
      },
      {
-      "price": 3704,
-      "quantity": 18319908
+      "price": 625,
+      "quantity": 138138240
      },
      {
-      "price": 3676,
-      "quantity": 7709706
+      "price": 588,
+      "quantity": 14085274
      },
      {
-      "price": 3623,
-      "quantity": 9305800
+      "price": 571,
+      "quantity": 17145100
      },
      {
-      "price": 3571,
-      "quantity": 1114427
+      "price": 556,
+      "quantity": 12153063
      }
     ],
     "offers": [
      {
-      "price": 3788,
-      "quantity": 406803
+      "price": 667,
+      "quantity": 3480694
      },
      {
-      "price": 3817,
-      "quantity": 81252641
+      "price": 690,
+      "quantity": 226605012
      },
      {
-      "price": 3846,
-      "quantity": 247927
+      "price": 714,
+      "quantity": 504201
      },
      {
-      "price": 3906,
-      "quantity": 768049
-     },
-     {
-      "price": 4000,
-      "quantity": 3135000
+      "price": 741,
+      "quantity": 7714300
      }
     ]
    }
@@ -805,111 +801,111 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35137490372600023,
-   "id": 35137491002700023,
+   "event-id": 35148453154000002,
+   "id": 35148454150500002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-20T19:30:00.000Z",
+   "start": "2026-12-20T20:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "-0.5/1.0",
+   "handicap": 0.5,
    "in-running-flag": false,
-   "allow-live-betting": false,
+   "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 104.45388,
-   "lay-overround": 95.86724,
+   "back-overround": 106.30343,
+   "lay-overround": 93.44603,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 65.3862,
+       "available-amount": 596.53107,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.3,
-       "decimal-odds": 2.3,
+       "odds": 1.17,
+       "decimal-odds": 1.17,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 73.83714,
+       "available-amount": 102.1636,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.54,
-       "decimal-odds": 2.54,
+       "odds": 1.27,
+       "decimal-odds": 1.27,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-20T19:24:55.168Z",
-     "event-id": 35137490372600023,
-     "id": 35137491004700023,
-     "market-id": 35137491002700023,
-     "name": "Villarreal B (-0.5/1.0)",
+     "last-price-update-time": "2026-12-20T19:52:32.100Z",
+     "event-id": 35148453154000002,
+     "id": 35148454152500002,
+     "market-id": 35148454150500002,
+     "name": "Arsenal de Sarandi +0.5",
      "status": "open",
-     "asian-handicap": "-0.5/1.0",
+     "handicap": 0.5,
      "volume": 0.0,
-     "event-participant-id": 35137490376500023
+     "event-participant-id": 35148453157100002
     },
     {
      "prices": [
       {
-       "available-amount": 113.7092,
+       "available-amount": 13.44234,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.64,
-       "decimal-odds": 1.64,
+       "odds": 4.8,
+       "decimal-odds": 4.8,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 85.00206,
+       "available-amount": 51.06303,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.77,
-       "decimal-odds": 1.77,
+       "odds": 6.8,
+       "decimal-odds": 6.8,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-20T19:24:55.168Z",
-     "event-id": 35137490372600023,
-     "id": 35137491004901023,
-     "market-id": 35137491002700023,
-     "name": "Unió Esportiva Sant Andreu (+0.5/1.0)",
+     "last-price-update-time": "2026-12-20T19:52:32.100Z",
+     "event-id": 35148453154000002,
+     "id": 35148454152701002,
+     "market-id": 35148454150500002,
+     "name": "Club Social y Deportivo Camioneros -0.5",
      "status": "open",
-     "asian-handicap": "+0.5/1.0",
+     "handicap": -0.5,
      "volume": 0.0,
-     "event-participant-id": 35137490377200023
+     "event-participant-id": 35148453157501002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 175,
-   "total | Total": 97,
-   "total | 1st Half Total": 38,
-   "total | Away Team Total Goals": 15,
-   "other | Match Result and Total Goals": 14,
-   "total | Home Team Total Goals": 13,
-   "one_x_two | Match Odds": 12,
-   "both_to_score | Both Teams To Score": 12,
-   "correct_score | Correct Score": 12,
-   "other | Draw No Bet": 12,
-   "other | Half-time Result": 12,
-   "other | Double Chance": 12,
+   "handicap | Handicap": 166,
+   "total | Total": 91,
+   "total | 1st Half Total": 34,
+   "total | Away Team Total Goals": 12,
+   "one_x_two | Match Odds": 11,
+   "both_to_score | Both Teams To Score": 11,
+   "correct_score | Correct Score": 11,
+   "other | Draw No Bet": 11,
+   "other | Double Chance": 11,
+   "other | Half-time Result": 11,
    "half_time_full_time | Half Time/Full Time": 10,
-   "other | Odd or Even Total": 5,
-   "other | Match Result and Both Teams To Score": 5,
-   "other | Home Team To Win To Nil": 2,
-   "other | Away Team To Win To Nil": 2,
-   "to_qualify | To Qualify": 2
+   "total | Home Team Total Goals": 10,
+   "other | Match Result and Total Goals": 10,
+   "other | Odd or Even Total": 4,
+   "other | Match Result and Both Teams To Score": 4,
+   "to_qualify | To Qualify": 2,
+   "other | Home Team To Win To Nil": 1,
+   "other | Away Team To Win To Nil": 1
   }
  },
- "mode": "light (4 h)",
+ "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-20T19:26:08+00:00",
+  "last_seen_utc": "2026-12-20T19:54:09+00:00",
   "last_used": 319,
   "last_remaining": 181
  },
@@ -930,6 +926,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-20T19:26:08+00:00",
+ "finished_utc": "2026-12-20T19:54:09+00:00",
  "refresh_status": "published"
 }
