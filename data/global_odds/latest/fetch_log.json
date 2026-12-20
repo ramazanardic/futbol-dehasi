@@ -1,54 +1,50 @@
 {
- "started_utc": "2026-12-20T01:06:48+00:00",
+ "started_utc": "2026-12-20T01:36:49+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 14,
-  "smarkets_markets": 1027,
-  "smarkets_contracts": 1359,
-  "smarkets_markets_illiquid": 336,
-  "smarkets_references": 6,
-  "smarkets_references_ah": 1,
-  "matchbook_events": 160,
-  "matchbook_references": 7,
-  "matchbook_references_ah": 7,
-  "polymarket_events": 20,
+  "smarkets_markets": 954,
+  "smarkets_contracts": 1271,
+  "smarkets_markets_illiquid": 305,
+  "smarkets_references": 5,
+  "smarkets_references_ah": 0,
+  "matchbook_events": 166,
+  "matchbook_references": 6,
+  "matchbook_references_ah": 6,
+  "polymarket_events": 28,
   "polymarket_references": 4,
   "the_odds_api_references": 0,
   "references_total": 604,
-  "usable_refreshed": 17
+  "usable_refreshed": 15
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-19T07:13:13.341491Z",
+   "created": "2026-12-17T14:32:47.176595Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/el-salvador-primera-division/2026/12/20/01-30/cd-fas-vs-internacional-santa-tecla",
+   "full_slug": "/sport/football/japan-football-league/2026/12/20/04-00/fc-tiamo-hirakata-vs-reinmeer-aomori-fc",
    "hidden": false,
-   "id": "45510444",
-   "inplay_enabled": true,
-   "modified": "2026-12-20T00:20:06.858249Z",
-   "name": "CD Fas vs Internacional Santa Tecla",
-   "parent_id": "42004284",
+   "id": "45507762",
+   "inplay_enabled": false,
+   "modified": "2026-12-19T22:21:53.936179Z",
+   "name": "FC Tiamo Hirakata vs Reinmeer Aomori FC",
+   "parent_id": "43344463",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "CDF vs. INT",
-   "slug": "cd-fas-vs-internacional-santa-tecla",
+   "short_name": "TIA vs. REI",
+   "slug": "fc-tiamo-hirakata-vs-reinmeer-aomori-fc",
    "special_rules": "",
    "start_date": "2026-12-20",
-   "start_datetime": "2026-12-20T01:30:00Z",
+   "start_datetime": "2026-12-20T04:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "city": "El Salvador",
-    "country_code": "SLV",
-    "country_name": "El Salvador",
-    "latitude": 13.97674,
-    "longitude": -89.56951,
-    "name": "Estadio Municipal Oscar Alberto Quiteno",
+    "country_code": "JPN",
+    "country_name": "Japan",
     "neutral": false
    }
   },
@@ -99,33 +95,33 @@
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 14,
    "DOUBLE_CHANCE | Double chance": 14,
    "WINNER_DNB | Draw No Bet": 14,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 11,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 11,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 11,
-   "HALF_FULL | Half-time/full-time": 11,
-   "SCORE_RANGE | Goal range": 11,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 11,
-   "EXACT_GOALS | Exact goals": 11,
-   "ODD_EVEN | Odd or even score": 11,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 11,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 11,
    "HALF_TIME_CORRECT_SCORE | Half-time correct score": 11,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 11,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 11,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 11,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 11,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 11,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 11,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 11,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 11,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 11,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 11,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 11,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 11,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 11,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 11,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 11,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 9,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 10,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 10,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 10,
+   "HALF_FULL | Half-time/full-time": 10,
+   "SCORE_RANGE | Goal range": 10,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 10,
+   "EXACT_GOALS | Exact goals": 10,
+   "ODD_EVEN | Odd or even score": 10,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 10,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 10,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 10,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 10,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 10,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 10,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 10,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 10,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 10,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 10,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 10,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 10,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 10,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 10,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 8,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.5 / Newcastle United Jets +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.0 / Newcastle United Jets +1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -0.5 / Newcastle United Jets +0.5": 1,
@@ -166,16 +162,16 @@
    "502248356": {
     "bids": [
      {
-      "price": 4237,
-      "quantity": 118006
+      "price": 4202,
+      "quantity": 2350840
      },
      {
       "price": 4167,
-      "quantity": 2370585
+      "quantity": 497184
      },
      {
-      "price": 4132,
-      "quantity": 17883600
+      "price": 4098,
+      "quantity": 6748900
      },
      {
       "price": 4065,
@@ -185,11 +181,11 @@
     "offers": [
      {
       "price": 4274,
-      "quantity": 809078
+      "quantity": 594553
      },
      {
       "price": 4348,
-      "quantity": 7890075
+      "quantity": 10150894
      },
      {
       "price": 4386,
@@ -800,101 +796,100 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35170752246600002,
-   "id": 35170796871300002,
+   "event-id": 35162033292600002,
+   "id": 35165724872500002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-20T01:30:00.000Z",
+   "start": "2026-12-20T07:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": 1,
+   "asian-handicap": "+2.0/2.5",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 103.84834,
-   "lay-overround": 96.22873,
+   "back-overround": 106.48491,
+   "lay-overround": 93.75,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 364.88124,
+       "available-amount": 559.66832,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.14,
-       "decimal-odds": 1.14,
+       "odds": 1.18,
+       "decimal-odds": 1.18,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 51.08557,
+       "available-amount": 102.16245,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.19,
-       "decimal-odds": 1.19,
+       "odds": 1.28,
+       "decimal-odds": 1.28,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-20T01:04:08.158Z",
-     "event-id": 35170752246600002,
-     "id": 35170796873500002,
-     "market-id": 35170796871300002,
-     "name": "CD Fas +1.0",
+     "last-price-update-time": "2026-12-20T01:36:00.448Z",
+     "event-id": 35162033292600002,
+     "id": 35165724875601002,
+     "market-id": 35165724872500002,
+     "name": "Hong Kong Rangers FC (+2.0/2.5)",
      "status": "open",
-     "handicap": 1,
+     "asian-handicap": "+2.0/2.5",
      "volume": 0.0,
-     "event-participant-id": 35170752251200002
+     "event-participant-id": 35162033295800002
     },
     {
      "prices": [
       {
-       "available-amount": 19.52746,
+       "available-amount": 14.18852,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 6.2,
-       "decimal-odds": 6.2,
+       "odds": 4.6,
+       "decimal-odds": 4.6,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 51.08337,
+       "available-amount": 51.0856,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 8.2,
-       "decimal-odds": 8.2,
+       "odds": 6.4,
+       "decimal-odds": 6.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-20T01:04:08.158Z",
-     "event-id": 35170752246600002,
-     "id": 35170796873701002,
-     "market-id": 35170796871300002,
-     "name": "Internacional Santa Tecla -1.0",
+     "last-price-update-time": "2026-12-20T01:36:00.448Z",
+     "event-id": 35162033292600002,
+     "id": 35165724875900002,
+     "market-id": 35165724872500002,
+     "name": "Tai Po FC (-2.0/2.5)",
      "status": "open",
-     "handicap": -1,
+     "asian-handicap": "-2.0/2.5",
      "volume": 0.0,
-     "event-participant-id": 35170752251700002
+     "event-participant-id": 35162033296000002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 94,
-   "total | Total": 50,
-   "total | 1st Half Total": 19,
-   "one_x_two | Match Odds": 7,
-   "both_to_score | Both Teams To Score": 7,
-   "correct_score | Correct Score": 7,
-   "other | Draw No Bet": 7,
-   "other | Half-time Result": 7,
-   "other | Double Chance": 7,
+   "handicap | Handicap": 77,
+   "total | Total": 42,
+   "total | 1st Half Total": 16,
+   "one_x_two | Match Odds": 6,
+   "both_to_score | Both Teams To Score": 6,
+   "correct_score | Correct Score": 6,
+   "other | Double Chance": 6,
+   "other | Draw No Bet": 6,
+   "other | Half-time Result": 6,
    "half_time_full_time | Half Time/Full Time": 4,
    "total | Away Team Total Goals": 3,
    "total | Home Team Total Goals": 3,
    "other | Match Result and Total Goals": 2,
-   "to_qualify | To Qualify": 1,
    "other | Match Result and Both Teams To Score": 1,
    "other | Odd or Even Total": 1
   }
@@ -902,7 +897,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-20T01:07:22+00:00",
+  "last_seen_utc": "2026-12-20T01:37:22+00:00",
   "last_used": 304,
   "last_remaining": 196
  },
@@ -923,6 +918,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-20T01:07:22+00:00",
+ "finished_utc": "2026-12-20T01:37:22+00:00",
  "refresh_status": "published"
 }
