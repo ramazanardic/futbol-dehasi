@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T20:24:41+00:00.
-Maç öncesi tahmin 1359, doğrulanmış sonuç 1104.
+Son kayıt turu (UTC) 2026-12-20T21:24:36+00:00.
+Maç öncesi tahmin 1359, doğrulanmış sonuç 1107.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS X | 3.60 | 3.83 | +6.39% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Hnd(-1) 2 | 2.22 | 2.36 | +6.31% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2Y 2 | 5.31 | 5.61 | +5.65% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS 2 | 5.90 | 6.23 | +5.59% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Hnd(-1) 1 | 1.94 | 1.84 | -5.15% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Ev 1.5 Alt | 1.84 | 1.90 | +3.26% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS 1 | 1.25 | 1.21 | -3.20% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2Y 1 | 1.59 | 1.54 | -3.14% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Ev 1.5 Üst | 1.42 | 1.38 | -2.82% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS X | 3.60 | 3.79 | +5.28% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Hnd(-1) 2 | 2.22 | 2.30 | +3.60% |
 | 2026-12-21 | Waterhouse – Portmore United FC | MS X | 2.55 | 2.62 | +2.75% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2Y X | 2.32 | 2.38 | +2.59% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Hnd(-1) 1 | 1.94 | 1.89 | -2.58% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2.5 Üst | 1.65 | 1.61 | -2.42% |
+| 2026-12-21 | Waterhouse – Portmore United FC | MS 1 | 2.56 | 2.50 | -2.34% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Ev 1.5 Alt | 1.84 | 1.88 | +2.17% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2.5 Alt | 1.56 | 1.59 | +1.92% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2Y 1 | 1.59 | 1.56 | -1.89% |
