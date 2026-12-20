@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T11:41:39+00:00.
-Maç öncesi tahmin 1349, doğrulanmış sonuç 1017.
+Son kayıt turu (UTC) 2026-12-20T12:41:28+00:00.
+Maç öncesi tahmin 1353, doğrulanmış sonuç 1018.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0011, gün kümeli bootstrap 95% aralığı -0.0749 / +0.0131, 127 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1082; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 96.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1086; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 96.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -51,4 +51,4 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-20 | Olympiacos – Panetolikos | Skor 4-2 | 76.00 | 51.00 | -32.89% |
 | 2026-12-20 | FC Halifax Town – Solihull Moors FC | Skor 1-3 | 25.50 | 33.50 | +31.37% |
 | 2026-12-20 | CD Teruel – FC Cartagena | MS 2 + 1.5 Üst | 2.30 | 3.01 | +30.87% |
-| 2026-12-20 | FC Vizela – FC Penafiel | MS 2 + 3.5 Üst | 11.80 | 15.40 | +30.51% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 3-2 | 57.00 | 39.50 | -30.70% |
