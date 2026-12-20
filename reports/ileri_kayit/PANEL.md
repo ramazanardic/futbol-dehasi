@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T18:57:08+00:00.
-Maç öncesi tahmin 1359, doğrulanmış sonuç 1094.
+Son kayıt turu (UTC) 2026-12-20T19:54:47+00:00.
+Maç öncesi tahmin 1359, doğrulanmış sonuç 1101.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 149 | %58.4 | 0.5632 | 0.9505 |
-| Kapanış | 149 | %54.4 | 0.5598 | 0.9475 |
-| Öğrenen karışım | 149 | %54.4 | 0.5594 | 0.9463 |
-| Log-Pool karışım | 149 | %53.7 | 0.5593 | 0.9468 |
+| Pro | 154 | %58.4 | 0.5638 | 0.9515 |
+| Kapanış | 154 | %55.2 | 0.5571 | 0.9441 |
+| Öğrenen karışım | 154 | %54.5 | 0.5584 | 0.9452 |
+| Log-Pool karışım | 154 | %54.5 | 0.5571 | 0.9440 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0029, gün kümeli bootstrap 95% aralığı -0.0350 / +0.0187, 149 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0074, gün kümeli bootstrap 95% aralığı -0.0298 / +0.0311, 154 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1092; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 96.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 77 | 62/15 | 62/15 | 0.5063 / 0.5063 |
-| 2.5 Üst | 77 | 45/32 | 48/29 | 0.6811 / 0.6666 |
-| 3.5 Üst | 77 | 49/28 | 49/28 | 0.6319 / 0.6428 |
-| 4.5 Üst | 77 | 58/19 | 58/19 | 0.5473 / 0.5356 |
-| KG Var | 77 | 46/31 | 51/26 | 0.6720 / 0.6558 |
-| Ev 1.5 Üst | 77 | 43/34 | 46/31 | 0.6559 / 0.6571 |
-| Dep 1.5 Üst | 77 | 52/25 | 50/27 | 0.6101 / 0.6200 |
+| 1.5 Üst | 82 | 65/17 | 65/17 | 0.5201 / 0.5198 |
+| 2.5 Üst | 82 | 47/35 | 50/32 | 0.6828 / 0.6672 |
+| 3.5 Üst | 82 | 53/29 | 53/29 | 0.6230 / 0.6295 |
+| 4.5 Üst | 82 | 63/19 | 63/19 | 0.5236 / 0.5132 |
+| KG Var | 82 | 47/35 | 53/29 | 0.6761 / 0.6575 |
+| Ev 1.5 Üst | 82 | 47/35 | 49/33 | 0.6537 / 0.6595 |
+| Dep 1.5 Üst | 82 | 56/26 | 54/28 | 0.6077 / 0.6068 |
 
 ## Nesine oran hareketleri
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS 2 | 5.90 | 6.18 | +4.75% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2Y 2 | 5.31 | 5.54 | +4.33% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Hnd(-1) 2 | 2.22 | 2.30 | +3.60% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS X | 3.60 | 3.70 | +2.78% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Hnd(-1) 1 | 1.94 | 1.89 | -2.58% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Dep 0.5 Üst | 1.58 | 1.62 | +2.53% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Dep 0.5 Alt | 1.63 | 1.59 | -2.45% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | KG Var | 1.83 | 1.87 | +2.19% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2Y 1 | 1.59 | 1.56 | -1.89% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS 1 | 1.25 | 1.23 | -1.60% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS X | 3.60 | 3.83 | +6.39% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Hnd(-1) 2 | 2.22 | 2.36 | +6.31% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2Y 2 | 5.31 | 5.61 | +5.65% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS 2 | 5.90 | 6.23 | +5.59% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Hnd(-1) 1 | 1.94 | 1.84 | -5.15% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Ev 1.5 Alt | 1.84 | 1.90 | +3.26% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS 1 | 1.25 | 1.21 | -3.20% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2Y 1 | 1.59 | 1.54 | -3.14% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | Ev 1.5 Üst | 1.42 | 1.38 | -2.82% |
+| 2026-12-21 | Waterhouse – Portmore United FC | MS X | 2.55 | 2.62 | +2.75% |
