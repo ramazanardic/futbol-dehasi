@@ -10,14 +10,14 @@ Pro Motoru maç öncesi 1X2 kaydı: 241. Aynı karar penceresinde sonuçlanan or
 
 [Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · [Motor ve oran paneli](PANEL.md)
 
-Kayıtlı maç: 1246, sonucu doğrulanan: 1012, sonuç bekleyen ya da doğrulanamayan: 234. Seçim: 1122.
+Kayıtlı maç: 1248, sonucu doğrulanan: 1013, sonuç bekleyen ya da doğrulanamayan: 235. Seçim: 1123.
 LiveScore üzerinden doğrulanan sonuç: 449.
 Nesine sonuç akışından (ev bilgisayarı, maç koduyla) doğrulanan sonuç: 37.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
-İlk yarı skoru doğrulanan: 998/1012 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 266; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-20T03:38:13+00:00): 181 arandı, 0 eklendi; 177 bitmiş ESPN maçına eşleşmedi, 4 skor teyidi yok, 0 özet erişim hatası.
-Son tur saatine göre açık kayıtlar: 53 başlamamış, 0 ilk 90 dakikada, 181 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
+İlk yarı skoru doğrulanan: 999/1013 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
+Çalışma: 267; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-20T04:38:25+00:00): 181 arandı, 1 eklendi; 176 bitmiş ESPN maçına eşleşmedi, 4 skor teyidi yok, 0 özet erişim hatası.
+Son tur saatine göre açık kayıtlar: 54 başlamamış, 1 ilk 90 dakikada, 180 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -25,16 +25,16 @@ Son tur saatine göre açık kayıtlar: 53 başlamamış, 0 ilk 90 dakikada, 181
 
 | Motor | Pazar | Maç | İsabet | Taban | Beceri | Brier | Log-loss | Ortak maç | Ortak log-loss (motor / piyasa) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kapanış | MS (1X2) | 1012 | %53.9 ±3.1 | %43.4 | +0.126 | 0.569 | 0.955 | 998 | 0.954 / 0.948 |
+| Kapanış | MS (1X2) | 1013 | %53.8 ±3.1 | %43.3 | +0.126 | 0.569 | 0.955 | 999 | 0.954 / 0.948 |
 | Kapanış | 1.5 Alt/Üst | 791 | %77.5 ±2.9 | %77.5 | +0.019 | 0.342 | 0.524 | - | - |
 | Kapanış | 2.5 Alt/Üst | 791 | %58.5 ±3.4 | %53.2 | +0.042 | 0.477 | 0.669 | 701 | 0.669 / 0.670 |
 | Kapanış | 3.5 Alt/Üst | 791 | %66.9 ±3.3 | %65.6 | +0.041 | 0.433 | 0.624 | - | - |
 | Kapanış | KG | 791 | %56.4 ±3.5 | %55.4 | +0.012 | 0.488 | 0.681 | - | - |
 | Kapanış | Ev 1.5 Üst | 791 | %65.0 ±3.3 | %56.9 | +0.111 | 0.436 | 0.626 | - | - |
 | Kapanış | Dep 1.5 Üst | 791 | %67.6 ±3.3 | %64.1 | +0.092 | 0.418 | 0.605 | - | - |
-| Yarı | İY (1X2) | 998 | %45.8 ±3.1 | %37.8 | +0.064 | 0.618 | 1.020 | - | - |
-| Yarı | 2Y (1X2) | 786 | %47.2 ±3.5 | %38.5 | +0.071 | 0.615 | 1.022 | - | - |
-| Yarı | İY/MS | 998 | %34.2 ±2.9 | %26.3 | +0.057 | 0.791 | 1.848 | - | - |
+| Yarı | İY (1X2) | 999 | %45.8 ±3.1 | %37.8 | +0.064 | 0.618 | 1.020 | - | - |
+| Yarı | 2Y (1X2) | 787 | %47.3 ±3.5 | %38.5 | +0.071 | 0.615 | 1.022 | - | - |
+| Yarı | İY/MS | 999 | %34.1 ±2.9 | %26.2 | +0.057 | 0.791 | 1.847 | - | - |
 | Yarı | İY 1.5 Üst | 779 | %63.7 ±3.4 | %63.8 | +0.012 | 0.456 | 0.648 | - | - |
 | Yarı | 2Y 1.5 Üst | 779 | %55.7 ±3.5 | %54.0 | +0.012 | 0.491 | 0.684 | - | - |
 | Yarı | İki Yarıda KG | 779 | %94.4 ±1.6 | %94.4 | +0.002 | 0.106 | 0.216 | - | - |
@@ -50,15 +50,15 @@ Son tur saatine göre açık kayıtlar: 53 başlamamış, 0 ilk 90 dakikada, 181
 
 Kalibrasyon tablolarında gerçekleşenin yanındaki aralık 95% Wilson aralığıdır; tahmin bu aralığın dışındaysa bant "dışında" diye işaretlenir (ortalama sapma düşük olasılık bantlarındaki hatayı gizleyebilir).
 
-### Kalibrasyon: MS (her seçim ayrı) (ortalama sapma %0.7)
+### Kalibrasyon: MS (her seçim ayrı) (ortalama sapma %0.8)
 
 | Band | n | Tahmin | Gerçekleşen (95% aralık) | Uyum |
 | --- | ---: | ---: | ---: | --- |
 | %0-10 | 144 | %6.5 | %2.1 (%0.7-5.9) | dışında |
 | %10-20 | 418 | %16.1 | %16.0 (%12.8-19.9) | aralıkta |
-| %20-30 | 1122 | %25.1 | %25.6 (%23.1-28.2) | aralıkta |
-| %30-40 | 497 | %34.4 | %33.6 (%29.6-37.9) | aralıkta |
-| %40-50 | 330 | %44.9 | %45.2 (%39.9-50.5) | aralıkta |
+| %20-30 | 1123 | %25.1 | %25.6 (%23.2-28.3) | aralıkta |
+| %30-40 | 498 | %34.4 | %33.5 (%29.5-37.8) | aralıkta |
+| %40-50 | 331 | %44.9 | %45.0 (%39.7-50.4) | aralıkta |
 | %50-60 | 248 | %54.7 | %55.2 (%49.0-61.3) | aralıkta |
 | %60-70 | 142 | %64.4 | %65.5 (%57.4-72.8) | aralıkta |
 | %70-80 | 82 | %74.9 | %74.4 (%64.0-82.6) | aralıkta |
@@ -91,9 +91,9 @@ Kalibrasyon tablolarında gerçekleşenin yanındaki aralık 95% Wilson aralığ
 
 | Band | n | Tahmin | Gerçekleşen (95% aralık) | Uyum |
 | --- | ---: | ---: | ---: | --- |
-| %0-10 | 5095 | %4.4 | %4.4 (%3.9-5.0) | aralıkta |
-| %10-20 | 2705 | %14.7 | %14.5 (%13.3-15.9) | aralıkta |
-| %20-30 | 653 | %23.9 | %23.6 (%20.5-27.0) | aralıkta |
+| %0-10 | 5099 | %4.4 | %4.4 (%3.9-5.0) | aralıkta |
+| %10-20 | 2709 | %14.7 | %14.5 (%13.3-15.9) | aralıkta |
+| %20-30 | 654 | %23.9 | %23.5 (%20.5-26.9) | aralıkta |
 | %30-40 | 299 | %34.3 | %35.1 (%29.9-40.7) | aralıkta |
 | %40-50 | 130 | %44.0 | %43.8 (%35.6-52.4) | aralıkta |
 | %50-60 | 60 | %54.1 | %58.3 (%45.7-69.9) | aralıkta |
@@ -125,7 +125,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 4 | 4 | 1 | 3.54 | -1.95 | −%48.8 ±100.4 | −%26.80 ±5.28 (n 2) |
 | Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 12 | 11 | 1 | 6.54 | -8.05 | −%73.2 ±52.6 | −%24.53 ±9.77 (n 8) |
-| Maç başına en olası seçenek (bilgi, oynanmaz) | 1100 | 981 | 508 | 1.67 | -201.52 | −%20.5 ±5.2 | −%18.03 ±0.36 (n 981) |
+| Maç başına en olası seçenek (bilgi, oynanmaz) | 1101 | 981 | 508 | 1.67 | -201.52 | −%20.5 ±5.2 | −%18.01 ±0.36 (n 989) |
 | Motor değerli seçimi (kayıt anındaki eşik) | 4 | 4 | 1 | 3.54 | -1.95 | −%48.8 ±100.4 | −%26.80 ±5.28 (n 2) |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | 1 | 0 | 2.55 | -1.00 | −%100.0 ±0.0 | - (n 0) |
 | Yarı Motoru değerli seçimi (İY, İY/MS; kayıt anındaki eşik) | 1 | 1 | 0 | 6.55 | -1.00 | −%100.0 ±0.0 | −%21.20 (n 1) |
@@ -138,7 +138,7 @@ Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | %33.3 | −%31.7 | 1 | −%29.50 |
 | Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 6 | %16.7 | −%50.8 | 6 | −%22.37 |
-| Maç başına en olası seçenek (bilgi, oynanmaz) | 134 | %29.9 | −%26.5 | 132 | −%20.49 |
+| Maç başına en olası seçenek (bilgi, oynanmaz) | 134 | %29.9 | −%26.5 | 133 | −%20.48 |
 | Motor değerli seçimi (kayıt anındaki eşik) | 3 | %33.3 | −%31.7 | 1 | −%29.50 |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | %0.0 | −%100.0 | 0 | - |
 
