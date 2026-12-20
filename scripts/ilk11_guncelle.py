@@ -336,7 +336,7 @@ def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.date
     u = M.update_forecast(price["x12"], price.get("ou25"), miss["home"], miss["away"],
                           price_fetched=last_input, lineup_seen=seen, league=rec.get("lig"))
     def vectors(full, half):
-        return {"kapanis": IK.slim(full, IK.KAPANIS_KEYS), "yari": IK.slim(half, IK.YARI_KEYS)}
+        return {"kapanis": IK.slim(full, (*IK.KAPANIS_KEYS, IK.KADRO_JOINT)), "yari": IK.slim(half, IK.YARI_KEYS)}
 
     research = {}
     if early and seen and M.price_before_lineup(last_input, seen) is False and not u.applied:
