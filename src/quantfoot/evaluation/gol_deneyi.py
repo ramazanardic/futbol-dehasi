@@ -185,4 +185,52 @@ def compare(rows, archive, base, design, y, candidate):
             lines.append(
                 f"| {label} | {len(groups)} | {(~keep.any(axis=1)).sum()} | {hits.size} | {int(hits.sum())} | {rate} |"
             )
+    lines.extend(joint_report(days, truth, base[mask], candidate[mask], thresholds[mask, 2]))
+    return lines
+
+
+def joint_report(days, truth, base, shadow, limits):
+    """Identical daily slots in each arm. Threshold and rankings never use outcomes."""
+    score = g.joint_rank(base, shadow)
+    outcome = (truth[:, 0] + 2 * truth[:, 1]).astype(int)
+    lines = [
+        "",
+        "## Birleşik pazarda eşit sayıda seçim",
+        "",
+        "Her maçta üç ayrı kayıp türü için Kapanış ve V1 tahminlerinden büyük olan alınır. "
+        "Toplamı en düşük maçlar önce gelir. Bu sıralama puanı bir olasılık değildir. "
+        "İki model aynı fiyatları kullanır.",
+        "",
+        "Eleme satırında günlük kontenjan Kapanış'ın ilk beşinde sezon eşiğini geçen maç sayısıdır. "
+        "Her iki sıralama bu kontenjanı aynı günün tüm adaylarından doldurur. "
+        "Kontenjanı sıfır olan günler sayılmaz. Fark aynı günlere göre eşli %95 aralıkla gösterilir. "
+        "Değişen sütunu her gün yeni listeye giren maçları sayar.",
+        "",
+        "| Liste | Yöntem | Gün | Seçim | Değişen | İsabet | Oran | Yalnız üst | 1-1 | Hiçbiri | Δ isabet ve aralık |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+    ]
+    for name, k in (("İlk 3", 3), ("İlk 5", 5), ("Eleme", 5)):
+        groups = pools(days, k)
+        if not groups:
+            continue
+        first = picks(groups, base[:, 2], k)
+        second = picks(groups, score, k)
+        keep = np.ones_like(first, dtype=bool)
+        if name == "Eleme":
+            quota = (base[first, 2] >= limits[first]).sum(axis=1)
+            keep = np.arange(k)[None, :] < quota[:, None]
+        if not keep.any():
+            continue
+        source, target = first[keep], second[keep]
+        changed = len(np.setdiff1d(target, source))
+        delta = truth[target, 2] - truth[source, 2]
+        for method, ids, swaps, diff in [
+            ("Kapanış", source, 0, "—"),
+            ("Kayıp riski", target, changed, interval(delta, days[source])),
+        ]:
+            counts = np.bincount(outcome[ids], minlength=4)
+            lines.append(
+                f"| {name} | {method} | {keep.any(axis=1).sum()} | {len(ids)} | {swaps} | "
+                f"{counts[3]} | {counts[3] / len(ids):.2%} | {counts[1]} | {counts[2]} | {counts[0]} | {diff} |"
+            )
     return lines

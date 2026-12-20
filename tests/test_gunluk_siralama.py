@@ -125,3 +125,17 @@ def test_selective_shadow_freezes_picks_before_result_and_tracks_pass_days():
               [(20, first), (21, first), (22, items([.4]*5)), (23, first[:4])]}
     report = gs._selective(groups, {"0": result("0"), "2": result("2")})
     assert "| 12 | KG Var | 59.40% | 2 | 1 | 4/4 | 2 | 1/1 |" in report
+
+
+def test_joint_forward_ranking_requires_settlement_of_both_lists():
+    from quantfoot.models.gol_uzmani import LABELS, NAME
+
+    items = [gs.Candidate(str(i), .5, KO, NOW) for i in range(5)]
+    groups = {(12, LABELS[2], dt.date(2026, 12, 21)): items}
+    a = dict(zip(LABELS, [.7, .55, .5]))
+    b = dict(zip(LABELS, [.55, .7, .5]))
+    first = {i.mid: {"markets": {"Kapanış": a, NAME: b if i.mid == "0" else a}} for i in items}
+    grades = {str(i): result(str(i)) for i in range(5) if i != 0}
+    assert "| 12 | İlk 3 | 0/1 | 0 | 0 | 0 / 0 | 0 / 0 |" in gs._paired_joint(groups, first, grades)
+    grades["0"] = result("0", (1, 1))
+    assert "| 12 | İlk 3 | 1/1 | 3 | 1 | 2 / 3 | 0 / 1 |" in gs._paired_joint(groups, first, grades)

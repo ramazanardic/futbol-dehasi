@@ -94,3 +94,25 @@ def test_tree_does_not_train_on_holdout_scores():
     np.testing.assert_allclose(trees(base, x, y, train, ~train), pred)
     assert not np.allclose(base[~train], pred)
     assert (g.cells(pred) > 0).all()
+
+
+def test_joint_ranking_is_symmetric_and_penalizes_disagreement():
+    a, b = [0.7, 0.55, 0.5], [0.55, 0.7, 0.5]
+    assert g.joint_rank(a, b)[0] == pytest.approx(0.35)
+    assert g.joint_rank(b, a)[0] == pytest.approx(0.35)
+    assert g.joint_rank(a, a)[0] == pytest.approx(0.5)
+    with pytest.raises(ValueError):
+        g.joint_rank([a, a], b)
+
+
+def test_equal_slots_count_each_failure_once_and_skip_zero_quota():
+    from quantfoot.evaluation.gol_deneyi import joint_report
+
+    days = np.repeat([1, 2], 5)
+    base = np.repeat([[0.7, 0.55, 0.5]], 10, axis=0)
+    shadow = base.copy()
+    shadow[0] = [0.55, 0.7, 0.5]
+    truth = g.EVENTS[[0, 1, 2, 3, 3] * 2]
+    lines = joint_report(days, truth, base, shadow, np.repeat([0.45, 0.55], 5))
+    assert any("| Eleme | Kapanış | 1 | 5 | 0 | 2 | 40.00% | 1 | 1 | 1 |" in line for line in lines)
+    assert any("| İlk 3 | Kayıp riski | 2 | 6 | 1 | 1 |" in line for line in lines)

@@ -201,6 +201,7 @@ def _shadow(records, verified, now):
                         counts[int(ik.outcome(LABELS[0], ft, None)) + 2*int(ik.outcome(LABELS[1], ft, None))] += 1
             lines.append(f"| {hour} | {engine} | {counts[3]} | {counts[1]} | {counts[2]} | {counts[0]} |")
     lines.extend(_selective(groups[0], verified))
+    lines.extend(_paired_joint(groups[0], first, verified))
     return lines + [""]
 
 
@@ -233,4 +234,51 @@ def _selective(groups, verified):
 
         lines.append(f"| {hour} | {label} | {limit:.2%} | {len(days)} | {kept.count([])} | "
                      f"{grade(days, label)} | {sum(map(len, kept))} | {grade(kept, label)} |")
+    return lines
+
+
+def _paired_joint(groups, first, verified):
+    """Only compare fully settled pairs of equal-size lists. Never backfill an unknown pick."""
+    from quantfoot.models.gol_uzmani import LABELS, NAME, joint_rank
+
+    stats = defaultdict(lambda: [0] * 8)
+    for (hour, label, day), items in groups.items():
+        if label != LABELS[2] or len(items) < 3 or not dt.date(2026, 12, 21) <= day < dt.date(2027, 7, 1):
+            continue
+        books = [first[item.mid]["markets"] for item in items]
+        try:
+            scores = joint_rank(*[[[book[m][k] for k in LABELS] for book in books] for m in ("Kapanış", NAME)])
+        except ValueError:
+            # A malformed probability triple invalidates the entire comparison for this pool.
+            continue
+        order = sorted(range(len(items)), key=lambda i: (-scores[i], items[i].kickoff, items[i].mid))
+        quota = sum(item.p >= _LIMITS[label] for item in items[:5])
+        for title, size in (("İlk 3", 3), ("İlk 5", 5), ("Eleme", quota)):
+            if len(items) < (3 if title == "İlk 3" else 5) or size == 0:
+                continue
+            left = {item.mid for item in items[:size]}
+            right = {items[i].mid for i in order[:size]}
+            a = stats[hour, title]
+            a[0] += 1
+            grades = {mid: ik.outcome(label, verified.get(mid, {}).get("ft"), None) for mid in left | right}
+            if None in grades.values():
+                continue
+            a[1] += 1
+            a[2] += size
+            a[3] += len(right - left)
+            a[4] += sum(grades[mid] for mid in left)
+            a[5] += sum(grades[mid] for mid in right)
+            a[6] += sum(grades[mid] for mid in left - right)
+            a[7] += sum(grades[mid] for mid in right - left)
+    if not stats:
+        return []
+    lines = ["", "### Üst ve KG Var için eşit sayıda seçim", "",
+             "Her kayıp türünde iki tahminden yüksek olan alınır. Toplam risk küçükten büyüğe sıralanır. "
+             "Elemede iki liste de Kapanış ilk beşinde eşiği geçen maç sayısı kadar seçim yapar. "
+             "İki listede de tüm sonuçların doğrulandığı günler puanlanır. "
+             "İlk değer Kapanış, ikinci değer kayıp riskine göre sıralamadır.", "",
+             "| TSİ | Liste | Tam gün / seçimli gün | Seçim/model | Değişen | İsabet | Çıkan / giren isabet |",
+             "|---|---|---:|---:|---:|---:|---:|"]
+    for (hour, title), a in sorted(stats.items()):
+        lines.append(f"| {hour} | {title} | {a[1]}/{a[0]} | {a[2]} | {a[3]} | {a[4]} / {a[5]} | {a[6]} / {a[7]} |")
     return lines

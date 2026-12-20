@@ -134,3 +134,15 @@ def forecast(league, home, away, observed, kickoff, book):
     if not np.isfinite(p).all():
         return {}
     return dict(zip(LABELS, p.tolist()))
+
+
+def joint_rank(base, shadow):
+    """Lower score after taking the larger estimate for each disjoint failure.
+
+    This is a ranking criterion, not a calibrated probability. The two forecasts
+    share inputs and their agreement is not independent evidence.
+    """
+    first, second = cells(base), cells(shadow)
+    if first.shape != second.shape:
+        raise ValueError("Forecast pools must match")
+    return 1 - np.maximum(first[:, :3], second[:, :3]).sum(axis=1)
