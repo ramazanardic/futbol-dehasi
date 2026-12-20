@@ -94,3 +94,18 @@ Kapanış'ın günlük ilk beşinden yalnız önceki sezonlardaki olasılıklar�
 | 2.5 Üst | 700 | 134 | 1984 | 1366 | 68.85% |
 | KG Var | 700 | 114 | 2079 | 1338 | 64.36% |
 | 2.5 Üst & KG Var | 700 | 120 | 2089 | 1128 | 54.00% |
+
+## Birleşik pazarda eşit sayıda seçim
+
+Her maçta üç ayrı kayıp türü için Kapanış ve V1 tahminlerinden büyük olan alınır. Toplamı en düşük maçlar önce gelir. Bu sıralama puanı bir olasılık değildir. İki model aynı fiyatları kullanır.
+
+Eleme satırında günlük kontenjan Kapanış'ın ilk beşinde sezon eşiğini geçen maç sayısıdır. Her iki sıralama bu kontenjanı aynı günün tüm adaylarından doldurur. Kontenjanı sıfır olan günler sayılmaz. Fark aynı günlere göre eşli %95 aralıkla gösterilir. Değişen sütunu her gün yeni listeye giren maçları sayar.
+
+| Liste | Yöntem | Gün | Seçim | Değişen | İsabet | Oran | Yalnız üst | 1-1 | Hiçbiri | Δ isabet ve aralık |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| İlk 3 | Kapanış | 760 | 2280 | 0 | 1174 | 51.49% | 238 | 253 | 615 | — |
+| İlk 3 | Kayıp riski | 760 | 2280 | 140 | 1172 | 51.40% | 242 | 251 | 615 | -0.00088 [-0.00833, +0.00658] |
+| İlk 5 | Kapanış | 700 | 3500 | 0 | 1711 | 48.89% | 388 | 397 | 1004 | — |
+| İlk 5 | Kayıp riski | 700 | 3500 | 164 | 1711 | 48.89% | 397 | 393 | 999 | +0.00000 [-0.00514, +0.00514] |
+| Eleme | Kapanış | 580 | 2089 | 0 | 1128 | 54.00% | 222 | 214 | 525 | — |
+| Eleme | Kayıp riski | 580 | 2089 | 112 | 1123 | 53.76% | 232 | 213 | 521 | -0.00239 [-0.00866, +0.00387] |
