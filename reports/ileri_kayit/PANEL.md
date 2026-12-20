@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T05:54:46+00:00.
-Maç öncesi tahmin 1258, doğrulanmış sonuç 1013.
+Son kayıt turu (UTC) 2026-12-20T06:54:52+00:00.
+Maç öncesi tahmin 1271, doğrulanmış sonuç 1013.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0011, gün kümeli bootstrap 95% aralığı -0.0749 / +0.0131, 127 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1017; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 70.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1025; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 75.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-20 | Rayo Vallecano – Málaga | MS 2 + 4.5 Üst | 26.50 | 31.00 | +16.98% |
+| 2026-12-20 | Rayo Vallecano – Málaga | Skor 0-3 | 90.00 | 105.00 | +16.67% |
+| 2026-12-20 | Rayo Vallecano – Málaga | MS 2 + 3.5 Üst | 16.90 | 19.65 | +16.27% |
+| 2026-12-20 | Rayo Vallecano – Málaga | Skor 6-0 | 130.00 | 110.00 | -15.38% |
+| 2026-12-20 | Rayo Vallecano – Málaga | Skor 1-3 | 43.00 | 49.50 | +15.12% |
+| 2026-12-20 | Rayo Vallecano – Málaga | İY Skor 0-2 | 33.00 | 37.50 | +13.64% |
 | 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2Y KG Var | 2.52 | 2.86 | +13.49% |
+| 2026-12-20 | Rayo Vallecano – Málaga | Skor 2-3 | 41.50 | 47.00 | +13.25% |
 | 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2.5 Alt | 1.83 | 1.59 | -13.11% |
 | 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | Ev 1.5 Üst | 1.61 | 1.82 | +13.04% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | İY 1.5 Üst | 2.07 | 2.34 | +13.04% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2.5 Üst | 1.43 | 1.61 | +12.59% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | Hnd(-1) 1 | 3.10 | 3.44 | +10.97% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | Dep 1.5 Üst | 2.11 | 2.34 | +10.90% |
-| 2026-12-20 | River Plate – Belgrano | İY/MS 2/2 | 8.05 | 8.92 | +10.81% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | KG Yok | 1.95 | 1.74 | -10.77% |
-| 2026-12-20 | River Plate – Belgrano | İY/MS 0/2 | 9.13 | 10.10 | +10.62% |
