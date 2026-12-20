@@ -200,4 +200,37 @@ def _shadow(records, verified, now):
                     if ft is not None:
                         counts[int(ik.outcome(LABELS[0], ft, None)) + 2*int(ik.outcome(LABELS[1], ft, None))] += 1
             lines.append(f"| {hour} | {engine} | {counts[3]} | {counts[1]} | {counts[2]} | {counts[0]} |")
+    lines.extend(_selective(groups[0], verified))
     return lines + [""]
+
+
+# Frozen 90th percentiles from eligible pre-July 2026 archive predictions.
+_LIMITS = {"2.5 Üst": .61684461, "KG Var": .59395319, "2.5 Üst & KG Var": .48432210}
+
+
+def _selective(groups, verified):
+    """Forward-only shadow test. The decision to pass never sees the final score."""
+    by_market = defaultdict(list)
+    for (hour, label, day), items in groups.items():
+        if label in _LIMITS and len(items) >= 5 and dt.date(2026, 12, 21) <= day < dt.date(2027, 7, 1):
+            by_market[hour, label].append(items[:5])
+    if not by_market:
+        return []
+    lines = ["", "### İlk beşten eleme deneyi", "",
+             "21 Aralık 2026 ile 30 Haziran 2027 arasında iki motorun ortak havuzu kullanılır. "
+             "Kapanış için Temmuz 2026 öncesi arşivin %90 dilim sınırı sabittir. "
+             "Beşten az aday bulunan gün sayılmaz. Sonucu beklenen maçın yeri doldurulmaz.", "",
+             "| TSİ | Pazar | Eşik | Gün | Pas günü | Tümü isabet/sonuç | Kalan | Kalan isabet/sonuç |",
+             "|---|---|---:|---:|---:|---:|---:|---:|"]
+    for (hour, label), days in sorted(by_market.items()):
+        limit = _LIMITS[label]
+        kept = [[item for item in day if item.p >= limit] for day in days]
+
+        def grade(batches, market):
+            scores = [ik.outcome(market, verified.get(item.mid, {}).get("ft"), None)
+                      for batch in batches for item in batch]
+            return f"{scores.count(True)}/{len(scores)-scores.count(None)}"
+
+        lines.append(f"| {hour} | {label} | {limit:.2%} | {len(days)} | {kept.count([])} | "
+                     f"{grade(days, label)} | {sum(map(len, kept))} | {grade(kept, label)} |")
+    return lines

@@ -75,6 +75,7 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 | [`quantfoot.evaluation.backtest`](../src/quantfoot/evaluation/backtest.py) | Strict zero-leakage walk-forward v4 backtester across Pyramid club leagues and Pinnacle 2026 feeds. |
 | [`quantfoot.evaluation.espn_score_cache`](../src/quantfoot/evaluation/espn_score_cache.py) | Read legacy ESPN results safely, without changing regulation scores or receipts. |
 | [`quantfoot.evaluation.forecast_timing`](../src/quantfoot/evaluation/forecast_timing.py) | Classify reported publication timing without treating missing metadata as evidence. |
+| [`quantfoot.evaluation.gol_deneyi`](../src/quantfoot/evaluation/gol_deneyi.py) | Şut ve xG modellerini aynı günlerde sınar, seçim yapılmayan günleri sayar. |
 | [`quantfoot.evaluation.gunluk_siralama`](../src/quantfoot/evaluation/gunluk_siralama.py) | Sabit saatlerde ilk 1, 3, 5 ve 10 seçimin gerçekleşen isabetini ölçer. |
 | [`quantfoot.evaluation.haftalik_karne`](../src/quantfoot/evaluation/haftalik_karne.py) | Haftalık karne: ileri kayıttan geçen haftanın (pazartesi–pazar, TSİ) kısa özeti. |
 | [`quantfoot.evaluation.hata_analizi`](../src/quantfoot/evaluation/hata_analizi.py) | Tutmayan seçimlerin hata analizi: her kaybın olası nedeni ve tekrarlayan hata kalıpları. |
