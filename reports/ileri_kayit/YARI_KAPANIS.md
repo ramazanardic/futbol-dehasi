@@ -7,10 +7,10 @@ Satırlar motorun o Nesine kaydındaki beklenen değerine (EV) göre ayrılır. 
 | Pazar | Motor EV | Seçim | Maç | Ort. CLV | CLV > 0 payı |
 |---|---|---:|---:|---:|---:|
 | İY | EV ≤ 0 | 624 | 208 | −%17.93 ±0.23 | %0.2 |
-| İY/MS | EV ≤ 0 | 1296 | 144 | −%27.10 ±0.44 | %0.1 |
+| İY/MS | EV ≤ 0 | 1296 | 144 | −%27.09 ±0.44 | %0.1 |
 | İY 0.5 | EV ≤ 0 | 458 | 229 | −%19.19 ±0.24 | %0.0 |
 | İY 1.5 | EV ≤ 0 | 572 | 286 | −%18.80 ±0.19 | %0.0 |
-| İY 2.5 | EV ≤ 0 | 84 | 42 | −%19.55 ±0.62 | %0.0 |
-| İY KG | EV ≤ 0 | 122 | 61 | −%18.18 ±0.24 | %0.0 |
+| İY 2.5 | EV ≤ 0 | 84 | 42 | −%19.60 ±0.63 | %0.0 |
+| İY KG | EV ≤ 0 | 122 | 61 | −%18.17 ±0.24 | %0.0 |
 
 > Az maçlı satırlarda ortalama çok oynaktır; ± aralığı sıfırı içeriyorsa fark kanıt değildir.
