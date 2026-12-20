@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T02:38:04+00:00.
-Maç öncesi tahmin 1245, doğrulanmış sonuç 1012.
+Son kayıt turu (UTC) 2026-12-20T03:38:13+00:00.
+Maç öncesi tahmin 1246, doğrulanmış sonuç 1012.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0011, gün kümeli bootstrap 95% aralığı -0.0749 / +0.0131, 127 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1004; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 70.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1005; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 70.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2Y KG Var | 2.52 | 2.81 | +11.51% |
+| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | Dep 1.5 Üst | 2.11 | 2.35 | +11.37% |
+| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2.5 Alt | 1.83 | 1.63 | -10.93% |
 | 2026-12-20 | River Plate – Belgrano | İY/MS 2/2 | 8.05 | 8.92 | +10.81% |
+| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | İY 1.5 Üst | 2.07 | 2.29 | +10.63% |
 | 2026-12-20 | River Plate – Belgrano | İY/MS 0/2 | 9.13 | 10.10 | +10.62% |
+| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2.5 Üst | 1.43 | 1.58 | +10.49% |
+| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | KG Yok | 1.95 | 1.75 | -10.26% |
 | 2026-12-20 | River Plate – Belgrano | MS 2 | 4.24 | 4.67 | +10.14% |
 | 2026-12-20 | River Plate – Belgrano | İY/MS 0/0 | 3.98 | 4.36 | +9.55% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2Y KG Var | 2.52 | 2.75 | +9.13% |
-| 2026-12-20 | Once Caldas – América de Cali | MS 2 | 3.95 | 3.59 | -9.11% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | Dep 1.5 Üst | 2.11 | 2.30 | +9.00% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2.5 Alt | 1.83 | 1.67 | -8.74% |
-| 2026-12-20 | River Plate – Belgrano | İY/MS 1/1 | 2.34 | 2.14 | -8.55% |
-| 2026-12-20 | Once Caldas – América de Cali | 2Y 2 | 4.01 | 3.68 | -8.23% |
