@@ -1,53 +1,50 @@
 {
- "started_utc": "2026-12-19T23:51:15+00:00",
+ "started_utc": "2026-12-20T00:21:16+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 8,
-  "smarkets_markets": 635,
+  "smarkets_markets": 647,
   "smarkets_contracts": 829,
-  "smarkets_markets_illiquid": 205,
-  "smarkets_references": 2,
+  "smarkets_markets_illiquid": 207,
+  "smarkets_references": 3,
   "smarkets_references_ah": 0,
-  "matchbook_events": 152,
-  "matchbook_references": 1,
-  "matchbook_references_ah": 1,
-  "polymarket_events": 23,
-  "polymarket_references": 0,
+  "matchbook_events": 155,
+  "matchbook_references": 3,
+  "matchbook_references_ah": 3,
+  "polymarket_events": 20,
+  "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 601,
-  "usable_refreshed": 3
+  "usable_refreshed": 7
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-17T13:34:39.230529Z",
+   "created": "2026-12-18T17:51:34.508573Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/honduras-liga-nacional-de-futbol/2026/12/20/00-00/olimpia-vs-marathon",
+   "full_slug": "/sport/football/aruba-division-di-honor/2026/12/20/00-30/sv-caiquetio-vs-sv-britannia",
    "hidden": false,
-   "id": "45507686",
-   "inplay_enabled": true,
-   "modified": "2026-12-19T23:50:07.480114Z",
-   "name": "Olimpia vs Marathón",
-   "parent_id": "41995303",
+   "id": "45509689",
+   "inplay_enabled": false,
+   "modified": "2026-12-20T00:14:32.476064Z",
+   "name": "SV Caiquetio vs SV Britannia",
+   "parent_id": "45423153",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "OLI vs. MAR",
-   "slug": "olimpia-vs-marathon",
+   "short_name": "SVC vs. SVB",
+   "slug": "sv-caiquetio-vs-sv-britannia",
    "special_rules": "",
    "start_date": "2026-12-20",
-   "start_datetime": "2026-12-20T00:00:00Z",
+   "start_datetime": "2026-12-20T00:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 35000,
-    "city": "Honduras",
-    "country_code": "HND",
-    "country_name": "Honduras",
-    "name": "Estadio Tiburcio Carías Andino",
+    "country_code": "ABW",
+    "country_name": "Aruba",
     "neutral": false
    }
   },
@@ -62,21 +59,21 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-17T13:34:39.357Z",
+   "created": "2026-11-29T19:40:24.573Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45507686",
+   "event_id": "45473268",
    "hidden": false,
-   "id": "186276034",
+   "id": "182349704",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-19T22:53:14.523Z",
+   "modified": "2026-12-10T06:00:55.671Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -125,74 +122,82 @@
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 7,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 7,
    "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 6,
-   "TO_QUALIFY | To qualify": 2,
-   "ASIAN_HANDICAP | Asian Handicap Olimpia -2.5 / Marathón +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Olimpia -2.0 / Marathón +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Olimpia -1.5 / Marathón +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Olimpia -1.0 / Marathón +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Olimpia -0.5 / Marathón +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Olimpia +0.5 / Marathón -0.5": 1,
-   "HANDICAP_3_WAY | Handicap Olimpia -1.0 / Marathón +1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Olimpia -1.5 / Marathón +1.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Olimpia -1.0 / Marathón +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Olimpia -0.5 / Marathón +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Olimpia +0.5 / Marathón -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Olimpia -2.0 / Marathón +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Olimpia -1.0 / Marathón +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Olimpia +1.0 / Marathón -1.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Olimpia over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Olimpia over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Olimpia over/under 2.5 goals": 1
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.5 / Newcastle United Jets +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.0 / Newcastle United Jets +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United -0.5 / Newcastle United Jets +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United +0.5 / Newcastle United Jets -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United +1.0 / Newcastle United Jets -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United +1.5 / Newcastle United Jets -1.5": 1,
+   "HANDICAP_3_WAY | Handicap Adelaide United -2.0 / Newcastle United Jets +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Adelaide United -1.0 / Newcastle United Jets +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Adelaide United +1.0 / Newcastle United Jets -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Adelaide United +2.0 / Newcastle United Jets -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United -1.0 / Newcastle United Jets +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United -0.5 / Newcastle United Jets +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United +0.5 / Newcastle United Jets -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -2.0 / Newcastle United Jets +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -1.0 / Newcastle United Jets +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United +1.0 / Newcastle United Jets -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United +2.0 / Newcastle United Jets -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Adelaide United over/under 0.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 805927,
+   "competitor_id": 200431,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-17T13:34:39.394Z",
+   "created": "2026-11-29T19:40:24.610Z",
    "display_order": 0,
    "hidden": false,
-   "id": "512412587",
+   "id": "502248356",
    "info": {},
-   "market_id": "186276034",
-   "modified": "2026-12-17T13:34:39.394Z",
-   "name": "Olimpia",
+   "market_id": "182349704",
+   "modified": "2026-11-29T19:40:24.610Z",
+   "name": "Adelaide United",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "512412587": {
+   "502248356": {
     "bids": [
      {
-      "price": 5495,
-      "quantity": 137579
+      "price": 4202,
+      "quantity": 432621
      },
      {
-      "price": 5464,
-      "quantity": 194100
+      "price": 4167,
+      "quantity": 2643916
      },
      {
-      "price": 5405,
-      "quantity": 4065600
+      "price": 4132,
+      "quantity": 5636700
      },
      {
-      "price": 5319,
-      "quantity": 75201
+      "price": 4065,
+      "quantity": 49200
      }
     ],
     "offers": [
      {
-      "price": 5714,
-      "quantity": 1416108
+      "price": 4274,
+      "quantity": 688114
      },
      {
-      "price": 5780,
-      "quantity": 2548800
+      "price": 4348,
+      "quantity": 7899233
      },
      {
-      "price": 6098,
-      "quantity": 3755100
+      "price": 4386,
+      "quantity": 1781261
+     },
+     {
+      "price": 4425,
+      "quantity": 5208400
+     },
+     {
+      "price": 4545,
+      "quantity": 6815924
      }
     ]
    }
@@ -872,22 +877,28 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 35,
-   "total | Total": 16,
-   "total | 1st Half Total": 6,
-   "one_x_two | Match Odds": 2,
-   "both_to_score | Both Teams To Score": 2,
-   "correct_score | Correct Score": 2,
-   "other | Draw No Bet": 2,
-   "other | Half-time Result": 2,
-   "other | Double Chance": 2,
-   "to_qualify | To Qualify": 1
+   "handicap | Handicap": 49,
+   "total | Total": 24,
+   "total | 1st Half Total": 9,
+   "one_x_two | Match Odds": 3,
+   "both_to_score | Both Teams To Score": 3,
+   "correct_score | Correct Score": 3,
+   "other | Draw No Bet": 3,
+   "other | Half-time Result": 3,
+   "other | Double Chance": 3,
+   "total | Away Team Total Goals": 3,
+   "total | Home Team Total Goals": 3,
+   "other | Match Result and Total Goals": 2,
+   "to_qualify | To Qualify": 1,
+   "half_time_full_time | Half Time/Full Time": 1,
+   "other | Match Result and Both Teams To Score": 1,
+   "other | Odd or Even Total": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-19T23:51:51+00:00",
+  "last_seen_utc": "2026-12-20T00:21:52+00:00",
   "last_used": 304,
   "last_remaining": 196
  },
@@ -908,6 +919,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-19T23:51:51+00:00",
+ "finished_utc": "2026-12-20T00:21:52+00:00",
  "refresh_status": "published"
 }
