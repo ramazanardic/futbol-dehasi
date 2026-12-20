@@ -1,15 +1,15 @@
 {
  "motorlar": {
   "Kapanış · MS": {
-   "mac": 1018,
-   "yanlis": 470,
-   "gercek_x": 264,
-   "kacan_x": 263,
-   "beklenen_x": 242.47,
+   "mac": 1023,
+   "yanlis": 472,
+   "gercek_x": 265,
+   "kacan_x": 264,
+   "beklenen_x": 243.8,
    "karisim_matrisi": [
     [
-     364,
-     162,
+     366,
+     163,
      130
     ],
     [
@@ -18,28 +18,28 @@
      0
     ],
     [
-     75,
+     76,
      101,
-     183
+     184
     ]
    ]
   },
   "Yarı · İY": {
-   "mac": 1004,
-   "yanlis": 543,
+   "mac": 1009,
+   "yanlis": 547,
    "gercek_x": 381,
    "kacan_x": 153,
-   "beklenen_x": 388.79,
+   "beklenen_x": 390.85,
    "karisim_matrisi": [
     [
-     166,
+     167,
      109,
      46
     ],
     [
-     167,
+     170,
      228,
-     161
+     162
     ],
     [
      16,
@@ -49,14 +49,14 @@
    ]
   },
   "Pro · MS": {
-   "mac": 230,
+   "mac": 231,
    "yanlis": 106,
    "gercek_x": 56,
    "kacan_x": 56,
-   "beklenen_x": 58.05,
+   "beklenen_x": 58.28,
    "karisim_matrisi": [
     [
-     87,
+     88,
      38,
      31
     ],
@@ -73,26 +73,26 @@
    ]
   },
   "Yarı · 2Y": {
-   "mac": 792,
-   "yanlis": 418,
-   "gercek_x": 256,
+   "mac": 797,
+   "yanlis": 419,
+   "gercek_x": 258,
    "kacan_x": 190,
-   "beklenen_x": 260.55,
+   "beklenen_x": 262.33,
    "karisim_matrisi": [
     [
-     199,
+     200,
      117,
-     72
+     73
     ],
     [
      52,
-     66,
+     68,
      51
     ],
     [
      53,
      73,
-     109
+     110
     ]
    ]
   }
@@ -418,15 +418,15 @@
  "min_n": 30,
  "pas": {
   "secim": 1180,
-  "sonuclanan": 986,
-  "tutan": 511,
-  "kar": -201.96,
-  "roi": -0.20482758620689656,
-  "beklenen_tutan": 527.9,
-  "z": -1.11,
-  "clv": -0.17849777498970099,
+  "sonuclanan": 991,
+  "tutan": 513,
+  "kar": -204.32,
+  "roi": -0.20617558022199797,
+  "beklenen_tutan": 531.0,
+  "z": -1.18,
+  "clv": -0.17852710346576114,
   "clv_n": 1080,
-  "clv_ust": -0.17514007040804064,
-  "kayip": 475
+  "clv_ust": -0.17515797360028423,
+  "kayip": 478
  }
 }

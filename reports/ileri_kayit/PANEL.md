@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T12:41:28+00:00.
-Maç öncesi tahmin 1353, doğrulanmış sonuç 1018.
+Son kayıt turu (UTC) 2026-12-20T13:10:52+00:00.
+Maç öncesi tahmin 1354, doğrulanmış sonuç 1023.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,14 +12,14 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 127 | %57.5 | 0.5714 | 0.9615 |
-| Kapanış | 127 | %54.3 | 0.5708 | 0.9626 |
-| Öğrenen karışım | 127 | %54.3 | 0.5690 | 0.9595 |
-| Log-Pool karışım | 127 | %53.5 | 0.5700 | 0.9614 |
+| Pro | 128 | %57.8 | 0.5698 | 0.9593 |
+| Kapanış | 128 | %54.7 | 0.5678 | 0.9584 |
+| Öğrenen karışım | 128 | %54.7 | 0.5667 | 0.9562 |
+| Log-Pool karışım | 128 | %53.9 | 0.5671 | 0.9574 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0011, gün kümeli bootstrap 95% aralığı -0.0749 / +0.0131, 127 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0009, gün kümeli bootstrap 95% aralığı -0.0595 / +0.0211, 128 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1086; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 96.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1087; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 96.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 55 | 44/11 | 44/11 | 0.5251 / 0.5321 |
-| 2.5 Üst | 55 | 29/26 | 31/24 | 0.6983 / 0.7016 |
-| 3.5 Üst | 55 | 35/20 | 36/19 | 0.6416 / 0.6509 |
-| 4.5 Üst | 55 | 42/13 | 42/13 | 0.5468 / 0.5400 |
-| KG Var | 55 | 34/21 | 36/19 | 0.6721 / 0.6542 |
-| Ev 1.5 Üst | 55 | 23/32 | 27/28 | 0.7086 / 0.7134 |
-| Dep 1.5 Üst | 55 | 38/17 | 36/19 | 0.6032 / 0.6209 |
+| 1.5 Üst | 56 | 45/11 | 45/11 | 0.5201 / 0.5251 |
+| 2.5 Üst | 56 | 30/26 | 32/24 | 0.6966 / 0.6959 |
+| 3.5 Üst | 56 | 36/20 | 37/19 | 0.6374 / 0.6505 |
+| 4.5 Üst | 56 | 43/13 | 43/13 | 0.5404 / 0.5362 |
+| KG Var | 56 | 34/22 | 36/20 | 0.6746 / 0.6594 |
+| Ev 1.5 Üst | 56 | 24/32 | 28/28 | 0.7076 / 0.7072 |
+| Dep 1.5 Üst | 56 | 39/17 | 37/19 | 0.5994 / 0.6163 |
 
 ## Nesine oran hareketleri
 
@@ -45,10 +45,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-20 | CD Teruel – FC Cartagena | 6+ Gol | 15.90 | 24.85 | +56.29% |
 | 2026-12-20 | FC Halifax Town – Solihull Moors FC | Skor 1-4 | 86.00 | 125.00 | +45.35% |
 | 2026-12-20 | FC Halifax Town – Solihull Moors FC | Skor 0-3 | 52.00 | 73.00 | +40.38% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 4-2 | 76.00 | 47.00 | -38.16% |
 | 2026-12-20 | CD Teruel – FC Cartagena | Hnd(+1) 2 | 3.32 | 4.47 | +34.64% |
 | 2026-12-20 | FK Velež Mostar – FK Borac Banja Luka | MS 1 | 4.42 | 5.95 | +34.62% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 3-2 | 57.00 | 37.50 | -34.21% |
+| 2026-12-20 | Sunderland AFC – Crystal Palace FC | Skor 4-2 | 86.00 | 115.00 | +33.72% |
+| 2026-12-20 | Olympiacos – Panetolikos | MS X + KG Yok | 19.85 | 26.50 | +33.50% |
 | 2026-12-20 | CD Teruel – FC Cartagena | MS 2 + KG Var | 3.89 | 5.19 | +33.42% |
-| 2026-12-20 | Olympiacos – Panetolikos | Skor 4-2 | 76.00 | 51.00 | -32.89% |
-| 2026-12-20 | FC Halifax Town – Solihull Moors FC | Skor 1-3 | 25.50 | 33.50 | +31.37% |
-| 2026-12-20 | CD Teruel – FC Cartagena | MS 2 + 1.5 Üst | 2.30 | 3.01 | +30.87% |
-| 2026-12-20 | Olympiacos – Panetolikos | Skor 3-2 | 57.00 | 39.50 | -30.70% |
