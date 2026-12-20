@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T13:10:52+00:00.
-Maç öncesi tahmin 1354, doğrulanmış sonuç 1023.
+Son kayıt turu (UTC) 2026-12-20T13:49:38+00:00.
+Maç öncesi tahmin 1354, doğrulanmış sonuç 1026.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 128 | %57.8 | 0.5698 | 0.9593 |
-| Kapanış | 128 | %54.7 | 0.5678 | 0.9584 |
-| Öğrenen karışım | 128 | %54.7 | 0.5667 | 0.9562 |
-| Log-Pool karışım | 128 | %53.9 | 0.5671 | 0.9574 |
+| Pro | 129 | %57.4 | 0.5701 | 0.9597 |
+| Kapanış | 129 | %54.3 | 0.5697 | 0.9612 |
+| Öğrenen karışım | 129 | %54.3 | 0.5677 | 0.9577 |
+| Log-Pool karışım | 129 | %53.5 | 0.5688 | 0.9598 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0009, gün kümeli bootstrap 95% aralığı -0.0595 / +0.0211, 128 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0015, gün kümeli bootstrap 95% aralığı -0.0702 / +0.0127, 129 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1087; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 96.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 56 | 45/11 | 45/11 | 0.5201 / 0.5251 |
-| 2.5 Üst | 56 | 30/26 | 32/24 | 0.6966 / 0.6959 |
-| 3.5 Üst | 56 | 36/20 | 37/19 | 0.6374 / 0.6505 |
-| 4.5 Üst | 56 | 43/13 | 43/13 | 0.5404 / 0.5362 |
-| KG Var | 56 | 34/22 | 36/20 | 0.6746 / 0.6594 |
-| Ev 1.5 Üst | 56 | 24/32 | 28/28 | 0.7076 / 0.7072 |
-| Dep 1.5 Üst | 56 | 39/17 | 37/19 | 0.5994 / 0.6163 |
+| 1.5 Üst | 57 | 46/11 | 46/11 | 0.5155 / 0.5207 |
+| 2.5 Üst | 57 | 31/26 | 33/24 | 0.6953 / 0.6957 |
+| 3.5 Üst | 57 | 36/21 | 37/20 | 0.6460 / 0.6610 |
+| 4.5 Üst | 57 | 44/13 | 44/13 | 0.5340 / 0.5293 |
+| KG Var | 57 | 35/22 | 37/20 | 0.6731 / 0.6582 |
+| Ev 1.5 Üst | 57 | 25/32 | 29/28 | 0.7049 / 0.7054 |
+| Dep 1.5 Üst | 57 | 39/18 | 37/20 | 0.6045 / 0.6256 |
 
 ## Nesine oran hareketleri
 
@@ -45,10 +45,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-20 | CD Teruel – FC Cartagena | 6+ Gol | 15.90 | 24.85 | +56.29% |
 | 2026-12-20 | FC Halifax Town – Solihull Moors FC | Skor 1-4 | 86.00 | 125.00 | +45.35% |
 | 2026-12-20 | FC Halifax Town – Solihull Moors FC | Skor 0-3 | 52.00 | 73.00 | +40.38% |
+| 2026-12-20 | Sunderland AFC – Crystal Palace FC | Skor 4-2 | 86.00 | 120.00 | +39.53% |
+| 2026-12-20 | Sunderland AFC – Crystal Palace FC | 6+ Gol | 16.40 | 22.70 | +38.41% |
 | 2026-12-20 | Olympiacos – Panetolikos | Skor 4-2 | 76.00 | 47.00 | -38.16% |
+| 2026-12-20 | Sunderland AFC – Crystal Palace FC | Skor 4-1 | 52.00 | 71.00 | +36.54% |
+| 2026-12-20 | Sunderland AFC – Crystal Palace FC | MS 1 + 4.5 Üst | 13.55 | 18.50 | +36.53% |
 | 2026-12-20 | CD Teruel – FC Cartagena | Hnd(+1) 2 | 3.32 | 4.47 | +34.64% |
 | 2026-12-20 | FK Velež Mostar – FK Borac Banja Luka | MS 1 | 4.42 | 5.95 | +34.62% |
-| 2026-12-20 | Olympiacos – Panetolikos | Skor 3-2 | 57.00 | 37.50 | -34.21% |
-| 2026-12-20 | Sunderland AFC – Crystal Palace FC | Skor 4-2 | 86.00 | 115.00 | +33.72% |
-| 2026-12-20 | Olympiacos – Panetolikos | MS X + KG Yok | 19.85 | 26.50 | +33.50% |
-| 2026-12-20 | CD Teruel – FC Cartagena | MS 2 + KG Var | 3.89 | 5.19 | +33.42% |
