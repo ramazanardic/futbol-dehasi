@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T01:38:07+00:00.
-Maç öncesi tahmin 1244, doğrulanmış sonuç 1011.
+Son kayıt turu (UTC) 2026-12-20T02:38:04+00:00.
+Maç öncesi tahmin 1245, doğrulanmış sonuç 1012.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0011, gün kümeli bootstrap 95% aralığı -0.0749 / +0.0131, 127 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1003; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 70.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1004; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 70.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -46,9 +46,9 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-20 | River Plate – Belgrano | İY/MS 0/2 | 9.13 | 10.10 | +10.62% |
 | 2026-12-20 | River Plate – Belgrano | MS 2 | 4.24 | 4.67 | +10.14% |
 | 2026-12-20 | River Plate – Belgrano | İY/MS 0/0 | 3.98 | 4.36 | +9.55% |
+| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2Y KG Var | 2.52 | 2.75 | +9.13% |
 | 2026-12-20 | Once Caldas – América de Cali | MS 2 | 3.95 | 3.59 | -9.11% |
+| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | Dep 1.5 Üst | 2.11 | 2.30 | +9.00% |
 | 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2.5 Alt | 1.83 | 1.67 | -8.74% |
 | 2026-12-20 | River Plate – Belgrano | İY/MS 1/1 | 2.34 | 2.14 | -8.55% |
 | 2026-12-20 | Once Caldas – América de Cali | 2Y 2 | 4.01 | 3.68 | -8.23% |
-| 2026-12-20 | River Plate – Belgrano | MS X | 2.81 | 3.04 | +8.19% |
-| 2026-12-20 | Once Caldas – América de Cali | Dep 0.5 Alt | 1.78 | 1.92 | +7.87% |
