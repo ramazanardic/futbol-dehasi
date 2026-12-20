@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-20T23:09:00+00:00",
+ "started_utc": "2026-12-20T23:38:59+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 2,
-  "smarkets_markets": 101,
+  "smarkets_markets": 102,
   "smarkets_contracts": 153,
-  "smarkets_markets_illiquid": 40,
+  "smarkets_markets_illiquid": 34,
   "smarkets_references": 0,
   "smarkets_references_ah": 0,
   "matchbook_events": 68,
   "matchbook_references": 1,
   "matchbook_references_ah": 1,
-  "polymarket_events": 9,
+  "polymarket_events": 12,
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 391,
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45510130",
    "inplay_enabled": true,
-   "modified": "2026-12-20T22:42:19.569091Z",
+   "modified": "2026-12-20T23:30:34.080416Z",
    "name": "Municipal vs Xelajú MC",
    "parent_id": "45424697",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -98,7 +98,7 @@
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 2,
    "DOUBLE_CHANCE | Double chance": 2,
    "WINNER_DNB | Draw No Bet": 2,
-   "TO_QUALIFY | To qualify": 1,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
    "WINNER_AND_OVER | Winner and over/under 1.5": 1,
    "WINNER_AND_OVER | Winner and over/under 3.5": 1,
    "WINNER_AND_OVER | Winner and over/under 4.5": 1,
@@ -116,7 +116,6 @@
    "ODD_EVEN | Odd or even score": 1,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
    "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
@@ -142,7 +141,8 @@
    "HOME_TEAM_OVER_UNDER | Municipal over/under 2.5 goals": 1,
    "HOME_TEAM_OVER_UNDER | Municipal over/under 3.5 goals": 1,
    "AWAY_TEAM_OVER_UNDER | Xelajú MC over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Xelajú MC over/under 1.5 goals": 1
+   "AWAY_TEAM_OVER_UNDER | Xelajú MC over/under 1.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Xelajú MC over/under 2.5 goals": 1
   },
   "smarkets_contract": {
    "competitor_id": 37474950,
@@ -165,12 +165,8 @@
    "513077907": {
     "bids": [
      {
-      "price": 6369,
-      "quantity": 64374
-     },
-     {
-      "price": 6329,
-      "quantity": 127982
+      "price": 6250,
+      "quantity": 263088
      },
      {
       "price": 6135,
@@ -179,12 +175,12 @@
     ],
     "offers": [
      {
-      "price": 6944,
-      "quantity": 6387925
+      "price": 6667,
+      "quantity": 8485429
      },
      {
       "price": 6993,
-      "quantity": 16911000
+      "quantity": 8831600
      }
     ]
    }
@@ -795,32 +791,32 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 104.54917,
-   "lay-overround": 95.59626,
+   "back-overround": 104.83461,
+   "lay-overround": 95.66884,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 125.61508,
+       "available-amount": 142.5656,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.52,
-       "decimal-odds": 1.52,
+       "odds": 1.5,
+       "decimal-odds": 1.5,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 25.67421,
+       "available-amount": 38.67055,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.63,
-       "decimal-odds": 1.63,
+       "odds": 1.61,
+       "decimal-odds": 1.61,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-20T23:02:02.953Z",
+     "last-price-update-time": "2026-12-20T23:37:43.628Z",
      "event-id": 35168154940600002,
      "id": 35173529025200002,
      "market-id": 35173529021700002,
@@ -833,25 +829,25 @@
     {
      "prices": [
       {
-       "available-amount": 16.17475,
+       "available-amount": 23.58904,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.58,
-       "decimal-odds": 2.58,
+       "odds": 2.62,
+       "decimal-odds": 2.62,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 65.42452,
+       "available-amount": 72.00283,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.92,
-       "decimal-odds": 2.92,
+       "odds": 2.98,
+       "decimal-odds": 2.98,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-20T23:02:02.953Z",
+     "last-price-update-time": "2026-12-20T23:37:43.628Z",
      "event-id": 35168154940600002,
      "id": 35173529025400002,
      "market-id": 35173529021700002,
@@ -879,7 +875,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-20T23:09:27+00:00",
+  "last_seen_utc": "2026-12-20T23:39:26+00:00",
   "last_used": 320,
   "last_remaining": 180
  },
@@ -900,6 +896,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-20T23:09:28+00:00",
+ "finished_utc": "2026-12-20T23:39:26+00:00",
  "refresh_status": "published"
 }
