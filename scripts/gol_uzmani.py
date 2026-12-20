@@ -115,6 +115,9 @@ def evaluate(priced, archive):
         selected = y[mask & (pred[:, 2] >= 0.5)]
         counts = np.bincount((selected[:, 0] + 2 * selected[:, 1]).astype(int), minlength=4)
         lines.append(f"| {title} | {len(selected)} | {counts[3]} | {counts[1]} | {counts[2]} | {counts[0]} |")
+    from quantfoot.evaluation.gol_deneyi import compare
+
+    lines.extend(compare(rows, archive, base, design, y, candidate))
     data = {
         "through": str(rows.MatchDate.max().date()),
         "leagues": sorted(set(rows.Division)),

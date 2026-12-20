@@ -32,3 +32,65 @@ Aynı örneklemde tahmini en az %50 olan maçlar. 1-1 yalnız KG, 3-0 gibi skorl
 |---|---:|---:|---:|---:|---:|
 | Kapanış | 2680 | 1429 | 312 | 278 | 661 |
 | Aday | 2754 | 1452 | 336 | 288 | 678 |
+
+## Günlük sıralama ve ek veri deneyi
+
+Aynı 24868 maçın 5735 tanesinde iki takımın xG geçmişi, 23040 tanesinde isabetli şut geçmişi var. Eksikler işaretlenir. Her takımın 240 gün içindeki son 10 maçından en az beşi gerekir. Son gözlem en çok 90 günlük olabilir. Maç günü ve bir önceki gün dışarıda kalır.
+
+Şut ve xG modeli V1'e lig, toplam şut, isabetli şut ve beklenen gol bilgilerini ekler. LightGBM aynı girdilerle dört sonuç grubunun tahmin hatasını öğrenir. Her iki aday yalnızca geçmiş sezonlarda eğitilir. Gün içi fiyat saati ve yayın gecikmesi bilinmiyor. Bu araştırma canlı öneri üretmez.
+
+Farklar Kapanış'a göredir. Brier için eksi, isabet için artı daha iyidir. Aralıklar günlere göre eşli %95 bootstrap aralıklarıdır. Çoklu karşılaştırma düzeltmesi yoktur.
+
+| Pazar | Model | Brier | Δ Brier ve aralık |
+|---|---|---:|---|
+| 2.5 Üst | Kapanış | 0.24168 | — |
+| 2.5 Üst | V1 | 0.24168 | +0.00000 [-0.00010, +0.00012] |
+| 2.5 Üst | Şut ve xG | 0.24171 | +0.00003 [-0.00016, +0.00023] |
+| 2.5 Üst | LightGBM | 0.24171 | +0.00003 [-0.00008, +0.00013] |
+| KG Var | Kapanış | 0.24530 | — |
+| KG Var | V1 | 0.24525 | -0.00005 [-0.00014, +0.00005] |
+| KG Var | Şut ve xG | 0.24530 | +0.00001 [-0.00022, +0.00023] |
+| KG Var | LightGBM | 0.24514 | -0.00016 [-0.00027, -0.00004] |
+| 2.5 Üst & KG Var | Kapanış | 0.23991 | — |
+| 2.5 Üst & KG Var | V1 | 0.23990 | -0.00001 [-0.00012, +0.00010] |
+| 2.5 Üst & KG Var | Şut ve xG | 0.23995 | +0.00003 [-0.00017, +0.00024] |
+| 2.5 Üst & KG Var | LightGBM | 0.23984 | -0.00007 [-0.00017, +0.00002] |
+
+Her gün en az K aday olduğunda her motor kendi ilk K maçını seçer. Eşitlikte arşiv sırası korunur.
+
+| K | Pazar | Model | Gün | İsabet | Oran | Δ isabet ve aralık |
+|---:|---|---|---:|---:|---:|---|
+| 3 | 2.5 Üst | Kapanış | 760 | 1444/2280 | 63.33% | — |
+| 3 | 2.5 Üst | V1 | 760 | 1455/2280 | 63.82% | +0.00482 [-0.00219, +0.01184] |
+| 3 | 2.5 Üst | Şut ve xG | 760 | 1462/2280 | 64.12% | +0.00789 [-0.00088, +0.01623] |
+| 3 | 2.5 Üst | LightGBM | 760 | 1454/2280 | 63.77% | +0.00439 [-0.00219, +0.01096] |
+| 3 | KG Var | Kapanış | 760 | 1399/2280 | 61.36% | — |
+| 3 | KG Var | V1 | 760 | 1392/2280 | 61.05% | -0.00307 [-0.01010, +0.00439] |
+| 3 | KG Var | Şut ve xG | 760 | 1392/2280 | 61.05% | -0.00307 [-0.01404, +0.00833] |
+| 3 | KG Var | LightGBM | 760 | 1410/2280 | 61.84% | +0.00482 [-0.00307, +0.01316] |
+| 3 | 2.5 Üst & KG Var | Kapanış | 760 | 1174/2280 | 51.49% | — |
+| 3 | 2.5 Üst & KG Var | V1 | 760 | 1169/2280 | 51.27% | -0.00219 [-0.01140, +0.00746] |
+| 3 | 2.5 Üst & KG Var | Şut ve xG | 760 | 1152/2280 | 50.53% | -0.00965 [-0.02149, +0.00175] |
+| 3 | 2.5 Üst & KG Var | LightGBM | 760 | 1168/2280 | 51.23% | -0.00263 [-0.01140, +0.00570] |
+| 5 | 2.5 Üst | Kapanış | 700 | 2183/3500 | 62.37% | — |
+| 5 | 2.5 Üst | V1 | 700 | 2184/3500 | 62.40% | +0.00029 [-0.00514, +0.00571] |
+| 5 | 2.5 Üst | Şut ve xG | 700 | 2186/3500 | 62.46% | +0.00086 [-0.00571, +0.00714] |
+| 5 | 2.5 Üst | LightGBM | 700 | 2173/3500 | 62.09% | -0.00286 [-0.00772, +0.00229] |
+| 5 | KG Var | Kapanış | 700 | 2111/3500 | 60.31% | — |
+| 5 | KG Var | V1 | 700 | 2107/3500 | 60.20% | -0.00114 [-0.00686, +0.00457] |
+| 5 | KG Var | Şut ve xG | 700 | 2109/3500 | 60.26% | -0.00057 [-0.00886, +0.00771] |
+| 5 | KG Var | LightGBM | 700 | 2104/3500 | 60.11% | -0.00200 [-0.00829, +0.00429] |
+| 5 | 2.5 Üst & KG Var | Kapanış | 700 | 1711/3500 | 48.89% | — |
+| 5 | 2.5 Üst & KG Var | V1 | 700 | 1716/3500 | 49.03% | +0.00143 [-0.00543, +0.00857] |
+| 5 | 2.5 Üst & KG Var | Şut ve xG | 700 | 1722/3500 | 49.20% | +0.00314 [-0.00515, +0.01200] |
+| 5 | 2.5 Üst & KG Var | LightGBM | 700 | 1696/3500 | 48.46% | -0.00429 [-0.01000, +0.00143] |
+
+## Seçim yapmama deneyi
+
+Kapanış'ın günlük ilk beşinden yalnız önceki sezonlardaki olasılıkların en yüksek %10 sınırına ulaşanlar tutulur. Alt sıralardan tamamlama yoktur. Daha az maç seçildiği için isabet tek başına üstünlük göstermez.
+
+| Pazar | Uygun gün | Pas günü | Seçim | İsabet | Oran |
+|---|---:|---:|---:|---:|---:|
+| 2.5 Üst | 700 | 134 | 1984 | 1366 | 68.85% |
+| KG Var | 700 | 114 | 2079 | 1338 | 64.36% |
+| 2.5 Üst & KG Var | 700 | 120 | 2089 | 1128 | 54.00% |

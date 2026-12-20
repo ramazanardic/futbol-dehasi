@@ -54,3 +54,43 @@ def test_history_and_forecast_guardrails(monkeypatch):
     assert g.forecast("E0", "Alpha (W)", "Beta", now, ko, full) == {}
     params["through"] = "2026-12-19"
     assert g.forecast(*args, now, ko, full) == {}
+
+
+def test_shot_form_uses_only_available_recent_history():
+    from quantfoot.evaluation.gol_deneyi import context, timeline
+
+    today = dt.date(2026, 12, 19)
+
+    def sample(ages, div="E0"):
+        return [(today - dt.timedelta(days=i), div, "Alpha", "Beta", 6, 3) for i in ages]
+
+    def read(rows):
+        return context(timeline(rows), "E0", "Alpha", "Beta", today, 4.5)
+
+    old = sample(range(2, 7))
+    assert read(old)[-1] == 1
+    assert read(old) == read(old + sample([-1, 0, 1]) + sample([9], "D1"))
+    assert read(old[:-1]) == read(sample(range(91, 102))) == [0] * 4
+    assert read(sample(range(2, 12))) == read(sample(range(2, 19)))
+
+
+def test_daily_picks_preserve_ties_skip_short_days_and_never_mix_dates():
+    from quantfoot.evaluation.gol_deneyi import pools, picks
+
+    groups = pools([1, 2, 1, 1, 3, 3], 2)
+    assert picks(groups, np.array([0.6, 0.95, 0.6, 0.7, 0.4, 0.5]), 2).tolist() == [[3, 0], [5, 4]]
+
+
+def test_tree_does_not_train_on_holdout_scores():
+    from quantfoot.evaluation.gol_deneyi import trees
+
+    rng = np.random.default_rng(42)
+    x = rng.normal(size=(1400, 5))
+    y = g.EVENTS[(x[:, 0] > 0).astype(int) + 2 * (x[:, 1] > 0).astype(int)]
+    base = np.tile([0.54, 0.53, 0.42], (len(y), 1))
+    train = np.arange(len(y)) < 1300
+    pred = trees(base, x, y, train, ~train)
+    y[~train] = 1
+    np.testing.assert_allclose(trees(base, x, y, train, ~train), pred)
+    assert not np.allclose(base[~train], pred)
+    assert (g.cells(pred) > 0).all()

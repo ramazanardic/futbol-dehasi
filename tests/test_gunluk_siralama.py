@@ -114,3 +114,14 @@ def test_goal_shadow_uses_same_pool_and_preserves_first_ungraded_selection():
     assert "| 12 | KG Var | 1 | 1 | 0/0 · 1/1 |" in report
     assert f"| 12 | {NAME} | 1 | 1 | 1 | 1 |" in report
     assert gs.rankings(records, now=NOW)[12, "KG Var", DAY][0].mid == "5"
+
+
+def test_selective_shadow_freezes_picks_before_result_and_tracks_pass_days():
+    def items(probs):
+        return [gs.Candidate(str(i), p, KO, NOW) for i, p in enumerate(probs)]
+
+    first = items([.7, .65, .5, .4, .3])
+    groups = {(12, "KG Var", dt.date(2026, 12, day)): picks for day, picks in
+              [(20, first), (21, first), (22, items([.4]*5)), (23, first[:4])]}
+    report = gs._selective(groups, {"0": result("0"), "2": result("2")})
+    assert "| 12 | KG Var | 59.40% | 2 | 1 | 4/4 | 2 | 1/1 |" in report
