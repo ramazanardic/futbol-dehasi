@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T08:24:58+00:00.
-Maç öncesi tahmin 1341, doğrulanmış sonuç 1013.
+Son kayıt turu (UTC) 2026-12-20T09:25:51+00:00.
+Maç öncesi tahmin 1344, doğrulanmış sonuç 1013.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0011, gün kümeli bootstrap 95% aralığı -0.0749 / +0.0131, 127 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1075; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 95.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1077; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 96.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-20 | Olympiacos – Panetolikos | Skor 4-2 | 76.00 | 62.00 | -18.42% |
-| 2026-12-20 | Go Ahead Eagles – Ajax | Skor 0-6 | 105.00 | 86.00 | -18.10% |
-| 2026-12-20 | Olympiacos – Panetolikos | Skor 3-2 | 57.00 | 47.00 | -17.54% |
-| 2026-12-20 | Samsunspor – Gaziantep | Skor 1-4 | 77.00 | 64.00 | -16.88% |
-| 2026-12-20 | FC Thun – FC Sion | Skor 4-0 | 90.00 | 105.00 | +16.67% |
-| 2026-12-20 | Samsunspor – Gaziantep | Skor 2-4 | 90.00 | 75.00 | -16.67% |
-| 2026-12-20 | Samsunspor – Gaziantep | Skor 3-3 | 45.50 | 38.00 | -16.48% |
-| 2026-12-20 | Go Ahead Eagles – Ajax | Skor 3-0 | 74.00 | 86.00 | +16.22% |
-| 2026-12-20 | Samsunspor – Gaziantep | MS 2 + 4.5 Üst | 15.25 | 12.80 | -16.07% |
-| 2026-12-20 | Rayo Vallecano – Málaga | Skor 6-0 | 130.00 | 110.00 | -15.38% |
+| 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 4-0 | 77.00 | 105.00 | +36.36% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 4-2 | 76.00 | 53.00 | -30.26% |
+| 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 4-1 | 55.00 | 71.00 | +29.09% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 3-2 | 57.00 | 40.50 | -28.95% |
+| 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 3-0 | 24.85 | 31.50 | +26.76% |
+| 2026-12-20 | Olympiacos – Panetolikos | MS X + KG Yok | 19.85 | 24.85 | +25.19% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 0-0 | 16.55 | 20.60 | +24.47% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 1-2 | 83.00 | 63.00 | -24.10% |
+| 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 0-4 | 53.00 | 40.50 | -23.58% |
+| 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 4-2 | 78.00 | 94.00 | +20.51% |
