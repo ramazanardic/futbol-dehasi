@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T09:25:51+00:00.
-Maç öncesi tahmin 1344, doğrulanmış sonuç 1013.
+Son kayıt turu (UTC) 2026-12-20T09:56:01+00:00.
+Maç öncesi tahmin 1344, doğrulanmış sonuç 1014.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-20 | CD Teruel – FC Cartagena | 6+ Gol | 15.90 | 23.60 | +48.43% |
 | 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 4-0 | 77.00 | 105.00 | +36.36% |
-| 2026-12-20 | Olympiacos – Panetolikos | Skor 4-2 | 76.00 | 53.00 | -30.26% |
 | 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 4-1 | 55.00 | 71.00 | +29.09% |
-| 2026-12-20 | Olympiacos – Panetolikos | Skor 3-2 | 57.00 | 40.50 | -28.95% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 4-2 | 76.00 | 55.00 | -27.63% |
 | 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 3-0 | 24.85 | 31.50 | +26.76% |
-| 2026-12-20 | Olympiacos – Panetolikos | MS X + KG Yok | 19.85 | 24.85 | +25.19% |
-| 2026-12-20 | Olympiacos – Panetolikos | Skor 0-0 | 16.55 | 20.60 | +24.47% |
-| 2026-12-20 | Olympiacos – Panetolikos | Skor 1-2 | 83.00 | 63.00 | -24.10% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 3-2 | 57.00 | 42.50 | -25.44% |
 | 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 0-4 | 53.00 | 40.50 | -23.58% |
-| 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 4-2 | 78.00 | 94.00 | +20.51% |
+| 2026-12-20 | Olympiacos – Panetolikos | MS X + KG Yok | 19.85 | 24.45 | +23.17% |
+| 2026-12-20 | FC Bressuire – Les Genêts d'Anglet Football | MS 1 | 3.75 | 2.92 | -22.13% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 0-0 | 16.55 | 20.00 | +20.85% |
