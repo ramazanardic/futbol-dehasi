@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T07:24:51+00:00.
-Maç öncesi tahmin 1335, doğrulanmış sonuç 1013.
+Son kayıt turu (UTC) 2026-12-20T08:24:58+00:00.
+Maç öncesi tahmin 1341, doğrulanmış sonuç 1013.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0011, gün kümeli bootstrap 95% aralığı -0.0749 / +0.0131, 127 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1071; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 93.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1075; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 95.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2Y KG Var | 2.52 | 2.86 | +13.49% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2.5 Alt | 1.83 | 1.59 | -13.11% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | Ev 1.5 Üst | 1.61 | 1.82 | +13.04% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | İY 1.5 Üst | 2.07 | 2.34 | +13.04% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | 2.5 Üst | 1.43 | 1.61 | +12.59% |
-| 2026-12-20 | Adelaide United FC – Newcastle United Jets FC | Skor 5-0 | 120.00 | 105.00 | -12.50% |
-| 2026-12-20 | FC Vaduz – Lugano | Skor 4-0 | 99.00 | 110.00 | +11.11% |
-| 2026-12-20 | Hong Kong Rangers FC – Tai Po FC | 3.5 Alt | 1.72 | 1.53 | -11.05% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | Hnd(-1) 1 | 3.10 | 3.44 | +10.97% |
-| 2026-12-20 | Azul Claro Numazu – Iwate Grulla Morioka | Dep 1.5 Üst | 2.11 | 2.34 | +10.90% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 4-2 | 76.00 | 62.00 | -18.42% |
+| 2026-12-20 | Go Ahead Eagles – Ajax | Skor 0-6 | 105.00 | 86.00 | -18.10% |
+| 2026-12-20 | Olympiacos – Panetolikos | Skor 3-2 | 57.00 | 47.00 | -17.54% |
+| 2026-12-20 | Samsunspor – Gaziantep | Skor 1-4 | 77.00 | 64.00 | -16.88% |
+| 2026-12-20 | FC Thun – FC Sion | Skor 4-0 | 90.00 | 105.00 | +16.67% |
+| 2026-12-20 | Samsunspor – Gaziantep | Skor 2-4 | 90.00 | 75.00 | -16.67% |
+| 2026-12-20 | Samsunspor – Gaziantep | Skor 3-3 | 45.50 | 38.00 | -16.48% |
+| 2026-12-20 | Go Ahead Eagles – Ajax | Skor 3-0 | 74.00 | 86.00 | +16.22% |
+| 2026-12-20 | Samsunspor – Gaziantep | MS 2 + 4.5 Üst | 15.25 | 12.80 | -16.07% |
+| 2026-12-20 | Rayo Vallecano – Málaga | Skor 6-0 | 130.00 | 110.00 | -15.38% |
