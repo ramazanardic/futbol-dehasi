@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T22:53:37+00:00.
+Son kayıt turu (UTC) 2026-12-20T23:40:04+00:00.
 Maç öncesi tahmin 1359, doğrulanmış sonuç 1113.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -48,7 +48,7 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-21 | Waterhouse – Portmore United FC | 2Y 1 | 2.83 | 2.26 | -20.14% |
 | 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ X2 | 1.17 | 1.37 | +17.09% |
 | 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ 1X | 1.27 | 1.12 | -11.81% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS 2 | 5.90 | 5.38 | -8.81% |
 | 2026-12-21 | Waterhouse – Portmore United FC | İY ÇŞ X2 | 1.08 | 1.17 | +8.33% |
 | 2026-12-21 | Waterhouse – Portmore United FC | MS X | 2.55 | 2.74 | +7.45% |
-| 2026-12-21 | Waterhouse – Portmore United FC | İY ÇŞ 1X | 1.13 | 1.05 | -7.08% |
-| 2026-12-21 | Waterhouse – Portmore United FC | Hnd(-1) 1 | 3.46 | 3.67 | +6.07% |
+| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2Y 2 | 5.31 | 4.93 | -7.16% |
