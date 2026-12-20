@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-20T02:06:47+00:00",
+ "started_utc": "2026-12-20T02:36:48+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 14,
-  "smarkets_markets": 953,
-  "smarkets_contracts": 1271,
-  "smarkets_markets_illiquid": 301,
-  "smarkets_references": 5,
-  "smarkets_references_ah": 0,
+  "smarkets_events": 16,
+  "smarkets_markets": 1164,
+  "smarkets_contracts": 1528,
+  "smarkets_markets_illiquid": 356,
+  "smarkets_references": 8,
+  "smarkets_references_ah": 1,
   "matchbook_events": 169,
-  "matchbook_references": 6,
-  "matchbook_references_ah": 6,
-  "polymarket_events": 48,
-  "polymarket_references": 4,
+  "matchbook_references": 8,
+  "matchbook_references_ah": 8,
+  "polymarket_events": 76,
+  "polymarket_references": 6,
   "the_odds_api_references": 0,
-  "references_total": 604,
-  "usable_refreshed": 15
+  "references_total": 605,
+  "usable_refreshed": 22
  },
  "samples": {
   "smarkets_event": {
@@ -80,48 +80,49 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 14,
-   "CORRECT_SCORE | Correct score": 14,
-   "BTTS | Both teams to score": 14,
-   "OVER_UNDER | Over/under 0.5": 14,
-   "OVER_UNDER | Over/under 1.5": 14,
-   "OVER_UNDER | Over/under 2.5": 14,
-   "OVER_UNDER | Over/under 3.5": 14,
-   "OVER_UNDER | Over/under 4.5": 14,
-   "OVER_UNDER | Over/under 5.5": 14,
-   "OVER_UNDER | Over/under 6.5": 14,
-   "WINNER_AND_BTTS | Winner and both teams to score": 14,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 14,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 14,
-   "DOUBLE_CHANCE | Double chance": 14,
-   "WINNER_DNB | Draw No Bet": 14,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 11,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 10,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 10,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 10,
-   "HALF_FULL | Half-time/full-time": 10,
-   "SCORE_RANGE | Goal range": 10,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 10,
-   "EXACT_GOALS | Exact goals": 10,
-   "ODD_EVEN | Odd or even score": 10,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 10,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 10,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 10,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 10,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 10,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 10,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 10,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 10,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 10,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 10,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 10,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 10,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 10,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 10,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 10,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 10,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 10,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 8,
+   "WINNER_3_WAY | Full-time result": 16,
+   "CORRECT_SCORE | Correct score": 16,
+   "BTTS | Both teams to score": 16,
+   "OVER_UNDER | Over/under 0.5": 16,
+   "OVER_UNDER | Over/under 1.5": 16,
+   "OVER_UNDER | Over/under 2.5": 16,
+   "OVER_UNDER | Over/under 3.5": 16,
+   "OVER_UNDER | Over/under 4.5": 16,
+   "OVER_UNDER | Over/under 5.5": 16,
+   "OVER_UNDER | Over/under 6.5": 16,
+   "WINNER_AND_BTTS | Winner and both teams to score": 16,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 16,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 16,
+   "DOUBLE_CHANCE | Double chance": 16,
+   "WINNER_DNB | Draw No Bet": 16,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 13,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 12,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 12,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 12,
+   "HALF_FULL | Half-time/full-time": 12,
+   "SCORE_RANGE | Goal range": 12,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 12,
+   "EXACT_GOALS | Exact goals": 12,
+   "ODD_EVEN | Odd or even score": 12,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 12,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 12,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 12,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 12,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 12,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 12,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 12,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 12,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 12,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 12,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 12,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 12,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 12,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 12,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 12,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 12,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 12,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 10,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 2,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.5 / Newcastle United Jets +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.0 / Newcastle United Jets +1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -0.5 / Newcastle United Jets +0.5": 1,
@@ -138,8 +139,7 @@
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -2.0 / Newcastle United Jets +2.0 (3-way)": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -1.0 / Newcastle United Jets +1.0 (3-way)": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United +1.0 / Newcastle United Jets -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United +2.0 / Newcastle United Jets -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Adelaide United over/under 0.5 goals": 1
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United +2.0 / Newcastle United Jets -2.0 (3-way)": 1
   },
   "smarkets_contract": {
    "competitor_id": 200431,
@@ -162,12 +162,16 @@
    "502248356": {
     "bids": [
      {
-      "price": 4167,
-      "quantity": 532533
+      "price": 4237,
+      "quantity": 200377
      },
      {
-      "price": 4132,
-      "quantity": 2789743
+      "price": 4202,
+      "quantity": 2350840
+     },
+     {
+      "price": 4167,
+      "quantity": 430033
      },
      {
       "price": 4098,
@@ -185,11 +189,11 @@
      },
      {
       "price": 4348,
-      "quantity": 8058345
+      "quantity": 440992
      },
      {
       "price": 4386,
-      "quantity": 7041761
+      "quantity": 19466880
      },
      {
       "price": 4545,
@@ -873,16 +877,16 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 77,
-   "total | Total": 42,
-   "total | 1st Half Total": 16,
-   "one_x_two | Match Odds": 6,
-   "both_to_score | Both Teams To Score": 6,
-   "correct_score | Correct Score": 6,
-   "other | Double Chance": 6,
-   "other | Draw No Bet": 6,
-   "other | Half-time Result": 6,
-   "half_time_full_time | Half Time/Full Time": 4,
+   "handicap | Handicap": 109,
+   "total | Total": 62,
+   "total | 1st Half Total": 23,
+   "one_x_two | Match Odds": 8,
+   "both_to_score | Both Teams To Score": 8,
+   "correct_score | Correct Score": 8,
+   "other | Double Chance": 8,
+   "other | Draw No Bet": 8,
+   "other | Half-time Result": 8,
+   "half_time_full_time | Half Time/Full Time": 6,
    "total | Away Team Total Goals": 3,
    "total | Home Team Total Goals": 3,
    "other | Match Result and Total Goals": 2,
@@ -893,14 +897,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-20T02:07:21+00:00",
+  "last_seen_utc": "2026-12-20T02:37:24+00:00",
   "last_used": 304,
   "last_remaining": 196
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 3,
+  "allowance": 4,
   "remaining": 196,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -914,6 +918,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-20T02:07:21+00:00",
+ "finished_utc": "2026-12-20T02:37:28+00:00",
  "refresh_status": "published"
 }
