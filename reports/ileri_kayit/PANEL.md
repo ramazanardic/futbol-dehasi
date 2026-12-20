@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T22:40:06+00:00.
+Son kayıt turu (UTC) 2026-12-20T22:53:37+00:00.
 Maç öncesi tahmin 1359, doğrulanmış sonuç 1113.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-21 | Waterhouse – Portmore United FC | MS 2 | 2.15 | 3.04 | +41.40% |
-| 2026-12-21 | Waterhouse – Portmore United FC | 2Y 2 | 2.49 | 3.22 | +29.32% |
-| 2026-12-21 | Waterhouse – Portmore United FC | MS 1 | 2.56 | 1.82 | -28.91% |
-| 2026-12-21 | Waterhouse – Portmore United FC | 2Y 1 | 2.83 | 2.19 | -22.61% |
-| 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ X2 | 1.17 | 1.41 | +20.51% |
-| 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ 1X | 1.27 | 1.10 | -13.39% |
-| 2026-12-21 | Waterhouse – Portmore United FC | MS X | 2.55 | 2.71 | +6.27% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS 2 | 5.90 | 5.60 | -5.08% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS X | 3.60 | 3.73 | +3.61% |
-| 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ 12 | 1.17 | 1.14 | -2.56% |
+| 2026-12-21 | Waterhouse – Portmore United FC | MS 2 | 2.15 | 2.84 | +32.09% |
+| 2026-12-21 | Waterhouse – Portmore United FC | MS 1 | 2.56 | 1.89 | -26.17% |
+| 2026-12-21 | Waterhouse – Portmore United FC | 2Y 2 | 2.49 | 3.08 | +23.69% |
+| 2026-12-21 | Waterhouse – Portmore United FC | 2Y 1 | 2.83 | 2.26 | -20.14% |
+| 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ X2 | 1.17 | 1.37 | +17.09% |
+| 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ 1X | 1.27 | 1.12 | -11.81% |
+| 2026-12-21 | Waterhouse – Portmore United FC | İY ÇŞ X2 | 1.08 | 1.17 | +8.33% |
+| 2026-12-21 | Waterhouse – Portmore United FC | MS X | 2.55 | 2.74 | +7.45% |
+| 2026-12-21 | Waterhouse – Portmore United FC | İY ÇŞ 1X | 1.13 | 1.05 | -7.08% |
+| 2026-12-21 | Waterhouse – Portmore United FC | Hnd(-1) 1 | 3.46 | 3.67 | +6.07% |
