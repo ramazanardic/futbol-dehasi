@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-20T10:55:59+00:00.
-Maç öncesi tahmin 1349, doğrulanmış sonuç 1016.
+Son kayıt turu (UTC) 2026-12-20T11:11:44+00:00.
+Maç öncesi tahmin 1349, doğrulanmış sonuç 1017.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2026-12-20 | CD Teruel – FC Cartagena | 6+ Gol | 15.90 | 24.85 | +56.29% |
+| 2026-12-20 | FC Halifax Town – Solihull Moors FC | Skor 1-4 | 86.00 | 125.00 | +45.35% |
+| 2026-12-20 | FC Halifax Town – Solihull Moors FC | Skor 0-3 | 52.00 | 73.00 | +40.38% |
 | 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 4-0 | 77.00 | 105.00 | +36.36% |
 | 2026-12-20 | CD Teruel – FC Cartagena | Hnd(+1) 2 | 3.32 | 4.47 | +34.64% |
 | 2026-12-20 | CD Teruel – FC Cartagena | MS 2 + KG Var | 3.89 | 5.19 | +33.42% |
+| 2026-12-20 | FC Halifax Town – Solihull Moors FC | Skor 1-3 | 25.50 | 33.50 | +31.37% |
 | 2026-12-20 | CD Teruel – FC Cartagena | MS 2 + 1.5 Üst | 2.30 | 3.01 | +30.87% |
 | 2026-12-20 | FC Vizela – FC Penafiel | MS 2 + 3.5 Üst | 11.80 | 15.40 | +30.51% |
 | 2026-12-20 | Olympiacos – Panetolikos | Skor 4-2 | 76.00 | 53.00 | -30.26% |
-| 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 4-1 | 55.00 | 71.00 | +29.09% |
-| 2026-12-20 | Olympiacos – Panetolikos | Skor 3-2 | 57.00 | 41.00 | -28.07% |
-| 2026-12-20 | Colchester United FC – Fleetwood Town FC | Skor 3-0 | 24.85 | 31.50 | +26.76% |
