@@ -1,12 +1,12 @@
 {
- "started_utc": "2026-12-20T23:38:59+00:00",
+ "started_utc": "2026-12-21T00:09:00+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 2,
-  "smarkets_markets": 102,
-  "smarkets_contracts": 153,
-  "smarkets_markets_illiquid": 34,
-  "smarkets_references": 0,
+  "smarkets_events": 1,
+  "smarkets_markets": 101,
+  "smarkets_contracts": 113,
+  "smarkets_markets_illiquid": 17,
+  "smarkets_references": 1,
   "smarkets_references_ah": 0,
   "matchbook_events": 68,
   "matchbook_references": 1,
@@ -15,39 +15,36 @@
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 391,
-  "usable_refreshed": 2
+  "usable_refreshed": 3
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-19T00:00:20.168087Z",
-   "description": "",
+   "created": "2026-12-13T11:14:10.562456Z",
+   "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/guatemala-liga-nacional/2026/12/21/00-00/municipal-vs-xelaju-mc",
+   "full_slug": "/sport/football/australia-a-league/2026/12/21/08-00/macarthur-fc-vs-central-coast-mariners",
    "hidden": false,
-   "id": "45510130",
-   "inplay_enabled": true,
-   "modified": "2026-12-20T23:30:34.080416Z",
-   "name": "Municipal vs Xelajú MC",
-   "parent_id": "45424697",
+   "id": "45500060",
+   "inplay_enabled": false,
+   "modified": "2026-12-20T22:26:01.078066Z",
+   "name": "Macarthur FC vs Central Coast Mariners",
+   "parent_id": "29626177",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "MUN vs. XEL",
-   "slug": "municipal-vs-xelaju-mc",
-   "special_rules": "",
+   "short_name": "MAC vs. CEN",
+   "slug": "macarthur-fc-vs-central-coast-mariners",
+   "special_rules": null,
    "start_date": "2026-12-21",
-   "start_datetime": "2026-12-21T00:00:00Z",
+   "start_datetime": "2026-12-21T08:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 30000,
-    "city": "Guatemala",
-    "country_code": "GTM",
-    "country_name": "Guatemala",
-    "name": "Estadio Mateo Flores",
+    "country_code": "AUS",
+    "country_name": "Australia",
     "neutral": false
    }
   },
@@ -62,70 +59,74 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-19T00:00:20.304Z",
+   "created": "2026-12-13T11:14:10.779Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45510130",
+   "event_id": "45500060",
    "hidden": false,
-   "id": "186560595",
+   "id": "185415729",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-19T14:55:54.223Z",
+   "modified": "2026-12-13T11:14:40.540Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 2,
-   "CORRECT_SCORE | Correct score": 2,
-   "BTTS | Both teams to score": 2,
-   "OVER_UNDER | Over/under 0.5": 2,
-   "OVER_UNDER | Over/under 1.5": 2,
-   "OVER_UNDER | Over/under 2.5": 2,
-   "OVER_UNDER | Over/under 3.5": 2,
-   "OVER_UNDER | Over/under 4.5": 2,
-   "OVER_UNDER | Over/under 5.5": 2,
-   "OVER_UNDER | Over/under 6.5": 2,
-   "WINNER_AND_BTTS | Winner and both teams to score": 2,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 2,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 2,
-   "DOUBLE_CHANCE | Double chance": 2,
-   "WINNER_DNB | Draw No Bet": 2,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
+   "WINNER_3_WAY | Full-time result": 1,
+   "CORRECT_SCORE | Correct score": 1,
+   "BTTS | Both teams to score": 1,
+   "OVER_UNDER | Over/under 0.5": 1,
+   "OVER_UNDER | Over/under 1.5": 1,
+   "OVER_UNDER | Over/under 2.5": 1,
+   "OVER_UNDER | Over/under 3.5": 1,
+   "OVER_UNDER | Over/under 4.5": 1,
+   "OVER_UNDER | Over/under 5.5": 1,
+   "OVER_UNDER | Over/under 6.5": 1,
+   "WINNER_AND_BTTS | Winner and both teams to score": 1,
    "WINNER_AND_OVER | Winner and over/under 1.5": 1,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 1,
    "WINNER_AND_OVER | Winner and over/under 3.5": 1,
    "WINNER_AND_OVER | Winner and over/under 4.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Municipal -2.5 / Xelajú MC +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Municipal -2.0 / Xelajú MC +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Municipal -1.5 / Xelajú MC +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Municipal -1.0 / Xelajú MC +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Municipal -0.5 / Xelajú MC +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Municipal +0.5 / Xelajú MC -0.5": 1,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Macarthur FC -2.5 / Central Coast Mariners +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Macarthur FC -2.0 / Central Coast Mariners +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Macarthur FC -1.5 / Central Coast Mariners +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Macarthur FC -1.0 / Central Coast Mariners +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Macarthur FC -0.5 / Central Coast Mariners +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Macarthur FC +0.5 / Central Coast Mariners -0.5": 1,
+   "DOUBLE_CHANCE | Double chance": 1,
    "HALF_FULL | Half-time/full-time": 1,
-   "HANDICAP_3_WAY | Handicap Municipal -1.0 / Xelajú MC +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Macarthur FC -2.0 / Central Coast Mariners +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Macarthur FC -1.0 / Central Coast Mariners +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Macarthur FC +1.0 / Central Coast Mariners -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Macarthur FC +2.0 / Central Coast Mariners -2.0 (3-way)": 1,
    "SCORE_RANGE | Goal range": 1,
+   "WINNER_DNB | Draw No Bet": 1,
    "HIGHEST_SCORING_HALF | Highest scoring half": 1,
    "EXACT_GOALS | Exact goals": 1,
    "ODD_EVEN | Odd or even score": 1,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
    "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Municipal -1.5 / Xelajú MC +1.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Municipal -1.0 / Xelajú MC +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Municipal -0.5 / Xelajú MC +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Municipal +0.5 / Xelajú MC -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Municipal -2.0 / Xelajú MC +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Municipal -1.0 / Xelajú MC +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Municipal +1.0 / Xelajú MC -1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Macarthur FC -1.5 / Central Coast Mariners +1.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Macarthur FC -1.0 / Central Coast Mariners +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Macarthur FC -0.5 / Central Coast Mariners +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Macarthur FC +0.5 / Central Coast Mariners -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Macarthur FC -2.0 / Central Coast Mariners +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Macarthur FC -1.0 / Central Coast Mariners +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Macarthur FC +1.0 / Central Coast Mariners -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Macarthur FC +2.0 / Central Coast Mariners -2.0 (3-way)": 1,
    "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
    "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
    "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
@@ -136,51 +137,55 @@
    "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
    "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
    "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
-   "HOME_TEAM_OVER_UNDER | Municipal over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Municipal over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Municipal over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Municipal over/under 3.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Xelajú MC over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Xelajú MC over/under 1.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Xelajú MC over/under 2.5 goals": 1
+   "HOME_TEAM_OVER_UNDER | Macarthur FC over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Macarthur FC over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Macarthur FC over/under 2.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 37474950,
+   "competitor_id": 3232145,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-19T00:00:20.347Z",
+   "created": "2026-12-13T11:14:10.809Z",
    "display_order": 0,
    "hidden": false,
-   "id": "513077907",
+   "id": "510325789",
    "info": {},
-   "market_id": "186560595",
-   "modified": "2026-12-19T00:00:20.347Z",
-   "name": "Municipal",
+   "market_id": "185415729",
+   "modified": "2026-12-13T11:14:10.809Z",
+   "name": "Macarthur FC",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "513077907": {
+   "510325789": {
     "bids": [
      {
-      "price": 6250,
-      "quantity": 263088
+      "price": 5319,
+      "quantity": 7249683
      },
      {
-      "price": 6135,
-      "quantity": 4628600
+      "price": 5208,
+      "quantity": 1920123
+     },
+     {
+      "price": 5128,
+      "quantity": 6910643
      }
     ],
     "offers": [
      {
-      "price": 6667,
-      "quantity": 8485429
+      "price": 5435,
+      "quantity": 273968
      },
      {
-      "price": 6993,
-      "quantity": 8831600
+      "price": 5495,
+      "quantity": 20890799
+     },
+     {
+      "price": 5556,
+      "quantity": 15958375
      }
     ]
    }
@@ -779,103 +784,110 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35168154940600002,
-   "id": 35173529021700002,
+   "event-id": 35120357951200002,
+   "id": 35120360542900002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-21T00:00:00.000Z",
+   "start": "2026-12-21T08:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": -0.5,
+   "handicap": 0,
    "in-running-flag": false,
-   "allow-live-betting": true,
+   "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 104.83461,
-   "lay-overround": 95.66884,
+   "back-overround": 102.24549,
+   "lay-overround": 97.22221,
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 142.5656,
+       "available-amount": 42.77411,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.5,
-       "decimal-odds": 1.5,
+       "odds": 1.39,
+       "decimal-odds": 1.39,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 38.67055,
+       "available-amount": 63.65188,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.61,
-       "decimal-odds": 1.61,
+       "odds": 1.44,
+       "decimal-odds": 1.44,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-20T23:37:43.628Z",
-     "event-id": 35168154940600002,
-     "id": 35173529025200002,
-     "market-id": 35173529021700002,
-     "name": "Municipal -0.5",
+     "last-price-update-time": "2026-12-21T00:08:09.241Z",
+     "event-id": 35120357951200002,
+     "id": 35120360547201002,
+     "market-id": 35120360542900002,
+     "name": "Macarthur FC +0.0",
      "status": "open",
-     "handicap": -0.5,
+     "handicap": 0,
      "volume": 0.0,
-     "event-participant-id": 35168154943000002
+     "event-participant-id": 35120357956700002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 23.58904,
+       "available-amount": 27.67473,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.62,
-       "decimal-odds": 2.62,
+       "odds": 3.3,
+       "decimal-odds": 3.3,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 72.00283,
+       "available-amount": 16.6819,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.98,
-       "decimal-odds": 2.98,
+       "odds": 3.6,
+       "decimal-odds": 3.6,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-20T23:37:43.628Z",
-     "event-id": 35168154940600002,
-     "id": 35173529025400002,
-     "market-id": 35173529021700002,
-     "name": "Xelajú MC +0.5",
+     "last-price-update-time": "2026-12-21T00:08:09.241Z",
+     "event-id": 35120357951200002,
+     "id": 35120360547600002,
+     "market-id": 35120360542900002,
+     "name": "Central Coast Mariners -0.0",
      "status": "open",
-     "handicap": 0.5,
+     "handicap": 0,
      "volume": 0.0,
-     "event-participant-id": 35168154943300002
+     "event-participant-id": 35120357957100002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 13,
+   "handicap | Handicap": 14,
    "total | Total": 8,
    "total | 1st Half Total": 3,
+   "total | Away Team Total Goals": 3,
+   "total | Home Team Total Goals": 3,
+   "other | Match Result and Total Goals": 2,
    "one_x_two | Match Odds": 1,
    "both_to_score | Both Teams To Score": 1,
    "correct_score | Correct Score": 1,
    "half_time_full_time | Half Time/Full Time": 1,
    "other | Draw No Bet": 1,
+   "other | Half-time Result": 1,
    "other | Double Chance": 1,
-   "other | Half-time Result": 1
+   "other | Odd or Even Total": 1,
+   "other | Match Result and Both Teams To Score": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-20T23:39:26+00:00",
+  "last_seen_utc": "2026-12-21T00:09:27+00:00",
   "last_used": 320,
   "last_remaining": 180
  },
@@ -896,6 +908,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-20T23:39:26+00:00",
+ "finished_utc": "2026-12-21T00:09:30+00:00",
  "refresh_status": "published"
 }
