@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-21T21:11:03+00:00",
+ "started_utc": "2026-12-21T21:41:02+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 3,
-  "smarkets_markets": 188,
+  "smarkets_markets": 187,
   "smarkets_contracts": 266,
-  "smarkets_markets_illiquid": 61,
+  "smarkets_markets_illiquid": 62,
   "smarkets_references": 2,
   "smarkets_references_ah": 0,
-  "matchbook_events": 67,
+  "matchbook_events": 66,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
-  "polymarket_events": 31,
+  "polymarket_events": 26,
   "polymarket_references": 0,
   "the_odds_api_references": 0,
   "references_total": 411,
@@ -29,8 +29,8 @@
    "full_slug": "/sport/football/jamaica-national-premier-league/2026/12/21/22-05/chapelton-maroons-fc-vs-montego-bay-united",
    "hidden": false,
    "id": "45512965",
-   "inplay_enabled": false,
-   "modified": "2026-12-21T17:12:28.479850Z",
+   "inplay_enabled": true,
+   "modified": "2026-12-21T21:31:56.039185Z",
    "name": "Chapelton Maroons FC vs Montego Bay United",
    "parent_id": "42638193",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -69,11 +69,11 @@
    "info": {
     "reason": ""
    },
-   "inplay_enabled": false,
+   "inplay_enabled": true,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-20T11:28:42.286Z",
+   "modified": "2026-12-21T21:27:49.395Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -122,7 +122,6 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
-   "ASIAN_HANDICAP | Asian Handicap Chapelton Maroons FC +0.5 / Montego Bay United -0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Chapelton Maroons FC +1.0 / Montego Bay United -1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Chapelton Maroons FC +1.5 / Montego Bay United -1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Chapelton Maroons FC +2.0 / Montego Bay United -2.0": 1,
@@ -139,7 +138,8 @@
    "HOME_TEAM_OVER_UNDER | Chapelton Maroons FC over/under 0.5 goals": 1,
    "HOME_TEAM_OVER_UNDER | Chapelton Maroons FC over/under 1.5 goals": 1,
    "HOME_TEAM_OVER_UNDER | Chapelton Maroons FC over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Chapelton Maroons FC over/under 3.5 goals": 1
+   "HOME_TEAM_OVER_UNDER | Chapelton Maroons FC over/under 3.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Montego Bay United over/under 1.5 goals": 1
   },
   "smarkets_contract": {
    "competitor_id": 14573285,
@@ -162,18 +162,22 @@
    "514028481": {
     "bids": [
      {
-      "price": 556,
-      "quantity": 6285909
+      "price": 526,
+      "quantity": 14206234
      },
      {
-      "price": 541,
-      "quantity": 9615400
+      "price": 435,
+      "quantity": 4512100
      }
     ],
     "offers": [
      {
-      "price": 741,
-      "quantity": 9897260
+      "price": 645,
+      "quantity": 1102888
+     },
+     {
+      "price": 667,
+      "quantity": 3719700
      }
     ]
    }
@@ -784,32 +788,32 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 104.88383,
-   "lay-overround": 95.24861,
+   "back-overround": 105.30795,
+   "lay-overround": 94.56816,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 49.60696,
+       "available-amount": 12.97714,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.24,
-       "decimal-odds": 2.24,
+       "odds": 2.38,
+       "decimal-odds": 2.38,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 7.52316,
+       "available-amount": 11.35499,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.5,
-       "decimal-odds": 2.5,
+       "odds": 2.72,
+       "decimal-odds": 2.72,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T21:05:27.436Z",
+     "last-price-update-time": "2026-12-21T21:40:38.580Z",
      "event-id": 35176103010000002,
      "id": 35180925391101002,
      "market-id": 35180925388000002,
@@ -822,25 +826,25 @@
     {
      "prices": [
       {
-       "available-amount": 11.28474,
+       "available-amount": 39.08569,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.66,
-       "decimal-odds": 1.66,
+       "odds": 1.58,
+       "decimal-odds": 1.58,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 123.01652,
+       "available-amount": 35.77756,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.81,
-       "decimal-odds": 1.81,
+       "odds": 1.73,
+       "decimal-odds": 1.73,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T21:05:27.436Z",
+     "last-price-update-time": "2026-12-21T21:40:38.580Z",
      "event-id": 35176103010000002,
      "id": 35180925391301002,
      "market-id": 35180925388000002,
@@ -868,14 +872,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-21T21:11:30+00:00",
+  "last_seen_utc": "2026-12-21T21:41:30+00:00",
   "last_used": 336,
   "last_remaining": 164
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 0,
+  "allowance": 1,
   "remaining": 164,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -889,6 +893,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-21T21:11:30+00:00",
+ "finished_utc": "2026-12-21T21:41:33+00:00",
  "refresh_status": "published"
 }
