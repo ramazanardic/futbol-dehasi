@@ -1,50 +1,48 @@
 {
- "started_utc": "2026-12-21T10:10:00+00:00",
+ "started_utc": "2026-12-21T10:40:00+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 23,
-  "smarkets_markets": 1985,
+  "smarkets_markets": 1994,
   "smarkets_contracts": 2531,
-  "smarkets_markets_illiquid": 607,
-  "smarkets_references": 16,
-  "smarkets_references_ah": 4,
+  "smarkets_markets_illiquid": 590,
+  "smarkets_references": 20,
+  "smarkets_references_ah": 6,
   "matchbook_events": 93,
   "matchbook_references": 24,
-  "matchbook_references_ah": 21,
+  "matchbook_references_ah": 22,
   "polymarket_events": 63,
   "polymarket_references": 9,
   "the_odds_api_references": 0,
   "references_total": 402,
-  "usable_refreshed": 49
+  "usable_refreshed": 53
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-19T10:30:01.912096Z",
+   "created": "2026-12-19T14:43:04.169529Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/azerbaijan-premier-league/2026/12/21/10-30/imisli-futbol-klubu-vs-sabah-fc",
+   "full_slug": "/sport/football/vietnam-v-league-1/2026/12/21/11-00/hai-phong-vs-tp-ho-chi-minh-city-police-fc",
    "hidden": false,
-   "id": "45511060",
-   "inplay_enabled": true,
-   "modified": "2026-12-21T09:58:54.844750Z",
-   "name": "Imisli Futbol Klubu vs Sabah FC",
-   "parent_id": "43234999",
+   "id": "45511546",
+   "inplay_enabled": false,
+   "modified": "2026-12-21T10:16:09.884905Z",
+   "name": "Hai Phong vs Ho Chi Minh City FC",
+   "parent_id": "41615187",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "IMI vs. SAB",
-   "slug": "imisli-futbol-klubu-vs-sabah-fc",
+   "short_name": "HAI vs. TPH",
+   "slug": "hai-phong-vs-tp-ho-chi-minh-city-police-fc",
    "special_rules": "",
    "start_date": "2026-12-21",
-   "start_datetime": "2026-12-21T10:30:00Z",
+   "start_datetime": "2026-12-21T11:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "AZE",
-    "country_name": "Azerbaijan",
     "neutral": false
    }
   },
@@ -163,41 +161,41 @@
     "bids": [
      {
       "price": 7874,
-      "quantity": 3163293
+      "quantity": 7072663
      },
      {
       "price": 7812,
-      "quantity": 311391
+      "quantity": 2776800
      },
      {
       "price": 7752,
       "quantity": 1289990
      },
      {
-      "price": 7692,
-      "quantity": 2946100
+      "price": 7634,
+      "quantity": 668063
      },
      {
-      "price": 7576,
-      "quantity": 8809604
+      "price": 7194,
+      "quantity": 88973
      }
     ],
     "offers": [
      {
       "price": 8000,
-      "quantity": 313950
+      "quantity": 314017
      },
      {
       "price": 8065,
-      "quantity": 1900000
+      "quantity": 11341788
      },
      {
       "price": 8130,
-      "quantity": 3179283
+      "quantity": 5347594
      },
      {
       "price": 8197,
-      "quantity": 10250212
+      "quantity": 7336300
      }
     ]
    }
@@ -796,88 +794,88 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35171933087700002,
-   "id": 35180666184400002,
+   "event-id": 35172114174100002,
+   "id": 35173467705700002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-21T10:30:00.000Z",
+   "start": "2026-12-21T11:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": 3,
+   "asian-handicap": "+0.5/1.0",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 106.30082,
-   "lay-overround": 93.70647,
+   "back-overround": 104.81368,
+   "lay-overround": 95.48072,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 222.13296,
+       "available-amount": 667.77523,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.23,
-       "decimal-odds": 1.23,
+       "odds": 1.15,
+       "decimal-odds": 1.15,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 51.09147,
+       "available-amount": 102.23539,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.33,
-       "decimal-odds": 1.33,
+       "odds": 1.22,
+       "decimal-odds": 1.22,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T10:05:00.088Z",
-     "event-id": 35171933087700002,
-     "id": 35180666186601002,
-     "market-id": 35180666184400002,
-     "name": "Imisli Futbol Klubu +3.0",
+     "last-price-update-time": "2026-12-21T10:39:01.189Z",
+     "event-id": 35172114174100002,
+     "id": 35173467707501002,
+     "market-id": 35173467705700002,
+     "name": "Bac Ninh FC (+0.5/1.0)",
      "status": "open",
-     "handicap": 3,
+     "asian-handicap": "+0.5/1.0",
      "volume": 0.0,
-     "event-participant-id": 35171933090400002
+     "event-participant-id": 35172114177600002
     },
     {
      "prices": [
       {
-       "available-amount": 33.88642,
+       "available-amount": 11.11532,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.0,
-       "decimal-odds": 4.0,
+       "odds": 5.6,
+       "decimal-odds": 5.6,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 102.18205,
+       "available-amount": 51.10492,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 5.4,
-       "decimal-odds": 5.4,
+       "odds": 7.4,
+       "decimal-odds": 7.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T10:05:00.088Z",
-     "event-id": 35171933087700002,
-     "id": 35180666186900002,
-     "market-id": 35180666184400002,
-     "name": "Sabah FC -3.0",
+     "last-price-update-time": "2026-12-21T10:39:01.189Z",
+     "event-id": 35172114174100002,
+     "id": 35173467707701002,
+     "market-id": 35173467705700002,
+     "name": "Dong A Thanh Hoa (-0.5/1.0)",
      "status": "open",
-     "handicap": -3,
+     "asian-handicap": "-0.5/1.0",
      "volume": 0.0,
-     "event-participant-id": 35171933090601002
+     "event-participant-id": 35172114177900002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 459,
+   "handicap | Handicap": 456,
    "total | Total": 233,
    "total | 1st Half Total": 86,
    "one_x_two | Match Odds": 32,
@@ -886,7 +884,7 @@
    "other | Draw No Bet": 32,
    "other | Double Chance": 32,
    "other | Half-time Result": 27,
-   "half_time_full_time | Half Time/Full Time": 7,
+   "half_time_full_time | Half Time/Full Time": 8,
    "other | Half Time Result": 3,
    "to_qualify | To Qualify": 3
   }
@@ -894,7 +892,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-21T10:10:34+00:00",
+  "last_seen_utc": "2026-12-21T10:40:34+00:00",
   "last_used": 322,
   "last_remaining": 178
  },
@@ -915,6 +913,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-21T10:10:36+00:00",
+ "finished_utc": "2026-12-21T10:40:35+00:00",
  "refresh_status": "published"
 }
