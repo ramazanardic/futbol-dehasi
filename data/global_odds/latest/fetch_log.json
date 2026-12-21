@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-21T04:24:29+00:00",
+ "started_utc": "2026-12-21T04:54:29+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 8,
-  "smarkets_markets": 661,
+  "smarkets_markets": 662,
   "smarkets_contracts": 855,
-  "smarkets_markets_illiquid": 195,
-  "smarkets_references": 3,
+  "smarkets_markets_illiquid": 190,
+  "smarkets_references": 4,
   "smarkets_references_ah": 1,
   "matchbook_events": 79,
-  "matchbook_references": 6,
-  "matchbook_references_ah": 6,
+  "matchbook_references": 8,
+  "matchbook_references_ah": 8,
   "polymarket_events": 12,
   "polymarket_references": 3,
   "the_odds_api_references": 0,
-  "references_total": 365,
-  "usable_refreshed": 12
+  "references_total": 366,
+  "usable_refreshed": 15
  },
  "samples": {
   "smarkets_event": {
@@ -162,16 +162,20 @@
    "510325789": {
     "bids": [
      {
-      "price": 5495,
-      "quantity": 165587
+      "price": 5556,
+      "quantity": 1545893
+     },
+     {
+      "price": 5525,
+      "quantity": 3760181
      },
      {
       "price": 5464,
       "quantity": 1939969
      },
      {
-      "price": 5376,
-      "quantity": 13285700
+      "price": 5405,
+      "quantity": 13214300
      },
      {
       "price": 5348,
@@ -185,7 +189,7 @@
      },
      {
       "price": 5650,
-      "quantity": 1436232
+      "quantity": 2135935
      },
      {
       "price": 5682,
@@ -804,15 +808,15 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 102.51493,
-   "lay-overround": 97.23776,
+   "back-overround": 102.10085,
+   "lay-overround": 97.74435,
    "number-of-winners": 1,
    "runners": [
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 354.94042,
+       "available-amount": 27.37832,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.36,
@@ -821,16 +825,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 114.00379,
+       "available-amount": 127.77752,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.41,
-       "decimal-odds": 1.41,
+       "odds": 1.4,
+       "decimal-odds": 1.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T04:21:54.504Z",
+     "last-price-update-time": "2026-12-21T04:53:12.551Z",
      "event-id": 35120357951200002,
      "id": 35120360547201002,
      "market-id": 35120360542900002,
@@ -844,16 +848,16 @@
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 46.53216,
+       "available-amount": 51.11101,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.45,
-       "decimal-odds": 3.45,
+       "odds": 3.5,
+       "decimal-odds": 3.5,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 127.77855,
+       "available-amount": 9.8562,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 3.8,
@@ -862,7 +866,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T04:21:54.504Z",
+     "last-price-update-time": "2026-12-21T04:53:12.551Z",
      "event-id": 35120357951200002,
      "id": 35120360547600002,
      "market-id": 35120360542900002,
@@ -875,15 +879,15 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 126,
-   "total | Total": 64,
-   "total | 1st Half Total": 24,
-   "one_x_two | Match Odds": 8,
-   "both_to_score | Both Teams To Score": 8,
-   "correct_score | Correct Score": 8,
-   "other | Draw No Bet": 8,
-   "other | Half-time Result": 8,
-   "other | Double Chance": 8,
+   "handicap | Handicap": 158,
+   "total | Total": 80,
+   "total | 1st Half Total": 30,
+   "one_x_two | Match Odds": 10,
+   "both_to_score | Both Teams To Score": 10,
+   "correct_score | Correct Score": 10,
+   "other | Draw No Bet": 10,
+   "other | Half-time Result": 10,
+   "other | Double Chance": 10,
    "total | Away Team Total Goals": 3,
    "total | Home Team Total Goals": 3,
    "half_time_full_time | Half Time/Full Time": 2,
@@ -895,7 +899,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-21T04:24:59+00:00",
+  "last_seen_utc": "2026-12-21T04:54:59+00:00",
   "last_used": 320,
   "last_remaining": 180
  },
@@ -916,6 +920,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-21T04:24:59+00:00",
+ "finished_utc": "2026-12-21T04:55:03+00:00",
  "refresh_status": "published"
 }
