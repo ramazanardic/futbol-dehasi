@@ -10,14 +10,14 @@ Pro Motoru maç öncesi 1X2 kaydı: 273. Aynı karar penceresinde sonuçlanan or
 
 [Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · [Motor ve oran paneli](PANEL.md)
 
-Kayıtlı maç: 1416, sonucu doğrulanan: 1139, sonuç bekleyen ya da doğrulanamayan: 277. Seçim: 1265.
+Kayıtlı maç: 1417, sonucu doğrulanan: 1139, sonuç bekleyen ya da doğrulanamayan: 278. Seçim: 1266.
 LiveScore üzerinden doğrulanan sonuç: 491.
 Nesine sonuç akışından (ev bilgisayarı, maç koduyla) doğrulanan sonuç: 37.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
 İlk yarı skoru doğrulanan: 1125/1139 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 327; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-21T23:12:02+00:00): 271 arandı, 1 eklendi; 262 bitmiş ESPN maçına eşleşmedi, 8 skor teyidi yok, 0 özet erişim hatası.
-Son tur saatine göre açık kayıtlar: 6 başlamamış, 1 ilk 90 dakikada, 270 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
+Çalışma: 328; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-21T23:58:16+00:00): 271 arandı, 0 eklendi; 263 bitmiş ESPN maçına eşleşmedi, 8 skor teyidi yok, 0 özet erişim hatası.
+Son tur saatine göre açık kayıtlar: 7 başlamamış, 0 ilk 90 dakikada, 271 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -125,8 +125,8 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 5 | 5 | 2 | 3.60 | +0.89 | +%17.8 ±151.9 | −%23.40 ±7.33 (n 3) |
-| Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 16 | 12 | 1 | 6.62 | -9.05 | −%75.4 ±48.2 | −%19.44 ±7.80 (n 12) |
-| Maç başına en olası seçenek (bilgi, oynanmaz) | 1238 | 1097 | 587 | 1.64 | -208.18 | −%19.0 ±4.8 | −%17.78 ±0.34 (n 1131) |
+| Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 16 | 12 | 1 | 6.62 | -9.05 | −%75.4 ±48.2 | −%20.06 ±7.64 (n 12) |
+| Maç başına en olası seçenek (bilgi, oynanmaz) | 1239 | 1097 | 587 | 1.64 | -208.18 | −%19.0 ±4.8 | −%17.78 ±0.34 (n 1131) |
 | Motor değerli seçimi (kayıt anındaki eşik) | 4 | 4 | 1 | 3.54 | -1.95 | −%48.8 ±100.4 | −%26.80 ±5.28 (n 2) |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | 1 | 0 | 2.55 | -1.00 | −%100.0 ±0.0 | - (n 0) |
 | Yarı Motoru değerli seçimi (İY, İY/MS; kayıt anındaki eşik) | 1 | 1 | 0 | 6.55 | -1.00 | −%100.0 ±0.0 | −%21.20 (n 1) |
@@ -138,7 +138,7 @@ Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI
 | Tür | Sonuçlanan | İsabet | ROI | CLV sayısı | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 4 | %50.0 | +%47.2 | 2 | −%23.05 |
-| Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 6 | %16.7 | −%50.8 | 8 | −%18.45 |
+| Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 6 | %16.7 | −%50.8 | 8 | −%19.37 |
 | Maç başına en olası seçenek (bilgi, oynanmaz) | 139 | %30.2 | −%26.0 | 143 | −%19.98 |
 | Motor değerli seçimi (kayıt anındaki eşik) | 3 | %33.3 | −%31.7 | 1 | −%29.50 |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | %0.0 | −%100.0 | 0 | - |
