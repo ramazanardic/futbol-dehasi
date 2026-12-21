@@ -1,18 +1,18 @@
 sezon,pazar,karsilastirma,n,pearson_r,spearman_r
-2025/26,2.5 Alt,İlk Motor vs Kapanış Motoru,2703,0.985001,0.911772
-2025/26,2.5 Üst,İlk Motor vs Kapanış Motoru,2699,0.985005,0.911406
-2025/26,MS 1,İlk Motor vs Kapanış Motoru,2634,0.981338,0.936805
-2025/26,MS 2,İlk Motor vs Kapanış Motoru,2697,0.982881,0.924885
-2025/26,MS X,İlk Motor vs Kapanış Motoru,2703,0.9966,0.83625
-2026/27,2.5 Alt,İlk Motor vs Kapanış Motoru,2744,0.977675,0.908616
-2026/27,2.5 Üst,İlk Motor vs Kapanış Motoru,2688,0.979119,0.908466
-2026/27,MS 1,İlk Motor vs Kapanış Motoru,2707,0.979437,0.939657
-2026/27,MS 2,İlk Motor vs Kapanış Motoru,2765,0.979925,0.92343
-2026/27,MS X,İlk Motor vs Kapanış Motoru,2775,0.995425,0.830075
-2026/27,İY 1,Yarı İstatistik vs Yarı Piyasa,2788,0.989621,0.92561
-2026/27,İY X,Yarı İstatistik vs Yarı Piyasa,2788,0.99512,0.895192
-2026/27,İY 2,Yarı İstatistik vs Yarı Piyasa,2788,0.990423,0.906756
-2026/27,2Y 1,Yarı İstatistik vs Yarı Piyasa,2788,0.987055,0.93439
-2026/27,2Y X,Yarı İstatistik vs Yarı Piyasa,2788,0.995474,0.871091
-2026/27,2Y 2,Yarı İstatistik vs Yarı Piyasa,2788,0.987949,0.917321
-2026/27,MS 1 vs İY 1,Kapanış Motoru vs Yarı Motoru (Ortak Piyasa Bağımlılığı),2707,0.443858,0.47479
+2025/26,2.5 Alt,İlk Motor vs Kapanış Motoru,2703,0.985003,0.911809
+2025/26,2.5 Üst,İlk Motor vs Kapanış Motoru,2703,0.985003,0.911831
+2025/26,MS 1,İlk Motor vs Kapanış Motoru,2703,0.980795,0.941088
+2025/26,MS 2,İlk Motor vs Kapanış Motoru,2703,0.98288,0.925387
+2025/26,MS X,İlk Motor vs Kapanış Motoru,2703,0.996599,0.836176
+2026/27,2.5 Alt,İlk Motor vs Kapanış Motoru,2975,0.975972,0.904081
+2026/27,2.5 Üst,İlk Motor vs Kapanış Motoru,2975,0.975972,0.904076
+2026/27,MS 1,İlk Motor vs Kapanış Motoru,2975,0.978207,0.942855
+2026/27,MS 2,İlk Motor vs Kapanış Motoru,2975,0.978228,0.92154
+2026/27,MS X,İlk Motor vs Kapanış Motoru,2975,0.993586,0.826242
+2026/27,İY 1,Yarı İstatistik vs Yarı Piyasa,2975,0.989743,0.927359
+2026/27,İY X,Yarı İstatistik vs Yarı Piyasa,2975,0.99518,0.894582
+2026/27,İY 2,Yarı İstatistik vs Yarı Piyasa,2975,0.990473,0.909234
+2026/27,2Y 1,Yarı İstatistik vs Yarı Piyasa,2975,0.987121,0.935148
+2026/27,2Y X,Yarı İstatistik vs Yarı Piyasa,2975,0.99554,0.871052
+2026/27,2Y 2,Yarı İstatistik vs Yarı Piyasa,2975,0.988037,0.919358
+2026/27,MS 1 vs İY 1,Kapanış Motoru vs Yarı Motoru (Ortak Piyasa Bağımlılığı),2975,0.448145,0.473969
