@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-21T18:26:58+00:00.
+Son kayıt turu (UTC) 2026-12-21T18:42:24+00:00.
 Maç öncesi tahmin 1411, doğrulanmış sonuç 1121.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,5 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-22 | Chapelton Maroons FC – Montego Bay United | 2Y 1 | 6.83 | 6.74 | -1.32% |
-| 2026-12-22 | Chapelton Maroons FC – Montego Bay United | 2Y X | 3.07 | 3.10 | +0.98% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 1 | 3.21 | 2.39 | -25.55% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | MS 2 | 2.74 | 3.43 | +25.18% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Alt | 1.55 | 1.91 | +23.23% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 2 | 1.41 | 1.69 | +19.86% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | MS 1 | 1.83 | 1.51 | -17.49% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | ÇŞ X2 | 1.40 | 1.64 | +17.14% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | 2Y 2 | 2.88 | 3.36 | +16.67% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Üst | 1.65 | 1.38 | -16.36% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | 2Y 1 | 2.13 | 1.82 | -14.55% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | MS X | 2.98 | 3.39 | +13.76% |
