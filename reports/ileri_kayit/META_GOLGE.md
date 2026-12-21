@@ -1,6 +1,6 @@
 # Meta model · ileriye dönük denetim
 
-meta-v1 · 22 pazar ailesi · 7428 tekil maç-pazar kaydı · 5990 sonuçlanan kayıt.
+meta-v1 · 22 pazar ailesi · 7428 tekil maç-pazar kaydı · 6004 sonuçlanan kayıt.
 
 Yalnız maç öncesinde dondurulan ilk tahmin ölçülür. Araştırma çıktısıdır. Canlı seçimleri değiştirmez. Az örnekte motor aynen korunur.
 
@@ -10,24 +10,24 @@ Kayıp ve Brier için küçük değer daha iyi. ECE, en olası sonucun 10 bantl�
 
 | Pazar | Durum | Pro dahil | Maç | Kaynak | Log-loss | Brier | ECE | Fark aralığı |
 |---|---|---|---:|---|---:|---:|---:|---|
-| 1.5 | deneysel | Hayır | 112 | meta | 0.5267 | 0.3448 | 0.0652 | — |
-| 1.5 | deneysel | Hayır | 112 | motor | 0.5262 | 0.3444 | 0.0695 | — |
-| 1.5 | deneysel | Hayır | 112 | nesine | 0.5328 | 0.3491 | 0.0687 | — |
+| 1.5 | deneysel | Hayır | 113 | meta | 0.5344 | 0.3518 | 0.0579 | — |
+| 1.5 | deneysel | Hayır | 113 | motor | 0.5339 | 0.3514 | 0.0622 | — |
+| 1.5 | deneysel | Hayır | 113 | nesine | 0.5454 | 0.3590 | 0.0757 | — |
 | 1.5 | yetersiz_ornek | Hayır | 58 | meta | 0.6418 | 0.4456 | 0.0866 | — |
 | 1.5 | yetersiz_ornek | Hayır | 58 | motor | 0.6418 | 0.4456 | 0.0866 | — |
 | 1.5 | yetersiz_ornek | Hayır | 58 | nesine | 0.7044 | 0.4785 | 0.1314 | — |
-| 2.5 | deneysel | Hayır | 362 | meta | 0.6848 | 0.4906 | 0.0614 | — |
-| 2.5 | deneysel | Hayır | 362 | motor | 0.6848 | 0.4906 | 0.0615 | — |
-| 2.5 | deneysel | Hayır | 362 | nesine | 0.6989 | 0.4998 | 0.0703 | — |
-| 2.5 & KG | deneysel | Hayır | 244 | meta | 1.1901 | 0.6485 | 0.0360 | — |
-| 2.5 & KG | deneysel | Hayır | 244 | motor | 1.1900 | 0.6483 | 0.0392 | — |
-| 2.5 & KG | deneysel | Hayır | 244 | nesine | 1.1999 | 0.6512 | 0.0222 | — |
+| 2.5 | deneysel | Hayır | 363 | meta | 0.6849 | 0.4907 | 0.0599 | — |
+| 2.5 | deneysel | Hayır | 363 | motor | 0.6849 | 0.4907 | 0.0600 | — |
+| 2.5 | deneysel | Hayır | 363 | nesine | 0.6989 | 0.4999 | 0.0687 | — |
+| 2.5 & KG | deneysel | Hayır | 245 | meta | 1.1889 | 0.6479 | 0.0383 | — |
+| 2.5 & KG | deneysel | Hayır | 245 | motor | 1.1888 | 0.6477 | 0.0415 | — |
+| 2.5 & KG | deneysel | Hayır | 245 | nesine | 1.1984 | 0.6505 | 0.0198 | — |
 | 2.5 & KG | yetersiz_ornek | Hayır | 67 | meta | 1.2754 | 0.7128 | 0.0949 | — |
 | 2.5 & KG | yetersiz_ornek | Hayır | 67 | motor | 1.2754 | 0.7128 | 0.0949 | — |
 | 2.5 & KG | yetersiz_ornek | Hayır | 67 | nesine | 1.3053 | 0.7313 | 0.1487 | — |
-| 2Y | deneysel | Hayır | 323 | meta | 1.0501 | 0.6307 | 0.0320 | — |
-| 2Y | deneysel | Hayır | 323 | motor | 1.0503 | 0.6307 | 0.0316 | — |
-| 2Y | deneysel | Hayır | 323 | nesine | 1.0564 | 0.6319 | 0.0290 | — |
+| 2Y | deneysel | Hayır | 324 | meta | 1.0504 | 0.6313 | 0.0301 | — |
+| 2Y | deneysel | Hayır | 324 | motor | 1.0506 | 0.6314 | 0.0297 | — |
+| 2Y | deneysel | Hayır | 324 | nesine | 1.0569 | 0.6326 | 0.0277 | — |
 | 2Y | yetersiz_ornek | Hayır | 71 | meta | 1.0198 | 0.6113 | 0.0858 | — |
 | 2Y | yetersiz_ornek | Hayır | 71 | motor | 1.0198 | 0.6113 | 0.0858 | — |
 | 2Y | yetersiz_ornek | Hayır | 71 | nesine | 1.0163 | 0.6094 | 0.0500 | — |
@@ -37,9 +37,9 @@ Kayıp ve Brier için küçük değer daha iyi. ECE, en olası sonucun 10 bantl�
 | 2Y KG | yetersiz_ornek | Hayır | 54 | meta | 0.5416 | 0.3560 | 0.0675 | — |
 | 2Y KG | yetersiz_ornek | Hayır | 54 | motor | 0.5416 | 0.3560 | 0.0675 | — |
 | 2Y KG | yetersiz_ornek | Hayır | 54 | nesine | 0.5401 | 0.3532 | 0.1114 | — |
-| 3.5 | deneysel | Hayır | 234 | meta | 0.6747 | 0.4824 | 0.0738 | — |
-| 3.5 | deneysel | Hayır | 234 | motor | 0.6744 | 0.4822 | 0.0736 | — |
-| 3.5 | deneysel | Hayır | 234 | nesine | 0.6969 | 0.5004 | 0.1233 | — |
+| 3.5 | deneysel | Hayır | 235 | meta | 0.6732 | 0.4810 | 0.0723 | — |
+| 3.5 | deneysel | Hayır | 235 | motor | 0.6729 | 0.4808 | 0.0721 | — |
+| 3.5 | deneysel | Hayır | 235 | nesine | 0.6949 | 0.4987 | 0.1219 | — |
 | 3.5 | yetersiz_ornek | Hayır | 72 | meta | 0.5744 | 0.3859 | 0.1296 | — |
 | 3.5 | yetersiz_ornek | Hayır | 72 | motor | 0.5744 | 0.3859 | 0.1296 | — |
 | 3.5 | yetersiz_ornek | Hayır | 72 | nesine | 0.5456 | 0.3630 | 0.1097 | — |
@@ -55,21 +55,21 @@ Kayıp ve Brier için küçük değer daha iyi. ECE, en olası sonucun 10 bantl�
 | Dep 1.5 | yetersiz_ornek | Hayır | 62 | meta | 0.6443 | 0.4520 | 0.0563 | — |
 | Dep 1.5 | yetersiz_ornek | Hayır | 62 | motor | 0.6443 | 0.4520 | 0.0563 | — |
 | Dep 1.5 | yetersiz_ornek | Hayır | 62 | nesine | 0.6493 | 0.4519 | 0.0924 | — |
-| En Çok Gol Yarı | deneysel | Hayır | 240 | meta | 1.0497 | 0.6318 | 0.0483 | — |
-| En Çok Gol Yarı | deneysel | Hayır | 240 | motor | 1.0497 | 0.6318 | 0.0484 | — |
-| En Çok Gol Yarı | deneysel | Hayır | 240 | nesine | 1.0488 | 0.6305 | 0.0260 | — |
+| En Çok Gol Yarı | deneysel | Hayır | 241 | meta | 1.0503 | 0.6322 | 0.0463 | — |
+| En Çok Gol Yarı | deneysel | Hayır | 241 | motor | 1.0503 | 0.6322 | 0.0463 | — |
+| En Çok Gol Yarı | deneysel | Hayır | 241 | nesine | 1.0493 | 0.6309 | 0.0240 | — |
 | En Çok Gol Yarı | yetersiz_ornek | Hayır | 66 | meta | 1.0705 | 0.6481 | 0.0181 | — |
 | En Çok Gol Yarı | yetersiz_ornek | Hayır | 66 | motor | 1.0705 | 0.6481 | 0.0181 | — |
 | En Çok Gol Yarı | yetersiz_ornek | Hayır | 66 | nesine | 1.0716 | 0.6493 | 0.0309 | — |
-| Ev 1.5 | deneysel | Hayır | 264 | meta | 0.6497 | 0.4581 | 0.0641 | — |
-| Ev 1.5 | deneysel | Hayır | 264 | motor | 0.6496 | 0.4581 | 0.0641 | — |
-| Ev 1.5 | deneysel | Hayır | 264 | nesine | 0.6461 | 0.4555 | 0.0199 | — |
+| Ev 1.5 | deneysel | Hayır | 265 | meta | 0.6509 | 0.4594 | 0.0663 | — |
+| Ev 1.5 | deneysel | Hayır | 265 | motor | 0.6509 | 0.4593 | 0.0662 | — |
+| Ev 1.5 | deneysel | Hayır | 265 | nesine | 0.6479 | 0.4572 | 0.0224 | — |
 | Ev 1.5 | yetersiz_ornek | Hayır | 54 | meta | 0.6132 | 0.4214 | 0.1049 | — |
 | Ev 1.5 | yetersiz_ornek | Hayır | 54 | motor | 0.6132 | 0.4214 | 0.1049 | — |
 | Ev 1.5 | yetersiz_ornek | Hayır | 54 | nesine | 0.6065 | 0.4111 | 0.0899 | — |
-| Gol Aralığı | deneysel | Hayır | 245 | meta | 1.2265 | 0.6826 | 0.0503 | — |
-| Gol Aralığı | deneysel | Hayır | 245 | motor | 1.2264 | 0.6826 | 0.0517 | — |
-| Gol Aralığı | deneysel | Hayır | 245 | nesine | 1.2305 | 0.6857 | 0.0802 | — |
+| Gol Aralığı | deneysel | Hayır | 246 | meta | 1.2272 | 0.6832 | 0.0520 | — |
+| Gol Aralığı | deneysel | Hayır | 246 | motor | 1.2271 | 0.6833 | 0.0534 | — |
+| Gol Aralığı | deneysel | Hayır | 246 | nesine | 1.2313 | 0.6865 | 0.0819 | — |
 | Gol Aralığı | yetersiz_ornek | Hayır | 68 | meta | 1.2827 | 0.6987 | 0.0222 | — |
 | Gol Aralığı | yetersiz_ornek | Hayır | 68 | motor | 1.2827 | 0.6987 | 0.0222 | — |
 | Gol Aralığı | yetersiz_ornek | Hayır | 68 | nesine | 1.3015 | 0.7050 | 0.0665 | — |
@@ -79,43 +79,43 @@ Kayıp ve Brier için küçük değer daha iyi. ECE, en olası sonucun 10 bantl�
 | Hnd(+1) | yetersiz_ornek | Hayır | 53 | meta | 0.9016 | 0.5254 | 0.1307 | — |
 | Hnd(+1) | yetersiz_ornek | Hayır | 53 | motor | 0.9016 | 0.5254 | 0.1307 | — |
 | Hnd(+1) | yetersiz_ornek | Hayır | 53 | nesine | 0.8968 | 0.5189 | 0.0608 | — |
-| Hnd(-1) | deneysel | Hayır | 217 | meta | 0.9888 | 0.5862 | 0.0540 | — |
-| Hnd(-1) | deneysel | Hayır | 217 | motor | 0.9889 | 0.5862 | 0.0541 | — |
-| Hnd(-1) | deneysel | Hayır | 217 | nesine | 1.0115 | 0.5969 | 0.0739 | — |
+| Hnd(-1) | deneysel | Hayır | 218 | meta | 0.9902 | 0.5873 | 0.0559 | — |
+| Hnd(-1) | deneysel | Hayır | 218 | motor | 0.9903 | 0.5873 | 0.0560 | — |
+| Hnd(-1) | deneysel | Hayır | 218 | nesine | 1.0136 | 0.5983 | 0.0759 | — |
 | Hnd(-1) | yetersiz_ornek | Hayır | 73 | meta | 0.9331 | 0.5533 | 0.0552 | — |
 | Hnd(-1) | yetersiz_ornek | Hayır | 73 | motor | 0.9331 | 0.5533 | 0.0552 | — |
 | Hnd(-1) | yetersiz_ornek | Hayır | 73 | nesine | 0.9284 | 0.5502 | 0.0991 | — |
-| KG | deneysel | Hayır | 302 | meta | 0.6681 | 0.4753 | 0.0386 | — |
-| KG | deneysel | Hayır | 302 | motor | 0.6681 | 0.4753 | 0.0384 | — |
-| KG | deneysel | Hayır | 302 | nesine | 0.6702 | 0.4770 | 0.0331 | — |
+| KG | deneysel | Hayır | 303 | meta | 0.6676 | 0.4748 | 0.0398 | — |
+| KG | deneysel | Hayır | 303 | motor | 0.6676 | 0.4748 | 0.0396 | — |
+| KG | deneysel | Hayır | 303 | nesine | 0.6694 | 0.4763 | 0.0342 | — |
 | KG | yetersiz_ornek | Hayır | 76 | meta | 0.6738 | 0.4809 | 0.0565 | — |
 | KG | yetersiz_ornek | Hayır | 76 | motor | 0.6738 | 0.4809 | 0.0565 | — |
 | KG | yetersiz_ornek | Hayır | 76 | nesine | 0.6879 | 0.4921 | 0.0710 | — |
-| MS | deneysel | Hayır | 287 | meta | 0.9984 | 0.6004 | 0.0457 | — |
-| MS | deneysel | Hayır | 287 | motor | 0.9982 | 0.6003 | 0.0463 | — |
-| MS | deneysel | Hayır | 287 | nesine | 1.0099 | 0.6076 | 0.0856 | — |
+| MS | deneysel | Hayır | 288 | meta | 0.9960 | 0.5987 | 0.0447 | — |
+| MS | deneysel | Hayır | 288 | motor | 0.9958 | 0.5986 | 0.0465 | — |
+| MS | deneysel | Hayır | 288 | nesine | 1.0070 | 0.6056 | 0.0847 | — |
 | MS | deneysel | Evet | 95 | meta | 0.9792 | 0.5820 | 0.0953 | — |
 | MS | deneysel | Evet | 95 | motor | 0.9777 | 0.5813 | 0.1129 | — |
 | MS | deneysel | Evet | 95 | nesine | 0.9737 | 0.5776 | 0.0939 | — |
 | MS | deneysel | Evet | 95 | pro | 0.9965 | 0.5952 | 0.0666 | — |
-| MS & 2.5 | deneysel | Hayır | 172 | meta | 1.5878 | 0.7531 | 0.0670 | — |
-| MS & 2.5 | deneysel | Hayır | 172 | motor | 1.5874 | 0.7530 | 0.0769 | — |
-| MS & 2.5 | deneysel | Hayır | 172 | nesine | 1.5888 | 0.7519 | 0.0552 | — |
+| MS & 2.5 | deneysel | Hayır | 173 | meta | 1.5856 | 0.7529 | 0.0641 | — |
+| MS & 2.5 | deneysel | Hayır | 173 | motor | 1.5852 | 0.7528 | 0.0739 | — |
+| MS & 2.5 | deneysel | Hayır | 173 | nesine | 1.5867 | 0.7519 | 0.0520 | — |
 | MS & 2.5 | yetersiz_ornek | Hayır | 86 | meta | 1.6182 | 0.7795 | 0.1539 | — |
 | MS & 2.5 | yetersiz_ornek | Hayır | 86 | motor | 1.6182 | 0.7795 | 0.1539 | — |
 | MS & 2.5 | yetersiz_ornek | Hayır | 86 | nesine | 1.6357 | 0.7887 | 0.1382 | — |
-| MS & KG | deneysel | Hayır | 244 | meta | 1.6000 | 0.7714 | 0.0421 | — |
-| MS & KG | deneysel | Hayır | 244 | motor | 1.5998 | 0.7714 | 0.0420 | — |
-| MS & KG | deneysel | Hayır | 244 | nesine | 1.6029 | 0.7717 | 0.0297 | — |
+| MS & KG | deneysel | Hayır | 245 | meta | 1.5964 | 0.7696 | 0.0440 | — |
+| MS & KG | deneysel | Hayır | 245 | motor | 1.5962 | 0.7696 | 0.0439 | — |
+| MS & KG | deneysel | Hayır | 245 | nesine | 1.5989 | 0.7697 | 0.0314 | — |
 | MS & KG | yetersiz_ornek | Hayır | 67 | meta | 1.5759 | 0.7566 | 0.0206 | — |
 | MS & KG | yetersiz_ornek | Hayır | 67 | motor | 1.5759 | 0.7566 | 0.0206 | — |
 | MS & KG | yetersiz_ornek | Hayır | 67 | nesine | 1.9679 | 0.8603 | 0.0971 | — |
 | İY | deneysel | Hayır | 211 | meta | 1.0217 | 0.6190 | 0.0403 | — |
 | İY | deneysel | Hayır | 211 | motor | 1.0215 | 0.6190 | 0.0404 | — |
 | İY | deneysel | Hayır | 211 | nesine | 1.0165 | 0.6169 | 0.0209 | — |
-| İY 1.5 | deneysel | Hayır | 274 | meta | 0.6724 | 0.4796 | 0.0585 | — |
-| İY 1.5 | deneysel | Hayır | 274 | motor | 0.6723 | 0.4795 | 0.0613 | — |
-| İY 1.5 | deneysel | Hayır | 274 | nesine | 0.6829 | 0.4884 | 0.0604 | — |
+| İY 1.5 | deneysel | Hayır | 275 | meta | 0.6715 | 0.4787 | 0.0570 | — |
+| İY 1.5 | deneysel | Hayır | 275 | motor | 0.6713 | 0.4786 | 0.0599 | — |
+| İY 1.5 | deneysel | Hayır | 275 | nesine | 0.6817 | 0.4872 | 0.0591 | — |
 | İY 1.5 | yetersiz_ornek | Hayır | 55 | meta | 0.6291 | 0.4365 | 0.1296 | — |
 | İY 1.5 | yetersiz_ornek | Hayır | 55 | motor | 0.6291 | 0.4365 | 0.1296 | — |
 | İY 1.5 | yetersiz_ornek | Hayır | 55 | nesine | 0.6346 | 0.4396 | 0.1799 | — |
@@ -133,18 +133,18 @@ Kayıp ve Brier için küçük değer daha iyi. ECE, en olası sonucun 10 bantl�
 
 | Pazar | Maç | İlk log-loss | Temel log-loss | İlk Brier | Temel Brier |
 |---|---:|---:|---:|---:|---:|
-| 1.5 | 108 | 0.6168 | 0.5836 | 0.4172 | 0.3950 |
-| 2.5 | 211 | 0.7209 | 0.6711 | 0.5183 | 0.4768 |
-| 2.5 & KG | 207 | 1.2429 | 1.1798 | 0.6735 | 0.6439 |
-| 2Y | 216 | 1.0490 | 1.0407 | 0.6373 | 0.6287 |
+| 1.5 | 109 | 0.6214 | 0.5911 | 0.4217 | 0.4017 |
+| 2.5 | 212 | 0.7199 | 0.6713 | 0.5173 | 0.4770 |
+| 2.5 & KG | 208 | 1.2404 | 1.1785 | 0.6721 | 0.6432 |
+| 2Y | 217 | 1.0486 | 1.0413 | 0.6373 | 0.6296 |
 | 2Y KG | 194 | 0.5872 | 0.5780 | 0.3978 | 0.3907 |
-| 3.5 | 201 | 0.6916 | 0.6531 | 0.4931 | 0.4625 |
+| 3.5 | 202 | 0.6893 | 0.6515 | 0.4910 | 0.4610 |
 | 4.5 | 81 | 0.7138 | 0.6674 | 0.4998 | 0.4683 |
-| KG | 212 | 0.6776 | 0.6586 | 0.4841 | 0.4661 |
-| MS | 209 | 1.0168 | 0.9868 | 0.6116 | 0.5917 |
-| MS & 2.5 | 193 | 1.6388 | 1.5819 | 0.7791 | 0.7559 |
+| KG | 213 | 0.6769 | 0.6579 | 0.4833 | 0.4654 |
+| MS | 210 | 1.0145 | 0.9836 | 0.6099 | 0.5893 |
+| MS & 2.5 | 194 | 1.6369 | 1.5800 | 0.7785 | 0.7556 |
 | İY | 176 | 1.0429 | 1.0273 | 0.6331 | 0.6213 |
-| İY 1.5 | 202 | 0.6919 | 0.6672 | 0.4964 | 0.4750 |
+| İY 1.5 | 203 | 0.6900 | 0.6660 | 0.4947 | 0.4738 |
 | İY KG | 138 | 0.5725 | 0.5595 | 0.3818 | 0.3713 |
 | İY/MS | 176 | 1.9868 | 1.9552 | 0.8369 | 0.8221 |
 
@@ -154,25 +154,25 @@ Yalnız sonuçlanmış ve tahmin dondurulurken kaynak zamanı doğrulanmış ma�
 
 | Pazar | Ortak/taze | İlk doğru | Kapanış doğru | Nesine doğru | Log-loss (İ/K/N) | Brier (İ/K/N) |
 |---|---:|---:|---:|---:|---:|---:|
-| 1.5 | 108/170 | 77/108 | 78/108 | 78/108 | 0.6168 / 0.5836 / 0.6291 | 0.4172 / 0.3950 / 0.4210 |
-| 2.5 | 211/362 | 119/211 | 135/211 | 136/211 | 0.7209 / 0.6711 / 0.6786 | 0.5183 / 0.4768 / 0.4800 |
-| 2.5 & KG | 207/311 | 95/207 | 104/207 | 103/207 | 1.2429 / 1.1798 / 1.1857 | 0.6735 / 0.6439 / 0.6445 |
-| 2Y | 216/394 | 104/216 | 100/216 | 100/216 | 1.0490 / 1.0407 / 1.0405 | 0.6373 / 0.6287 / 0.6281 |
+| 1.5 | 109/171 | 77/109 | 78/109 | 78/109 | 0.6214 / 0.5911 / 0.6413 | 0.4217 / 0.4017 / 0.4307 |
+| 2.5 | 212/363 | 120/212 | 135/212 | 136/212 | 0.7199 / 0.6713 / 0.6788 | 0.5173 / 0.4770 / 0.4802 |
+| 2.5 & KG | 208/312 | 96/208 | 105/208 | 104/208 | 1.2404 / 1.1785 / 1.1840 | 0.6721 / 0.6432 / 0.6436 |
+| 2Y | 217/395 | 104/217 | 100/217 | 100/217 | 1.0486 / 1.0413 / 1.0413 | 0.6373 / 0.6296 / 0.6293 |
 | 2Y KG | 194/328 | 141/194 | 140/194 | 140/194 | 0.5872 / 0.5780 / 0.5798 | 0.3978 / 0.3907 / 0.3928 |
-| 3.5 | 201/306 | 121/201 | 122/201 | 122/201 | 0.6916 / 0.6531 / 0.6607 | 0.4931 / 0.4625 / 0.4703 |
+| 3.5 | 202/307 | 122/202 | 123/202 | 123/202 | 0.6893 / 0.6515 / 0.6586 | 0.4910 / 0.4610 / 0.4684 |
 | 4.5 | 81/117 | 52/81 | 54/81 | 54/81 | 0.7138 / 0.6674 / 0.7599 | 0.4998 / 0.4683 / 0.5173 |
 | Dep 1.5 | 0/276 | — | — | — | — | — |
-| En Çok Gol Yarı | 0/306 | — | — | — | — | — |
-| Ev 1.5 | 0/318 | — | — | — | — | — |
-| Gol Aralığı | 0/313 | — | — | — | — | — |
+| En Çok Gol Yarı | 0/307 | — | — | — | — | — |
+| Ev 1.5 | 0/319 | — | — | — | — | — |
+| Gol Aralığı | 0/314 | — | — | — | — | — |
 | Hnd(+1) | 0/216 | — | — | — | — | — |
-| Hnd(-1) | 0/290 | — | — | — | — | — |
-| KG | 212/378 | 127/212 | 134/212 | 133/212 | 0.6776 / 0.6586 / 0.6550 | 0.4841 / 0.4661 / 0.4629 |
-| MS | 209/382 | 111/209 | 106/209 | 106/209 | 1.0168 / 0.9868 / 0.9864 | 0.6116 / 0.5917 / 0.5920 |
-| MS & 2.5 | 193/258 | 69/193 | 67/193 | 68/193 | 1.6388 / 1.5819 / 1.5806 | 0.7791 / 0.7559 / 0.7560 |
-| MS & KG | 0/311 | — | — | — | — | — |
+| Hnd(-1) | 0/291 | — | — | — | — | — |
+| KG | 213/379 | 128/213 | 135/213 | 134/213 | 0.6769 / 0.6579 / 0.6541 | 0.4833 / 0.4654 / 0.4619 |
+| MS | 210/383 | 112/210 | 107/210 | 107/210 | 1.0145 / 0.9836 / 0.9825 | 0.6099 / 0.5893 / 0.5894 |
+| MS & 2.5 | 194/259 | 69/194 | 67/194 | 68/194 | 1.6369 / 1.5800 / 1.5787 | 0.7785 / 0.7556 / 0.7560 |
+| MS & KG | 0/312 | — | — | — | — | — |
 | İY | 176/211 | 79/176 | 82/176 | 82/176 | 1.0429 / 1.0273 / 1.0221 | 0.6331 / 0.6213 / 0.6185 |
-| İY 1.5 | 202/329 | 112/202 | 120/202 | 120/202 | 0.6919 / 0.6672 / 0.6740 | 0.4964 / 0.4750 / 0.4813 |
+| İY 1.5 | 203/330 | 113/203 | 121/203 | 121/203 | 0.6900 / 0.6660 / 0.6724 | 0.4947 / 0.4738 / 0.4798 |
 | İY KG | 138/203 | 105/138 | 105/138 | 105/138 | 0.5725 / 0.5595 / 0.6106 | 0.3818 / 0.3713 / 0.3953 |
 | İY/MS | 176/211 | 48/176 | 52/176 | 52/176 | 1.9868 / 1.9552 / 1.9708 | 0.8369 / 0.8221 / 0.8238 |
 
@@ -180,18 +180,18 @@ Yalnız sonuçlanmış ve tahmin dondurulurken kaynak zamanı doğrulanmış ma�
 
 | Pazar | Ortak maç | İlk doğru | Kapanış doğru | Nesine doğru |
 |---|---:|---:|---:|---:|
-| 1.5 | 108 | 77/108 | 78/108 | 78/108 |
-| 2.5 | 211 | 119/211 | 135/211 | 136/211 |
-| 2.5 & KG | 207 | 95/207 | 104/207 | 103/207 |
-| 2Y | 216 | 104/216 | 100/216 | 100/216 |
+| 1.5 | 109 | 77/109 | 78/109 | 78/109 |
+| 2.5 | 212 | 120/212 | 135/212 | 136/212 |
+| 2.5 & KG | 208 | 96/208 | 105/208 | 104/208 |
+| 2Y | 217 | 104/217 | 100/217 | 100/217 |
 | 2Y KG | 194 | 141/194 | 140/194 | 140/194 |
-| 3.5 | 201 | 121/201 | 122/201 | 122/201 |
+| 3.5 | 202 | 122/202 | 123/202 | 123/202 |
 | 4.5 | 81 | 52/81 | 54/81 | 54/81 |
-| KG | 212 | 127/212 | 134/212 | 133/212 |
-| MS | 209 | 111/209 | 106/209 | 106/209 |
-| MS & 2.5 | 193 | 69/193 | 67/193 | 68/193 |
+| KG | 213 | 128/213 | 135/213 | 134/213 |
+| MS | 210 | 112/210 | 107/210 | 107/210 |
+| MS & 2.5 | 194 | 69/194 | 67/194 | 68/194 |
 | İY | 176 | 79/176 | 82/176 | 82/176 |
-| İY 1.5 | 202 | 112/202 | 120/202 | 120/202 |
+| İY 1.5 | 203 | 113/203 | 121/203 | 121/203 |
 | İY KG | 138 | 105/138 | 105/138 | 105/138 |
 | İY/MS | 176 | 48/176 | 52/176 | 52/176 |
 
@@ -201,7 +201,7 @@ Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.
 
 | Pazar | Durum | Pro dahil | Oran | Maç | İsabet | ECE |
 |---|---|---|---|---:|---:|---:|
-| 1.5 | deneysel | Hayır | 1–1.25 | 103 | 79.6% | 0.0489 |
+| 1.5 | deneysel | Hayır | 1–1.25 | 104 | 78.8% | 0.0412 |
 | 1.5 | deneysel | Hayır | 1.25–1.3 | 4 | 75.0% | 0.1075 |
 | 1.5 | deneysel | Hayır | 1.3–1.5 | 5 | 0.0% | 0.6009 |
 | 1.5 | yetersiz_ornek | Hayır | 1–1.25 | 43 | 69.8% | 0.0800 |
@@ -211,18 +211,18 @@ Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.
 | 2.5 | deneysel | Hayır | 1–1.25 | 62 | 62.9% | 0.0832 |
 | 2.5 | deneysel | Hayır | 1.25–1.3 | 20 | 70.0% | 0.0561 |
 | 2.5 | deneysel | Hayır | 1.3–1.5 | 174 | 56.9% | 0.0535 |
-| 2.5 | deneysel | Hayır | 1.5–1.8 | 106 | 61.3% | 0.0872 |
+| 2.5 | deneysel | Hayır | 1.5–1.8 | 107 | 60.7% | 0.0816 |
 | 2.5 & KG | deneysel | Hayır | 1.25–1.3 | 1 | 100.0% | 0.3775 |
 | 2.5 & KG | deneysel | Hayır | 1.3–1.5 | 31 | 51.6% | 0.0588 |
 | 2.5 & KG | deneysel | Hayır | 1.5–1.8 | 106 | 51.9% | 0.0394 |
-| 2.5 & KG | deneysel | Hayır | 1.8–2.2 | 106 | 45.3% | 0.0388 |
+| 2.5 & KG | deneysel | Hayır | 1.8–2.2 | 107 | 45.8% | 0.0440 |
 | 2.5 & KG | yetersiz_ornek | Hayır | 1.3–1.5 | 3 | 33.3% | 0.2070 |
 | 2.5 & KG | yetersiz_ornek | Hayır | 1.5–1.8 | 39 | 41.0% | 0.0831 |
 | 2.5 & KG | yetersiz_ornek | Hayır | 1.8–2.2 | 22 | 31.8% | 0.1190 |
 | 2.5 & KG | yetersiz_ornek | Hayır | 2.2–3 | 3 | 33.3% | 0.0410 |
 | 2Y | deneysel | Hayır | 1–1.25 | 11 | 63.6% | 0.1540 |
 | 2Y | deneysel | Hayır | 1.25–1.3 | 6 | 50.0% | 0.1731 |
-| 2Y | deneysel | Hayır | 1.3–1.5 | 23 | 65.2% | 0.1490 |
+| 2Y | deneysel | Hayır | 1.3–1.5 | 24 | 62.5% | 0.1672 |
 | 2Y | deneysel | Hayır | 1.5–1.8 | 66 | 59.1% | 0.0842 |
 | 2Y | deneysel | Hayır | 1.8–2.2 | 143 | 42.7% | 0.0108 |
 | 2Y | deneysel | Hayır | 2.2–3 | 74 | 33.8% | 0.0301 |
@@ -238,7 +238,7 @@ Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.
 | 2Y KG | yetersiz_ornek | Hayır | 1.25–1.3 | 3 | 66.7% | 0.0070 |
 | 2Y KG | yetersiz_ornek | Hayır | 1.3–1.5 | 2 | 50.0% | 0.0644 |
 | 2Y KG | yetersiz_ornek | Hayır | 1.5–1.8 | 1 | 100.0% | 0.4537 |
-| 3.5 | deneysel | Hayır | 1–1.25 | 102 | 64.7% | 0.0888 |
+| 3.5 | deneysel | Hayır | 1–1.25 | 103 | 65.0% | 0.0852 |
 | 3.5 | deneysel | Hayır | 1.25–1.3 | 33 | 69.7% | 0.0340 |
 | 3.5 | deneysel | Hayır | 1.3–1.5 | 62 | 43.5% | 0.1719 |
 | 3.5 | deneysel | Hayır | 1.5–1.8 | 37 | 56.8% | 0.0359 |
@@ -260,18 +260,18 @@ Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.
 | Dep 1.5 | yetersiz_ornek | Hayır | 1.3–1.5 | 24 | 50.0% | 0.0899 |
 | Dep 1.5 | yetersiz_ornek | Hayır | 1.5–1.8 | 13 | 46.2% | 0.0641 |
 | En Çok Gol Yarı | deneysel | Hayır | 1.5–1.8 | 66 | 54.5% | 0.0826 |
-| En Çok Gol Yarı | deneysel | Hayır | 1.8–2.2 | 174 | 47.7% | 0.0353 |
+| En Çok Gol Yarı | deneysel | Hayır | 1.8–2.2 | 175 | 47.4% | 0.0326 |
 | En Çok Gol Yarı | yetersiz_ornek | Hayır | 1.5–1.8 | 22 | 45.5% | 0.0083 |
 | En Çok Gol Yarı | yetersiz_ornek | Hayır | 1.8–2.2 | 44 | 43.2% | 0.0230 |
 | Ev 1.5 | deneysel | Hayır | 1–1.25 | 50 | 74.0% | 0.0296 |
 | Ev 1.5 | deneysel | Hayır | 1.25–1.3 | 28 | 64.3% | 0.0062 |
-| Ev 1.5 | deneysel | Hayır | 1.3–1.5 | 113 | 63.7% | 0.1120 |
+| Ev 1.5 | deneysel | Hayır | 1.3–1.5 | 114 | 63.2% | 0.1166 |
 | Ev 1.5 | deneysel | Hayır | 1.5–1.8 | 73 | 56.2% | 0.0359 |
 | Ev 1.5 | yetersiz_ornek | Hayır | 1–1.25 | 12 | 83.3% | 0.1650 |
 | Ev 1.5 | yetersiz_ornek | Hayır | 1.25–1.3 | 7 | 85.7% | 0.2162 |
 | Ev 1.5 | yetersiz_ornek | Hayır | 1.3–1.5 | 20 | 70.0% | 0.1022 |
 | Ev 1.5 | yetersiz_ornek | Hayır | 1.5–1.8 | 15 | 53.3% | 0.0085 |
-| Gol Aralığı | deneysel | Hayır | 1.5–1.8 | 135 | 41.5% | 0.0548 |
+| Gol Aralığı | deneysel | Hayır | 1.5–1.8 | 136 | 41.2% | 0.0579 |
 | Gol Aralığı | deneysel | Hayır | 1.8–2.2 | 104 | 39.4% | 0.0429 |
 | Gol Aralığı | deneysel | Hayır | 2.2–3 | 6 | 16.7% | 0.1910 |
 | Gol Aralığı | yetersiz_ornek | Hayır | 1.5–1.8 | 28 | 53.6% | 0.0679 |
@@ -290,7 +290,7 @@ Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.
 | Hnd(-1) | deneysel | Hayır | 1–1.25 | 36 | 69.4% | 0.0974 |
 | Hnd(-1) | deneysel | Hayır | 1.25–1.3 | 21 | 76.2% | 0.1296 |
 | Hnd(-1) | deneysel | Hayır | 1.3–1.5 | 62 | 54.8% | 0.0345 |
-| Hnd(-1) | deneysel | Hayır | 1.5–1.8 | 69 | 42.0% | 0.0530 |
+| Hnd(-1) | deneysel | Hayır | 1.5–1.8 | 70 | 41.4% | 0.0589 |
 | Hnd(-1) | deneysel | Hayır | 1.8–2.2 | 29 | 41.4% | 0.0816 |
 | Hnd(-1) | yetersiz_ornek | Hayır | 1–1.25 | 14 | 71.4% | 0.0127 |
 | Hnd(-1) | yetersiz_ornek | Hayır | 1.25–1.3 | 7 | 100.0% | 0.3721 |
@@ -299,13 +299,13 @@ Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.
 | Hnd(-1) | yetersiz_ornek | Hayır | 1.8–2.2 | 13 | 38.5% | 0.0534 |
 | KG | deneysel | Hayır | 1–1.25 | 24 | 62.5% | 0.1513 |
 | KG | deneysel | Hayır | 1.25–1.3 | 21 | 66.7% | 0.0313 |
-| KG | deneysel | Hayır | 1.3–1.5 | 150 | 60.0% | 0.0337 |
+| KG | deneysel | Hayır | 1.3–1.5 | 151 | 60.3% | 0.0308 |
 | KG | deneysel | Hayır | 1.5–1.8 | 107 | 61.7% | 0.0902 |
 | KG | yetersiz_ornek | Hayır | 1–1.25 | 8 | 62.5% | 0.0826 |
 | KG | yetersiz_ornek | Hayır | 1.25–1.3 | 4 | 75.0% | 0.1326 |
 | KG | yetersiz_ornek | Hayır | 1.3–1.5 | 39 | 59.0% | 0.0569 |
 | KG | yetersiz_ornek | Hayır | 1.5–1.8 | 25 | 60.0% | 0.0776 |
-| MS | deneysel | Hayır | 1–1.25 | 37 | 73.0% | 0.0235 |
+| MS | deneysel | Hayır | 1–1.25 | 38 | 73.7% | 0.0160 |
 | MS | deneysel | Hayır | 1.25–1.3 | 10 | 50.0% | 0.1487 |
 | MS | deneysel | Hayır | 1.3–1.5 | 54 | 55.6% | 0.0318 |
 | MS | deneysel | Hayır | 1.5–1.8 | 81 | 51.9% | 0.0711 |
@@ -320,7 +320,7 @@ Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.
 | MS & 2.5 | deneysel | Hayır | 1–1.25 | 1 | 0.0% | 0.7558 |
 | MS & 2.5 | deneysel | Hayır | 1.25–1.3 | 2 | 100.0% | 0.3612 |
 | MS & 2.5 | deneysel | Hayır | 1.3–1.5 | 4 | 75.0% | 0.4795 |
-| MS & 2.5 | deneysel | Hayır | 1.5–1.8 | 18 | 55.6% | 0.1451 |
+| MS & 2.5 | deneysel | Hayır | 1.5–1.8 | 19 | 52.6% | 0.1608 |
 | MS & 2.5 | deneysel | Hayır | 1.8–2.2 | 28 | 53.6% | 0.1269 |
 | MS & 2.5 | deneysel | Hayır | 2.2–3 | 75 | 32.0% | 0.0888 |
 | MS & 2.5 | deneysel | Hayır | 3–5 | 44 | 25.0% | 0.0066 |
@@ -333,7 +333,7 @@ Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.
 | MS & 2.5 | yetersiz_ornek | Hayır | 3–5 | 11 | 18.2% | 0.0622 |
 | MS & KG | deneysel | Hayır | 1–1.25 | 1 | 100.0% | 0.3212 |
 | MS & KG | deneysel | Hayır | 1.3–1.5 | 2 | 50.0% | 0.5406 |
-| MS & KG | deneysel | Hayır | 1.5–1.8 | 8 | 50.0% | 0.0233 |
+| MS & KG | deneysel | Hayır | 1.5–1.8 | 9 | 55.6% | 0.0772 |
 | MS & KG | deneysel | Hayır | 1.8–2.2 | 21 | 38.1% | 0.1499 |
 | MS & KG | deneysel | Hayır | 2.2–3 | 101 | 33.7% | 0.0277 |
 | MS & KG | deneysel | Hayır | 3–5 | 111 | 28.8% | 0.0566 |
@@ -349,7 +349,7 @@ Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.
 | İY | deneysel | Hayır | 1.8–2.2 | 145 | 40.0% | 0.0152 |
 | İY | deneysel | Hayır | 2.2–3 | 16 | 43.8% | 0.0665 |
 | İY 1.5 | deneysel | Hayır | 1–1.25 | 65 | 66.2% | 0.0312 |
-| İY 1.5 | deneysel | Hayır | 1.25–1.3 | 35 | 57.1% | 0.0836 |
+| İY 1.5 | deneysel | Hayır | 1.25–1.3 | 36 | 58.3% | 0.0718 |
 | İY 1.5 | deneysel | Hayır | 1.3–1.5 | 127 | 59.1% | 0.0541 |
 | İY 1.5 | deneysel | Hayır | 1.5–1.8 | 47 | 61.7% | 0.0893 |
 | İY 1.5 | yetersiz_ornek | Hayır | 1–1.25 | 11 | 45.5% | 0.2332 |
@@ -372,36 +372,36 @@ Her motorun en olası sonucu alınır; bu sonucun gerçek oranı yoksa alternati
 
 | Pazar | Motor | Maç | Doğru | Yanlış | İsabet | Kapsama |
 |---|---|---:|---:|---:|---:|---:|
-| 1.5 | Meta | 170 | 124 | 46 | 72.9% | 100.0% |
-| 1.5 | Temel motor | 170 | 124 | 46 | 72.9% | 100.0% |
-| 1.5 | Nesine | 170 | 124 | 46 | 72.9% | 100.0% |
-| 1.5 | İlk Motor | 108 | 77 | 31 | 71.3% | 100.0% |
-| 1.5 | Temel motor (aynı maçlar) | 108 | 78 | 30 | 72.2% | 100.0% |
-| 2.5 | Meta | 362 | 217 | 145 | 59.9% | 100.0% |
-| 2.5 | Temel motor | 362 | 217 | 145 | 59.9% | 100.0% |
-| 2.5 | Nesine | 362 | 217 | 145 | 59.9% | 100.0% |
-| 2.5 | İlk Motor | 211 | 119 | 92 | 56.4% | 100.0% |
-| 2.5 | Temel motor (aynı maçlar) | 211 | 135 | 76 | 64.0% | 100.0% |
-| 2.5 & KG | Meta | 311 | 145 | 166 | 46.6% | 100.0% |
-| 2.5 & KG | Temel motor | 311 | 145 | 166 | 46.6% | 100.0% |
-| 2.5 & KG | Nesine | 311 | 143 | 168 | 46.0% | 100.0% |
-| 2.5 & KG | İlk Motor | 207 | 95 | 112 | 45.9% | 100.0% |
-| 2.5 & KG | Temel motor (aynı maçlar) | 207 | 104 | 103 | 50.2% | 100.0% |
-| 2Y | Meta | 394 | 182 | 212 | 46.2% | 100.0% |
-| 2Y | Temel motor | 394 | 182 | 212 | 46.2% | 100.0% |
-| 2Y | Nesine | 394 | 183 | 211 | 46.4% | 100.0% |
-| 2Y | İlk Motor | 216 | 104 | 112 | 48.1% | 100.0% |
-| 2Y | Temel motor (aynı maçlar) | 216 | 100 | 116 | 46.3% | 100.0% |
+| 1.5 | Meta | 171 | 124 | 47 | 72.5% | 100.0% |
+| 1.5 | Temel motor | 171 | 124 | 47 | 72.5% | 100.0% |
+| 1.5 | Nesine | 171 | 124 | 47 | 72.5% | 100.0% |
+| 1.5 | İlk Motor | 109 | 77 | 32 | 70.6% | 100.0% |
+| 1.5 | Temel motor (aynı maçlar) | 109 | 78 | 31 | 71.6% | 100.0% |
+| 2.5 | Meta | 363 | 217 | 146 | 59.8% | 100.0% |
+| 2.5 | Temel motor | 363 | 217 | 146 | 59.8% | 100.0% |
+| 2.5 | Nesine | 363 | 217 | 146 | 59.8% | 100.0% |
+| 2.5 | İlk Motor | 212 | 120 | 92 | 56.6% | 100.0% |
+| 2.5 | Temel motor (aynı maçlar) | 212 | 135 | 77 | 63.7% | 100.0% |
+| 2.5 & KG | Meta | 312 | 146 | 166 | 46.8% | 100.0% |
+| 2.5 & KG | Temel motor | 312 | 146 | 166 | 46.8% | 100.0% |
+| 2.5 & KG | Nesine | 312 | 144 | 168 | 46.2% | 100.0% |
+| 2.5 & KG | İlk Motor | 208 | 96 | 112 | 46.2% | 100.0% |
+| 2.5 & KG | Temel motor (aynı maçlar) | 208 | 105 | 103 | 50.5% | 100.0% |
+| 2Y | Meta | 395 | 182 | 213 | 46.1% | 100.0% |
+| 2Y | Temel motor | 395 | 182 | 213 | 46.1% | 100.0% |
+| 2Y | Nesine | 395 | 183 | 212 | 46.3% | 100.0% |
+| 2Y | İlk Motor | 217 | 104 | 113 | 47.9% | 100.0% |
+| 2Y | Temel motor (aynı maçlar) | 217 | 100 | 117 | 46.1% | 100.0% |
 | 2Y KG | Meta | 328 | 240 | 88 | 73.2% | 100.0% |
 | 2Y KG | Temel motor | 328 | 240 | 88 | 73.2% | 100.0% |
 | 2Y KG | Nesine | 328 | 240 | 88 | 73.2% | 100.0% |
 | 2Y KG | İlk Motor | 194 | 141 | 53 | 72.7% | 100.0% |
 | 2Y KG | Temel motor (aynı maçlar) | 194 | 140 | 54 | 72.2% | 100.0% |
-| 3.5 | Meta | 306 | 191 | 115 | 62.4% | 100.0% |
-| 3.5 | Temel motor | 306 | 191 | 115 | 62.4% | 100.0% |
-| 3.5 | Nesine | 306 | 190 | 116 | 62.1% | 100.0% |
-| 3.5 | İlk Motor | 201 | 121 | 80 | 60.2% | 100.0% |
-| 3.5 | Temel motor (aynı maçlar) | 201 | 122 | 79 | 60.7% | 100.0% |
+| 3.5 | Meta | 307 | 192 | 115 | 62.5% | 100.0% |
+| 3.5 | Temel motor | 307 | 192 | 115 | 62.5% | 100.0% |
+| 3.5 | Nesine | 307 | 191 | 116 | 62.2% | 100.0% |
+| 3.5 | İlk Motor | 202 | 122 | 80 | 60.4% | 100.0% |
+| 3.5 | Temel motor (aynı maçlar) | 202 | 123 | 79 | 60.9% | 100.0% |
 | 4.5 | Meta | 117 | 80 | 37 | 68.4% | 100.0% |
 | 4.5 | Temel motor | 117 | 80 | 37 | 68.4% | 100.0% |
 | 4.5 | Nesine | 117 | 80 | 37 | 68.4% | 100.0% |
@@ -410,51 +410,51 @@ Her motorun en olası sonucu alınır; bu sonucun gerçek oranı yoksa alternati
 | Dep 1.5 | Meta | 276 | 173 | 103 | 62.7% | 100.0% |
 | Dep 1.5 | Temel motor | 276 | 173 | 103 | 62.7% | 100.0% |
 | Dep 1.5 | Nesine | 276 | 168 | 108 | 60.9% | 100.0% |
-| En Çok Gol Yarı | Meta | 306 | 148 | 158 | 48.4% | 100.0% |
-| En Çok Gol Yarı | Temel motor | 306 | 148 | 158 | 48.4% | 100.0% |
-| En Çok Gol Yarı | Nesine | 306 | 148 | 158 | 48.4% | 100.0% |
-| Ev 1.5 | Meta | 318 | 206 | 112 | 64.8% | 100.0% |
-| Ev 1.5 | Temel motor | 318 | 206 | 112 | 64.8% | 100.0% |
-| Ev 1.5 | Nesine | 318 | 203 | 115 | 63.8% | 100.0% |
-| Gol Aralığı | Meta | 313 | 127 | 186 | 40.6% | 100.0% |
-| Gol Aralığı | Temel motor | 313 | 127 | 186 | 40.6% | 100.0% |
-| Gol Aralığı | Nesine | 313 | 127 | 186 | 40.6% | 100.0% |
+| En Çok Gol Yarı | Meta | 307 | 148 | 159 | 48.2% | 100.0% |
+| En Çok Gol Yarı | Temel motor | 307 | 148 | 159 | 48.2% | 100.0% |
+| En Çok Gol Yarı | Nesine | 307 | 148 | 159 | 48.2% | 100.0% |
+| Ev 1.5 | Meta | 319 | 206 | 113 | 64.6% | 100.0% |
+| Ev 1.5 | Temel motor | 319 | 206 | 113 | 64.6% | 100.0% |
+| Ev 1.5 | Nesine | 319 | 203 | 116 | 63.6% | 100.0% |
+| Gol Aralığı | Meta | 314 | 127 | 187 | 40.4% | 100.0% |
+| Gol Aralığı | Temel motor | 314 | 127 | 187 | 40.4% | 100.0% |
+| Gol Aralığı | Nesine | 314 | 127 | 187 | 40.4% | 100.0% |
 | Hnd(+1) | Meta | 216 | 134 | 82 | 62.0% | 100.0% |
 | Hnd(+1) | Temel motor | 216 | 134 | 82 | 62.0% | 100.0% |
 | Hnd(+1) | Nesine | 216 | 135 | 81 | 62.5% | 100.0% |
-| Hnd(-1) | Meta | 290 | 157 | 133 | 54.1% | 100.0% |
-| Hnd(-1) | Temel motor | 290 | 157 | 133 | 54.1% | 100.0% |
-| Hnd(-1) | Nesine | 290 | 159 | 131 | 54.8% | 100.0% |
-| KG | Meta | 378 | 231 | 147 | 61.1% | 100.0% |
-| KG | Temel motor | 378 | 231 | 147 | 61.1% | 100.0% |
-| KG | Nesine | 378 | 225 | 153 | 59.5% | 100.0% |
-| KG | İlk Motor | 212 | 127 | 85 | 59.9% | 100.0% |
-| KG | Temel motor (aynı maçlar) | 212 | 134 | 78 | 63.2% | 100.0% |
-| MS | Meta | 382 | 192 | 190 | 50.3% | 100.0% |
-| MS | Temel motor | 382 | 193 | 189 | 50.5% | 100.0% |
-| MS | Nesine | 382 | 194 | 188 | 50.8% | 100.0% |
-| MS | İlk Motor | 209 | 111 | 98 | 53.1% | 100.0% |
-| MS | Temel motor (aynı maçlar) | 209 | 106 | 103 | 50.7% | 100.0% |
+| Hnd(-1) | Meta | 291 | 157 | 134 | 54.0% | 100.0% |
+| Hnd(-1) | Temel motor | 291 | 157 | 134 | 54.0% | 100.0% |
+| Hnd(-1) | Nesine | 291 | 159 | 132 | 54.6% | 100.0% |
+| KG | Meta | 379 | 232 | 147 | 61.2% | 100.0% |
+| KG | Temel motor | 379 | 232 | 147 | 61.2% | 100.0% |
+| KG | Nesine | 379 | 226 | 153 | 59.6% | 100.0% |
+| KG | İlk Motor | 213 | 128 | 85 | 60.1% | 100.0% |
+| KG | Temel motor (aynı maçlar) | 213 | 135 | 78 | 63.4% | 100.0% |
+| MS | Meta | 383 | 193 | 190 | 50.4% | 100.0% |
+| MS | Temel motor | 383 | 194 | 189 | 50.7% | 100.0% |
+| MS | Nesine | 383 | 195 | 188 | 50.9% | 100.0% |
+| MS | İlk Motor | 210 | 112 | 98 | 53.3% | 100.0% |
+| MS | Temel motor (aynı maçlar) | 210 | 107 | 103 | 51.0% | 100.0% |
 | MS | Pro | 95 | 52 | 43 | 54.7% | 100.0% |
 | MS | Temel motor (Pro ile aynı maçlar) | 95 | 51 | 44 | 53.7% | 100.0% |
-| MS & 2.5 | Meta | 258 | 90 | 168 | 34.9% | 100.0% |
-| MS & 2.5 | Temel motor | 258 | 90 | 168 | 34.9% | 100.0% |
-| MS & 2.5 | Nesine | 258 | 91 | 167 | 35.3% | 100.0% |
-| MS & 2.5 | İlk Motor | 193 | 69 | 124 | 35.8% | 100.0% |
-| MS & 2.5 | Temel motor (aynı maçlar) | 193 | 67 | 126 | 34.7% | 100.0% |
-| MS & KG | Meta | 311 | 102 | 209 | 32.8% | 100.0% |
-| MS & KG | Temel motor | 311 | 102 | 209 | 32.8% | 100.0% |
-| MS & KG | Nesine | 311 | 92 | 219 | 29.6% | 100.0% |
+| MS & 2.5 | Meta | 259 | 90 | 169 | 34.7% | 100.0% |
+| MS & 2.5 | Temel motor | 259 | 90 | 169 | 34.7% | 100.0% |
+| MS & 2.5 | Nesine | 259 | 91 | 168 | 35.1% | 100.0% |
+| MS & 2.5 | İlk Motor | 194 | 69 | 125 | 35.6% | 100.0% |
+| MS & 2.5 | Temel motor (aynı maçlar) | 194 | 67 | 127 | 34.5% | 100.0% |
+| MS & KG | Meta | 312 | 103 | 209 | 33.0% | 100.0% |
+| MS & KG | Temel motor | 312 | 103 | 209 | 33.0% | 100.0% |
+| MS & KG | Nesine | 312 | 93 | 219 | 29.8% | 100.0% |
 | İY | Meta | 211 | 95 | 116 | 45.0% | 100.0% |
 | İY | Temel motor | 211 | 95 | 116 | 45.0% | 100.0% |
 | İY | Nesine | 211 | 96 | 115 | 45.5% | 100.0% |
 | İY | İlk Motor | 176 | 79 | 97 | 44.9% | 100.0% |
 | İY | Temel motor (aynı maçlar) | 176 | 82 | 94 | 46.6% | 100.0% |
-| İY 1.5 | Meta | 329 | 204 | 125 | 62.0% | 100.0% |
-| İY 1.5 | Temel motor | 329 | 204 | 125 | 62.0% | 100.0% |
-| İY 1.5 | Nesine | 329 | 204 | 125 | 62.0% | 100.0% |
-| İY 1.5 | İlk Motor | 202 | 112 | 90 | 55.4% | 100.0% |
-| İY 1.5 | Temel motor (aynı maçlar) | 202 | 120 | 82 | 59.4% | 100.0% |
+| İY 1.5 | Meta | 330 | 205 | 125 | 62.1% | 100.0% |
+| İY 1.5 | Temel motor | 330 | 205 | 125 | 62.1% | 100.0% |
+| İY 1.5 | Nesine | 330 | 205 | 125 | 62.1% | 100.0% |
+| İY 1.5 | İlk Motor | 203 | 113 | 90 | 55.7% | 100.0% |
+| İY 1.5 | Temel motor (aynı maçlar) | 203 | 121 | 82 | 59.6% | 100.0% |
 | İY KG | Meta | 203 | 156 | 47 | 76.8% | 100.0% |
 | İY KG | Temel motor | 203 | 156 | 47 | 76.8% | 100.0% |
 | İY KG | Nesine | 203 | 156 | 47 | 76.8% | 100.0% |
