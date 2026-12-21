@@ -1,6 +1,6 @@
 # Pazar pazar kör test
 
-Maç öncesi dondurulan: **1300**. Zamanı ve sonucu doğrulanan: **1013**.
+Maç öncesi dondurulan: **1301**. Zamanı ve sonucu doğrulanan: **1013**.
 Ölçülen motor-seçim satırı: **1096**.
 
 Yalnız ilk uygun maç önü kayıtları kullanılır; aynı ESPN maçı iki kez sayılmaz. Eski maçlara tahmin yazılmaz.
