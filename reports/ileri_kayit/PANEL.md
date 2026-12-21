@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-21T12:11:24+00:00.
-Maç öncesi tahmin 1405, doğrulanmış sonuç 1117.
+Son kayıt turu (UTC) 2026-12-21T13:11:23+00:00.
+Maç öncesi tahmin 1407, doğrulanmış sonuç 1118.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0092, gün kümeli bootstrap 95% aralığı -0.0292 / +0.0338, 160 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1132; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1134; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-21 | Rio Ave – Benfica | MS 1 + 4.5 Alt | 21.45 | 30.50 | +42.19% |
-| 2026-12-21 | Rio Ave – Benfica | MS 1 + 3.5 Alt | 24.00 | 33.00 | +37.50% |
-| 2026-12-21 | Rio Ave – Benfica | Skor 1-0 | 51.00 | 70.00 | +37.25% |
-| 2026-12-21 | Rio Ave – Benfica | Skor 2-1 | 47.00 | 64.00 | +36.17% |
-| 2026-12-21 | Rio Ave – Benfica | MS 1 + 1.5 Üst | 23.60 | 31.50 | +33.47% |
 | 2026-12-21 | Waterhouse – Portmore United FC | MS 2 | 2.15 | 2.84 | +32.09% |
 | 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | MS 2 | 2.69 | 3.48 | +29.37% |
 | 2026-12-21 | Ha Noi FC – Nam Dinh | Dep 1.5 Üst | 1.90 | 2.43 | +27.89% |
 | 2026-12-21 | Waterhouse – Portmore United FC | MS 1 | 2.56 | 1.89 | -26.17% |
-| 2026-12-21 | Rio Ave – Benfica | 2.5 Alt + KG Var | 19.75 | 24.85 | +25.82% |
+| 2026-12-21 | Ha Noi FC – Nam Dinh | MS 2 | 2.19 | 2.71 | +23.74% |
+| 2026-12-21 | Waterhouse – Portmore United FC | 2Y 2 | 2.49 | 3.08 | +23.69% |
+| 2026-12-21 | Rio Ave – Benfica | MS 1 + 4.5 Alt | 21.45 | 26.50 | +23.54% |
+| 2026-12-21 | Rio Ave – Benfica | Skor 1-0 | 51.00 | 63.00 | +23.53% |
+| 2026-12-21 | CS Universitatea Craiova – Otelul Galati | MS 2 + 2.5 Üst | 19.45 | 24.00 | +23.39% |
+| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | 2Y 2 | 2.89 | 3.55 | +22.84% |

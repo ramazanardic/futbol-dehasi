@@ -8,12 +8,12 @@ Kapsam her motorun kendi zaman damgalı maçlarıdır. Beklenen X, beraberlik ol
 
 | Motor ve pazar | Maç | Yanlış ilk tercih | Gerçek X | Beklenen X | Kaçan X |
 |---|---:|---:|---:|---:|---:|
-| Kapanış · MS | 1117 | 508 | 286 | 265.98 | 285 |
-| Yarı · İY | 1103 | 597 | 411 | 426.73 | 165 |
+| Kapanış · MS | 1118 | 509 | 286 | 266.27 | 285 |
+| Yarı · İY | 1104 | 598 | 411 | 427.16 | 165 |
 | Pro · MS | 263 | 120 | 66 | 66.01 | 66 |
-| Yarı · 2Y | 891 | 459 | 278 | 292.98 | 203 |
+| Yarı · 2Y | 892 | 459 | 279 | 293.35 | 203 |
 
-Sonuçlanan 5 değerli seçimden 1 tuttu; beklenen 1.47 (z = -0.49). Kâr/zarar -2.95 birim, getiri %-59,0, kapanışa göre CLV %-22,9.
+Sonuçlanan 6 değerli seçimden 2 tuttu; beklenen 1.68 (z = 0.31). Kâr/zarar -0.11 birim, getiri %-1,8, kapanışa göre CLV %-22,9.
 
 ## Kayıpların nedenleri
 
@@ -26,14 +26,9 @@ Bir kayıp birden çok nedene girebilir. Yalnız `varyans` etiketli kayıp, fiya
 | kapanis_aleyhte | 2 | fiyat kapanışa kadar aleyhe döndü (CLV < 0) |
 | eski_fiyat | 1 | seçim anındaki keskin fiyat 2 saatten eskiydi |
 
-## Son gün: 2026-12-17
+## Son gün: 2026-12-21
 
-2 sonuçlanan seçim, 0 tuttu (beklenen 0.23). Kâr/zarar -2.00 birim.
-
-| Maç | Tür | Seçim | Oran | Beklenen | EV | CLV | Nedenler |
-|---|---|---|---|---|---|---|---|
-| 202612172000-inter-club-d-escaldes-agf-aarhus | deger | MS 1 | 7.13 | %10,6 | %+4,9 | %-24,1 | kapanis_aleyhte, uzun_oran |
-| 202612172000-inter-club-d-escaldes-agf-aarhus | yari_deger | İY 1 | 6.55 | %12,0 | %+8,8 | %-21,2 | kapanis_aleyhte, uzun_oran |
+1 sonuçlanan seçim, 1 tuttu (beklenen 0.22). Kâr/zarar +2.84 birim.
 
 ## Tekrarlayan hata kalıpları
 
@@ -47,5 +42,5 @@ En az 30 sonuçlanmış seçimde, tutan sayısı beklenenden anlamlı az (z ≤ 
 
 Maç başına en güvenli tercih değer değil, değerli seçimi olmayan maçta en olası seçenek; raporda Pas yazar. Yukarıdaki nedenlere ve kalıplara girmez.
 
-Kayıtlı 1228, sonuçlanan 1075, tutan 573 (beklenen 581.85). Oynansaydı kâr/zarar -205.07 birim, kapanışa göre CLV %-17,8 (1120 seçim).
+Kayıtlı 1229, sonuçlanan 1077, tutan 574 (beklenen 582.9). Oynansaydı kâr/zarar -205.54 birim, kapanışa göre CLV %-17,8 (1120 seçim).
 
