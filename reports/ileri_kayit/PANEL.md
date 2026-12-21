@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-21T13:11:23+00:00.
-Maç öncesi tahmin 1407, doğrulanmış sonuç 1118.
+Son kayıt turu (UTC) 2026-12-21T13:26:53+00:00.
+Maç öncesi tahmin 1408, doğrulanmış sonuç 1118.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0092, gün kümeli bootstrap 95% aralığı -0.0292 / +0.0338, 160 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1134; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1135; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,5 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-21 | Waterhouse – Portmore United FC | MS 2 | 2.15 | 2.84 | +32.09% |
-| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | MS 2 | 2.69 | 3.48 | +29.37% |
-| 2026-12-21 | Ha Noi FC – Nam Dinh | Dep 1.5 Üst | 1.90 | 2.43 | +27.89% |
-| 2026-12-21 | Waterhouse – Portmore United FC | MS 1 | 2.56 | 1.89 | -26.17% |
-| 2026-12-21 | Ha Noi FC – Nam Dinh | MS 2 | 2.19 | 2.71 | +23.74% |
-| 2026-12-21 | Waterhouse – Portmore United FC | 2Y 2 | 2.49 | 3.08 | +23.69% |
-| 2026-12-21 | Rio Ave – Benfica | MS 1 + 4.5 Alt | 21.45 | 26.50 | +23.54% |
-| 2026-12-21 | Rio Ave – Benfica | Skor 1-0 | 51.00 | 63.00 | +23.53% |
-| 2026-12-21 | CS Universitatea Craiova – Otelul Galati | MS 2 + 2.5 Üst | 19.45 | 24.00 | +23.39% |
-| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | 2Y 2 | 2.89 | 3.55 | +22.84% |
+| 2026-12-22 | Chapelton Maroons FC – Montego Bay United | 2Y 1 | 6.83 | 6.74 | -1.32% |
+| 2026-12-22 | Chapelton Maroons FC – Montego Bay United | 2Y X | 3.07 | 3.10 | +0.98% |
