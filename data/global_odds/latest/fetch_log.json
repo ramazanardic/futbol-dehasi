@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-21T23:11:03+00:00",
+ "started_utc": "2026-12-21T23:41:03+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 2,
-  "smarkets_markets": 103,
+  "smarkets_markets": 104,
   "smarkets_contracts": 153,
   "smarkets_markets_illiquid": 36,
-  "smarkets_references": 2,
+  "smarkets_references": 0,
   "smarkets_references_ah": 0,
-  "matchbook_events": 66,
+  "matchbook_events": 68,
   "matchbook_references": 1,
   "matchbook_references_ah": 1,
-  "polymarket_events": 6,
+  "polymarket_events": 13,
   "polymarket_references": 0,
   "the_odds_api_references": 0,
   "references_total": 412,
-  "usable_refreshed": 3
+  "usable_refreshed": 1
  },
  "samples": {
   "smarkets_event": {
@@ -98,6 +98,7 @@
    "WINNER_AND_OVER | Winner and over/under 1.5": 1,
    "WINNER_AND_OVER | Winner and over/under 3.5": 1,
    "WINNER_AND_OVER | Winner and over/under 4.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Arnett Gardens -2.5 / Racing United FC +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Arnett Gardens -2.0 / Racing United FC +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Arnett Gardens -1.5 / Racing United FC +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Arnett Gardens -1.0 / Racing United FC +1.0": 1,
@@ -138,8 +139,7 @@
    "HOME_TEAM_OVER_UNDER | Arnett Gardens over/under 2.5 goals": 1,
    "HOME_TEAM_OVER_UNDER | Arnett Gardens over/under 3.5 goals": 1,
    "AWAY_TEAM_OVER_UNDER | Racing United FC over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Racing United FC over/under 1.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Racing United FC over/under 2.5 goals": 1
+   "AWAY_TEAM_OVER_UNDER | Racing United FC over/under 1.5 goals": 1
   },
   "smarkets_contract": {
    "competitor_id": 37956862,
@@ -162,14 +162,14 @@
    "514409447": {
     "bids": [
      {
-      "price": 500,
-      "quantity": 1947999
+      "price": 400,
+      "quantity": 473800
      }
     ],
     "offers": [
      {
-      "price": 769,
-      "quantity": 1668987
+      "price": 741,
+      "quantity": 5157297
      }
     ]
    }
@@ -780,32 +780,32 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 102.96575,
-   "lay-overround": 96.854,
+   "back-overround": 102.23954,
+   "lay-overround": 97.35413,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 15.32712,
+       "available-amount": 177.96126,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.33,
-       "decimal-odds": 1.33,
+       "odds": 1.3,
+       "decimal-odds": 1.3,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 21.71343,
+       "available-amount": 48.28403,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.38,
-       "decimal-odds": 1.38,
+       "odds": 1.34,
+       "decimal-odds": 1.34,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T23:09:44.029Z",
+     "last-price-update-time": "2026-12-21T23:40:42.487Z",
      "event-id": 35177153809200002,
      "id": 35189351431401002,
      "market-id": 35189351430100002,
@@ -818,25 +818,25 @@
     {
      "prices": [
       {
-       "available-amount": 12.08288,
+       "available-amount": 5.10942,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.6,
-       "decimal-odds": 3.6,
+       "odds": 3.95,
+       "decimal-odds": 3.95,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 8.88973,
+       "available-amount": 58.4978,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.1,
-       "decimal-odds": 4.1,
+       "odds": 4.4,
+       "decimal-odds": 4.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T23:09:44.029Z",
+     "last-price-update-time": "2026-12-21T23:40:42.487Z",
      "event-id": 35177153809200002,
      "id": 35189351431601002,
      "market-id": 35189351430100002,
@@ -864,7 +864,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-21T23:11:29+00:00",
+  "last_seen_utc": "2026-12-21T23:41:29+00:00",
   "last_used": 336,
   "last_remaining": 164
  },
@@ -885,6 +885,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-21T23:11:29+00:00",
+ "finished_utc": "2026-12-21T23:41:29+00:00",
  "refresh_status": "published"
 }
