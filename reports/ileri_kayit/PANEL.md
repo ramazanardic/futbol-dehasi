@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-21T07:25:39+00:00.
-Maç öncesi tahmin 1391, doğrulanmış sonuç 1115.
+Son kayıt turu (UTC) 2026-12-21T08:11:33+00:00.
+Maç öncesi tahmin 1395, doğrulanmış sonuç 1115.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0092, gün kümeli bootstrap 95% aralığı -0.0292 / +0.0338, 160 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1122; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 98.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1123; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 101.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -47,8 +47,8 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-21 | Waterhouse – Portmore United FC | 2Y 2 | 2.49 | 3.08 | +23.69% |
 | 2026-12-21 | Waterhouse – Portmore United FC | 2Y 1 | 2.83 | 2.26 | -20.14% |
 | 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ X2 | 1.17 | 1.37 | +17.09% |
+| 2026-12-21 | Al Riyadh Saudi Club – Al Hilal Saudi Club | MS 1 + 1.5 Üst | 29.50 | 33.50 | +13.56% |
 | 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ 1X | 1.27 | 1.12 | -11.81% |
+| 2026-12-21 | Al Riyadh Saudi Club – Al Hilal Saudi Club | MS 1 + 3.5 Alt | 24.85 | 27.50 | +10.66% |
 | 2026-12-21 | CSD Municipal – CSD Xelajú MC | MS 2 | 5.90 | 5.38 | -8.81% |
 | 2026-12-21 | Waterhouse – Portmore United FC | İY ÇŞ X2 | 1.08 | 1.17 | +8.33% |
-| 2026-12-21 | Waterhouse – Portmore United FC | MS X | 2.55 | 2.74 | +7.45% |
-| 2026-12-21 | CSD Municipal – CSD Xelajú MC | 2Y 2 | 5.31 | 4.93 | -7.16% |
