@@ -10,14 +10,14 @@ Pro Motoru maç öncesi 1X2 kaydı: 267. Aynı karar penceresinde sonuçlanan or
 
 [Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · [Motor ve oran paneli](PANEL.md)
 
-Kayıtlı maç: 1359, sonucu doğrulanan: 1113, sonuç bekleyen ya da doğrulanamayan: 246. Seçim: 1210.
+Kayıtlı maç: 1361, sonucu doğrulanan: 1113, sonuç bekleyen ya da doğrulanamayan: 248. Seçim: 1210.
 LiveScore üzerinden doğrulanan sonuç: 477.
 Nesine sonuç akışından (ev bilgisayarı, maç koduyla) doğrulanan sonuç: 37.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
 İlk yarı skoru doğrulanan: 1099/1113 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 297; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-20T23:40:04+00:00): 244 arandı, 0 eklendi; 238 bitmiş ESPN maçına eşleşmedi, 6 skor teyidi yok, 0 özet erişim hatası.
-Son tur saatine göre açık kayıtlar: 1 başlamamış, 1 ilk 90 dakikada, 244 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
+Çalışma: 298; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-21T00:40:08+00:00): 245 arandı, 0 eklendi; 239 bitmiş ESPN maçına eşleşmedi, 6 skor teyidi yok, 0 özet erişim hatası.
+Son tur saatine göre açık kayıtlar: 2 başlamamış, 1 ilk 90 dakikada, 245 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
 
