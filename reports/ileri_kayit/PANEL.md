@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-21T09:46:10+00:00.
-Maç öncesi tahmin 1399, doğrulanmış sonuç 1115.
+Son kayıt turu (UTC) 2026-12-21T10:11:20+00:00.
+Maç öncesi tahmin 1399, doğrulanmış sonuç 1116.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | MS 2 | 2.69 | 3.84 | +42.75% |
+| 2026-12-21 | Ha Noi FC – Nam Dinh | MS 2 | 2.19 | 3.22 | +47.03% |
+| 2026-12-21 | Ha Noi FC – Nam Dinh | 2Y 2 | 2.44 | 3.35 | +37.30% |
 | 2026-12-21 | Waterhouse – Portmore United FC | MS 2 | 2.15 | 2.84 | +32.09% |
+| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | MS 2 | 2.69 | 3.48 | +29.37% |
+| 2026-12-21 | Ha Noi FC – Nam Dinh | Hnd(-1) 1 | 4.15 | 2.95 | -28.92% |
 | 2026-12-21 | Waterhouse – Portmore United FC | MS 1 | 2.56 | 1.89 | -26.17% |
-| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | 2Y 2 | 2.89 | 3.64 | +25.95% |
+| 2026-12-21 | Ha Noi FC – Nam Dinh | MS 1 | 2.23 | 1.65 | -26.01% |
 | 2026-12-21 | Waterhouse – Portmore United FC | 2Y 2 | 2.49 | 3.08 | +23.69% |
-| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | Hnd(-1) 1 | 3.67 | 2.82 | -23.16% |
-| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | MS 1 | 1.95 | 1.53 | -21.54% |
-| 2026-12-21 | Waterhouse – Portmore United FC | 2Y 1 | 2.83 | 2.26 | -20.14% |
-| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | Hnd(-1) 2 | 1.35 | 1.59 | +17.78% |
-| 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ X2 | 1.17 | 1.37 | +17.09% |
+| 2026-12-21 | CS Universitatea Craiova – Otelul Galati | MS 2 + 2.5 Üst | 19.45 | 24.00 | +23.39% |
+| 2026-12-21 | CS Universitatea Craiova – Otelul Galati | MS 2 + KG Var | 20.70 | 25.50 | +23.19% |
