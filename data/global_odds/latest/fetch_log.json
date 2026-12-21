@@ -1,20 +1,20 @@
 {
- "started_utc": "2026-12-21T15:55:32+00:00",
+ "started_utc": "2026-12-21T16:25:32+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 25,
-  "smarkets_markets": 2018,
-  "smarkets_contracts": 2385,
-  "smarkets_markets_illiquid": 441,
-  "smarkets_references": 21,
+  "smarkets_events": 23,
+  "smarkets_markets": 1965,
+  "smarkets_contracts": 2277,
+  "smarkets_markets_illiquid": 417,
+  "smarkets_references": 19,
   "smarkets_references_ah": 10,
-  "matchbook_events": 81,
-  "matchbook_references": 18,
+  "matchbook_events": 80,
+  "matchbook_references": 17,
   "matchbook_references_ah": 17,
-  "polymarket_events": 76,
+  "polymarket_events": 78,
   "polymarket_references": 10,
-  "the_odds_api_references": 0,
-  "references_total": 415,
+  "the_odds_api_references": 3,
+  "references_total": 419,
   "usable_refreshed": 49
  },
  "samples": {
@@ -22,32 +22,34 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-19T16:00:22.852843Z",
-   "description": "",
+   "created": "2026-12-14T12:49:04.159675Z",
+   "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/bahrain-kings-cup/2026/12/21/16-00/al-muharraq-vs-al-ahli-club",
+   "full_slug": "/sport/football/turkey-super-lig/2026/12/21/17-00/trabzonspor-vs-kocaelispor",
    "hidden": false,
-   "id": "45511670",
+   "id": "45501937",
    "inplay_enabled": true,
-   "modified": "2026-12-21T15:54:32.688095Z",
-   "name": "Al-Muharraq vs Al Ahli Club",
-   "parent_id": "45507775",
+   "modified": "2026-12-21T16:24:38.699683Z",
+   "name": "Trabzonspor vs Kocaelispor",
+   "parent_id": "29558541",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ALM vs. ALA",
-   "slug": "al-muharraq-vs-al-ahli-club",
-   "special_rules": "",
+   "short_name": "TRA vs. KOC",
+   "slug": "trabzonspor-vs-kocaelispor",
+   "special_rules": null,
    "start_date": "2026-12-21",
-   "start_datetime": "2026-12-21T16:00:00Z",
+   "start_datetime": "2026-12-21T17:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 20000,
-    "city": "World",
-    "country_code": "BHR",
-    "country_name": "Bahrain",
-    "name": "Al Muharraq Stadium",
+    "capacity": 41513,
+    "city": "Turkey",
+    "country_code": "TUR",
+    "country_name": "Turkey",
+    "latitude": 40.999111,
+    "longitude": 39.645944,
+    "name": "Medical Park Arena",
     "neutral": false
    }
   },
@@ -83,27 +85,27 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 24,
-   "CORRECT_SCORE | Correct score": 24,
-   "BTTS | Both teams to score": 24,
-   "OVER_UNDER | Over/under 0.5": 24,
-   "OVER_UNDER | Over/under 1.5": 24,
-   "OVER_UNDER | Over/under 2.5": 24,
-   "OVER_UNDER | Over/under 3.5": 24,
-   "OVER_UNDER | Over/under 4.5": 24,
-   "OVER_UNDER | Over/under 5.5": 24,
-   "OVER_UNDER | Over/under 6.5": 24,
-   "WINNER_AND_BTTS | Winner and both teams to score": 24,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 24,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 24,
-   "DOUBLE_CHANCE | Double chance": 24,
-   "WINNER_DNB | Draw No Bet": 24,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 23,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 23,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 23,
-   "SCORE_RANGE | Goal range": 23,
-   "EXACT_GOALS | Exact goals": 23,
-   "ODD_EVEN | Odd or even score": 23,
+   "WINNER_3_WAY | Full-time result": 22,
+   "CORRECT_SCORE | Correct score": 22,
+   "BTTS | Both teams to score": 22,
+   "OVER_UNDER | Over/under 0.5": 22,
+   "OVER_UNDER | Over/under 1.5": 22,
+   "OVER_UNDER | Over/under 2.5": 22,
+   "OVER_UNDER | Over/under 3.5": 22,
+   "OVER_UNDER | Over/under 4.5": 22,
+   "OVER_UNDER | Over/under 5.5": 22,
+   "OVER_UNDER | Over/under 6.5": 22,
+   "WINNER_AND_BTTS | Winner and both teams to score": 22,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 22,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 22,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 22,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 22,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 22,
+   "DOUBLE_CHANCE | Double chance": 22,
+   "SCORE_RANGE | Goal range": 22,
+   "WINNER_DNB | Draw No Bet": 22,
+   "EXACT_GOALS | Exact goals": 22,
+   "ODD_EVEN | Odd or even score": 22,
    "HALF_FULL | Half-time/full-time": 15,
    "HIGHEST_SCORING_HALF | Highest scoring half": 15,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 15,
@@ -166,15 +168,15 @@
     "bids": [
      {
       "price": 4673,
-      "quantity": 60861644
+      "quantity": 26693142
      },
      {
       "price": 4630,
-      "quantity": 36517063
+      "quantity": 25717927
      },
      {
       "price": 4587,
-      "quantity": 10900370
+      "quantity": 2180074
      },
      {
       "price": 4505,
@@ -188,11 +190,11 @@
     "offers": [
      {
       "price": 4717,
-      "quantity": 8290101
+      "quantity": 3879345
      },
      {
       "price": 4762,
-      "quantity": 354593964
+      "quantity": 354761960
      },
      {
       "price": 4808,
@@ -803,95 +805,95 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35173915244100002,
-   "id": 35182430150100002,
+   "event-id": 35156355663900002,
+   "id": 35156356809800002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-21T16:00:00.000Z",
+   "start": "2026-12-21T17:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "-0.0/0.5",
+   "asian-handicap": "+0.0/0.5",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 105.31022,
-   "lay-overround": 94.36515,
+   "back-overround": 103.10301,
+   "lay-overround": 97.07683,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 27.64594,
+       "available-amount": 203.31129,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.7,
-       "decimal-odds": 4.7,
+       "odds": 1.54,
+       "decimal-odds": 1.54,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 102.32462,
+       "available-amount": 211.89706,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 6.4,
-       "decimal-odds": 6.4,
+       "odds": 1.61,
+       "decimal-odds": 1.61,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T15:04:44.338Z",
-     "event-id": 35173915244100002,
-     "id": 35182430151201002,
-     "market-id": 35182430150100002,
-     "name": "Al-Ittifaq Maqaba (-0.0/0.5)",
+     "last-price-update-time": "2026-12-21T16:25:36.361Z",
+     "event-id": 35156355663900002,
+     "id": 35156356810901002,
+     "market-id": 35156356809800002,
+     "name": "Al-Ittihad Jeddah (+0.0/0.5)",
      "status": "open",
-     "asian-handicap": "-0.0/0.5",
+     "asian-handicap": "+0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35173915246400002
+     "event-participant-id": 35156355669200002
     },
     {
      "prices": [
       {
-       "available-amount": 269.33565,
+       "available-amount": 192.4622,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.19,
-       "decimal-odds": 1.19,
+       "odds": 2.62,
+       "decimal-odds": 2.62,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 51.17211,
+       "available-amount": 109.7881,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.27,
-       "decimal-odds": 1.27,
+       "odds": 2.86,
+       "decimal-odds": 2.86,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T15:04:44.338Z",
-     "event-id": 35173915244100002,
-     "id": 35182430151401002,
-     "market-id": 35182430150100002,
-     "name": "Al Khalidiyah (+0.0/0.5)",
+     "last-price-update-time": "2026-12-21T16:25:36.361Z",
+     "event-id": 35156355663900002,
+     "id": 35156356811201002,
+     "market-id": 35156356809800002,
+     "name": "Al-Shabab Riyadh (-0.0/0.5)",
      "status": "open",
-     "asian-handicap": "+0.0/0.5",
+     "asian-handicap": "-0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35173915246601002
+     "event-participant-id": 35156355669600002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 373,
-   "total | Total": 198,
-   "total | 1st Half Total": 75,
-   "one_x_two | Match Odds": 26,
-   "both_to_score | Both Teams To Score": 26,
-   "correct_score | Correct Score": 26,
-   "other | Draw No Bet": 26,
-   "other | Double Chance": 26,
+   "handicap | Handicap": 341,
+   "total | Total": 185,
+   "total | 1st Half Total": 70,
+   "one_x_two | Match Odds": 24,
+   "both_to_score | Both Teams To Score": 24,
+   "correct_score | Correct Score": 24,
+   "other | Draw No Bet": 24,
+   "other | Double Chance": 24,
    "other | Half-time Result": 24,
    "other | Match Result and Total Goals": 14,
    "half_time_full_time | Half Time/Full Time": 13,
@@ -899,10 +901,9 @@
    "total | Away Team Total Goals": 11,
    "other | Odd or Even Total": 5,
    "other | Match Result and Both Teams To Score": 5,
-   "to_qualify | To Qualify": 3,
    "total | Aston Villa Goals Over / Under": 3,
    "total | Chelsea Goals Over / Under": 3,
-   "other | Half Time Result": 2,
+   "to_qualify | To Qualify": 1,
    "other | Home Team To Win To Nil": 1,
    "other | Away Team To Win To Nil": 1,
    "correct_score | Half-time Correct Score": 1,
@@ -913,19 +914,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-21T15:56:09+00:00",
-  "last_used": 324,
-  "last_remaining": 176
+  "last_seen_utc": "2026-12-21T16:26:10+00:00",
+  "last_used": 330,
+  "last_remaining": 170
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 0,
+  "credits_spent": 6,
   "allowance": 9,
-  "remaining": 176,
+  "remaining": 170,
   "markets": "h2h,totals",
-  "leagues_due": 0,
-  "leagues_priced": 0,
-  "matches_priced": 0,
+  "leagues_due": 3,
+  "leagues_priced": 3,
+  "matches_priced": 3,
   "window_min": [
    2.0,
    45.0
@@ -934,6 +935,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-21T15:56:11+00:00",
+ "finished_utc": "2026-12-21T16:26:10+00:00",
  "refresh_status": "published"
 }
