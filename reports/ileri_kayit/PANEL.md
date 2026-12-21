@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-21T22:12:07+00:00.
-Maç öncesi tahmin 1414, doğrulanmış sonuç 1138.
+Son kayıt turu (UTC) 2026-12-21T23:12:02+00:00.
+Maç öncesi tahmin 1416, doğrulanmış sonuç 1139.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,14 +12,14 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 165 | %57.0 | 0.5670 | 0.9559 |
-| Kapanış | 165 | %53.9 | 0.5609 | 0.9498 |
-| Öğrenen karışım | 165 | %53.3 | 0.5625 | 0.9512 |
-| Log-Pool karışım | 165 | %53.3 | 0.5609 | 0.9496 |
+| Pro | 166 | %57.2 | 0.5647 | 0.9528 |
+| Kapanış | 166 | %54.2 | 0.5584 | 0.9462 |
+| Öğrenen karışım | 166 | %53.6 | 0.5600 | 0.9477 |
+| Log-Pool karışım | 166 | %53.6 | 0.5584 | 0.9460 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0060, gün kümeli bootstrap 95% aralığı -0.0318 / +0.0295, 165 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0066, gün kümeli bootstrap 95% aralığı -0.0296 / +0.0299, 166 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1141; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1143; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 93 | 74/19 | 74/19 | 0.5112 / 0.5133 |
-| 2.5 Üst | 93 | 56/37 | 58/35 | 0.6793 / 0.6622 |
-| 3.5 Üst | 93 | 60/33 | 61/32 | 0.6234 / 0.6253 |
-| 4.5 Üst | 93 | 72/21 | 72/21 | 0.5125 / 0.5011 |
-| KG Var | 93 | 55/38 | 61/32 | 0.6736 / 0.6532 |
-| Ev 1.5 Üst | 93 | 51/42 | 55/38 | 0.6732 / 0.6792 |
-| Dep 1.5 Üst | 93 | 63/30 | 62/31 | 0.5987 / 0.5952 |
+| 1.5 Üst | 94 | 75/19 | 75/19 | 0.5082 / 0.5106 |
+| 2.5 Üst | 94 | 57/37 | 59/35 | 0.6785 / 0.6620 |
+| 3.5 Üst | 94 | 60/34 | 61/33 | 0.6280 / 0.6313 |
+| 4.5 Üst | 94 | 72/22 | 72/22 | 0.5247 / 0.5160 |
+| KG Var | 94 | 56/38 | 61/33 | 0.6730 / 0.6547 |
+| Ev 1.5 Üst | 94 | 51/43 | 55/39 | 0.6818 / 0.6925 |
+| Dep 1.5 Üst | 94 | 64/30 | 63/31 | 0.5978 / 0.5940 |
 
 ## Nesine oran hareketleri
 
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2026-12-22 | Arnett Gardens – Racing United FC | 2.5 Alt | 1.78 | 2.01 | +12.92% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Alt | 1.55 | 1.72 | +10.97% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 1 | 3.21 | 2.87 | -10.59% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | İY KG Var | 3.29 | 2.99 | -9.12% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Üst | 1.65 | 1.50 | -9.09% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | 2.5 Üst | 1.46 | 1.33 | -8.90% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Alt | 1.55 | 1.73 | +11.61% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 1 | 3.21 | 2.86 | -10.90% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Üst | 1.65 | 1.49 | -9.70% |
 | 2026-12-22 | Arnett Gardens – Racing United FC | KG Yok | 1.92 | 2.09 | +8.85% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | 2Y KG Var | 2.56 | 2.34 | -8.59% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | İY KG Var | 3.29 | 3.00 | -8.81% |
 | 2026-12-22 | Arnett Gardens – Racing United FC | İY 1.5 Üst | 2.11 | 1.93 | -8.53% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | MS X | 2.98 | 3.23 | +8.39% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | 2.5 Üst | 1.46 | 1.34 | -8.22% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | 2Y KG Var | 2.56 | 2.35 | -8.20% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | MS X | 2.98 | 3.20 | +7.38% |
