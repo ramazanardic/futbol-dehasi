@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-21T08:40:00+00:00",
+ "started_utc": "2026-12-21T09:10:00+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 17,
-  "smarkets_markets": 1337,
-  "smarkets_contracts": 1772,
-  "smarkets_markets_illiquid": 460,
-  "smarkets_references": 11,
-  "smarkets_references_ah": 3,
+  "smarkets_events": 23,
+  "smarkets_markets": 1913,
+  "smarkets_contracts": 2466,
+  "smarkets_markets_illiquid": 602,
+  "smarkets_references": 15,
+  "smarkets_references_ah": 6,
   "matchbook_events": 93,
-  "matchbook_references": 11,
-  "matchbook_references_ah": 10,
-  "polymarket_events": 50,
-  "polymarket_references": 5,
+  "matchbook_references": 22,
+  "matchbook_references_ah": 19,
+  "polymarket_events": 54,
+  "polymarket_references": 8,
   "the_odds_api_references": 0,
-  "references_total": 393,
-  "usable_refreshed": 27
+  "references_total": 399,
+  "usable_refreshed": 45
  },
  "samples": {
   "smarkets_event": {
@@ -29,8 +29,8 @@
    "full_slug": "/sport/football/myanmar-national-league/2026/12/21/09-30/chinland-fc-vs-shan-united",
    "hidden": false,
    "id": "45509285",
-   "inplay_enabled": false,
-   "modified": "2026-12-21T07:01:39.775187Z",
+   "inplay_enabled": true,
+   "modified": "2026-12-21T09:00:43.450903Z",
    "name": "Chinland FC vs Shan United",
    "parent_id": "41615964",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -59,13 +59,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-14T14:16:19.011Z",
+   "created": "2026-12-14T12:49:04.368Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45502118",
+   "event_id": "45501937",
    "hidden": false,
-   "id": "185680439",
+   "id": "185666555",
    "info": {
     "reason": ""
    },
@@ -73,115 +73,127 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-17T06:41:21.484Z",
+   "modified": "2026-12-14T12:49:20.913Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 17,
-   "CORRECT_SCORE | Correct score": 17,
-   "BTTS | Both teams to score": 17,
-   "OVER_UNDER | Over/under 0.5": 17,
-   "OVER_UNDER | Over/under 1.5": 17,
-   "OVER_UNDER | Over/under 2.5": 17,
-   "OVER_UNDER | Over/under 3.5": 17,
-   "OVER_UNDER | Over/under 4.5": 17,
-   "OVER_UNDER | Over/under 5.5": 17,
-   "OVER_UNDER | Over/under 6.5": 17,
-   "WINNER_AND_BTTS | Winner and both teams to score": 17,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 17,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 17,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 17,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 17,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 17,
-   "DOUBLE_CHANCE | Double chance": 17,
-   "SCORE_RANGE | Goal range": 17,
-   "WINNER_DNB | Draw No Bet": 17,
-   "EXACT_GOALS | Exact goals": 17,
-   "ODD_EVEN | Odd or even score": 17,
-   "HALF_FULL | Half-time/full-time": 14,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 14,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 14,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 14,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 14,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 14,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 14,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 14,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 14,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 14,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 14,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 14,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 14,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 14,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 14,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 14,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 14,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 14,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 14,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 14,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 13,
+   "WINNER_3_WAY | Full-time result": 23,
+   "CORRECT_SCORE | Correct score": 23,
+   "BTTS | Both teams to score": 23,
+   "OVER_UNDER | Over/under 0.5": 23,
+   "OVER_UNDER | Over/under 1.5": 23,
+   "OVER_UNDER | Over/under 2.5": 23,
+   "OVER_UNDER | Over/under 3.5": 23,
+   "OVER_UNDER | Over/under 4.5": 23,
+   "OVER_UNDER | Over/under 5.5": 23,
+   "OVER_UNDER | Over/under 6.5": 23,
+   "WINNER_AND_BTTS | Winner and both teams to score": 23,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 23,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 23,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 23,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 23,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 23,
+   "DOUBLE_CHANCE | Double chance": 23,
+   "SCORE_RANGE | Goal range": 23,
+   "WINNER_DNB | Draw No Bet": 23,
+   "EXACT_GOALS | Exact goals": 23,
+   "ODD_EVEN | Odd or even score": 23,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 21,
+   "HALF_FULL | Half-time/full-time": 20,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 20,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 20,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 20,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 20,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 20,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 20,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 20,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 20,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 20,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 20,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 20,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 20,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 20,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 20,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 20,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 20,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 20,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 20,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 19,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 3,
    "TO_QUALIFY | To qualify": 2,
-   "ASIAN_HANDICAP | Asian Handicap Asteras Tripolis II -1.0 / Panionios GSS +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Asteras Tripolis II -0.5 / Panionios GSS +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Asteras Tripolis II +0.5 / Panionios GSS -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Asteras Tripolis II +1.0 / Panionios GSS -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Asteras Tripolis II +1.5 / Panionios GSS -1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Asteras Tripolis II +2.0 / Panionios GSS -2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Asteras Tripolis II +2.5 / Panionios GSS -2.5": 1,
-   "HANDICAP_3_WAY | Handicap Asteras Tripolis II +1.0 / Panionios GSS -1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Asteras Tripolis II -0.5 / Panionios GSS +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Asteras Tripolis II +0.5 / Panionios GSS -0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Asteras Tripolis II +1.0 / Panionios GSS -1.0": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Asteras Tripolis II -2.0 / Panionios GSS +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Asteras Tripolis II -1.0 / Panionios GSS +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Asteras Tripolis II +1.0 / Panionios GSS -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Asteras Tripolis II +2.0 / Panionios GSS -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Asteras Tripolis II over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Asteras Tripolis II over/under 1.5 goals": 1
+   "ANYTIME_GOALSCORER | Anytime goalscorer": 1,
+   "FIRST_GOALSCORER | First goalscorer": 1,
+   "LAST_GOALSCORER | Last goalscorer": 1,
+   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 1,
+   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 1,
+   "ASIAN_HANDICAP | Asian Handicap Trabzonspor -2.5 / Kocaelispor +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Trabzonspor -2.0 / Kocaelispor +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Trabzonspor -1.5 / Kocaelispor +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Trabzonspor -1.0 / Kocaelispor +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Trabzonspor -0.5 / Kocaelispor +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Trabzonspor +0.5 / Kocaelispor -0.5": 1,
+   "HANDICAP_3_WAY | Handicap Trabzonspor -2.0 / Kocaelispor +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Trabzonspor -1.0 / Kocaelispor +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Trabzonspor +1.0 / Kocaelispor -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Trabzonspor +2.0 / Kocaelispor -2.0 (3-way)": 1,
+   "WIN_MARGIN | Winning margin": 1
   },
   "smarkets_contract": {
-   "competitor_id": 22497493,
+   "competitor_id": 185491,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-14T14:16:19.038Z",
+   "created": "2026-12-14T12:49:04.557Z",
    "display_order": 0,
    "hidden": false,
-   "id": "511001148",
+   "id": "510966501",
    "info": {},
-   "market_id": "185680439",
-   "modified": "2026-12-14T14:16:19.038Z",
-   "name": "Asteras Tripolis II",
+   "market_id": "185666555",
+   "modified": "2026-12-14T12:49:04.557Z",
+   "name": "Trabzonspor",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "511001148": {
+   "510966501": {
     "bids": [
      {
-      "price": 1667,
-      "quantity": 1098595
+      "price": 6289,
+      "quantity": 6035825
      },
      {
-      "price": 1562,
-      "quantity": 3889800
+      "price": 6250,
+      "quantity": 2477800
+     },
+     {
+      "price": 6211,
+      "quantity": 749008
+     },
+     {
+      "price": 6061,
+      "quantity": 3314200
      }
     ],
     "offers": [
      {
-      "price": 1961,
-      "quantity": 263400
+      "price": 6410,
+      "quantity": 9571116
      },
      {
-      "price": 2000,
-      "quantity": 382502
+      "price": 6452,
+      "quantity": 19117494
      },
      {
-      "price": 2041,
-      "quantity": 3589700
+      "price": 6757,
+      "quantity": 2607543
+     },
+     {
+      "price": 7042,
+      "quantity": 60352
      }
     ]
    }
@@ -792,18 +804,18 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 106.25585,
-   "lay-overround": 93.6484,
+   "back-overround": 104.86686,
+   "lay-overround": 94.76074,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 535.00343,
+       "available-amount": 243.11444,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.19,
-       "decimal-odds": 1.19,
+       "odds": 1.21,
+       "decimal-odds": 1.21,
        "side": "back",
        "exchange-type": "back-lay"
       },
@@ -817,7 +829,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T07:33:27.265Z",
+     "last-price-update-time": "2026-12-21T08:57:00.748Z",
      "event-id": 35171933087700002,
      "id": 35180666186601002,
      "market-id": 35180666184400002,
@@ -839,16 +851,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 51.13167,
+       "available-amount": 102.10704,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 6.2,
-       "decimal-odds": 6.2,
+       "odds": 5.8,
+       "decimal-odds": 5.8,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-21T07:33:27.265Z",
+     "last-price-update-time": "2026-12-21T08:57:00.748Z",
      "event-id": 35171933087700002,
      "id": 35180666186900002,
      "market-id": 35180666184400002,
@@ -861,24 +873,24 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 335,
-   "total | Total": 161,
-   "total | 1st Half Total": 60,
-   "one_x_two | Match Odds": 21,
-   "both_to_score | Both Teams To Score": 21,
-   "correct_score | Correct Score": 21,
-   "other | Draw No Bet": 21,
-   "other | Double Chance": 21,
-   "other | Half-time Result": 17,
+   "handicap | Handicap": 440,
+   "total | Total": 222,
+   "total | 1st Half Total": 83,
+   "one_x_two | Match Odds": 30,
+   "both_to_score | Both Teams To Score": 30,
+   "correct_score | Correct Score": 30,
+   "other | Draw No Bet": 30,
+   "other | Double Chance": 30,
+   "other | Half-time Result": 26,
+   "half_time_full_time | Half Time/Full Time": 7,
    "other | Half Time Result": 3,
-   "to_qualify | To Qualify": 2,
-   "half_time_full_time | Half Time/Full Time": 1
+   "to_qualify | To Qualify": 3
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-21T08:40:29+00:00",
+  "last_seen_utc": "2026-12-21T09:10:33+00:00",
   "last_used": 322,
   "last_remaining": 178
  },
@@ -899,6 +911,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-21T08:40:29+00:00",
+ "finished_utc": "2026-12-21T09:10:33+00:00",
  "refresh_status": "published"
 }
