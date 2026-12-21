@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-21T10:11:20+00:00.
-Maç öncesi tahmin 1399, doğrulanmış sonuç 1116.
+Son kayıt turu (UTC) 2026-12-21T11:11:13+00:00.
+Maç öncesi tahmin 1403, doğrulanmış sonuç 1117.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0092, gün kümeli bootstrap 95% aralığı -0.0292 / +0.0338, 160 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1126; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1130; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-21 | Ha Noi FC – Nam Dinh | MS 2 | 2.19 | 3.22 | +47.03% |
-| 2026-12-21 | Ha Noi FC – Nam Dinh | 2Y 2 | 2.44 | 3.35 | +37.30% |
+| 2026-12-21 | Ha Noi FC – Nam Dinh | MS 2 | 2.19 | 3.19 | +45.66% |
+| 2026-12-21 | Ha Noi FC – Nam Dinh | 2Y 2 | 2.44 | 3.29 | +34.84% |
 | 2026-12-21 | Waterhouse – Portmore United FC | MS 2 | 2.15 | 2.84 | +32.09% |
 | 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | MS 2 | 2.69 | 3.48 | +29.37% |
-| 2026-12-21 | Ha Noi FC – Nam Dinh | Hnd(-1) 1 | 4.15 | 2.95 | -28.92% |
+| 2026-12-21 | Ha Noi FC – Nam Dinh | Hnd(-1) 1 | 4.15 | 3.03 | -26.99% |
 | 2026-12-21 | Waterhouse – Portmore United FC | MS 1 | 2.56 | 1.89 | -26.17% |
-| 2026-12-21 | Ha Noi FC – Nam Dinh | MS 1 | 2.23 | 1.65 | -26.01% |
+| 2026-12-21 | Ha Noi FC – Nam Dinh | MS 1 | 2.23 | 1.69 | -24.22% |
 | 2026-12-21 | Waterhouse – Portmore United FC | 2Y 2 | 2.49 | 3.08 | +23.69% |
 | 2026-12-21 | CS Universitatea Craiova – Otelul Galati | MS 2 + 2.5 Üst | 19.45 | 24.00 | +23.39% |
-| 2026-12-21 | CS Universitatea Craiova – Otelul Galati | MS 2 + KG Var | 20.70 | 25.50 | +23.19% |
+| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | 2Y 2 | 2.89 | 3.55 | +22.84% |
