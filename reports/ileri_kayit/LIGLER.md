@@ -11,3 +11,4 @@ Dışlanan lig: yok.
 | UEFA Konferans Ligi | 1 | 1 | −%24.11 | 1 | 0 | -1.00 | −%100.0 | örnek az (1/50) |
 | bilinmiyor | 3 | 1 | −%29.50 | 3 | 1 | -0.95 | −%31.7 | örnek az (1/50) |
 | Uganda Premier Ligi | 1 | 0 | - | 1 | 0 | -1.00 | −%100.0 | örnek az (0/50) |
+| Vietnam V-Ligi | 1 | 0 | - | 0 | 0 | +0.00 | - | örnek az (0/50) |

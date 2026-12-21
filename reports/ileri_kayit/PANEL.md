@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-21T09:11:03+00:00.
-Maç öncesi tahmin 1398, doğrulanmış sonuç 1115.
+Son kayıt turu (UTC) 2026-12-21T09:46:10+00:00.
+Maç öncesi tahmin 1399, doğrulanmış sonuç 1115.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0092, gün kümeli bootstrap 95% aralığı -0.0292 / +0.0338, 160 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1125; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1126; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | MS 2 | 2.69 | 3.84 | +42.75% |
 | 2026-12-21 | Waterhouse – Portmore United FC | MS 2 | 2.15 | 2.84 | +32.09% |
 | 2026-12-21 | Waterhouse – Portmore United FC | MS 1 | 2.56 | 1.89 | -26.17% |
+| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | 2Y 2 | 2.89 | 3.64 | +25.95% |
 | 2026-12-21 | Waterhouse – Portmore United FC | 2Y 2 | 2.49 | 3.08 | +23.69% |
+| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | Hnd(-1) 1 | 3.67 | 2.82 | -23.16% |
+| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | MS 1 | 1.95 | 1.53 | -21.54% |
 | 2026-12-21 | Waterhouse – Portmore United FC | 2Y 1 | 2.83 | 2.26 | -20.14% |
+| 2026-12-21 | Bac Ninh FC – Dong A Thanh Hoa | Hnd(-1) 2 | 1.35 | 1.59 | +17.78% |
 | 2026-12-21 | Waterhouse – Portmore United FC | ÇŞ X2 | 1.17 | 1.37 | +17.09% |
-| 2026-12-21 | Chelsea – Aston Villa | Skor 0-4 | 105.00 | 120.00 | +14.29% |
-| 2026-12-21 | Chelsea – Aston Villa | Skor 1-4 | 56.00 | 64.00 | +14.29% |
-| 2026-12-21 | Al Riyadh Saudi Club – Al Hilal Saudi Club | MS 1 + 1.5 Üst | 29.50 | 33.50 | +13.56% |
-| 2026-12-21 | Chelsea – Aston Villa | Skor 2-4 | 62.00 | 70.00 | +12.90% |
-| 2026-12-21 | Chelsea – Aston Villa | MS 2 + 4.5 Üst | 10.80 | 12.15 | +12.50% |

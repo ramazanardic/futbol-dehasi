@@ -98,7 +98,7 @@
   }
  },
  "toplam": {
-  "secim": 5,
+  "secim": 6,
   "sonuclanan": 5,
   "tutan": 1,
   "kar": -2.95,
@@ -170,7 +170,7 @@
   {
    "boyut": "pazar",
    "deger": "MS",
-   "secim": 4,
+   "secim": 5,
    "sonuclanan": 4,
    "tutan": 1,
    "kar": -1.95,
@@ -201,7 +201,7 @@
   {
    "boyut": "tur",
    "deger": "deger",
-   "secim": 4,
+   "secim": 5,
    "sonuclanan": 4,
    "tutan": 1,
    "kar": -1.95,
@@ -277,6 +277,16 @@
    "isaret": []
   },
   {
+   "boyut": "lig",
+   "deger": "Vietnam V-Ligi",
+   "secim": 1,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
    "boyut": "oran_bandi",
    "deger": "2.00–3.00",
    "secim": 3,
@@ -308,6 +318,16 @@
    "isaret": []
   },
   {
+   "boyut": "oran_bandi",
+   "deger": "3.00–5.00",
+   "secim": 1,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
    "boyut": "fiyat_yasi",
    "deger": "> 2 sa",
    "secim": 2,
@@ -325,7 +345,7 @@
   {
    "boyut": "fiyat_yasi",
    "deger": "≤ 2 sa",
-   "secim": 3,
+   "secim": 4,
    "sonuclanan": 3,
    "tutan": 0,
    "kar": -3.0,
@@ -356,7 +376,7 @@
   {
    "boyut": "keskin",
    "deger": "Smarkets (borsa)",
-   "secim": 1,
+   "secim": 2,
    "sonuclanan": 1,
    "tutan": 0,
    "kar": -1.0,
@@ -385,7 +405,7 @@
   {
    "boyut": "ev_bandi",
    "deger": "EV ≥ %5",
-   "secim": 4,
+   "secim": 5,
    "sonuclanan": 4,
    "tutan": 1,
    "kar": -1.95,
@@ -417,16 +437,16 @@
  "oneriler": [],
  "min_n": 30,
  "pas": {
-  "secim": 1218,
+  "secim": 1220,
   "sonuclanan": 1075,
   "tutan": 573,
   "kar": -205.07,
   "roi": -0.1907627906976744,
   "beklenen_tutan": 581.85,
   "z": -0.56,
-  "clv": -0.1783583599642796,
-  "clv_n": 1108,
-  "clv_ust": -0.17503148518501788,
+  "clv": -0.1781935876844733,
+  "clv_n": 1109,
+  "clv_ust": -0.17484927711904463,
   "kayip": 502
  }
 }
