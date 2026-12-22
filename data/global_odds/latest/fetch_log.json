@@ -1,55 +1,50 @@
 {
- "started_utc": "2026-12-22T13:27:57+00:00",
+ "started_utc": "2026-12-22T13:57:58+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 24,
-  "smarkets_markets": 2179,
-  "smarkets_contracts": 2607,
-  "smarkets_markets_illiquid": 487,
+  "smarkets_events": 23,
+  "smarkets_markets": 2163,
+  "smarkets_contracts": 2567,
+  "smarkets_markets_illiquid": 479,
   "smarkets_references": 21,
-  "smarkets_references_ah": 11,
-  "matchbook_events": 78,
-  "matchbook_references": 21,
-  "matchbook_references_ah": 20,
-  "polymarket_events": 74,
+  "smarkets_references_ah": 9,
+  "matchbook_events": 76,
+  "matchbook_references": 20,
+  "matchbook_references_ah": 19,
+  "polymarket_events": 72,
   "polymarket_references": 12,
   "the_odds_api_references": 0,
   "references_total": 269,
-  "usable_refreshed": 54
+  "usable_refreshed": 53
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-21T13:30:02.905996Z",
+   "created": "2026-12-17T11:45:35.317829Z",
    "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/turkey-cup/2026/12/22/13-30/kasimpasa-sk-vs-malatya-yesilyurt-belediyespor",
+   "full_slug": "/sport/football/india-super-league/2026/12/22/14-00/fc-goa-vs-mohun-bagan-super-giants",
    "hidden": false,
-   "id": "45514405",
+   "id": "45507505",
    "inplay_enabled": true,
-   "modified": "2026-12-22T13:26:09.938484Z",
-   "name": "Kasimpasa vs Malatya Yesilyurt Belediyespor",
-   "parent_id": "31134073",
+   "modified": "2026-12-22T13:52:11.470636Z",
+   "name": "FC Goa vs Atlético de Kolkata",
+   "parent_id": "35233207",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "KAS vs. MAL",
-   "slug": "kasimpasa-sk-vs-malatya-yesilyurt-belediyespor",
+   "short_name": "GOA vs. MOH",
+   "slug": "fc-goa-vs-mohun-bagan-super-giants",
    "special_rules": null,
    "start_date": "2026-12-22",
-   "start_datetime": "2026-12-22T13:30:00Z",
+   "start_datetime": "2026-12-22T14:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 14234,
-    "city": "Turkey",
-    "country_code": "TUR",
-    "country_name": "Turkey",
-    "latitude": 41.032806,
-    "longitude": 28.972322,
-    "name": "Recep Tayyip Erdoğan Stadium",
+    "country_code": "IND",
+    "country_name": "India",
     "neutral": false
    }
   },
@@ -85,23 +80,23 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 23,
-   "CORRECT_SCORE | Correct score": 23,
-   "BTTS | Both teams to score": 23,
-   "OVER_UNDER | Over/under 0.5": 23,
-   "OVER_UNDER | Over/under 1.5": 23,
-   "OVER_UNDER | Over/under 2.5": 23,
-   "OVER_UNDER | Over/under 3.5": 23,
-   "OVER_UNDER | Over/under 4.5": 23,
-   "OVER_UNDER | Over/under 5.5": 23,
-   "OVER_UNDER | Over/under 6.5": 23,
-   "WINNER_AND_BTTS | Winner and both teams to score": 23,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 23,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 23,
-   "DOUBLE_CHANCE | Double chance": 23,
-   "WINNER_DNB | Draw No Bet": 23,
+   "WINNER_3_WAY | Full-time result": 22,
+   "CORRECT_SCORE | Correct score": 22,
+   "BTTS | Both teams to score": 22,
+   "OVER_UNDER | Over/under 0.5": 22,
+   "OVER_UNDER | Over/under 1.5": 22,
+   "OVER_UNDER | Over/under 2.5": 22,
+   "OVER_UNDER | Over/under 3.5": 22,
+   "OVER_UNDER | Over/under 4.5": 22,
+   "OVER_UNDER | Over/under 5.5": 22,
+   "OVER_UNDER | Over/under 6.5": 22,
+   "WINNER_AND_BTTS | Winner and both teams to score": 22,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 22,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 22,
+   "DOUBLE_CHANCE | Double chance": 22,
    "HALF_FULL | Half-time/full-time": 22,
    "SCORE_RANGE | Goal range": 22,
+   "WINNER_DNB | Draw No Bet": 22,
    "HIGHEST_SCORING_HALF | Highest scoring half": 22,
    "EXACT_GOALS | Exact goals": 22,
    "ODD_EVEN | Odd or even score": 22,
@@ -167,38 +162,46 @@
    "502688463": {
     "bids": [
      {
+      "price": 5495,
+      "quantity": 15419272
+     },
+     {
       "price": 5464,
-      "quantity": 25420405
+      "quantity": 15756403
+     },
+     {
+      "price": 5435,
+      "quantity": 19289893
      },
      {
       "price": 5405,
-      "quantity": 13144700
-     },
-     {
-      "price": 5376,
-      "quantity": 1860119
+      "quantity": 14994839
      },
      {
       "price": 5319,
-      "quantity": 12080800
+      "quantity": 12174200
      }
     ],
     "offers": [
      {
       "price": 5525,
-      "quantity": 34660558
+      "quantity": 453650
      },
      {
-      "price": 5618,
-      "quantity": 2131944
+      "price": 5556,
+      "quantity": 39275112
+     },
+     {
+      "price": 5650,
+      "quantity": 2147627
      },
      {
       "price": 5682,
       "quantity": 14811943
      },
      {
-      "price": 5747,
-      "quantity": 6251000
+      "price": 6897,
+      "quantity": 887197
      }
     ]
    }
@@ -797,101 +800,103 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35181653128300002,
-   "id": 35191765471500002,
+   "event-id": 35155106392300002,
+   "id": 35155107940500002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-22T13:30:00.000Z",
+   "start": "2026-12-22T14:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": -1.5,
+   "asian-handicap": "+1.5/2.0",
    "in-running-flag": false,
-   "allow-live-betting": true,
-   "volume": 123.51748,
-   "back-overround": 103.29575,
-   "lay-overround": 96.59672,
+   "allow-live-betting": false,
+   "volume": 0.0,
+   "back-overround": 107.5341,
+   "lay-overround": 92.77577,
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 21.73464,
+       "available-amount": 625.64323,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.37,
-       "decimal-odds": 1.37,
+       "odds": 1.26,
+       "decimal-odds": 1.26,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 71.59648,
+       "available-amount": 81.64555,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.43,
-       "decimal-odds": 1.43,
+       "odds": 1.39,
+       "decimal-odds": 1.39,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T13:28:00.698Z",
-     "event-id": 35181653128300002,
-     "id": 35191765473001002,
-     "market-id": 35191765471500002,
-     "name": "Kasimpasa SK -1.5",
+     "last-price-update-time": "2026-12-22T13:51:13.934Z",
+     "event-id": 35155106392300002,
+     "id": 35155107943201002,
+     "market-id": 35155107940500002,
+     "name": "FC Goa (+1.5/2.0)",
      "status": "open",
-     "handicap": -1.5,
-     "volume": 38.84493,
-     "event-participant-id": 35181653131700002
+     "asian-handicap": "+1.5/2.0",
+     "volume": 0.0,
+     "event-participant-id": 35155106395000002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 53.01975,
+       "available-amount": 63.84283,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.3,
-       "decimal-odds": 3.3,
+       "odds": 3.55,
+       "decimal-odds": 3.55,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 13.15585,
+       "available-amount": 81.79897,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.75,
-       "decimal-odds": 3.75,
+       "odds": 4.8,
+       "decimal-odds": 4.8,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T13:28:00.698Z",
-     "event-id": 35181653128300002,
-     "id": 35191765473301002,
-     "market-id": 35191765471500002,
-     "name": "Malatya Yesilyurt Belediyespor +1.5",
+     "last-price-update-time": "2026-12-22T13:51:13.934Z",
+     "event-id": 35155106392300002,
+     "id": 35155107943401002,
+     "market-id": 35155107940500002,
+     "name": "Mohun Bagan Super Giants (-1.5/2.0)",
      "status": "open",
-     "handicap": 1.5,
-     "volume": 84.67255,
-     "event-participant-id": 35181653132100002
+     "asian-handicap": "-1.5/2.0",
+     "volume": 0.0,
+     "event-participant-id": 35155106395600002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 337,
-   "total | Total": 178,
-   "total | 1st Half Total": 67,
-   "one_x_two | Match Odds": 22,
-   "both_to_score | Both Teams To Score": 22,
-   "correct_score | Correct Score": 22,
-   "other | Draw No Bet": 22,
-   "other | Half-time Result": 22,
-   "other | Double Chance": 22,
+   "handicap | Handicap": 319,
+   "total | Total": 169,
+   "total | 1st Half Total": 64,
+   "one_x_two | Match Odds": 21,
+   "both_to_score | Both Teams To Score": 21,
+   "correct_score | Correct Score": 21,
+   "other | Double Chance": 21,
+   "other | Draw No Bet": 21,
+   "other | Half-time Result": 21,
    "total | Away Team Total Goals": 12,
    "total | Home Team Total Goals": 11,
    "other | Match Result and Total Goals": 10,
-   "half_time_full_time | Half Time/Full Time": 8,
-   "to_qualify | To Qualify": 8,
+   "half_time_full_time | Half Time/Full Time": 7,
+   "to_qualify | To Qualify": 7,
    "other | Match Result and Both Teams To Score": 4,
    "other | Odd or Even Total": 4,
    "to_qualify | To Lift The Cup": 1,
@@ -902,14 +907,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-22T13:28:50+00:00",
+  "last_seen_utc": "2026-12-22T13:58:51+00:00",
   "last_used": 336,
   "last_remaining": 164
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 11,
+  "allowance": 12,
   "remaining": 164,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -923,6 +928,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-22T13:28:50+00:00",
+ "finished_utc": "2026-12-22T13:58:51+00:00",
  "refresh_status": "published"
 }
