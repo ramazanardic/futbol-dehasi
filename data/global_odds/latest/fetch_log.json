@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-22T05:42:25+00:00",
+ "started_utc": "2026-12-22T06:12:25+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 17,
-  "smarkets_markets": 1410,
-  "smarkets_contracts": 1815,
-  "smarkets_markets_illiquid": 421,
-  "smarkets_references": 12,
-  "smarkets_references_ah": 5,
-  "matchbook_events": 84,
+  "smarkets_events": 18,
+  "smarkets_markets": 1498,
+  "smarkets_contracts": 1926,
+  "smarkets_markets_illiquid": 445,
+  "smarkets_references": 13,
+  "smarkets_references_ah": 6,
+  "matchbook_events": 85,
   "matchbook_references": 12,
-  "matchbook_references_ah": 7,
-  "polymarket_events": 39,
-  "polymarket_references": 8,
+  "matchbook_references_ah": 6,
+  "polymarket_events": 51,
+  "polymarket_references": 9,
   "the_odds_api_references": 0,
   "references_total": 433,
-  "usable_refreshed": 32
+  "usable_refreshed": 34
  },
  "samples": {
   "smarkets_event": {
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45508616",
    "inplay_enabled": false,
-   "modified": "2026-12-21T21:53:51.293806Z",
+   "modified": "2026-12-22T05:53:58.176586Z",
    "name": "Java United FC vs PSS Sleman",
    "parent_id": "44550616",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -59,13 +59,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-18T08:52:37.998Z",
+   "created": "2026-12-17T11:45:35.458Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45508513",
+   "event_id": "45507505",
    "hidden": false,
-   "id": "186418348",
+   "id": "186262285",
    "info": {
     "reason": ""
    },
@@ -73,123 +73,127 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-18T08:52:50.633Z",
+   "modified": "2026-12-17T11:46:07.326Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 17,
-   "CORRECT_SCORE | Correct score": 17,
-   "BTTS | Both teams to score": 17,
-   "OVER_UNDER | Over/under 0.5": 17,
-   "OVER_UNDER | Over/under 1.5": 17,
-   "OVER_UNDER | Over/under 2.5": 17,
-   "OVER_UNDER | Over/under 3.5": 17,
-   "OVER_UNDER | Over/under 4.5": 17,
-   "OVER_UNDER | Over/under 5.5": 17,
-   "OVER_UNDER | Over/under 6.5": 17,
-   "WINNER_AND_BTTS | Winner and both teams to score": 17,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 17,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 17,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 17,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 17,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 17,
-   "DOUBLE_CHANCE | Double chance": 17,
-   "SCORE_RANGE | Goal range": 17,
-   "WINNER_DNB | Draw No Bet": 17,
-   "EXACT_GOALS | Exact goals": 17,
-   "ODD_EVEN | Odd or even score": 17,
-   "HALF_FULL | Half-time/full-time": 15,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 15,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 15,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 15,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 15,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 15,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 15,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 15,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 15,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 15,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 15,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 15,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 15,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 15,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 15,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 15,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 15,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 15,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 15,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 14,
+   "WINNER_3_WAY | Full-time result": 18,
+   "CORRECT_SCORE | Correct score": 18,
+   "BTTS | Both teams to score": 18,
+   "OVER_UNDER | Over/under 0.5": 18,
+   "OVER_UNDER | Over/under 1.5": 18,
+   "OVER_UNDER | Over/under 2.5": 18,
+   "OVER_UNDER | Over/under 3.5": 18,
+   "OVER_UNDER | Over/under 4.5": 18,
+   "OVER_UNDER | Over/under 5.5": 18,
+   "OVER_UNDER | Over/under 6.5": 18,
+   "WINNER_AND_BTTS | Winner and both teams to score": 18,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 18,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 18,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 18,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 18,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 18,
+   "DOUBLE_CHANCE | Double chance": 18,
+   "SCORE_RANGE | Goal range": 18,
+   "WINNER_DNB | Draw No Bet": 18,
+   "EXACT_GOALS | Exact goals": 18,
+   "ODD_EVEN | Odd or even score": 18,
+   "HALF_FULL | Half-time/full-time": 16,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 16,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 16,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 16,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 16,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 16,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 16,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 16,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 16,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 16,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 16,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 16,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 16,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 16,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 16,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 16,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 16,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 16,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 16,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 15,
    "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 12,
    "TO_QUALIFY | To qualify": 2,
    "METHOD_OF_QUALIFICATION | Method of qualification": 2,
-   "ASIAN_HANDICAP | Asian Handicap Persijap Jepara +0.5 / Persija Jakarta -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persijap Jepara +1.0 / Persija Jakarta -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persijap Jepara +1.5 / Persija Jakarta -1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persijap Jepara +2.0 / Persija Jakarta -2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persijap Jepara +2.5 / Persija Jakarta -2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persijap Jepara +3.5 / Persija Jakarta -3.5": 1,
-   "HANDICAP_3_WAY | Handicap Persijap Jepara +2.0 / Persija Jakarta -2.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Persijap Jepara +0.5 / Persija Jakarta -0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Persijap Jepara +1.0 / Persija Jakarta -1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Persijap Jepara +1.5 / Persija Jakarta -1.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Persijap Jepara -1.0 / Persija Jakarta +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Persijap Jepara +1.0 / Persija Jakarta -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Persijap Jepara +2.0 / Persija Jakarta -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Persijap Jepara over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Persijap Jepara over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Persijap Jepara over/under 2.5 goals": 1
+   "ASIAN_HANDICAP | Asian Handicap FC Goa -1.5 / Mohun Bagan Super Giants +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Goa -1.0 / Mohun Bagan Super Giants +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Goa -0.5 / Mohun Bagan Super Giants +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Goa +0.5 / Mohun Bagan Super Giants -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Goa +1.0 / Mohun Bagan Super Giants -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Goa +1.5 / Mohun Bagan Super Giants -1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Goa +2.0 / Mohun Bagan Super Giants -2.0": 1,
+   "HANDICAP_3_WAY | Handicap FC Goa +1.0 / Mohun Bagan Super Giants -1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Goa -0.5 / Mohun Bagan Super Giants +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Goa +0.5 / Mohun Bagan Super Giants -0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Goa +1.0 / Mohun Bagan Super Giants -1.0": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Goa -2.0 / Mohun Bagan Super Giants +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Goa -1.0 / Mohun Bagan Super Giants +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Goa +1.0 / Mohun Bagan Super Giants -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Goa +2.0 / Mohun Bagan Super Giants -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | FC Goa over/under 0.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 16961551,
+   "competitor_id": 226371,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-18T08:52:38.043Z",
+   "created": "2026-12-17T11:45:35.651Z",
    "display_order": 0,
    "hidden": false,
-   "id": "512740220",
+   "id": "512380655",
    "info": {},
-   "market_id": "186418348",
-   "modified": "2026-12-18T08:52:38.043Z",
-   "name": "Persijap Jepara",
+   "market_id": "186262285",
+   "modified": "2026-12-17T11:45:35.651Z",
+   "name": "FC Goa",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "512740220": {
+   "512380655": {
     "bids": [
      {
-      "price": 741,
-      "quantity": 2449937
+      "price": 2899,
+      "quantity": 1077703
      },
      {
-      "price": 714,
-      "quantity": 6967400
+      "price": 2778,
+      "quantity": 3110700
      },
      {
-      "price": 606,
-      "quantity": 14216688
+      "price": 2703,
+      "quantity": 3699593
      }
     ],
     "offers": [
      {
-      "price": 870,
-      "quantity": 2971400
+      "price": 3077,
+      "quantity": 568649
      },
      {
-      "price": 952,
-      "quantity": 7857900
+      "price": 3125,
+      "quantity": 325590
      },
      {
-      "price": 1000,
-      "quantity": 549217
+      "price": 3175,
+      "quantity": 2672604
      },
      {
-      "price": 1064,
-      "quantity": 847951
+      "price": 3226,
+      "quantity": 11928833
+     },
+     {
+      "price": 3497,
+      "quantity": 47372
      }
     ]
    }
@@ -816,7 +820,7 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 16.61499,
+       "available-amount": 16.49886,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 2.06,
@@ -825,7 +829,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T05:14:53.202Z",
+     "last-price-update-time": "2026-12-22T05:55:40.890Z",
      "event-id": 35179853409400002,
      "id": 35191132367401002,
      "market-id": 35191132366300002,
@@ -838,7 +842,7 @@
     {
      "prices": [
       {
-       "available-amount": 8.66447,
+       "available-amount": 8.68999,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.95,
@@ -856,7 +860,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T05:14:53.202Z",
+     "last-price-update-time": "2026-12-22T05:55:40.890Z",
      "event-id": 35179853409400002,
      "id": 35191132367701002,
      "market-id": 35191132366300002,
@@ -869,15 +873,15 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 329,
-   "total | Total": 176,
-   "total | 1st Half Total": 66,
-   "one_x_two | Match Odds": 23,
-   "both_to_score | Both Teams To Score": 23,
-   "correct_score | Correct Score": 23,
-   "other | Draw No Bet": 23,
-   "other | Double Chance": 23,
-   "other | Half-time Result": 19,
+   "handicap | Handicap": 358,
+   "total | Total": 189,
+   "total | 1st Half Total": 71,
+   "one_x_two | Match Odds": 24,
+   "both_to_score | Both Teams To Score": 24,
+   "correct_score | Correct Score": 24,
+   "other | Draw No Bet": 24,
+   "other | Double Chance": 24,
+   "other | Half-time Result": 20,
    "half_time_full_time | Half Time/Full Time": 12,
    "other | Half Time Result": 4,
    "to_qualify | To Qualify": 1
@@ -886,7 +890,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-22T05:42:57+00:00",
+  "last_seen_utc": "2026-12-22T06:12:59+00:00",
   "last_used": 336,
   "last_remaining": 164
  },
@@ -907,6 +911,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-22T05:42:57+00:00",
+ "finished_utc": "2026-12-22T06:12:59+00:00",
  "refresh_status": "published"
 }
