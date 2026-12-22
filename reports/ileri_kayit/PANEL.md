@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-22T16:44:43+00:00.
-Maç öncesi tahmin 1462, doğrulanmış sonuç 1151.
+Son kayıt turu (UTC) 2026-12-22T17:16:50+00:00.
+Maç öncesi tahmin 1462, doğrulanmış sonuç 1153.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -44,11 +44,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 |---|---|---|---:|---:|---:|
 | 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 3.5 Üst | 19.10 | 26.50 | +38.74% |
 | 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 2.5 Üst | 7.16 | 9.13 | +27.51% |
-| 2026-12-22 | Wycombe – Arsenal U21 | MS 2 | 4.81 | 6.11 | +27.03% |
 | 2026-12-22 | Maroons FC – Express FC | MS 1 | 2.63 | 3.34 | +27.00% |
 | 2026-12-22 | Maroons FC – Express FC | Hnd(+1) 2 | 4.09 | 3.08 | -24.69% |
 | 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + KG Var | 8.36 | 10.40 | +24.40% |
-| 2026-12-22 | Wycombe – Arsenal U21 | MS 2 + KG Yok | 15.25 | 18.60 | +21.97% |
 | 2026-12-22 | FC Goa – Atlético de Kolkata | MS 1 + KG Yok | 5.45 | 6.62 | +21.47% |
 | 2026-12-22 | Asyut Petroleum – ENPPI | MS X + 3.5 Üst | 15.80 | 18.95 | +19.94% |
 | 2026-12-22 | Maroons FC – Express FC | 2Y 1 | 2.86 | 3.43 | +19.93% |
+| 2026-12-22 | FC Goa – Atlético de Kolkata | MS 2 + 3.5 Üst | 4.77 | 3.82 | -19.92% |
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS X + 2.5 Üst | 16.00 | 19.15 | +19.69% |
