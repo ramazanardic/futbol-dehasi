@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-21T23:58:16+00:00.
+Son kayıt turu (UTC) 2026-12-22T00:58:06+00:00.
 Maç öncesi tahmin 1417, doğrulanmış sonuç 1139.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 1 | 3.21 | 2.71 | -15.58% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Alt | 1.55 | 1.76 | +13.55% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | 2.5 Alt | 1.78 | 1.98 | +11.24% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | MS X | 2.98 | 3.31 | +11.07% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Üst | 1.65 | 1.47 | -10.91% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | MS 1 | 1.83 | 1.64 | -10.38% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 2 | 1.41 | 1.55 | +9.93% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | ÇŞ X2 | 1.40 | 1.53 | +9.29% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | MS 2 | 2.74 | 2.99 | +9.12% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | 2Y 1 | 2.13 | 1.94 | -8.92% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 1 | 3.21 | 2.76 | -14.02% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | MS 2 | 2.74 | 3.08 | +12.41% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Alt | 1.55 | 1.71 | +10.32% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | MS 1 | 1.83 | 1.65 | -9.84% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 2 | 1.41 | 1.53 | +8.51% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Üst | 1.65 | 1.51 | -8.48% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | 2Y 2 | 2.88 | 3.11 | +7.99% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | 2Y 1 | 2.13 | 1.96 | -7.98% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | ÇŞ X2 | 1.40 | 1.51 | +7.86% |
+| 2026-12-22 | Arnett Gardens – Racing United FC | 2.5 Alt | 1.78 | 1.89 | +6.18% |
