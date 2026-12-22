@@ -1,51 +1,48 @@
 {
- "started_utc": "2026-12-22T09:42:26+00:00",
+ "started_utc": "2026-12-22T10:12:25+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 19,
-  "smarkets_markets": 1655,
-  "smarkets_contracts": 2100,
-  "smarkets_markets_illiquid": 468,
-  "smarkets_references": 19,
-  "smarkets_references_ah": 3,
+  "smarkets_events": 21,
+  "smarkets_markets": 1841,
+  "smarkets_contracts": 2334,
+  "smarkets_markets_illiquid": 493,
+  "smarkets_references": 21,
+  "smarkets_references_ah": 5,
   "matchbook_events": 87,
-  "matchbook_references": 23,
-  "matchbook_references_ah": 23,
-  "polymarket_events": 63,
-  "polymarket_references": 9,
+  "matchbook_references": 26,
+  "matchbook_references_ah": 25,
+  "polymarket_events": 68,
+  "polymarket_references": 13,
   "the_odds_api_references": 0,
-  "references_total": 453,
-  "usable_refreshed": 51
+  "references_total": 456,
+  "usable_refreshed": 60
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-19T15:04:19.846425Z",
+   "created": "2026-12-19T15:28:45.526352Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/vietnam-v-league-1/2026/12/22/10-00/hoang-anh-gia-lai-vs-hong-linh-ha-tinh",
+   "full_slug": "/sport/football/vietnam-v-league-1/2026/12/22/11-00/ninh-binh-football-club-vs-viettel",
    "hidden": false,
-   "id": "45511578",
-   "inplay_enabled": true,
-   "modified": "2026-12-22T09:31:50.668662Z",
-   "name": "Hoàng Anh Gia Lai vs Hong Linh Ha Tinh",
+   "id": "45511617",
+   "inplay_enabled": false,
+   "modified": "2026-12-22T09:54:41.161663Z",
+   "name": "Ninh Binh Football Club vs Viettel",
    "parent_id": "41615187",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "HOA vs. HON",
-   "slug": "hoang-anh-gia-lai-vs-hong-linh-ha-tinh",
+   "short_name": "NIN vs. VIE",
+   "slug": "ninh-binh-football-club-vs-viettel",
    "special_rules": "",
    "start_date": "2026-12-22",
-   "start_datetime": "2026-12-22T10:00:00Z",
+   "start_datetime": "2026-12-22T11:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 12000,
-    "city": "Vietnam",
-    "name": "Pleiku Stadium",
     "neutral": false
    }
   },
@@ -60,13 +57,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-15T18:14:33.651Z",
+   "created": "2026-12-15T12:49:00.692Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45504352",
+   "event_id": "45503998",
    "hidden": false,
-   "id": "185902918",
+   "id": "185855583",
    "info": {
     "reason": ""
    },
@@ -74,135 +71,123 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-15T18:15:41.889Z",
+   "modified": "2026-12-15T12:49:11.422Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 19,
-   "CORRECT_SCORE | Correct score": 19,
-   "BTTS | Both teams to score": 19,
-   "OVER_UNDER | Over/under 0.5": 19,
-   "OVER_UNDER | Over/under 1.5": 19,
-   "OVER_UNDER | Over/under 2.5": 19,
-   "OVER_UNDER | Over/under 3.5": 19,
-   "OVER_UNDER | Over/under 4.5": 19,
-   "OVER_UNDER | Over/under 5.5": 19,
-   "OVER_UNDER | Over/under 6.5": 19,
-   "WINNER_AND_BTTS | Winner and both teams to score": 19,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 19,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 19,
-   "DOUBLE_CHANCE | Double chance": 19,
-   "HALF_FULL | Half-time/full-time": 19,
-   "SCORE_RANGE | Goal range": 19,
-   "WINNER_DNB | Draw No Bet": 19,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 19,
-   "EXACT_GOALS | Exact goals": 19,
-   "ODD_EVEN | Odd or even score": 19,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 19,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 19,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 19,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 19,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 19,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 19,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 19,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 19,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 19,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 19,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 19,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 18,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 18,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 18,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 18,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 18,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 18,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 18,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 18,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 18,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 17,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 15,
+   "WINNER_3_WAY | Full-time result": 21,
+   "CORRECT_SCORE | Correct score": 21,
+   "BTTS | Both teams to score": 21,
+   "OVER_UNDER | Over/under 0.5": 21,
+   "OVER_UNDER | Over/under 1.5": 21,
+   "OVER_UNDER | Over/under 2.5": 21,
+   "OVER_UNDER | Over/under 3.5": 21,
+   "OVER_UNDER | Over/under 4.5": 21,
+   "OVER_UNDER | Over/under 5.5": 21,
+   "OVER_UNDER | Over/under 6.5": 21,
+   "WINNER_AND_BTTS | Winner and both teams to score": 21,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 21,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 21,
+   "DOUBLE_CHANCE | Double chance": 21,
+   "HALF_FULL | Half-time/full-time": 21,
+   "SCORE_RANGE | Goal range": 21,
+   "WINNER_DNB | Draw No Bet": 21,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 21,
+   "EXACT_GOALS | Exact goals": 21,
+   "ODD_EVEN | Odd or even score": 21,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 21,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 21,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 21,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 21,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 21,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 21,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 21,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 21,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 21,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 21,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 21,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 20,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 20,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 20,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 20,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 20,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 20,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 20,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 20,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 20,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 19,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 17,
    "TO_QUALIFY | To qualify": 5,
    "METHOD_OF_QUALIFICATION | Method of qualification": 5,
-   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad -1.5 / Wadi Degla SC +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad -1.0 / Wadi Degla SC +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad -0.5 / Wadi Degla SC +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad +0.5 / Wadi Degla SC -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad +1.0 / Wadi Degla SC -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad +1.5 / Wadi Degla SC -1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad +2.0 / Wadi Degla SC -2.0": 1,
-   "HANDICAP_3_WAY | Handicap Abu Qair Semad +1.0 / Wadi Degla SC -1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Abu Qair Semad -0.5 / Wadi Degla SC +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Abu Qair Semad +0.5 / Wadi Degla SC -0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Abu Qair Semad +1.0 / Wadi Degla SC -1.0": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Abu Qair Semad -2.0 / Wadi Degla SC +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Abu Qair Semad -1.0 / Wadi Degla SC +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Abu Qair Semad +1.0 / Wadi Degla SC -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Abu Qair Semad +2.0 / Wadi Degla SC -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Abu Qair Semad over/under 0.5 goals": 1
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 1,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Porto B -1.0 / Sporting CP B +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Porto B -0.5 / Sporting CP B +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Porto B +0.5 / Sporting CP B -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Porto B +1.0 / Sporting CP B -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Porto B +1.5 / Sporting CP B -1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Porto B +2.0 / Sporting CP B -2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Porto B +2.5 / Sporting CP B -2.5": 1,
+   "HANDICAP_3_WAY | Handicap FC Porto B -2.0 / Sporting CP B +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap FC Porto B -1.0 / Sporting CP B +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap FC Porto B +1.0 / Sporting CP B -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap FC Porto B +2.0 / Sporting CP B -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Porto B -0.5 / Sporting CP B +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Porto B +0.5 / Sporting CP B -0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Porto B +1.0 / Sporting CP B -1.0": 1
   },
   "smarkets_contract": {
-   "competitor_id": 7443156,
+   "competitor_id": 204951,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-15T18:14:33.689Z",
+   "created": "2026-12-15T12:49:00.720Z",
    "display_order": 0,
    "hidden": false,
-   "id": "511517741",
+   "id": "511408406",
    "info": {},
-   "market_id": "185902918",
-   "modified": "2026-12-15T18:14:33.689Z",
-   "name": "Abu Qair Semad",
+   "market_id": "185855583",
+   "modified": "2026-12-15T12:49:00.720Z",
+   "name": "FC Porto B",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "511517741": {
+   "511408406": {
     "bids": [
      {
-      "price": 2381,
-      "quantity": 3248537
-     },
-     {
       "price": 2326,
-      "quantity": 327394
+      "quantity": 1117312
      },
      {
       "price": 2273,
-      "quantity": 4724413
+      "quantity": 727446
      },
      {
       "price": 2222,
-      "quantity": 4133900
+      "quantity": 5272200
      },
      {
-      "price": 2083,
-      "quantity": 9076200
+      "price": 2128,
+      "quantity": 9130800
      }
     ],
     "offers": [
      {
+      "price": 2439,
+      "quantity": 4201656
+     },
+     {
       "price": 2500,
-      "quantity": 1693015
+      "quantity": 4913896
      },
      {
-      "price": 2532,
-      "quantity": 4375651
-     },
-     {
-      "price": 2564,
-      "quantity": 1344809
-     },
-     {
-      "price": 2597,
-      "quantity": 9607100
-     },
-     {
-      "price": 2778,
-      "quantity": 29617
+      "price": 2632,
+      "quantity": 31228
      }
     ]
    }
@@ -801,11 +786,11 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35173578877800002,
-   "id": 35173579849800002,
+   "event-id": 35173726202200002,
+   "id": 35173726814200002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-22T10:00:00.000Z",
+   "start": "2026-12-22T11:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
@@ -813,84 +798,86 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 100.47175,
-   "lay-overround": 99.34651,
+   "back-overround": 102.57742,
+   "lay-overround": 97.25866,
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 16.60817,
+       "available-amount": 35.69652,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.51,
-       "decimal-odds": 1.51,
+       "odds": 1.23,
+       "decimal-odds": 1.23,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 20.44083,
+       "available-amount": 71.54291,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.52,
-       "decimal-odds": 1.52,
+       "odds": 1.27,
+       "decimal-odds": 1.27,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T09:42:28.146Z",
-     "event-id": 35173578877800002,
-     "id": 35173579851800002,
-     "market-id": 35173579849800002,
-     "name": "Hoang Anh Gia Lai +0.5",
+     "last-price-update-time": "2026-12-22T10:12:08.626Z",
+     "event-id": 35173726202200002,
+     "id": 35173726817400002,
+     "market-id": 35173726814200002,
+     "name": "Ninh Binh Football Club +0.5",
      "status": "open",
      "handicap": 0.5,
      "volume": 0.0,
-     "event-participant-id": 35173578881500002
+     "event-participant-id": 35173726205700002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 28.51496,
+       "available-amount": 19.31659,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.92,
-       "decimal-odds": 2.92,
+       "odds": 4.7,
+       "decimal-odds": 4.7,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 71.07022,
+       "available-amount": 17.15306,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.98,
-       "decimal-odds": 2.98,
+       "odds": 5.4,
+       "decimal-odds": 5.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T09:42:28.146Z",
-     "event-id": 35173578877800002,
-     "id": 35173579852001002,
-     "market-id": 35173579849800002,
-     "name": "Hong Linh Ha Tinh -0.5",
+     "last-price-update-time": "2026-12-22T10:12:08.626Z",
+     "event-id": 35173726202200002,
+     "id": 35173726817600002,
+     "market-id": 35173726814200002,
+     "name": "Viettel -0.5",
      "status": "open",
      "handicap": -0.5,
      "volume": 0.0,
-     "event-participant-id": 35173578882001002
+     "event-participant-id": 35173726206100002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 389,
-   "total | Total": 205,
-   "total | 1st Half Total": 77,
-   "one_x_two | Match Odds": 26,
-   "both_to_score | Both Teams To Score": 26,
-   "correct_score | Correct Score": 26,
-   "other | Draw No Bet": 26,
-   "other | Double Chance": 26,
-   "other | Half-time Result": 22,
+   "handicap | Handicap": 412,
+   "total | Total": 218,
+   "total | 1st Half Total": 83,
+   "one_x_two | Match Odds": 28,
+   "both_to_score | Both Teams To Score": 28,
+   "correct_score | Correct Score": 28,
+   "other | Double Chance": 28,
+   "other | Draw No Bet": 28,
+   "other | Half-time Result": 24,
    "half_time_full_time | Half Time/Full Time": 12,
    "to_qualify | To Qualify": 4,
    "other | Half Time Result": 4
@@ -899,7 +886,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-22T09:43:00+00:00",
+  "last_seen_utc": "2026-12-22T10:13:03+00:00",
   "last_used": 336,
   "last_remaining": 164
  },
@@ -920,6 +907,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-22T09:43:02+00:00",
+ "finished_utc": "2026-12-22T10:13:04+00:00",
  "refresh_status": "published"
 }
