@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-22T22:30:22+00:00.
-Maç öncesi tahmin 1466, doğrulanmış sonuç 1163.
+Son kayıt turu (UTC) 2026-12-22T23:00:06+00:00.
+Maç öncesi tahmin 1466, doğrulanmış sonuç 1164.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 3.5 Üst | 19.10 | 26.50 | +38.74% |
-| 2026-12-22 | West Ham U21 – Millwall U21 | MS 2 | 3.24 | 2.33 | -28.09% |
-| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 2.5 Üst | 7.16 | 9.13 | +27.51% |
-| 2026-12-22 | Maroons FC – Express FC | MS 1 | 2.63 | 3.34 | +27.00% |
-| 2026-12-22 | West Ham U21 – Millwall U21 | MS 1 | 1.47 | 1.84 | +25.17% |
-| 2026-12-22 | Maroons FC – Express FC | Hnd(+1) 2 | 4.09 | 3.08 | -24.69% |
-| 2026-12-22 | Notts County – Blackpool | MS 2 + 2.5 Alt | 6.84 | 8.51 | +24.42% |
-| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + KG Var | 8.36 | 10.40 | +24.40% |
-| 2026-12-22 | Notts County – Blackpool | MS 2 + 2.5 Üst | 4.77 | 5.93 | +24.32% |
-| 2026-12-22 | West Ham U21 – Millwall U21 | 2Y 2 | 3.28 | 2.55 | -22.26% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 2 | 2.54 | 2.46 | -3.15% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | 2Y 2 | 2.77 | 2.71 | -2.17% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 | 2.00 | 2.04 | +2.00% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | 2Y 1 | 2.32 | 2.36 | +1.72% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | İY ÇŞ 1X | 1.09 | 1.10 | +0.92% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | İY ÇŞ X2 | 1.17 | 1.16 | -0.85% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS X | 2.83 | 2.84 | +0.35% |
