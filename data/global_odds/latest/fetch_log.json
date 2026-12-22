@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-22T06:42:26+00:00",
+ "started_utc": "2026-12-22T07:12:25+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 18,
-  "smarkets_markets": 1499,
-  "smarkets_contracts": 1926,
-  "smarkets_markets_illiquid": 477,
-  "smarkets_references": 14,
-  "smarkets_references_ah": 2,
-  "matchbook_events": 85,
-  "matchbook_references": 11,
-  "matchbook_references_ah": 4,
+  "smarkets_events": 22,
+  "smarkets_markets": 1854,
+  "smarkets_contracts": 2378,
+  "smarkets_markets_illiquid": 580,
+  "smarkets_references": 17,
+  "smarkets_references_ah": 3,
+  "matchbook_events": 86,
+  "matchbook_references": 14,
+  "matchbook_references_ah": 5,
   "polymarket_events": 51,
-  "polymarket_references": 9,
+  "polymarket_references": 12,
   "the_odds_api_references": 0,
   "references_total": 434,
-  "usable_refreshed": 34
+  "usable_refreshed": 43
  },
  "samples": {
   "smarkets_event": {
@@ -59,13 +59,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-17T11:45:35.458Z",
+   "created": "2026-12-15T18:14:33.651Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45507505",
+   "event_id": "45504352",
    "hidden": false,
-   "id": "186262285",
+   "id": "185902918",
    "info": {
     "reason": ""
    },
@@ -73,127 +73,127 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-17T11:46:07.326Z",
+   "modified": "2026-12-15T18:15:41.889Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 18,
-   "CORRECT_SCORE | Correct score": 18,
-   "BTTS | Both teams to score": 18,
-   "OVER_UNDER | Over/under 0.5": 18,
-   "OVER_UNDER | Over/under 1.5": 18,
-   "OVER_UNDER | Over/under 2.5": 18,
-   "OVER_UNDER | Over/under 3.5": 18,
-   "OVER_UNDER | Over/under 4.5": 18,
-   "OVER_UNDER | Over/under 5.5": 18,
-   "OVER_UNDER | Over/under 6.5": 18,
-   "WINNER_AND_BTTS | Winner and both teams to score": 18,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 18,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 18,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 18,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 18,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 18,
-   "DOUBLE_CHANCE | Double chance": 18,
-   "SCORE_RANGE | Goal range": 18,
-   "WINNER_DNB | Draw No Bet": 18,
-   "EXACT_GOALS | Exact goals": 18,
-   "ODD_EVEN | Odd or even score": 18,
-   "HALF_FULL | Half-time/full-time": 16,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 16,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 16,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 16,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 16,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 16,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 16,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 16,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 16,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 16,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 16,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 16,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 16,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 16,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 16,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 16,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 16,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 16,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 16,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 15,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 12,
-   "TO_QUALIFY | To qualify": 2,
-   "METHOD_OF_QUALIFICATION | Method of qualification": 2,
-   "ASIAN_HANDICAP | Asian Handicap FC Goa -1.5 / Mohun Bagan Super Giants +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Goa -1.0 / Mohun Bagan Super Giants +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Goa -0.5 / Mohun Bagan Super Giants +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Goa +0.5 / Mohun Bagan Super Giants -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Goa +1.0 / Mohun Bagan Super Giants -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Goa +1.5 / Mohun Bagan Super Giants -1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap FC Goa +2.0 / Mohun Bagan Super Giants -2.0": 1,
-   "HANDICAP_3_WAY | Handicap FC Goa +1.0 / Mohun Bagan Super Giants -1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Goa -0.5 / Mohun Bagan Super Giants +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Goa +0.5 / Mohun Bagan Super Giants -0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Goa +1.0 / Mohun Bagan Super Giants -1.0": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Goa -2.0 / Mohun Bagan Super Giants +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Goa -1.0 / Mohun Bagan Super Giants +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Goa +1.0 / Mohun Bagan Super Giants -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Goa +2.0 / Mohun Bagan Super Giants -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | FC Goa over/under 0.5 goals": 1
+   "WINNER_3_WAY | Full-time result": 22,
+   "CORRECT_SCORE | Correct score": 22,
+   "BTTS | Both teams to score": 22,
+   "OVER_UNDER | Over/under 0.5": 22,
+   "OVER_UNDER | Over/under 1.5": 22,
+   "OVER_UNDER | Over/under 2.5": 22,
+   "OVER_UNDER | Over/under 3.5": 22,
+   "OVER_UNDER | Over/under 4.5": 22,
+   "OVER_UNDER | Over/under 5.5": 22,
+   "OVER_UNDER | Over/under 6.5": 22,
+   "WINNER_AND_BTTS | Winner and both teams to score": 22,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 22,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 22,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 22,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 22,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 22,
+   "DOUBLE_CHANCE | Double chance": 22,
+   "SCORE_RANGE | Goal range": 22,
+   "WINNER_DNB | Draw No Bet": 22,
+   "EXACT_GOALS | Exact goals": 22,
+   "ODD_EVEN | Odd or even score": 22,
+   "HALF_FULL | Half-time/full-time": 20,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 20,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 20,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 20,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 20,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 20,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 20,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 20,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 20,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 20,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 20,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 20,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 20,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 20,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 20,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 20,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 20,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 20,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 20,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 19,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 16,
+   "TO_QUALIFY | To qualify": 3,
+   "METHOD_OF_QUALIFICATION | Method of qualification": 3,
+   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad -1.5 / Wadi Degla SC +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad -1.0 / Wadi Degla SC +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad -0.5 / Wadi Degla SC +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad +0.5 / Wadi Degla SC -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad +1.0 / Wadi Degla SC -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad +1.5 / Wadi Degla SC -1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Abu Qair Semad +2.0 / Wadi Degla SC -2.0": 1,
+   "HANDICAP_3_WAY | Handicap Abu Qair Semad +1.0 / Wadi Degla SC -1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Abu Qair Semad -0.5 / Wadi Degla SC +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Abu Qair Semad +0.5 / Wadi Degla SC -0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Abu Qair Semad +1.0 / Wadi Degla SC -1.0": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Abu Qair Semad -2.0 / Wadi Degla SC +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Abu Qair Semad -1.0 / Wadi Degla SC +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Abu Qair Semad +1.0 / Wadi Degla SC -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Abu Qair Semad +2.0 / Wadi Degla SC -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Abu Qair Semad over/under 0.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 226371,
+   "competitor_id": 7443156,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-17T11:45:35.651Z",
+   "created": "2026-12-15T18:14:33.689Z",
    "display_order": 0,
    "hidden": false,
-   "id": "512380655",
+   "id": "511517741",
    "info": {},
-   "market_id": "186262285",
-   "modified": "2026-12-17T11:45:35.651Z",
-   "name": "FC Goa",
+   "market_id": "185902918",
+   "modified": "2026-12-15T18:14:33.689Z",
+   "name": "Abu Qair Semad",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "512380655": {
+   "511517741": {
     "bids": [
      {
-      "price": 2899,
-      "quantity": 1077703
+      "price": 2326,
+      "quantity": 4090113
      },
      {
-      "price": 2857,
-      "quantity": 2483600
+      "price": 2273,
+      "quantity": 324941
      },
      {
-      "price": 2778,
-      "quantity": 3599712
+      "price": 2128,
+      "quantity": 4699248
+     },
+     {
+      "price": 2083,
+      "quantity": 9076200
      }
     ],
     "offers": [
      {
-      "price": 3077,
-      "quantity": 510656
+      "price": 2439,
+      "quantity": 386838
      },
      {
-      "price": 3125,
-      "quantity": 430536
+      "price": 2564,
+      "quantity": 196772
      },
      {
-      "price": 3175,
-      "quantity": 1819105
+      "price": 2597,
+      "quantity": 14800304
      },
      {
-      "price": 3226,
-      "quantity": 13429800
-     },
-     {
-      "price": 3497,
-      "quantity": 47372
+      "price": 2778,
+      "quantity": 29617
      }
     ]
    }
@@ -873,16 +873,16 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 358,
-   "total | Total": 189,
-   "total | 1st Half Total": 71,
-   "one_x_two | Match Odds": 24,
-   "both_to_score | Both Teams To Score": 24,
-   "correct_score | Correct Score": 24,
-   "other | Draw No Bet": 24,
-   "other | Double Chance": 24,
-   "other | Half-time Result": 20,
-   "half_time_full_time | Half Time/Full Time": 12,
+   "handicap | Handicap": 412,
+   "total | Total": 218,
+   "total | 1st Half Total": 82,
+   "one_x_two | Match Odds": 28,
+   "both_to_score | Both Teams To Score": 28,
+   "correct_score | Correct Score": 28,
+   "other | Draw No Bet": 28,
+   "other | Double Chance": 28,
+   "other | Half-time Result": 24,
+   "half_time_full_time | Half Time/Full Time": 13,
    "other | Half Time Result": 4,
    "to_qualify | To Qualify": 1
   }
@@ -890,7 +890,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-22T06:42:59+00:00",
+  "last_seen_utc": "2026-12-22T07:13:01+00:00",
   "last_used": 336,
   "last_remaining": 164
  },
@@ -911,6 +911,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-22T06:43:00+00:00",
+ "finished_utc": "2026-12-22T07:13:03+00:00",
  "refresh_status": "published"
 }
