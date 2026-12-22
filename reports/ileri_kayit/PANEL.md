@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-22T07:13:36+00:00.
-Maç öncesi tahmin 1441, doğrulanmış sonuç 1140.
+Son kayıt turu (UTC) 2026-12-22T08:13:34+00:00.
+Maç öncesi tahmin 1443, doğrulanmış sonuç 1140.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0066, gün kümeli bootstrap 95% aralığı -0.0296 / +0.0299, 166 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1168; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1170; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 3.5 Üst | 19.10 | 22.30 | +16.75% |
 | 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 1 | 3.21 | 2.76 | -14.02% |
 | 2026-12-22 | Arnett Gardens – Racing United FC | MS 2 | 2.74 | 3.08 | +12.41% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Alt | 1.55 | 1.71 | +10.32% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | MS 1 | 1.83 | 1.65 | -9.84% |
-| 2026-12-22 | Persijap Jepara – Persija Jakarta | 2Y KG Var | 3.26 | 2.95 | -9.51% |
-| 2026-12-22 | Rayong FC – Sisaket United FC | MS 2 | 2.50 | 2.72 | +8.80% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 2 | 1.41 | 1.53 | +8.51% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | Ev 1.5 Üst | 1.65 | 1.51 | -8.48% |
-| 2026-12-22 | Rayong FC – Sisaket United FC | Hnd(-1) 1 | 3.45 | 3.17 | -8.12% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | 2Y 2 | 2.88 | 3.11 | +7.99% |
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 2.5 Üst | 7.16 | 8.03 | +12.15% |
+| 2026-12-22 | Dewa United – Bali United | MS 2 | 3.57 | 4.00 | +12.04% |
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 1.5 Üst | 5.21 | 5.82 | +11.71% |
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + KG Var | 8.36 | 9.26 | +10.77% |
+| 2026-12-22 | Psim Yogyakarta – Garuda Yaksa | Hnd(-1) 1 | 2.80 | 2.50 | -10.71% |
+| 2026-12-22 | Psim Yogyakarta – Garuda Yaksa | MS 2 | 3.20 | 3.54 | +10.62% |
+| 2026-12-22 | Dewa United – Bali United | Hnd(-1) 2 | 1.72 | 1.90 | +10.47% |
