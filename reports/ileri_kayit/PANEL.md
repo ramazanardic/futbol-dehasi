@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-22T03:58:18+00:00.
-Maç öncesi tahmin 1420, doğrulanmış sonuç 1140.
+Son kayıt turu (UTC) 2026-12-22T04:58:13+00:00.
+Maç öncesi tahmin 1425, doğrulanmış sonuç 1140.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0066, gün kümeli bootstrap 95% aralığı -0.0296 / +0.0299, 166 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1147; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1152; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 102.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -51,4 +51,4 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-22 | Arnett Gardens – Racing United FC | 2Y 2 | 2.88 | 3.11 | +7.99% |
 | 2026-12-22 | Arnett Gardens – Racing United FC | 2Y 1 | 2.13 | 1.96 | -7.98% |
 | 2026-12-22 | Arnett Gardens – Racing United FC | ÇŞ X2 | 1.40 | 1.51 | +7.86% |
-| 2026-12-22 | Dewa United – Bali United | Ev 1.5 Alt | 1.96 | 2.11 | +7.65% |
+| 2026-12-22 | Bengaluru FC – Punjab FC | MS 2 + 2.5 Üst | 6.29 | 5.86 | -6.84% |
