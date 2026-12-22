@@ -1,14 +1,14 @@
 {
- "started_utc": "2026-12-22T15:43:35+00:00",
+ "started_utc": "2026-12-22T16:13:33+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 17,
-  "smarkets_markets": 1622,
+  "smarkets_markets": 1625,
   "smarkets_contracts": 1889,
-  "smarkets_markets_illiquid": 355,
+  "smarkets_markets_illiquid": 341,
   "smarkets_references": 15,
   "smarkets_references_ah": 7,
-  "matchbook_events": 66,
+  "matchbook_events": 65,
   "matchbook_references": 14,
   "matchbook_references_ah": 12,
   "polymarket_events": 54,
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45514595",
    "inplay_enabled": false,
-   "modified": "2026-12-22T11:30:58.504093Z",
+   "modified": "2026-12-22T15:57:06.732497Z",
    "name": "Fenerbahçe vs Erzincanspor",
    "parent_id": "31134073",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -167,38 +167,30 @@
    "502688463": {
     "bids": [
      {
-      "price": 5376,
-      "quantity": 14940512
-     },
-     {
-      "price": 5348,
-      "quantity": 9644588
-     },
-     {
       "price": 5319,
-      "quantity": 9637400
+      "quantity": 27398588
      },
      {
       "price": 5291,
-      "quantity": 1890002
+      "quantity": 13500000
      },
      {
-      "price": 5208,
-      "quantity": 13085700
+      "price": 5263,
+      "quantity": 1900057
      }
     ],
     "offers": [
      {
       "price": 5405,
-      "quantity": 649130
+      "quantity": 79887993
      },
      {
       "price": 5435,
-      "quantity": 60353546
+      "quantity": 13216000
      },
      {
-      "price": 5525,
-      "quantity": 2103003
+      "price": 5495,
+      "quantity": 2088999
      },
      {
       "price": 5556,
@@ -206,7 +198,7 @@
      },
      {
       "price": 5682,
-      "quantity": 14811943
+      "quantity": 1759943
      }
     ]
    }
@@ -817,32 +809,32 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 107.20923,
-   "lay-overround": 92.83088,
+   "back-overround": 106.7609,
+   "lay-overround": 93.14437,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 598.01308,
+       "available-amount": 269.42518,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.17,
-       "decimal-odds": 1.17,
+       "odds": 1.19,
+       "decimal-odds": 1.19,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 102.37465,
+       "available-amount": 51.16803,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.28,
-       "decimal-odds": 1.28,
+       "odds": 1.29,
+       "decimal-odds": 1.29,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T15:38:41.555Z",
+     "last-price-update-time": "2026-12-22T16:05:08.038Z",
      "event-id": 35183093344100002,
      "id": 35191830827500002,
      "market-id": 35191830826100002,
@@ -855,25 +847,25 @@
     {
      "prices": [
       {
-       "available-amount": 14.21799,
+       "available-amount": 29.88213,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.6,
-       "decimal-odds": 4.6,
+       "odds": 4.4,
+       "decimal-odds": 4.4,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 51.18989,
+       "available-amount": 102.38067,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 6.8,
-       "decimal-odds": 6.8,
+       "odds": 6.4,
+       "decimal-odds": 6.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T15:38:41.555Z",
+     "last-price-update-time": "2026-12-22T16:05:08.038Z",
      "event-id": 35183093344100002,
      "id": 35191830827701002,
      "market-id": 35191830826100002,
@@ -910,7 +902,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-22T15:44:07+00:00",
+  "last_seen_utc": "2026-12-22T16:14:10+00:00",
   "last_used": 336,
   "last_remaining": 164
  },
@@ -931,6 +923,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-22T15:44:08+00:00",
+ "finished_utc": "2026-12-22T16:14:10+00:00",
  "refresh_status": "published"
 }
