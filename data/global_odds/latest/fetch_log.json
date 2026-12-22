@@ -1,14 +1,14 @@
 {
- "started_utc": "2026-12-22T16:43:32+00:00",
+ "started_utc": "2026-12-22T16:59:01+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 17,
-  "smarkets_markets": 1625,
+  "smarkets_markets": 1623,
   "smarkets_contracts": 1889,
-  "smarkets_markets_illiquid": 334,
+  "smarkets_markets_illiquid": 346,
   "smarkets_references": 15,
-  "smarkets_references_ah": 6,
-  "matchbook_events": 65,
+  "smarkets_references_ah": 7,
+  "matchbook_events": 61,
   "matchbook_references": 14,
   "matchbook_references_ah": 12,
   "polymarket_events": 50,
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45514595",
    "inplay_enabled": true,
-   "modified": "2026-12-22T16:43:24.458202Z",
+   "modified": "2026-12-22T16:55:25.920706Z",
    "name": "Fenerbahçe vs Erzincanspor",
    "parent_id": "31134073",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -167,42 +167,46 @@
    "502688463": {
     "bids": [
      {
+      "price": 5348,
+      "quantity": 14835735
+     },
+     {
+      "price": 5319,
+      "quantity": 29414833
+     },
+     {
       "price": 5291,
-      "quantity": 37459310
+      "quantity": 17379457
      },
      {
       "price": 5263,
-      "quantity": 37893655
+      "quantity": 14043606
      },
      {
-      "price": 5208,
-      "quantity": 1920123
-     },
-     {
-      "price": 5025,
-      "quantity": 13202500
+      "price": 5236,
+      "quantity": 1909855
      }
     ],
     "offers": [
      {
-      "price": 5348,
-      "quantity": 42133517
+      "price": 5376,
+      "quantity": 33881347
      },
      {
       "price": 5405,
-      "quantity": 649130
+      "quantity": 14997330
      },
      {
       "price": 5435,
-      "quantity": 26918442
+      "quantity": 13216000
+     },
+     {
+      "price": 5464,
+      "quantity": 2074722
      },
      {
       "price": 5556,
       "quantity": 356910
-     },
-     {
-      "price": 5682,
-      "quantity": 1759943
      }
     ]
    }
@@ -813,32 +817,32 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 108.04244,
-   "lay-overround": 92.0716,
+   "back-overround": 111.50236,
+   "lay-overround": 88.37772,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 422.9933,
+       "available-amount": 506.56349,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.24,
-       "decimal-odds": 1.24,
+       "odds": 1.2,
+       "decimal-odds": 1.2,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 102.32135,
+       "available-amount": 51.18018,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.38,
-       "decimal-odds": 1.38,
+       "odds": 1.4,
+       "decimal-odds": 1.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T16:43:26.839Z",
+     "last-price-update-time": "2026-12-22T16:58:33.926Z",
      "event-id": 35183093344100002,
      "id": 35191830827500002,
      "market-id": 35191830826100002,
@@ -851,11 +855,11 @@
     {
      "prices": [
       {
-       "available-amount": 19.30314,
+       "available-amount": 20.07066,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.65,
-       "decimal-odds": 3.65,
+       "odds": 3.55,
+       "decimal-odds": 3.55,
        "side": "back",
        "exchange-type": "back-lay"
       },
@@ -863,13 +867,13 @@
        "available-amount": 51.16803,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 5.1,
-       "decimal-odds": 5.1,
+       "odds": 5.9,
+       "decimal-odds": 5.9,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T16:43:26.839Z",
+     "last-price-update-time": "2026-12-22T16:58:33.926Z",
      "event-id": 35183093344100002,
      "id": 35191830827701002,
      "market-id": 35191830826100002,
@@ -903,17 +907,17 @@
    "other | Home Team To Win To Nil": 1
   }
  },
- "mode": "light (8 h)",
+ "mode": "light (4 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-22T16:44:04+00:00",
+  "last_seen_utc": "2026-12-22T16:59:35+00:00",
   "last_used": 336,
   "last_remaining": 164
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 13,
+  "allowance": 14,
   "remaining": 164,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -927,6 +931,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-22T16:44:04+00:00",
+ "finished_utc": "2026-12-22T16:59:38+00:00",
  "refresh_status": "published"
 }
