@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-22T02:26:54+00:00",
+ "started_utc": "2026-12-22T02:56:55+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 6,
-  "smarkets_markets": 432,
+  "smarkets_markets": 433,
   "smarkets_contracts": 578,
-  "smarkets_markets_illiquid": 137,
+  "smarkets_markets_illiquid": 154,
   "smarkets_references": 4,
-  "smarkets_references_ah": 2,
-  "matchbook_events": 80,
+  "smarkets_references_ah": 0,
+  "matchbook_events": 79,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
-  "polymarket_events": 16,
+  "polymarket_events": 20,
   "polymarket_references": 3,
   "the_odds_api_references": 0,
   "references_total": 415,
@@ -162,8 +162,16 @@
    "512760167": {
     "bids": [
      {
+      "price": 6579,
+      "quantity": 3351764
+     },
+     {
+      "price": 6494,
+      "quantity": 2168408
+     },
+     {
       "price": 6410,
-      "quantity": 13559806
+      "quantity": 126676
      },
      {
       "price": 6369,
@@ -176,20 +184,20 @@
       "quantity": 59544
      },
      {
+      "price": 6757,
+      "quantity": 931436
+     },
+     {
       "price": 6803,
-      "quantity": 5829283
+      "quantity": 251583
+     },
+     {
+      "price": 6897,
+      "quantity": 3222688
      },
      {
       "price": 6944,
       "quantity": 140890
-     },
-     {
-      "price": 6993,
-      "quantity": 3325574
-     },
-     {
-      "price": 7092,
-      "quantity": 138349
      }
     ]
    }
@@ -804,6 +812,7 @@
    "runners": [
     {
      "prices": [],
+     "last-price-update-time": "2026-12-22T02:55:53.136Z",
      "event-id": 35179853409400002,
      "id": 35191132367401002,
      "market-id": 35191132366300002,
@@ -815,6 +824,7 @@
     },
     {
      "prices": [],
+     "last-price-update-time": "2026-12-22T02:55:53.136Z",
      "event-id": 35179853409400002,
      "id": 35191132367701002,
      "market-id": 35191132366300002,
@@ -827,9 +837,9 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 74,
-   "total | Total": 40,
-   "total | 1st Half Total": 15,
+   "handicap | Handicap": 93,
+   "total | Total": 48,
+   "total | 1st Half Total": 18,
    "one_x_two | Match Odds": 6,
    "both_to_score | Both Teams To Score": 6,
    "correct_score | Correct Score": 6,
@@ -842,7 +852,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-22T02:27:32+00:00",
+  "last_seen_utc": "2026-12-22T02:57:31+00:00",
   "last_used": 336,
   "last_remaining": 164
  },
@@ -863,6 +873,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-22T02:27:32+00:00",
+ "finished_utc": "2026-12-22T02:57:32+00:00",
  "refresh_status": "published"
 }
