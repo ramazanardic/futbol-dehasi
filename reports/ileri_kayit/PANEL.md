@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-22T09:36:46+00:00.
+Son kayıt turu (UTC) 2026-12-22T10:14:01+00:00.
 Maç öncesi tahmin 1460, doğrulanmış sonuç 1140.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-22 | Arnett Gardens – Racing United FC | Hnd(-1) 1 | 3.21 | 2.76 | -14.02% |
-| 2026-12-22 | Arnett Gardens – Racing United FC | MS 2 | 2.74 | 3.08 | +12.41% |
-| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 3.5 Üst | 19.10 | 21.45 | +12.30% |
-| 2026-12-22 | Dewa United – Bali United | MS 2 | 3.57 | 4.00 | +12.04% |
-| 2026-12-22 | Psim Yogyakarta – Garuda Yaksa | Hnd(-1) 1 | 2.80 | 2.50 | -10.71% |
-| 2026-12-22 | Rayong FC – Sisaket United FC | Dep 1.5 Üst | 1.97 | 2.18 | +10.66% |
-| 2026-12-22 | Psim Yogyakarta – Garuda Yaksa | MS 2 | 3.20 | 3.54 | +10.62% |
-| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 1.5 Üst | 5.21 | 5.76 | +10.56% |
-| 2026-12-22 | Dewa United – Bali United | Hnd(-1) 2 | 1.72 | 1.90 | +10.47% |
-| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 2.5 Üst | 7.16 | 7.90 | +10.34% |
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 3.5 Üst | 19.10 | 24.45 | +28.01% |
+| 2026-12-22 | Inter Milan – Lazio | Skor 1-4 | 75.00 | 94.00 | +25.33% |
+| 2026-12-22 | Inter Milan – Lazio | Skor 0-3 | 49.00 | 61.00 | +24.49% |
+| 2026-12-22 | Inter Milan – Lazio | Skor 5-0 | 72.00 | 56.00 | -22.22% |
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 2.5 Üst | 7.16 | 8.70 | +21.51% |
+| 2026-12-22 | Inter Milan – Lazio | MS 2 + 3.5 Üst | 8.62 | 10.40 | +20.65% |
+| 2026-12-22 | Inter Milan – Lazio | MS 2 + 4.5 Üst | 12.95 | 15.55 | +20.08% |
+| 2026-12-22 | Inter Milan – Lazio | Skor 2-4 | 75.00 | 90.00 | +20.00% |
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + KG Var | 8.36 | 9.95 | +19.02% |
+| 2026-12-22 | Inter Milan – Lazio | Skor 1-3 | 24.45 | 29.00 | +18.61% |
