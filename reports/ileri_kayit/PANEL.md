@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-22T12:29:35+00:00.
-Maç öncesi tahmin 1462, doğrulanmış sonuç 1142.
+Son kayıt turu (UTC) 2026-12-22T13:29:24+00:00.
+Maç öncesi tahmin 1462, doğrulanmış sonuç 1146.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0066, gün kümeli bootstrap 95% aralığı -0.0296 / +0.0299, 166 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1188; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 103.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1187; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 104.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 3.5 Üst | 19.10 | 24.45 | +28.01% |
 | 2026-12-22 | Maroons FC – Express FC | MS 1 | 2.63 | 3.34 | +27.00% |
 | 2026-12-22 | Maroons FC – Express FC | Hnd(+1) 2 | 4.09 | 3.08 | -24.69% |
-| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 3.5 Üst | 19.10 | 23.60 | +23.56% |
-| 2026-12-22 | Inter Milan – Lazio | Skor 5-0 | 72.00 | 57.00 | -20.83% |
+| 2026-12-22 | FC Goa – Atlético de Kolkata | MS 1 + KG Yok | 5.45 | 6.62 | +21.47% |
 | 2026-12-22 | Maroons FC – Express FC | 2Y 1 | 2.86 | 3.43 | +19.93% |
-| 2026-12-22 | Inter Milan – Lazio | Skor 0-3 | 49.00 | 58.00 | +18.37% |
+| 2026-12-22 | FC Goa – Atlético de Kolkata | MS 2 + 3.5 Üst | 4.77 | 3.82 | -19.92% |
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 2.5 Üst | 7.16 | 8.58 | +19.83% |
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 1.5 Üst | 5.21 | 6.20 | +19.00% |
 | 2026-12-22 | Maroons FC – Express FC | MS 2 | 2.08 | 1.70 | -18.27% |
-| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 1.5 Üst | 5.21 | 6.11 | +17.27% |
-| 2026-12-22 | Inter Milan – Lazio | Skor 5-1 | 55.00 | 45.50 | -17.27% |
-| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + 2.5 Üst | 7.16 | 8.39 | +17.18% |
+| 2026-12-22 | Asyut Petroleum – ENPPI | MS 1 + KG Var | 8.36 | 9.82 | +17.46% |
