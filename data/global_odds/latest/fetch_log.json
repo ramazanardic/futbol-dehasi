@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-23T22:00:02+00:00",
+ "started_utc": "2026-12-23T22:01:26+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 2,
-  "smarkets_markets": 61,
-  "smarkets_contracts": 116,
-  "smarkets_markets_illiquid": 28,
+  "smarkets_events": 3,
+  "smarkets_markets": 149,
+  "smarkets_contracts": 229,
+  "smarkets_markets_illiquid": 54,
   "smarkets_references": 2,
-  "smarkets_references_ah": 1,
-  "matchbook_events": 97,
+  "smarkets_references_ah": 0,
+  "matchbook_events": 99,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
-  "polymarket_events": 15,
+  "polymarket_events": 17,
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 300,
@@ -80,34 +80,42 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 2,
-   "CORRECT_SCORE | Correct score": 2,
-   "BTTS | Both teams to score": 2,
-   "OVER_UNDER | Over/under 0.5": 2,
-   "OVER_UNDER | Over/under 1.5": 2,
-   "OVER_UNDER | Over/under 2.5": 2,
-   "OVER_UNDER | Over/under 3.5": 2,
-   "OVER_UNDER | Over/under 4.5": 2,
-   "OVER_UNDER | Over/under 5.5": 2,
-   "OVER_UNDER | Over/under 6.5": 2,
-   "WINNER_AND_BTTS | Winner and both teams to score": 2,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 2,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 2,
-   "DOUBLE_CHANCE | Double chance": 2,
-   "WINNER_DNB | Draw No Bet": 2,
+   "WINNER_3_WAY | Full-time result": 3,
+   "CORRECT_SCORE | Correct score": 3,
+   "BTTS | Both teams to score": 3,
+   "OVER_UNDER | Over/under 0.5": 3,
+   "OVER_UNDER | Over/under 1.5": 3,
+   "OVER_UNDER | Over/under 2.5": 3,
+   "OVER_UNDER | Over/under 3.5": 3,
+   "OVER_UNDER | Over/under 4.5": 3,
+   "OVER_UNDER | Over/under 5.5": 3,
+   "OVER_UNDER | Over/under 6.5": 3,
+   "WINNER_AND_BTTS | Winner and both teams to score": 3,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 3,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
+   "DOUBLE_CHANCE | Double chance": 3,
+   "WINNER_DNB | Draw No Bet": 3,
+   "HALF_FULL | Half-time/full-time": 2,
+   "SCORE_RANGE | Goal range": 2,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 2,
+   "EXACT_GOALS | Exact goals": 2,
+   "ODD_EVEN | Odd or even score": 2,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 2,
    "ASIAN_HANDICAP | Asian Handicap Waterhouse -3.5 / Humble Lion FC +3.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Waterhouse -2.5 / Humble Lion FC +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Waterhouse -2.0 / Humble Lion FC +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Waterhouse -1.5 / Humble Lion FC +1.5": 1,
-   "HALF_FULL | Half-time/full-time": 1,
-   "SCORE_RANGE | Goal range": 1,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 1,
-   "EXACT_GOALS | Exact goals": 1,
-   "ODD_EVEN | Odd or even score": 1,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Waterhouse -2.5 / Humble Lion FC +2.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Waterhouse -2.0 / Humble Lion FC +2.0": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Waterhouse -1.5 / Humble Lion FC +1.5": 1,
@@ -115,17 +123,23 @@
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Waterhouse -0.5 / Humble Lion FC +0.5": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Waterhouse -2.0 / Humble Lion FC +2.0 (3-way)": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Waterhouse -1.0 / Humble Lion FC +1.0 (3-way)": 1,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 1,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
    "WIN_BOTH_HALVES | Waterhouse to win both halves": 1,
    "TEAM_WIN_EITHER_HALF | Waterhouse win either half": 1,
-   "TEAM_WIN_EITHER_HALF | Humble Lion FC win either half": 1
+   "TEAM_WIN_EITHER_HALF | Humble Lion FC win either half": 1,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 1,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 1,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Alajuelense -2.0 / C.S. Cartaginés +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Alajuelense -1.5 / C.S. Cartaginés +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Alajuelense -1.0 / C.S. Cartaginés +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Alajuelense -0.5 / C.S. Cartaginés +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Alajuelense +0.5 / C.S. Cartaginés -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Alajuelense +1.0 / C.S. Cartaginés -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Alajuelense +1.5 / C.S. Cartaginés -1.5": 1,
+   "HANDICAP_3_WAY | Handicap Alajuelense -1.0 / C.S. Cartaginés +1.0 (3-way)": 1,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Alajuelense -1.0 / C.S. Cartaginés +1.0": 1
   },
   "smarkets_contract": {
    "competitor_id": 10074155,
@@ -148,22 +162,18 @@
    "514921333": {
     "bids": [
      {
-      "price": 9346,
-      "quantity": 494329
-     },
-     {
       "price": 9259,
       "quantity": 3057100
      },
      {
       "price": 9174,
-      "quantity": 536437
+      "quantity": 654022
      }
     ],
     "offers": [
      {
-      "price": 9615,
-      "quantity": 27147870
+      "price": 9709,
+      "quantity": 56676371
      }
     ]
    }
@@ -855,10 +865,10 @@
    "half_time_full_time | Half Time/Full Time": 1
   }
  },
- "mode": "light (4 h)",
+ "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-23T22:00:29+00:00",
+  "last_seen_utc": "2026-12-23T22:01:50+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -879,6 +889,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-23T22:00:31+00:00",
+ "finished_utc": "2026-12-23T22:01:50+00:00",
  "refresh_status": "published"
 }
