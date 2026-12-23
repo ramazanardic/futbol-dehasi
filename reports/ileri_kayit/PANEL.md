@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T06:20:43+00:00.
-Maç öncesi tahmin 1465, doğrulanmış sonuç 1296.
+Son kayıt turu (UTC) 2026-12-23T07:16:08+00:00.
+Maç öncesi tahmin 1456, doğrulanmış sonuç 1295.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0085, gün kümeli bootstrap 95% aralığı -0.0270 / +0.0316, 170 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1190; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 104.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1181; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 104.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-23 | Erzurum FK – Antalyaspor | MS 2 + 3.5 Üst | 21.85 | 17.95 | -17.85% |
+| 2026-12-23 | Johor Darul Ta'zim – Selangor FA | MS 2 | 6.55 | 7.65 | +16.79% |
 | 2026-12-23 | Ntugasaze FC – UPDF FC | MS 1 | 2.86 | 3.28 | +14.69% |
+| 2026-12-23 | Erzurum FK – Antalyaspor | MS X + KG Yok | 28.00 | 32.00 | +14.29% |
+| 2026-12-23 | Ntugasaze FC – UPDF FC | 2Y 1 | 2.98 | 3.38 | +13.42% |
 | 2026-12-23 | Madura United – Persita Tangerang | Hnd(+1) 2 | 4.18 | 3.64 | -12.92% |
-| 2026-12-23 | Johor Darul Ta'zim – Selangor FA | MS 2 | 6.55 | 7.37 | +12.52% |
-| 2026-12-23 | Ntugasaze FC – UPDF FC | 2Y 1 | 2.98 | 3.35 | +12.42% |
-| 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 | 3.90 | 4.35 | +11.54% |
-| 2026-12-23 | Madura United – Persita Tangerang | MS 1 | 2.26 | 2.52 | +11.50% |
-| 2026-12-23 | Madura United – Persita Tangerang | MS 2 | 2.20 | 1.97 | -10.45% |
-| 2026-12-23 | Ntugasaze FC – UPDF FC | 2.5 Üst | 1.54 | 1.69 | +9.74% |
-| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | Hnd(-2) 1 | 1.88 | 2.06 | +9.57% |
-| 2026-12-23 | Ajman Club – Al Wasl FC | 2Y 1 | 3.64 | 3.98 | +9.34% |
+| 2026-12-23 | Johor Darul Ta'zim – Selangor FA | 2Y 2 | 5.54 | 6.24 | +12.64% |
+| 2026-12-23 | Erzurum FK – Antalyaspor | 0-1 Gol | 6.42 | 7.22 | +12.46% |
+| 2026-12-23 | Ntugasaze FC – UPDF FC | 2.5 Üst | 1.54 | 1.73 | +12.34% |
+| 2026-12-23 | Erzurum FK – Antalyaspor | MS 2 + 2.5 Üst | 10.70 | 9.43 | -11.87% |
