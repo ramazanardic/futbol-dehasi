@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T07:31:53+00:00.
-Maç öncesi tahmin 1456, doğrulanmış sonuç 1295.
+Son kayıt turu (UTC) 2026-12-23T08:31:46+00:00.
+Maç öncesi tahmin 1474, doğrulanmış sonuç 1295.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0085, gün kümeli bootstrap 95% aralığı -0.0270 / +0.0316, 170 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1181; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 104.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1193; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-23 | Erzurum FK – Antalyaspor | MS 2 + 3.5 Üst | 21.85 | 17.95 | -17.85% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 + 3.5 Üst | 6.60 | 9.00 | +36.36% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 + 2.5 Üst | 3.35 | 4.21 | +25.67% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 + KG Var | 4.18 | 5.10 | +22.01% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | 6+ Gol | 14.25 | 17.30 | +21.40% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 | 2.00 | 2.38 | +19.00% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 2 + KG Yok | 4.49 | 3.64 | -18.93% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 2 + 2.5 Alt | 5.48 | 4.52 | -17.52% |
+| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | Ev 1.5 Üst | 1.96 | 2.29 | +16.84% |
 | 2026-12-23 | Johor Darul Ta'zim – Selangor FA | MS 2 | 6.55 | 7.65 | +16.79% |
-| 2026-12-23 | Ntugasaze FC – UPDF FC | MS 1 | 2.86 | 3.28 | +14.69% |
-| 2026-12-23 | Erzurum FK – Antalyaspor | MS X + KG Yok | 28.00 | 32.00 | +14.29% |
-| 2026-12-23 | Ntugasaze FC – UPDF FC | 2Y 1 | 2.98 | 3.38 | +13.42% |
-| 2026-12-23 | Madura United – Persita Tangerang | Hnd(+1) 2 | 4.18 | 3.64 | -12.92% |
-| 2026-12-23 | Johor Darul Ta'zim – Selangor FA | 2Y 2 | 5.54 | 6.24 | +12.64% |
-| 2026-12-23 | Erzurum FK – Antalyaspor | 0-1 Gol | 6.42 | 7.22 | +12.46% |
-| 2026-12-23 | Ntugasaze FC – UPDF FC | 2.5 Üst | 1.54 | 1.73 | +12.34% |
-| 2026-12-23 | Erzurum FK – Antalyaspor | MS 2 + 2.5 Üst | 10.70 | 9.43 | -11.87% |
+| 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 + 3.5 Üst | 9.09 | 10.60 | +16.61% |
