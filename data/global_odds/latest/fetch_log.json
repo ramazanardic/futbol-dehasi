@@ -1,55 +1,50 @@
 {
- "started_utc": "2026-12-22T20:43:33+00:00",
+ "started_utc": "2026-12-23T00:59:04+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
-  "smarkets_markets": 116,
-  "smarkets_contracts": 137,
-  "smarkets_markets_illiquid": 22,
-  "smarkets_references": 1,
-  "smarkets_references_ah": 1,
-  "matchbook_events": 66,
-  "matchbook_references": 1,
-  "matchbook_references_ah": 1,
-  "polymarket_events": 27,
+  "smarkets_markets": 89,
+  "smarkets_contracts": 113,
+  "smarkets_markets_illiquid": 30,
+  "smarkets_references": 0,
+  "smarkets_references_ah": 0,
+  "matchbook_events": 72,
+  "matchbook_references": 0,
+  "matchbook_references_ah": 0,
+  "polymarket_events": 4,
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 253,
-  "usable_refreshed": 3
+  "usable_refreshed": 1
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-14T13:10:25.305674Z",
+   "created": "2026-12-18T12:16:27.154774Z",
    "description": null,
-   "display_order": -8,
+   "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/portugal-primeira-liga/2026/12/22/20-45/sporting-cp-vs-estoril-praia",
+   "full_slug": "/sport/football/indonesia-super-league/2026/12/23/08-30/madura-united-fc-vs-persita-tangerang",
    "hidden": false,
-   "id": "45502014",
-   "inplay_enabled": true,
-   "modified": "2026-12-22T20:42:04.255764Z",
-   "name": "Sporting vs Estoril",
-   "parent_id": "29398187",
+   "id": "45509302",
+   "inplay_enabled": false,
+   "modified": "2026-12-22T20:30:58.563325Z",
+   "name": "Madura United FC vs Persita Tangerang",
+   "parent_id": "44550616",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "SPO vs. EST",
-   "slug": "sporting-cp-vs-estoril-praia",
+   "short_name": "MAD vs. PER",
+   "slug": "madura-united-fc-vs-persita-tangerang",
    "special_rules": null,
-   "start_date": "2026-12-22",
-   "start_datetime": "2026-12-22T20:45:00Z",
+   "start_date": "2026-12-23",
+   "start_datetime": "2026-12-23T08:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 50095,
-    "city": "Portugal",
-    "country_code": "PRT",
-    "country_name": "Portugal",
-    "latitude": 38.761194,
-    "longitude": -9.160783,
-    "name": "Estádio José Alvalade",
+    "country_code": "IDN",
+    "country_name": "Indonesia",
     "neutral": false
    }
   },
@@ -64,21 +59,21 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-14T13:10:25.577Z",
+   "created": "2026-12-18T12:16:27.309Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45502014",
+   "event_id": "45509302",
    "hidden": false,
-   "id": "185672551",
+   "id": "186451622",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-22T07:25:52.020Z",
+   "modified": "2026-12-18T12:16:48.092Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -95,106 +90,114 @@
    "OVER_UNDER | Over/under 4.5": 1,
    "OVER_UNDER | Over/under 5.5": 1,
    "OVER_UNDER | Over/under 6.5": 1,
-   "ANYTIME_GOALSCORER | Anytime goalscorer": 1,
-   "FIRST_GOALSCORER | First goalscorer": 1,
-   "LAST_GOALSCORER | Last goalscorer": 1,
-   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 1,
-   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 1,
    "WINNER_AND_BTTS | Winner and both teams to score": 1,
    "WINNER_AND_OVER | Winner and over/under 1.5": 1,
    "WINNER_AND_OVER | Winner and over/under 2.5": 1,
    "WINNER_AND_OVER | Winner and over/under 3.5": 1,
    "WINNER_AND_OVER | Winner and over/under 4.5": 1,
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sporting -3.5 / Estoril +3.5": 1,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sporting -2.5 / Estoril +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sporting -2.0 / Estoril +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sporting -1.5 / Estoril +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sporting -1.0 / Estoril +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sporting -0.5 / Estoril +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Madura United FC -1.5 / Persita Tangerang +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Madura United FC -1.0 / Persita Tangerang +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Madura United FC -0.5 / Persita Tangerang +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Madura United FC +0.5 / Persita Tangerang -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Madura United FC +1.0 / Persita Tangerang -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Madura United FC +1.5 / Persita Tangerang -1.5": 1,
    "DOUBLE_CHANCE | Double chance": 1,
    "HALF_FULL | Half-time/full-time": 1,
-   "HANDICAP_3_WAY | Handicap Sporting -2.0 / Estoril +2.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Sporting -1.0 / Estoril +1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Sporting +1.0 / Estoril -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Madura United FC +1.0 / Persita Tangerang -1.0 (3-way)": 1,
    "SCORE_RANGE | Goal range": 1,
    "WINNER_DNB | Draw No Bet": 1,
    "HIGHEST_SCORING_HALF | Highest scoring half": 1,
    "EXACT_GOALS | Exact goals": 1,
    "ODD_EVEN | Odd or even score": 1,
-   "WIN_MARGIN | Winning margin": 1,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
    "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
    "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Sporting -2.0 / Estoril +2.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Sporting -1.5 / Estoril +1.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Sporting -1.0 / Estoril +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Sporting -0.5 / Estoril +0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sporting -2.0 / Estoril +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sporting -1.0 / Estoril +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sporting +1.0 / Estoril -1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Madura United FC -1.0 / Persita Tangerang +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Madura United FC -0.5 / Persita Tangerang +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Madura United FC +0.5 / Persita Tangerang -0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Madura United FC +1.0 / Persita Tangerang -1.0": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Madura United FC -2.0 / Persita Tangerang +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Madura United FC -1.0 / Persita Tangerang +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Madura United FC +1.0 / Persita Tangerang -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Madura United FC +2.0 / Persita Tangerang -2.0 (3-way)": 1,
    "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
-   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 1,
    "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
    "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
    "FIRST_HALF_EXACT_GOALS | First half exact goals": 1,
    "SECOND_HALF_WINNER_3_WAY | Second half result": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 1
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 1,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 1,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
+   "HOME_TEAM_OVER_UNDER | Madura United FC over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Madura United FC over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Madura United FC over/under 2.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Madura United FC over/under 3.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Persita Tangerang over/under 0.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Persita Tangerang over/under 1.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 185497,
+   "competitor_id": 199142,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-14T13:10:25.616Z",
+   "created": "2026-12-18T12:16:27.378Z",
    "display_order": 0,
    "hidden": false,
-   "id": "510981336",
+   "id": "512825148",
    "info": {},
-   "market_id": "185672551",
-   "modified": "2026-12-14T13:10:25.616Z",
-   "name": "Sporting",
+   "market_id": "186451622",
+   "modified": "2026-12-18T12:16:27.378Z",
+   "name": "Madura United FC",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "510981336": {
+   "512825148": {
     "bids": [
      {
-      "price": 8130,
-      "quantity": 18633893
+      "price": 3175,
+      "quantity": 8548439
      },
      {
-      "price": 8000,
-      "quantity": 9914093
+      "price": 3030,
+      "quantity": 2970297
+     },
+     {
+      "price": 2941,
+      "quantity": 10119700
+     },
+     {
+      "price": 2857,
+      "quantity": 3150157
+     },
+     {
+      "price": 2174,
+      "quantity": 4599816
      }
     ],
     "offers": [
      {
-      "price": 8197,
-      "quantity": 1954428
+      "price": 3704,
+      "quantity": 4456807
      },
      {
-      "price": 8264,
-      "quantity": 320855765
+      "price": 4132,
+      "quantity": 1533742
      },
      {
-      "price": 8333,
-      "quantity": 2741634
+      "price": 4425,
+      "quantity": 1345291
      },
      {
-      "price": 8403,
-      "quantity": 19772770
-     },
-     {
-      "price": 8475,
-      "quantity": 1179941
+      "price": 5208,
+      "quantity": 2086811
      }
     ]
    }
@@ -793,117 +796,110 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35129695394200002,
-   "id": 35129698197100002,
+   "event-id": 35163931673200002,
+   "id": 35163933112300002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-22T20:45:00.000Z",
+   "start": "2026-12-23T08:30:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "-2.0/2.5",
+   "asian-handicap": "+0.0/0.5",
    "in-running-flag": false,
    "allow-live-betting": false,
-   "volume": 21.19133,
-   "back-overround": 101.06598,
-   "lay-overround": 98.96936,
+   "volume": 0.0,
+   "back-overround": 104.53245,
+   "lay-overround": 95.56436,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 27.95585,
+       "available-amount": 200.24664,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.26,
-       "decimal-odds": 2.26,
+       "odds": 1.73,
+       "decimal-odds": 1.73,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.87875,
+       "available-amount": 27.58149,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.34,
-       "decimal-odds": 2.34,
+       "odds": 1.88,
+       "decimal-odds": 1.88,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T20:43:34.001Z",
-     "event-id": 35129695394200002,
-     "id": 35129698198200002,
-     "market-id": 35129698197100002,
-     "name": "Sporting CP (-2.0/2.5)",
+     "last-price-update-time": "2026-12-22T23:35:56.422Z",
+     "event-id": 35163931673200002,
+     "id": 35163933113401002,
+     "market-id": 35163933112300002,
+     "name": "Madura United FC (+0.0/0.5)",
      "status": "open",
-     "asian-handicap": "-2.0/2.5",
-     "volume": 9.42253,
-     "event-participant-id": 35129695397800002
+     "asian-handicap": "+0.0/0.5",
+     "volume": 0.0,
+     "event-participant-id": 35163931675500002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 2.55889,
+       "available-amount": 24.19429,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.76,
-       "decimal-odds": 1.76,
+       "odds": 2.14,
+       "decimal-odds": 2.14,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 19.19166,
+       "available-amount": 73.65777,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.79,
-       "decimal-odds": 1.79,
+       "odds": 2.36,
+       "decimal-odds": 2.36,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-22T20:43:34.001Z",
-     "event-id": 35129695394200002,
-     "id": 35129698198501002,
-     "market-id": 35129698197100002,
-     "name": "Estoril-Praia (+2.0/2.5)",
+     "last-price-update-time": "2026-12-22T23:35:56.422Z",
+     "event-id": 35163931673200002,
+     "id": 35163933113601002,
+     "market-id": 35163933112300002,
+     "name": "Persita Tangerang (-0.0/0.5)",
      "status": "open",
-     "asian-handicap": "+2.0/2.5",
-     "volume": 11.768799999999999,
-     "event-participant-id": 35129695398100002
+     "asian-handicap": "-0.0/0.5",
+     "volume": 0.0,
+     "event-participant-id": 35163931675800002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 16,
-   "total | Total": 8,
-   "total | Away Team Total Goals": 3,
-   "total | 1st Half Total": 3,
-   "total | Home Team Total Goals": 2,
-   "other | Match Result and Total Goals": 2,
+   "handicap | Handicap": 6,
+   "total | Total": 5,
+   "total | 1st Half Total": 2,
    "one_x_two | Match Odds": 1,
    "both_to_score | Both Teams To Score": 1,
    "correct_score | Correct Score": 1,
    "half_time_full_time | Half Time/Full Time": 1,
    "other | Draw No Bet": 1,
-   "other | Odd or Even Total": 1,
-   "other | Double Chance": 1,
-   "other | Match Result and Both Teams To Score": 1,
-   "other | Half-time Result": 1
+   "other | Half-time Result": 1,
+   "other | Double Chance": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-22T20:43:55+00:00",
+  "last_seen_utc": "2026-12-23T00:59:26+00:00",
   "last_used": 344,
   "last_remaining": 156
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 8,
+  "allowance": 11,
   "remaining": 156,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -917,6 +913,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-22T20:43:58+00:00",
+ "finished_utc": "2026-12-23T00:59:26+00:00",
  "refresh_status": "published"
 }
