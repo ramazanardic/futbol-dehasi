@@ -1,7 +1,10 @@
 """League-scoped history for independent daily estimates."""
 
+from collections import defaultdict
 import csv
 import datetime as dt
+from functools import lru_cache
+import json
 from pathlib import Path
 from urllib.parse import urlsplit
 import pandas as pd
@@ -565,10 +568,32 @@ def resolve(b, groups, *, rfef_index=None):
     return (div, h, a), None
 
 
-def rates(home_games, away_games, league_games, day, elo_diff=0.0):
-    """Chronological (day, scored, conceded) tuples. Only use completed days."""
+GOL_KATSAYI = Path(__file__).resolve().parents[3] / "data" / "calibration" / "ilk_motor_gol.json"
+# Logaritmaları; "kendi/rakip" beklentisi hesaplanan takıma göredir. İlk üçünün çarpımı katsayısız beklentidir.
+GOL_GIRDI = ("lig_gol", "kendi_hucum", "rakip_savunma", "elo_fark_400", "kendi_savunma", "rakip_hucum")
+GOL_ALT, GOL_UST = 0.2, 4.2
+
+
+@lru_cache(maxsize=1)
+def _gol_katsayilari():
+    d = json.loads(GOL_KATSAYI.read_text(encoding="utf-8"))
+    return d["ev"], d["dep"]
+
+
+def elo_ekle(elo, home, away, hg, ag):
+    """Lig içi Elo'yu bir sonuçla ilerletir (yeni takım 0'dan başlar)."""
+    p = 1 / (1 + 10 ** (-(elo[home] - elo[away] + 60) / 400))
+    k = 20 * max(1, abs(hg - ag)) ** 0.5 * ((hg > ag) + 0.5 * (hg == ag) - p)
+    elo[home] += k
+    elo[away] -= k
+
+
+def gol_girdileri(home_games, away_games, league_games, day, elo_diff=0.0):
+    """(ev, deplasman) gol beklentisi girdileri, ``GOL_GIRDI`` sırasıyla; geçmiş yetersizse ``None``.
+
+    Oyunlar kronolojik (gün, atılan, yenilen); yalnız ``day`` öncesi kullanılır.
+    """
     import numpy as np
-    import math
 
     games = [g for g in league_games if g[0] < day][-400:]
     if not games:
@@ -583,56 +608,64 @@ def rates(home_games, away_games, league_games, day, elo_diff=0.0):
         weights = np.exp([-((day - g[0]).days) / 180 for g in recent])
         gf, ga = np.average([g[1:] for g in recent], axis=0, weights=weights)
         n = len(recent)
-        return (gf * n + 6 * avg) / (n + 6), (ga * n + 6 * avg) / (n + 6)
+        return (gf * n + 6 * avg) / (n + 6) / avg, (ga * n + 6 * avg) / (n + 6) / avg
 
     h, a = form(home_games), form(away_games)
     if h is None or a is None:
         return None
-    tilt = math.exp(max(-0.35, min(0.35, elo_diff / 800)))
-    return (
-        min(4.2, max(0.2, home * h[0] * a[1] / avg**2)) * tilt,
-        min(4.2, max(0.2, away * a[0] * h[1] / avg**2)) / tilt,
-    )
+    lh, la, hf, hs, af, as_ = np.log(np.clip([home, away, *h, *a], 0.05, None))
+    e = elo_diff / 400
+    return (lh, hf, as_, e, hs, af), (la, af, hs, -e, as_, hf)
 
 
-def _estimate_grid(group, home, away, day, elo):
+def gol_beklentisi(katsayi, girdi):
+    import numpy as np
+
+    return np.clip(np.exp(katsayi[0] + np.asarray(girdi) @ np.asarray(katsayi[1:])), GOL_ALT, GOL_UST)
+
+
+def rates(home_games, away_games, league_games, day, elo_diff=0.0):
+    """(ev, deplasman) beklenen gol; katsayılar geçmiş maçlardan öğrenilir (``scripts/ilk_motor_gol.py``)."""
+    x = gol_girdileri(home_games, away_games, league_games, day, elo_diff)
+    if x is None:
+        return None
+    return tuple(float(gol_beklentisi(k, g)) for k, g in zip(_gol_katsayilari(), x, strict=True))
+
+
+def _estimate_grid(group, home, away, day):
     import numpy as np
     from quantfoot.models.kapanis_motoru import _grid, DEFAULT_RHO
 
-    def games(team):
-        return [
-            (t.date(), x, y) if h == team else (t.date(), y, x)
-            for t, _, h, a, x, y in group.itertuples(index=False, name=None)
-            if team in (h, a)
-        ]
-
-    lg = [(t.date(), x, y) for t, _, _, _, x, y in group.itertuples(index=False, name=None)]
-    from quantfoot.data.elo_context import _canonical_club_key
-
-    eh, ea = (elo.get(t, elo.get(_canonical_club_key(t))) for t in (home, away))
-    diff = eh - ea if eh is not None and ea is not None else 0
-    means = rates(games(home), games(away), lg, day, diff)
+    games, lg, elo = defaultdict(list), [], defaultdict(float)
+    for t, _, h, a, x, y in group.itertuples(index=False, name=None):
+        if t.date() >= day:
+            continue
+        lg.append((t.date(), x, y))
+        games[h].append((t.date(), x, y))
+        games[a].append((t.date(), y, x))
+        elo_ekle(elo, h, a, x, y)
+    means = rates(games[home], games[away], lg, day, elo[home] - elo[away])
     if means is None:
         return None
     return _grid(np.array([means[0]]), np.array([means[1]]), DEFAULT_RHO)[0]
 
 
-def estimate(group, home, away, day, elo):
+def estimate(group, home, away, day):
     from quantfoot.models.kapanis_motoru import market_probabilities
 
-    grid = _estimate_grid(group, home, away, day, elo)
+    grid = _estimate_grid(group, home, away, day)
     if grid is None:
         return {}
     p = market_probabilities(grid[None])
     return {k: float(v[0]) for k, v in p.items()}
 
 
-def estimate_with_halves(group, home, away, day, elo, division=None):
+def estimate_with_halves(group, home, away, day, division=None):
     """İlk Motor skor tablosundan hem tam maç hem bağımsız istatistiksel yarı olasılıkları üretir."""
     from quantfoot.models.kapanis_motoru import market_probabilities
     from quantfoot.models import yari_motoru as ym
 
-    grid = _estimate_grid(group, home, away, day, elo)
+    grid = _estimate_grid(group, home, away, day)
     if grid is None:
         return {}, {}
     p = market_probabilities(grid[None])
