@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T09:31:33+00:00.
-Maç öncesi tahmin 1475, doğrulanmış sonuç 1295.
+Son kayıt turu (UTC) 2026-12-23T10:31:44+00:00.
+Maç öncesi tahmin 1475, doğrulanmış sonuç 1296.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-23 | Erzurum FK – Antalyaspor | 0-1 Gol | 6.42 | 8.83 | +37.54% |
+| 2026-12-23 | Erzurum FK – Antalyaspor | 0-1 Gol | 6.42 | 8.79 | +36.92% |
 | 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 + 3.5 Üst | 6.60 | 9.00 | +36.36% |
 | 2026-12-23 | Bandirmaspor – Gençlerbirligi SK | MS 1 + 2.5 Üst | 15.80 | 11.00 | -30.38% |
 | 2026-12-23 | Bandirmaspor – Gençlerbirligi SK | MS 1 + 1.5 Üst | 12.40 | 8.75 | -29.44% |
 | 2026-12-23 | Bandirmaspor – Gençlerbirligi SK | MS 1 + KG Var | 17.00 | 12.00 | -29.41% |
-| 2026-12-23 | Erzurum FK – Antalyaspor | 2.5 Alt + KG Yok | 3.41 | 4.39 | +28.74% |
-| 2026-12-23 | Erzurum FK – Antalyaspor | MS 1 + 2.5 Alt | 4.48 | 5.68 | +26.79% |
-| 2026-12-23 | Erzurum FK – Antalyaspor | 6+ Gol | 4.50 | 3.31 | -26.44% |
+| 2026-12-23 | Sivasspor – Samsunspor | MS 1 + 1.5 Üst | 34.50 | 24.45 | -29.13% |
+| 2026-12-23 | Erzurum FK – Antalyaspor | 2.5 Alt + KG Yok | 3.41 | 4.38 | +28.45% |
+| 2026-12-23 | Erzurum FK – Antalyaspor | MS 1 + 2.5 Alt | 4.48 | 5.73 | +27.90% |
+| 2026-12-23 | Sivasspor – Samsunspor | 2Y 1 | 16.40 | 11.90 | -27.44% |
 | 2026-12-23 | Erzurum FK – Antalyaspor | MS X + 3.5 Alt | 8.47 | 10.70 | +26.33% |
-| 2026-12-23 | Bandirmaspor – Gençlerbirligi SK | 2.5 Üst + KG Yok | 3.48 | 4.38 | +25.86% |
