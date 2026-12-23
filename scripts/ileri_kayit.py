@@ -956,17 +956,6 @@ def main(argv: list[str] | None = None) -> int:
             failed = True
             run["kaydet_hata"] = f"{type(exc).__name__}: {exc}"[:300]
             traceback.print_exc()
-    if "kaydet" in args.adim and not failed and bulten_gozlem is not None:
-        try:
-            from quantfoot.evaluation.meta_shadow import initial_forecaster, record as record_meta
-
-            run["meta_golge"] = record_meta(
-                ledger, lambda: dt.datetime.now(dt.timezone.utc), _version(),
-                initial=initial_forecaster(ROOT / "data"), observed=bulten_gozlem,
-            )
-        except Exception as exc:  # noqa: BLE001 - research cannot block settlement
-            run["meta_golge_hata"] = str(exc)[:300]
-            print(f"::warning::Meta kayıt atlandı: {exc}")
     if "sonuc" in args.adim:
         try:
             run.update(sonuc(ledger, now))
@@ -989,15 +978,6 @@ def main(argv: list[str] | None = None) -> int:
         from quantfoot.evaluation import lig_karnesi as LK
 
         written = IK.write_reports(ledger, args.rapor) + LK.yaz(ledger, args.rapor)
-        try:
-            from quantfoot.evaluation.meta_shadow import report as meta_report
-
-            path = args.rapor / "META_GOLGE.md"
-            path.write_text(meta_report(ledger), encoding="utf-8")
-            written.append(path)
-        except Exception as exc:  # noqa: BLE001
-            run["meta_rapor_hata"] = str(exc)[:300]
-            print(f"::warning::Meta rapor atlandı: {exc}")
         try:
             from quantfoot.evaluation import pro_xg_shadow
 

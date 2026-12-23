@@ -172,6 +172,15 @@ kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` al
 
 [14 Aralık 2026 sonuç denetimi ve araştırma dalları](SONUC_DENETIMI_2026_12_14.md)
 
+### Kaldırılan ve reddedilen denemeler (23 Aralık 2026)
+
+- **Meta model (`meta-v1`) kaldırıldı.** 22 pazarda motorla aynı olasılığı üretti (ör. 1,5 Alt/Üst log-loss 0,5730 / motor
+  0,5728). Eski `meta_golge.jsonl` kayıtları defterde durur, yenisi yazılmaz.
+- **Kaynak fiyatlarının ortalaması alınmadı.** Pinnacle + Betfair Borsası ortalaması: erken MS'de Pinnacle'dan iyi değil
+  (2.896 maç, −0,0032 [−0,0062, 0,0001]), kapanışta borsadan farksız (4.814 maç, −0,0001 [−0,0010, 0,0009]).
+- **Taze fiyat kanıtlı kazanç sağlar.** Pinnacle erken fiyattan kapanışa log-loss 0,0034 [0,0027, 0,0042] iyileşir (44.470
+  maç). Defter tahmini başlamadan ortanca 10,6 saat önce donar; uygulama son fiyatı kullanır.
+
 ### Maç kimliği
 
 Kaynaklar aynı takımı farklı yazar ("SS Monopoli" / "S.S. Monopoli 1966"). Tek kural `fixture_identity.same_fixture_names`:

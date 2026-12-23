@@ -85,7 +85,6 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 | [`quantfoot.evaluation.kor_pazar`](../src/quantfoot/evaluation/kor_pazar.py) | Forward-only evaluation of goal-market selections from a frozen prematch forecast. |
 | [`quantfoot.evaluation.lig_karnesi`](../src/quantfoot/evaluation/lig_karnesi.py) | Lig karnesi: ileriye dönük kayıttaki Nesine değer seçimlerinin lig lig ölçümü ve kaybettiren ligi dışlama kura |
 | [`quantfoot.evaluation.market_benchmark`](../src/quantfoot/evaluation/market_benchmark.py) | Does the model add information to the market? Pooling-weight test and closing-line value. |
-| [`quantfoot.evaluation.meta_shadow`](../src/quantfoot/evaluation/meta_shadow.py) | Prospective, research-only calibration. Does not create or approve picks. |
 | [`quantfoot.evaluation.metrics`](../src/quantfoot/evaluation/metrics.py) | Strictly proper scoring rules, calibration diagnostics, and betting risk-return metrics. |
 | [`quantfoot.evaluation.nesine_kayit`](../src/quantfoot/evaluation/nesine_kayit.py) | Sık Nesine oran kaydının GitHub kopyası (``data/nesine_kayit``): yazma, okuma, kapanış oranı. |
 | [`quantfoot.evaluation.performans_paneli`](../src/quantfoot/evaluation/performans_paneli.py) | Shared-fixture forward comparison and first-to-last observed Nesine movements. |

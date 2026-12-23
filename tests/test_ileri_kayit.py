@@ -640,8 +640,6 @@ def test_league_from_explicit_bulletin_mapping_only(tmp_path):
 def test_same_nesine_odds_record_a_fresh_evidence_window(tmp_path, monkeypatch):
     from types import SimpleNamespace
 
-    from quantfoot.evaluation.meta_shadow import record
-
     class FixedClock(dt.datetime):
         current = T0
 
@@ -661,8 +659,6 @@ def test_same_nesine_odds_record_a_fresh_evidence_window(tmp_path, monkeypatch):
     before, new = led.read("nesine")
     assert old == before and old["oranlar"] == new["oranlar"]
     assert new["bulten_gozlem_utc"] == IK.iso(later)
-    assert record(led, lambda: later, "test")["kayit"] == 1
-    assert not record(led, lambda: later, "test")["kayit"]
     assert not S.kaydet(led, refs, later, board, bulten_gozlem=later)["nesine_oran"]
 
 
