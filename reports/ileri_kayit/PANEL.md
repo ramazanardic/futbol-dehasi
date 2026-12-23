@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T17:17:14+00:00.
-Maç öncesi tahmin 1484, doğrulanmış sonuç 1316.
+Son kayıt turu (UTC) 2026-12-23T18:03:19+00:00.
+Maç öncesi tahmin 1484, doğrulanmış sonuç 1320.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 + 3.5 Üst | 9.09 | 13.00 | +43.01% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + 2.5 Üst | 13.30 | 19.00 | +42.86% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS X + 2.5 Üst | 23.60 | 33.50 | +41.95% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + KG Var | 14.65 | 20.65 | +40.96% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS X + 3.5 Üst | 23.15 | 32.50 | +40.39% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + 1.5 Üst | 9.65 | 13.30 | +37.82% |
-| 2026-12-23 | Al Hussein SC – Shabab Al-Ordon | MS 2 | 8.92 | 5.58 | -37.44% |
-| 2026-12-23 | Erzurum FK – Antalyaspor | 0-1 Gol | 6.42 | 8.79 | +36.92% |
-| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 + 3.5 Üst | 6.60 | 9.00 | +36.36% |
-| 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 + 2.5 Üst | 5.24 | 7.05 | +34.54% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | KG Var | 1.47 | 1.50 | +2.04% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | İY 1.5 Üst | 2.33 | 2.37 | +1.72% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | KG Yok | 1.75 | 1.72 | -1.71% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Üst | 1.81 | 1.84 | +1.66% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | 2Y KG Var | 2.86 | 2.90 | +1.40% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Alt | 1.44 | 1.42 | -1.39% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Alt | 1.58 | 1.56 | -1.27% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | Dep 1.5 Üst | 2.38 | 2.41 | +1.26% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Üst | 1.63 | 1.65 | +1.23% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | Dep 1.5 Alt | 1.21 | 1.20 | -0.83% |
