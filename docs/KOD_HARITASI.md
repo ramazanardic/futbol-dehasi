@@ -185,7 +185,9 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 
 | Modül | Görevi |
 | --- | --- |
+| [`quantfoot.uygulama.karne`](../src/quantfoot/uygulama/karne.py) | Karne ekranının verisini ileri kayıttan hazırlar. |
 | [`quantfoot.uygulama.kopru`](../src/quantfoot/uygulama/kopru.py) | Masaüstü arayüzünden Python işlemlerini çağırır. |
+| [`quantfoot.uygulama.ligler`](../src/quantfoot/uygulama/ligler.py) | Fiyat kaynağının lig kimliğini okunur lig adına çevirir. |
 | [`quantfoot.uygulama.logolar`](../src/quantfoot/uygulama/logolar.py) | Takım ve lig logolarını yükler ve önbelleğe alır. |
 | [`quantfoot.uygulama.motor`](../src/quantfoot/uygulama/motor.py) | Arayüzden mevcut tahmin motorlarını çalıştırır. |
 | [`quantfoot.uygulama.otomatik`](../src/quantfoot/uygulama/otomatik.py) | Veri güncellemesini ve analizlerin önceden hazırlanmasını yönetir. |
