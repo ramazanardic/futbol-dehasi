@@ -2,7 +2,7 @@
 from collections import defaultdict
 import datetime as dt
 
-from quantfoot.data.fixture_identity import fixture_key
+from quantfoot.data.fixture_identity import fixture_key, fixture_similarity, same_fixture_names
 from quantfoot.data.fixture_scope import excluded
 
 TSI = dt.timezone(dt.timedelta(hours=3))
@@ -74,6 +74,20 @@ def index_day(payload, day):
             except (KeyError, TypeError, ValueError, IndexError):
                 continue
     return {key: vals[0] for key, vals in matches.items() if len(vals) == 1 and seen_ids[vals[0]["livescore_event"]] == 1}
+
+
+def match_by_name(fixture, kickoff, index):
+    """Elle onaylı ad çifti yoksa: aynı dakikada başlayan, adı tutan TEK LiveScore maçı. Belirsizse None."""
+    home, away = str(fixture["home"]), str(fixture["away"])
+    scored = []
+    for (stamp, _), proof in index.items():
+        teams = proof["kaynak_takimlar"]
+        if stamp == kickoff and same_fixture_names(home, away, teams["home"], teams["away"]):
+            scored.append((fixture_similarity(home, teams["home"]) + fixture_similarity(away, teams["away"]), proof))
+    scored.sort(key=lambda item: -item[0])
+    if not scored or (len(scored) > 1 and scored[1][0] >= scored[0][0] - 0.1):
+        return None
+    return {**scored[0][1], "eslesme": "ad_benzerligi"}
 
 
 def secondary_targets(predictions):

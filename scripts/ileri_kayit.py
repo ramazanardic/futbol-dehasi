@@ -710,7 +710,7 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
         from quantfoot.evaluation.settlement import fetch_espn_result
 
         fetch_event = fetch_espn_result
-    from quantfoot.data.verified_results import fetch_day, index_day, secondary_targets
+    from quantfoot.data.verified_results import fetch_day, index_day, match_by_name, secondary_targets
     (results,) = ledger.read_canonical("sonuclar")
     done = {s["id"] for s in results}
     raw_results = ledger.read("sonuclar")
@@ -798,7 +798,7 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
                 stats.setdefault("ikincil_hata", []).append(date.isoformat())
                 payload = {}
             secondary[date] = index_day(payload, date)
-        proof = secondary[date].get(targets[mid])
+        proof = secondary[date].get(targets[mid]) or match_by_name(fixture, kickoff, secondary[date])
         if proof and proof["livescore_event"] not in used:
             received = clock()
             if received < now or received <= kickoff:

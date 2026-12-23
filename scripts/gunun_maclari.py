@@ -63,7 +63,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.data.fixture_scope import excluded
-from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity
+from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity, same_fixture_names
 from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
 
 TSI = dt.timezone(dt.timedelta(hours=3))
@@ -322,6 +322,9 @@ def st_guncelle(ctx: Ctx) -> str:
 
 def same_match(a: dict, b: dict) -> bool:
     gap = abs(_utc(a["kickoff_utc"]) - _utc(b["kickoff_utc"]))
+    if not gap and same_fixture_names(str(a["home"]), str(a["away"]), str(b["home"]), str(b["away"]),
+                                      a.get("x12"), b.get("x12")):
+        return True
     return gap <= dt.timedelta(minutes=MAX_GAP_MINUTES) and all(
         fixture_similarity(str(a[side]), str(b[side])) >= SAME_MATCH_SIM for side in ("home", "away")
     )

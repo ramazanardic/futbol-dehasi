@@ -347,6 +347,39 @@ class Ledger:
                 continue
             first = min(members)[1]
             duplicates.update({mid: first for mid in ids if mid != first})
+        # Aynı dakika, farklı yazım ("SS Monopoli" / "S.S. Monopoli 1966"): ad + fiyat kanıtı; kaynaklar çelişirse birleşmez.
+        from quantfoot.data.fixture_identity import same_fixture_names
+
+        slots = defaultdict(list)
+        for mid, row in predictions.items():
+            if mid in duplicates or excluded(row) or not all(row.get(k) for k in ("home", "away", "kayit_utc", "x12")):
+                continue
+            try:
+                slots[utc(row["kickoff_utc"])].append((utc(row["kayit_utc"]), mid))
+            except (KeyError, TypeError, ValueError):
+                continue
+        members_of = defaultdict(set)
+        for mid, base in duplicates.items():
+            members_of[base].add(mid)
+        for members in slots.values():
+            members.sort()
+            for i, (_, base) in enumerate(members):
+                if base in duplicates:
+                    continue
+                a = predictions[base]
+                for _, mid in members[i + 1:]:
+                    b = predictions[mid]
+                    if mid in duplicates or not same_fixture_names(
+                            a["home"], a["away"], b["home"], b["away"], a["x12"], b["x12"]):
+                        continue
+                    ids = {base, mid} | members_of[base] | members_of[mid]
+                    codes = set().union(*(by_id[x] for x in ids))
+                    providers = [field for field, _ in set().union(*(events[x] for x in ids))]
+                    leagues = {predictions[x]["lig"] for x in ids if predictions[x].get("lig")}
+                    if len(codes) > 1 or len(providers) != len(set(providers)) or len(leagues) > 1:
+                        continue
+                    duplicates.update({x: base for x in ids - {base}})
+                    members_of[base] = ids - {base}
         canonical = {code: duplicates.get(mid, mid) for code, mid in canonical.items()}
         return canonical, {mid: duplicates.get(base, base) for mid, base in duplicates.items()}
 

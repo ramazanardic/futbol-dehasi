@@ -172,6 +172,17 @@ kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` al
 
 [14 Aralık 2026 sonuç denetimi ve araştırma dalları](SONUC_DENETIMI_2026_12_14.md)
 
+### Maç kimliği
+
+Kaynaklar aynı takımı farklı yazar ("SS Monopoli" / "S.S. Monopoli 1966"). Tek kural `fixture_identity.same_fixture_names`:
+başlama saati birebir aynıyken bir taraf kesin aynıysa ya da iki tarafın adı benzeyip 1X2 olasılıkları 0,03 içinde
+tutuyorsa tek maçtır; 0,15'i aşan fiyat çelişkisi her zaman reddeder. Günlük liste (`group_references`), defter
+(`nesine_identities`) ve LiveScore sonucu (`verified_results.match_by_name`) aynı kuralı kullanır.
+
+23 Aralık 2026 ölçümü: sağlayıcı adı bilinen 1.136 sonuçta 1.110 doğru, 0 yanlış; doğru maç havuzdan çıkarılınca da
+0 yanlış. Defterdeki 32 mükerrer maç birleşti. Adla bulunan sonuçlar defterde `eslesme: ad_benzerligi` taşır.
+Sınır: örnek, adı zaten çözülebilmiş maçlardan oluşur; belirsiz maç sonuçsuz bırakılır.
+
 ## Nesine kayıtlarının saklanması
 
 `ileri-kayit` işinin `python scripts/ileri_kayit.py --adim sikistir` adımı, TSİ ile kapanmış ayları ve 32 MiB'a ulaşan düz Nesine dosyalarını arşivler. Günlük kör pazar arşivi ayrı çalışır.

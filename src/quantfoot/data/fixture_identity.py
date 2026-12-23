@@ -1,5 +1,7 @@
 """Provider aliases and kickoff tolerance for fixture matching."""
 
+from functools import lru_cache
+
 MAX_GAP_MINUTES = 30
 
 _FIXTURE_NAME_ALIASES = {
@@ -77,10 +79,35 @@ def _fixture_name(name: str) -> str:
     return _FIXTURE_NAME_ALIASES.get(_norm(name), name)
 
 
+@lru_cache(maxsize=65536)
 def fixture_similarity(a: str, b: str) -> float:
     from quantfoot.data.match_dossier import name_similarity
 
     return name_similarity(_fixture_name(a), _fixture_name(b))
+
+
+def _fair(x12):
+    try:
+        inverse = [1 / float(v) for v in x12]
+        return [v / sum(inverse) for v in inverse] if len(inverse) == 3 and min(inverse) > 0 else None
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+
+
+def same_fixture_names(home_a, away_a, home_b, away_b, x12_a=None, x12_b=None) -> bool:
+    """Başlama saati BİREBİR aynı iki kayıt tek maç mı? Saat eşitliğini çağıran denetler.
+
+    Bir takım aynı anda iki maç oynamaz: bir taraf kesin aynıysa öbür tarafın yazım farkı hoş görülür. Kesin değilse
+    iki kaydın 1X2 olasılıkları da tutmalıdır. Açıkça çelişen fiyat her durumda reddeder.
+    Eşikler 1.497 kayıtlı maçta ölçüldü (23 Ara 2026): docs/SISTEM_HARITASI.md, "Maç kimliği".
+    """
+    fair_a, fair_b = _fair(x12_a), _fair(x12_b)
+    gap = max(abs(p - q) for p, q in zip(fair_a, fair_b)) if fair_a and fair_b else None
+    if gap is not None and gap > 0.15:
+        return False
+    low, high = sorted((fixture_similarity(home_a, home_b), fixture_similarity(away_a, away_b)))
+    return low >= 0.80 or (low >= 0.40 and (high >= 0.95 or (high >= 0.75 and gap is not None and gap <= 0.03)))
+
 
 def fixture_key(row):
     """Exact normalized pair. Matching also requires the same kickoff and compatible IDs."""
