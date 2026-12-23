@@ -30,6 +30,7 @@ def test_two_uncertain_sides_need_matching_prices():
     (("Al-Riffa", "Al-Muharraq"), ("East Riffa", "Al Khalidiyah")),
     (("Al Riyadh Saudi Club", "Al Hilal Saudi Club"), ("Al Ittihad Saudi Club", "Al Shabab Saudi Club")),
     (("Doncaster", "Bromley"), ("Chester FC", "Chorley")),
+    (("Farnham Town", "Dagenham and Redbridge FC"), ("Fakenham Town", "Redbridge")),
 ])
 def test_lookalike_fixtures_stay_apart(a, b):
     assert not same_fixture_names(*a, *b)

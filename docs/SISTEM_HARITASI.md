@@ -181,7 +181,9 @@ tutuyorsa tek maçtır; 0,15'i aşan fiyat çelişkisi her zaman reddeder. Günl
 
 23 Aralık 2026 ölçümü: sağlayıcı adı bilinen 1.136 sonuçta 1.110 doğru, 0 yanlış; doğru maç havuzdan çıkarılınca da
 0 yanlış. Defterdeki 32 mükerrer maç birleşti. Adla bulunan sonuçlar defterde `eslesme: ad_benzerligi` taşır.
-Sınır: örnek, adı zaten çözülebilmiş maçlardan oluşur; belirsiz maç sonuçsuz bırakılır.
+Bu örnek, adı zaten çözülebilmiş maçlardan oluştuğu için iyimserdi: ilk canlı turda bulunan 132 sonucun biri yanlıştı
+("Farnham Town – Dagenham & Redbridge" yerine "Fakenham Town – Redbridge"). O satır `result_conflict` ile geçersiz
+sayıldı ve hiçbir tarafı kesin olmayan eşleşmede ad eşiği 0,80'den 0,86'ya çıktı. Belirsiz maç sonuçsuz bırakılır.
 
 ## Nesine kayıtlarının saklanması
 

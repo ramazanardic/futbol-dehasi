@@ -106,7 +106,7 @@ def same_fixture_names(home_a, away_a, home_b, away_b, x12_a=None, x12_b=None) -
     if gap is not None and gap > 0.15:
         return False
     low, high = sorted((fixture_similarity(home_a, home_b), fixture_similarity(away_a, away_b)))
-    return low >= 0.80 or (low >= 0.40 and (high >= 0.95 or (high >= 0.75 and gap is not None and gap <= 0.03)))
+    return low >= 0.86 or (low >= 0.40 and (high >= 0.95 or (high >= 0.75 and gap is not None and gap <= 0.03)))
 
 
 def fixture_key(row):
