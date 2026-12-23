@@ -189,7 +189,7 @@ def direct_fair(ref: Mapping[str, Any]) -> dict[str, float]:
 
 
 def _matched_refs(match: Mapping[str, Any], refs: Iterable[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
-    from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
+    from quantfoot.data.fixture_identity import fixture_similarity as name_similarity, same_nesine_fixture
 
     ko = _utc(match.get("kickoff_utc"))
     if excluded(match):
@@ -200,7 +200,7 @@ def _matched_refs(match: Mapping[str, Any], refs: Iterable[Mapping[str, Any]]) -
             continue
         sh = name_similarity(str(match.get("home") or ""), str(r.get("home") or ""))
         sa = name_similarity(str(match.get("away") or ""), str(r.get("away") or ""))
-        if min(sh, sa) < nd.MIN_NAME_SCORE:
+        if min(sh, sa) < nd.MIN_NAME_SCORE and not same_nesine_fixture(match, r):
             continue
         rko = _utc(r.get("kickoff_utc"))
         if not ko or not rko or abs((ko - rko).total_seconds()) / 3600 > nd.MAX_KICKOFF_GAP_H:

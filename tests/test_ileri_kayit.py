@@ -667,8 +667,16 @@ def test_verified_fixture_pair_is_scoped_to_exact_code_league_names_and_kickoff(
     row = {"code": 3392102, "home": "AL Shabab (Sar)", "away": "Neom SC",
            "league": "Suudi Arabistan Pro Lig", "kickoff_utc": "2026-12-16T14:45:00+00:00"}
     assert S._pair_bulten(ref, [row]) == row
-    for wrong in ({"code": 3392103}, {"league": "Hazırlık"}, {"away": "Other Club"},
+    from quantfoot.data.verified_fixture_pairs import evidence_for
+
+    assert evidence_for(ref, row)
+    # Kanıt tablosu yalnız bu kod ve lige bağlıdır; aynı saat + kesin "Neom SC" ise maçı genel kural da tanır.
+    for other_id in ({"code": 3392103}, {"league": "Hazırlık"}):
+        assert evidence_for(ref, {**row, **other_id}) is None
+        assert S._pair_bulten(ref, [{**row, **other_id}]) == {**row, **other_id}
+    for wrong in ({"away": "Other Club"},
                   {"home": "AL Shabab (Sar) U19"}, {"kickoff_utc": "2026-12-16T14:46:00Z"}):
+        assert evidence_for(ref, {**row, **wrong}) is None
         assert S._pair_bulten(ref, [{**row, **wrong}]) is None
     assert S._pair_bulten({**ref, "kickoff_utc": "2026-12-16T14:44:00Z"}, [row]) is None
     assert S._pair_bulten({**ref, "home": ref["away"], "away": ref["home"]}, [row]) is None

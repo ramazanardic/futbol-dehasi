@@ -63,7 +63,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.data.fixture_scope import excluded
-from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity, same_fixture_names
+from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity, nesine_x12, same_fixture_names
 from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
 
 TSI = dt.timezone(dt.timedelta(hours=3))
@@ -691,15 +691,17 @@ def st_deger(ctx: Ctx) -> str:
         from quantfoot.markets import nesine_uyari as _nu
 
         fresh_refs = _nu.taze(refs, ctx.now, taze_dk=TAZE_FIYAT_SA * 60.0)
+        ms_oran = {(b["home"], b["away"], b["kickoff_utc"]): nesine_x12(b) for b in bulten}
         for _vr in ctx.value_rows:
-            _fairs = _nu._all_fair(_vr, _vr["selection"], fresh_refs)
+            _mac = {**_vr, "nesine_x12": ms_oran.get((_vr["home"], _vr["away"], _vr["kickoff_utc"]))}
+            _fairs = _nu._all_fair(_mac, _vr["selection"], fresh_refs)
             _vr["kaynak_kalite"] = (
                 _nu._kaynak_kalitesi(_vr["selection"], _fairs, ctx.now, TAZE_FIYAT_SA * 60.0)
                 if _fairs else "dogrulanmis_kaynak_yok"
             )
     paired = yari_pick_count = model_cand_count = 0
     for m in ctx.matches:
-        best = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulten)
+        best = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc, "x12": m.x12}, bulten)
         if best is None:
             continue
         paired += 1
@@ -765,7 +767,7 @@ def st_ilk_motor(ctx: Ctx) -> str:
         candidates = candidates[:ctx.args.en_fazla]
     linked = {}
     for m in ctx.matches:
-        hit = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulten)
+        hit = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc, "x12": m.x12}, bulten)
         if hit:
             linked.setdefault(str(hit["code"]), []).append(m)
     groups = history(ROOT / "data", ctx.day, ctx.now)
@@ -927,7 +929,7 @@ def _research_fixtures(ctx: Ctx) -> list[Match]:
                 and any(b.get(k) for k in ("odds", "ek_odds", "yari_odds"))}
     linked = set()
     for match in matches:
-        hit = _pair_bulten({"home": match.home, "away": match.away, "kickoff_utc": match.kickoff_utc},
+        hit = _pair_bulten({"home": match.home, "away": match.away, "kickoff_utc": match.kickoff_utc, "x12": match.x12},
                            list(bulletin.values()))
         if hit:
             linked.add(str(hit["code"]))
@@ -1745,7 +1747,7 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
         bulletin = [b for b in ctx.extra["ilk_bulten"] if not excluded(b) and
                     any(b.get(k) for k in ("odds", "ek_odds", "yari_odds"))]
         ctx = replace(ctx, matches=[m for m in ctx.matches if _pair_bulten(
-            {"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulletin)])
+            {"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc, "x12": m.x12}, bulletin)])
     if ctx.matches or ctx.extra.get("bulten"):
         rpath = research_path(ctx)
         old = None

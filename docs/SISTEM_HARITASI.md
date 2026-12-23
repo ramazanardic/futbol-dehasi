@@ -204,6 +204,12 @@ başlama saati birebir aynıyken bir taraf kesin aynıysa ya da iki tarafın ad�
 tutuyorsa tek maçtır; 0,15'i aşan fiyat çelişkisi her zaman reddeder. Günlük liste (`group_references`), defter
 (`nesine_identities`) ve LiveScore sonucu (`verified_results.match_by_name`) aynı kuralı kullanır.
 
+Nesine bülteni de aynı kuralla bağlanır (`same_nesine_fixture`): iki ad da 0,80 benzemiyorsa (Nesine "B. Leverkusen",
+"W. Bromwich" yazar) saat birebir aynı ve kural tutuyorsa maç bağlanır; bu yolla birden çok aday çıkarsa hiçbiri
+bağlanmaz. 12-19 Aralık'ın 66 fiyat anında Nesine'ye bağlanan maç grubu 2.622'den 3.073'e çıktı (3.511 grubun %75'i →
+%88'i); eski bağların hiçbiri değişmedi, yeni bağlanan 139 ad çifti tek tek okundu, yanlış görülmedi. Başka maça ait olduğu
+bilinen 66.123 aynı saatli çiftte de yanlış kabul çıkmadı.
+
 23 Aralık 2026 ölçümü: sağlayıcı adı bilinen 1.136 sonuçta 1.110 doğru, 0 yanlış; doğru maç havuzdan çıkarılınca da
 0 yanlış. Defterdeki 32 mükerrer maç birleşti. Adla bulunan sonuçlar defterde `eslesme: ad_benzerligi` taşır.
 Bu örnek, adı zaten çözülebilmiş maçlardan oluştuğu için iyimserdi: ilk canlı turda bulunan 132 sonucun biri yanlıştı
