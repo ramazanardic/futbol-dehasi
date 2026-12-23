@@ -62,6 +62,11 @@ kadın maçı girmez), logoları 6 eşzamanlı indirir. "Bilgisayar açılınca 
 Araştırmanın boş kalan başlıklarını `data/takim_arastirmasi.py` doldurur: form, iç/dış, devrelere göre goller, son
 karşılaşmalar, golcüler ve kaleci, muhtemel eksikler, puan durumu, hedef ve seri. Son arşiv maçı 30 günden eski takım
 güncel sayılmaz, boş bırakılır. Bu bilgiler olasılıkları değiştirmez (`tests/test_takim_arastirmasi.py`).
+Günün bütün maçlarının haberlerini `yapay_zeka.py` NVIDIA'daki bir modele okutur (`NVIDIA_API_KEY` ortam değişkeni; yoksa
+kapalı): sakat/cezalı, muhtemel 11, hoca, hedef. Yalnız alıntısı haberde birebir geçen bilgi, kaynağı ve tarihiyle eklenir.
+Olasılıkları değiştirmez; ölçülmek üzere `yapay_zeka/kayit.jsonl`'e yazılır (`tests/test_uygulama_yapay_zeka.py`).
+Bilgisayar kapalıyken aynı araştırmayı saatte bir `haber-arastir` işi (`scripts/haber_arastir.py`, `NVIDIA_API_KEY` secret'ı)
+yapar ve `data/haber/<gün>.jsonl`'e ekler; uygulama güncellenince bunları kullanır, aynı maçı yeniden araştırmaz.
 Karne ekranı (`karne.py`) ileri kaydı okur: seçilen günün (varsayılan dün) pazar pazar doğru, yanlış ve modelin
 beklediği doğru sayısı, yanılan güvenli tahminler, tüm dönem ve olasılık dilimleri. Sayım `evaluation/ileri_kayit.py`
 fonksiyonlarındandır, günlük raporla aynıdır (`tests/test_uygulama_karne.py`). Lig adları `ligler.py` tablosundan.
@@ -90,6 +95,7 @@ Yapay zekâ araştırmadan önce `oto_arastirma` adımı ücretsiz kaynaklardan 
 | `oran-tazele` | Sürekli: tek çalıştırma ~5,5 sa döner, sonunda kendini yeniden başlatır; zincir koparsa 3 sa'te bir cron | Başlamasına 8 saatten az kalan maçların Smarkets + Matchbook fiyatını yarım saatte bir yeniler, saatte bir `ileri-kayit`'i başlatır (GitHub cron'u güvenilmez: 11 Ara'da 15 global-odds cron'undan 3'ü çalıştı). Herkese açık repoda ücretsiz, oran API'lerinde kota yok |
 | `ileri-kayit` | Saatte bir: oran-tazele döngüsü fiyat yeniledikten sonra başlatır; :47 cron'u yedek | İleriye dönük tahmin defteri: maç öncesi tahmin, fiyat ve Nesine seçimlerini, maç sonrası ESPN skorunu yazar, özeti üretir, commit eder (bölüm 8) |
 | `ilk11-guncelle` | oran-tazele döngüsü bakılacak maç varken başlatır; 15 dk'lık cron yedek | ESPN ilk 11'inden eksik düzenli oyuncuları bulur, `kadro.jsonl`'e yazar (bölüm 8) |
+| `haber-arastir` | oran-tazele döngüsü saatte bir başlatır; saatlik cron yedek | Önümüzdeki 24 saatin maç haberlerini NVIDIA modeline okutur, `data/haber/` dosyalarına ekler (`scripts/haber_arastir.py`) |
 | `xg-guncelle` | Günlük 07:37 UTC (cron_yedek 26 sa'te bir dener) | Understat xG'sini dener, pazartesi arşivi yeniler |
 | `arsiv-guncelle` | Günlük 06:17 ve 22:41 UTC (cron_yedek 26 sa'te bir dener) | Oynanan maçları `data/matches.csv`'ye, ESPN maç özetlerini `data/arsiv/espn_istatistik.csv.gz`'ye ekler |
 | `haftalik-karne` | Pazartesi 02:41 UTC (cron_yedek yedek) | `reports/ileri_kayit/HAFTALIK.md` haftalık karne |

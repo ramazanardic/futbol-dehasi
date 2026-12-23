@@ -1,0 +1,49 @@
+name: haber-arastir
+
+# Önümüzdeki 24 saatin maç haberlerini NVIDIA modeline okutur (scripts/haber_arastir.py); bilgisayar kapalıyken de çalışır.
+# Yalnız data/haber yazar. Asıl tetik oran-tazele döngüsüdür (saatte bir); cron yedektir.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haber-arastir
+  cancel-in-progress: false
+
+jobs:
+  haber:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install
+        run: pip install -c requirements-lock.txt requests numpy scipy pandas filelock lightgbm scikit-learn lxml
+      - name: Haberleri araştır
+        timeout-minutes: 28
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          git pull -q --ff-only || true   # kuyrukta beklerken gelen en yeni maç listesi ve haberler
+          python scripts/haber_arastir.py
+      - name: Commit
+        timeout-minutes: 3
+        run: |
+          git config user.name "haber-arastir-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/haber && git add data/haber
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "data(haber): $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            sleep 5
+          done
+          exit 1

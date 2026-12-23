@@ -1,7 +1,7 @@
 """Uygulamanın kendiliğinden yaptığı işler: veri güncelleme (yalnız git fetch/merge), maç analizlerini önceden
 hazırlama, Windows ile başlama ve GitHub otomasyon durumu.
 
-Hiçbiri depoya yazmaz, push etmez, sır kullanmaz. Zaman ve git dışarıdan verilebilir (testler sahteler).
+Hiçbiri depoya yazmaz, push etmez, sır kullanmaz (haber okuyan yapay zekâ ayrı: ``yapay_zeka.py``). Zaman ve git dışarıdan verilebilir (testler sahteler).
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from quantfoot.uygulama import yollar
 
 _GIZLI = 0x08000000 if sys.platform == "win32" else 0  # CREATE_NO_WINDOW: pythonw altında konsol açılmasın
 
-VARSAYILAN_AYAR = {"guncelleme_dk": 15, "oto_arastirma": True}
+VARSAYILAN_AYAR = {"guncelleme_dk": 15, "oto_arastirma": True, "yapay_zeka": True}
 ARALIKLAR = (5, 10, 15, 30, 60)
 PENCERE_SA = 24           # önceden hazırlanan maçlar: önümüzdeki 24 saatte başlayanlar
 YAKIN_SA = 6              # bu kadar kalan maç önce hazırlanır ve fiyat/ilk 11 değiştikçe yenilenir

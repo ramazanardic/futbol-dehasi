@@ -126,6 +126,7 @@ jobs:
                  || { [ "${keskin:-0}" -gt 0 ] && [ "$gecen" -ge $(( KESKIN_KAYIT_DK * 60 )) ]; }; then
                 gh workflow run ileri-kayit.yml --ref main --repo "$GITHUB_REPOSITORY" \
                   && son_kayit=$(date +%s) || echo "ileri-kayit başlatılamadı"
+                gh workflow run haber-arastir.yml --ref main --repo "$GITHUB_REPOSITORY" || echo "haber-arastir başlatılamadı"
               fi
             else
               git fetch -q --depth=1 origin main && git reset -q --hard origin/main || true

@@ -18,7 +18,7 @@ import uuid
 from typing import Any, Callable
 
 from quantfoot.uygulama import karne as karne_verisi
-from quantfoot.uygulama import motor, otomatik, yollar
+from quantfoot.uygulama import motor, otomatik, yapay_zeka, yollar
 from quantfoot.uygulama.logolar import Logolar
 
 LISTE_TAZE_SN = 15 * 60
@@ -504,9 +504,12 @@ class Api:
             return 0
         t0 = time.perf_counter()
         yapilan = 0
-        for s in self._hazirlik_plani():
+        plan = self._hazirlik_plani()
+        haber = self._haberleri_baslat(plan)
+        for s in plan:
             if self._dur.is_set() or not otomatik.ayar("oto_arastirma"):
                 break
+            haber[s["anahtar"]].wait()
             self._kullaniciyi_bekle()
             if self._hazirla(s):
                 yapilan += 1
@@ -537,6 +540,36 @@ class Api:
         finally:
             self._durum["hazirlanan"] = None
             self._it("durum", self.otomatik_durum())
+
+    def _haberleri_baslat(self, plan: list[dict[str, Any]]) -> dict[str, threading.Event]:
+        """Plandaki bütün maçların haberleri arka planda, aynı anda birkaçı okunur; maç hazırlanmadan kendi haberi beklenir."""
+        bitti = {s["anahtar"]: threading.Event() for s in plan}
+        sira, kilit = iter(plan), threading.Lock()
+
+        def calis() -> None:
+            while True:
+                with kilit:
+                    s = next(sira, None)
+                if s is None:
+                    return
+                try:
+                    if not self._dur.is_set() and otomatik.ayar("oto_arastirma"):
+                        self._yapay_zeka(s)
+                finally:
+                    bitti[s["anahtar"]].set()
+
+        for _ in range(min(yapay_zeka.ES_ZAMANLI, len(plan))):
+            threading.Thread(target=calis, daemon=True, name="haber").start()
+        return bitti
+
+    def _yapay_zeka(self, s: dict[str, Any]) -> None:
+        """Haberleri modele okutur; motor kilidi dışında çalışır, düşerse maç yine hazırlanır."""
+        if not self._ag or not otomatik.ayar("yapay_zeka"):
+            return
+        try:
+            yapay_zeka.arastir(s, self._simdi())
+        except Exception as exc:  # noqa: BLE001 - ağ, kota ya da bozuk yanıt
+            yollar.gunluge_yaz("Yapay zekâ araştırması", exc)
 
     def _satir_hazir(self, s: dict[str, Any], now: dt.datetime) -> bool:
         kayit = otomatik.hazir_oku(s["anahtar"])
@@ -575,6 +608,7 @@ class Api:
         a = yollar.ayarlar()
         return {"guncelleme_dk": int(otomatik.ayar("guncelleme_dk")), "aralik_secenekleri": list(otomatik.ARALIKLAR),
                 "oto_arastirma": bool(otomatik.ayar("oto_arastirma")), "windows_baslat": otomatik.baslangicta_acik(),
+                "yapay_zeka": bool(otomatik.ayar("yapay_zeka")), "yapay_zeka_anahtar": bool(yapay_zeka.anahtar()),
                 "marka_klasoru": a.get("marka_klasoru"),
                 "marka_var": (yollar.Path(a.get("marka_klasoru") or "") / "logolar").is_dir(),
                 "durum_klasoru": str(yollar.durum_klasoru())}
@@ -589,6 +623,8 @@ class Api:
                 yollar.ayar_kaydet(oto_arastirma=bool(deger))
                 if deger:
                     self._hazirla_uyandir.set()
+            elif ad == "yapay_zeka":
+                yollar.ayar_kaydet(yapay_zeka=bool(deger))
             elif ad == "windows_baslat":
                 otomatik.baslangic_ayarla(bool(deger))
             elif ad == "marka_klasoru":
