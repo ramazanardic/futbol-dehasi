@@ -122,3 +122,13 @@ def test_csv_okuyucu_dosyayi_bulur():
     # Tarama boş liste döndürüp sessizce geçmesin.
     assert any(p.name == "maclar.csv.gz" for p in _csv_dosyalari())
     assert _jsonl_dosyalari()
+
+
+def test_isaretsiz_espn_kadin_ligleri_kimlikten_elenir():
+    from quantfoot.data.fixture_scope import excluded
+
+    for lig in ("20955", "23633", "23286", "22060", "22946"):
+        assert excluded({"uid": f"s:600~l:{lig}~e:1", "name": "Toulouse at Paris Saint-Germain"})
+        assert excluded({"l": lig, "h": "Paris Saint-Germain", "a": "Toulouse"})
+    assert excluded({"league": "USL Super League"})
+    assert not excluded({"uid": "s:600~l:3955~e:1", "league": "Greek Super League"})

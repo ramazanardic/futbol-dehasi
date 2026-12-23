@@ -17,6 +17,7 @@ import time
 import uuid
 from typing import Any, Callable
 
+from quantfoot.uygulama import karne as karne_verisi
 from quantfoot.uygulama import motor, otomatik, yollar
 from quantfoot.uygulama.logolar import Logolar
 
@@ -34,6 +35,7 @@ class Api:
         self._is_kilidi = threading.Lock()
         self._motor_kilidi = threading.RLock()  # gunun_maclari modül önbellekleri iş parçacığı güvenli değil
         self._liste_yenilenen: set[str] = set()
+        self._karne_hesaplaniyor = False
         self._takimlar: list[dict[str, str]] | None = None
         self._logolar: Logolar | None = None
         self._git: otomatik.Git | None = None
@@ -275,6 +277,47 @@ class Api:
             return True
         return False
 
+    # ------------------------------------------------------------------------------------------ karne
+    def karne(self, gun: str | None = None) -> dict[str, Any]:
+        """Bir günün karnesi (varsayılan dün). Defter yeni büyüdüyse son tablo hemen döner, yenisi arka planda
+        hesaplanıp ``karne`` olayıyla haber verilir."""
+        try:
+            veri, guncel = karne_verisi.hazir_tablo()
+            if veri is None:
+                veri, guncel = karne_verisi.tablo(), True
+            if not guncel:
+                self._karneyi_yenile()
+            k = karne_verisi.gun_karnesi(veri, gun, self._simdi())
+        except Exception as exc:  # noqa: BLE001 - ön yüz anlaşılır mesaj ve "Yeniden dene" gösterir
+            return {"hata": yollar.anlasilir_hata(exc, "Karne hazırlanamadı")}
+        # ESPN takım kimliği olmayan sonuçlarda (LiveScore, bekleyen maç) o günün listesindeki logo adresi
+        logolar = {}
+        for m in (yollar.json_oku(self._liste_yolu(k["gun"]), None) or {}).get("maclar") or []:
+            logolar.update({m.get("ev"): m.get("logo_ev"), m.get("dep"): m.get("logo_dep")})
+        for m in (*k["maclar"], *k["yanilan"]):
+            m["logo_ev"] = m["logo_ev"] or logolar.get(m["ev"])
+            m["logo_dep"] = m["logo_dep"] or logolar.get(m["dep"])
+        return {**k, "yenileniyor": not guncel}
+
+    def _karneyi_yenile(self) -> None:
+        with self._is_kilidi:
+            if self._karne_hesaplaniyor:
+                return
+            self._karne_hesaplaniyor = True
+
+        def is_() -> None:
+            try:
+                karne_verisi.tablo()
+            except Exception as exc:  # noqa: BLE001 - eski tablo ekranda kalır
+                yollar.gunluge_yaz("Karne yenilenemedi", exc)
+                return
+            finally:
+                with self._is_kilidi:
+                    self._karne_hesaplaniyor = False
+            self._it("karne", {})
+
+        threading.Thread(target=is_, daemon=True, name="karne").start()
+
     # ------------------------------------------------------------------------------------------ takım arama
     def _takim_dizini(self) -> list[dict[str, str]]:
         if self._takimlar is not None:
@@ -371,6 +414,7 @@ class Api:
         """Yeni commit geldi: bugün/yarın yeniden hesaplanıp ön yüze itilir (o sırada eski liste ekranda kalır).
         Elle güncellemede (``hesapla=False``) önbellek silinir, ön yüz listeyi kendisi yeniden ister."""
         self._takimlar = None
+        self._karneyi_yenile()
         if not hesapla:
             for p in yollar.alt_klasor("liste").glob("*.json"):
                 p.unlink(missing_ok=True)

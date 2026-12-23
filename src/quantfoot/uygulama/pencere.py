@@ -80,6 +80,56 @@ def _durum_kaydet(win, buyuk: dict) -> None:
         pass
 
 
+class KapanisKapisi:
+    """Pencere kapanırken ``evaluate_js`` / ``run_js`` WebView2'ye ulaşmaz.
+
+    Arka plan işleri ve pywebview'un kendi köprüsü (``js_bridge_call``) JS'i başka iş parçacıklarından çağırır;
+    kapanış araya girerse atılmış denetime ``Invoke`` edilir ve ObjectDisposedException yazılır. ``closing`` olayında
+    yeni çağrılar kesilir. Süren çağrı arayüz iş parçacığını beklediği için burada beklenmez: kapanış bir kez
+    ertelenir, süren çağrılar bitince pencere yeniden kapatılır."""
+
+    def __init__(self, win, en_fazla_sn: float = 3.0) -> None:
+        self._win = win
+        self._en_fazla_sn = en_fazla_sn
+        self._kosul = threading.Condition()
+        self._kapaniyor = False
+        self._suren = 0
+        self._zorla = False  # takılan çağrı pencereyi açık tutmasın
+        win.evaluate_js = self._sar(win.evaluate_js)
+        win.run_js = self._sar(win.run_js)
+
+    def _sar(self, fn):
+        def cagir(*args, **kwargs):
+            with self._kosul:
+                if self._kapaniyor:
+                    return None
+                self._suren += 1
+            try:
+                return fn(*args, **kwargs)
+            finally:
+                with self._kosul:
+                    self._suren -= 1
+                    self._kosul.notify_all()
+
+        return cagir
+
+    def kapaniyor(self) -> bool:
+        """``closing`` işleyicisi: False dönerse pywebview kapanışı iptal eder."""
+        with self._kosul:
+            ilk, self._kapaniyor = not self._kapaniyor, True
+            if self._suren == 0 or self._zorla:
+                return True
+        if ilk:
+            threading.Thread(target=self._bitince_kapat, daemon=True, name="kapanis").start()
+        return False
+
+    def _bitince_kapat(self) -> None:
+        with self._kosul:
+            self._kosul.wait_for(lambda: self._suren == 0, self._en_fazla_sn)
+            self._zorla = True
+        self._win.destroy()
+
+
 def main() -> int:
     if zaten_acik():
         return 0
@@ -97,12 +147,14 @@ def main() -> int:
         x=durum["x"], y=durum["y"], min_size=(1200, 760), background_color="#FFFFFF", text_select=True,
         maximized=durum["maximized"],
     )
+    kapi = KapanisKapisi(win)
     api._baglan(win)
     buyuk = {"on": durum["maximized"]}
     win.events.maximized += lambda *_: buyuk.update(on=True)
     win.events.restored += lambda *_: buyuk.update(on=False)
     win.events.closing += lambda *_: _durum_kaydet(win, buyuk)
     win.events.closing += lambda *_: api._durdur()
+    win.events.closing += kapi.kapaniyor
     basladi = threading.Event()
 
     def otomatik(*_) -> None:  # ön yüz yüklenince bir kez: açılış güncellemesi, logolar, önceden hazırlama
@@ -119,6 +171,7 @@ def main() -> int:
                 api.gunun_listesi(gun)
             except Exception:  # noqa: BLE001
                 pass
+        api.karne()
 
     threading.Thread(target=isit, daemon=True, name="isitma").start()
     simge = yollar.SIMGE if Path(yollar.SIMGE).is_file() else None

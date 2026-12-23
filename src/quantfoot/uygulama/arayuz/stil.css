@@ -285,6 +285,77 @@ h2.bolum { font-weight: 800; font-size: 22px; margin: 0 0 14px; letter-spacing: 
 .otomasyon [data-sonuc="failure"] .isaret-n { background: var(--fusya); }
 .otomasyon .ad-n { color: var(--murekkep); font-weight: 600; }
 
+/* ---------------------------------------------------------------- karne: doğru kobalt, kaçan fuşya, beklenen mürekkep çizgi */
+.kobalt-yazi { color: var(--kobalt); }
+.soluk-yazi { color: var(--gri); }
+.gun-sec { font-family: var(--mono); font-weight: 600; font-size: 13px; border: 1.5px solid var(--murekkep); border-radius: 999px; padding: 8px 14px;
+  background: var(--sayfa); color: var(--murekkep); }
+.gun-ok { border: 0; background: none; font-weight: 800; font-size: 22px; line-height: 1; padding: 6px 8px; }
+.gun-ok:hover { color: var(--kobalt); }
+.gun-ok:disabled { color: var(--yer); cursor: default; }
+.karne-ozet { display: grid; grid-template-columns: auto 1fr; gap: 10px 40px; align-items: end; padding: 26px 0 30px; border-bottom: 1px solid var(--cizgi); }
+.karne-ozet .bolu { color: var(--yer); font-size: .5em; letter-spacing: -.02em; }
+.karne-ozet .kahraman-metin .etiket { margin: 0 0 8px; color: var(--kobalt); }
+.karne-ozet .ozet-cumle { font-weight: 800; font-size: clamp(22px, 1.8vw, 32px); line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+.karne-ozet .ozet-maclar { margin: 12px 0 0; font-size: 17px; }
+.karne-ozet .not { margin: 4px 0 0; max-width: 90ch; }
+.izgara.karne-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.karne-tablo { width: 100%; border-collapse: collapse; }
+.karne-tablo th, .karne-tablo td { padding: 10px 0 10px 16px; border-bottom: 1px solid var(--cizgi); text-align: right; font-weight: 800; font-size: 17px; white-space: nowrap; }
+.karne-tablo th:first-child { padding-left: 0; text-align: left; font-weight: 700; font-size: 16px; }
+.karne-tablo thead th, .karne-tablo thead th:first-child { font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gri); }
+.karne-tablo .cubuk-h { width: 34%; }
+.karne-tablo td.soluk-yazi, .karne-tablo td.yer-tutucu { font-weight: 600; }
+.karne-tablo td.yorum { font-weight: 600; font-size: 14px; white-space: normal; }
+.karne-tablo th:last-child, .karne-tablo td:last-child { padding-right: 2px; }
+.bek-cubuk { position: relative; height: 8px; border-radius: 999px; background: var(--iz); }
+.bek-cubuk .gercek { display: block; height: 100%; border-radius: 999px; background: var(--kobalt); }
+.bek-cubuk .bek { position: absolute; top: -5px; width: 3px; height: 18px; margin-left: -1.5px; background: var(--murekkep); box-shadow: 0 0 0 1.5px var(--sayfa); }
+.lejant { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 13.5px; color: var(--gri); }
+.lejant .l-gercek { width: 18px; height: 8px; border-radius: 999px; background: var(--kobalt); }
+.lejant .l-bek { width: 3px; height: 16px; background: var(--murekkep); margin-left: 14px; }
+.karne-izgara .ipucu { font-size: 14px; margin: 10px 0 0; }
+.karne-izgara .not-satiri { margin: 16px 0 8px; }
+.yanilan-satir { display: grid; grid-template-columns: 58px minmax(0, 1fr) minmax(0, 1.5fr) 44px; gap: 16px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--cizgi); }
+.yanilan-satir .p { color: var(--fusya); font-size: 20px; }
+.yanilan-satir .secim-ad, .yanilan-satir .ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.yanilan-satir .mac-ad { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.yanilan-satir .mac-ad .ad { font-weight: 500; font-size: 15px; }
+.yanilan-satir .logo { width: 24px; height: 24px; font-size: 9px; }
+.yanilan-satir .skor { text-align: right; font-size: 17px; }
+.seri { display: flex; gap: 2px; margin-top: 16px; }
+.gun-sutun { flex: 1 1 0; min-width: 0; max-width: 76px; display: flex; flex-direction: column; align-items: center; gap: 5px; border: 0; background: none; padding: 6px 0; }
+.gun-sutun:hover, .gun-sutun[aria-pressed="true"] { background: #F2F4FF; }
+.gun-sutun .oran { font-weight: 800; font-size: 14px; }
+.gun-sutun .alan-c { position: relative; width: 20px; height: 150px; border-bottom: 1px solid var(--yer); }
+.gun-sutun .gercek { position: absolute; left: 0; right: 0; bottom: 0; background: var(--kobalt); border-radius: 4px 4px 0 0; }
+.gun-sutun .bek { position: absolute; left: -6px; right: -6px; height: 3px; margin-bottom: -1.5px; background: var(--murekkep); box-shadow: 0 0 0 1.5px var(--sayfa); }
+.gun-sutun .gun-ad, .gun-sutun .gun-n { font-family: var(--mono); font-weight: 600; font-size: 11px; color: var(--gri); white-space: nowrap; }
+.gun-sutun[aria-pressed="true"] .gun-ad { color: var(--murekkep); }
+.dilimler { margin-top: 40px; }
+.dilim-sec { margin: 14px 0 6px; }
+.karne-tablo.dilim th, .karne-tablo.dilim td { font-size: 15px; padding-left: 12px; }
+.karne-tablo.dilim th:first-child { font-size: 15px; padding-left: 0; }
+.karne-tablo.dilim thead th { font-size: 11px; letter-spacing: .04em; }
+.karne-tablo.dilim thead th:first-child { font-size: 11px; }
+.karne-tablo.dilim .cubuk-h { width: 22%; }
+.karne-tablo .toplam th, .karne-tablo .toplam td { border-top: 2px solid var(--murekkep); }
+.donem-not { margin: 14px 0 0; font-size: 15px; max-width: 90ch; }
+.karne-maclar { margin-top: 44px; }
+.karne-mac { display: grid; grid-template-columns: 54px minmax(0, 1fr) 84px minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.1fr) 128px; gap: 18px; align-items: center;
+  padding: 10px 4px; border-bottom: 1px solid var(--cizgi); }
+.karne-mac .saat { font-family: var(--mono); font-weight: 600; font-size: 14px; }
+.karne-mac .skor { font-size: 22px; line-height: 1.05; text-align: center; white-space: nowrap; }
+.karne-mac .iy { display: block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 0; color: var(--gri); }
+.karne-mac .mac-lig { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; letter-spacing: .03em; }
+.karne-mac .tahmin { display: flex; gap: 10px; justify-content: flex-end; min-width: 0; }
+.karne-mac .tahmin .ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sonuc { font-weight: 800; font-size: 15px; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.sonuc span { font-size: 19px; line-height: 1; width: 16px; text-align: center; }
+.sonuc.tuttu { color: var(--kobalt); }
+.sonuc.kacti { color: var(--fusya); }
+.sonuc.bekler { color: var(--gri); font-weight: 600; font-size: 14px; }
+
 .sekme, .dugme, .hap-grup button { white-space: nowrap; }
 
 @media (max-width: 1500px) {

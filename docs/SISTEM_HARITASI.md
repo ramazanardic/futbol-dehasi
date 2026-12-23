@@ -56,6 +56,9 @@ Kendiliğinden çalışır (`otomatik.py`): açılışta, 15 dakikada bir (ayarl
 `git fetch` + ileri sarma (yerel değişiklik varsa çekmez, push etmez); yeni commit gelirse listeyi yeniden hesaplar.
 Önümüzdeki 6 saatin maç analizlerini düşük öncelikle önceden hazırlar (ilk 11 gelince yeniler, geçmişe yazmaz,
 kadın maçı girmez), logoları 6 eşzamanlı indirir. "Bilgisayar açılınca başlat" isteğe bağlıdır (varsayılan kapalı).
+Karne ekranı (`karne.py`) ileri kaydı okur: seçilen günün (varsayılan dün) pazar pazar doğru, yanlış ve modelin
+beklediği doğru sayısı, yanılan güvenli tahminler, tüm dönem ve olasılık dilimleri. Sayım `evaluation/ileri_kayit.py`
+fonksiyonlarındandır, günlük raporla aynıdır (`tests/test_uygulama_karne.py`). Lig adları `ligler.py` tablosundan.
 Hata ayrıntısı `%LOCALAPPDATA%\FutbolDehasi\gunluk.txt`'ye yazılır (`tests/test_uygulama_otomatik.py`).
 
 ## 5. Günün tüm maçları (tek komut + web araştırması)
