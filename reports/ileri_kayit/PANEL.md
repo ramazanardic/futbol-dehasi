@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T01:00:03+00:00.
+Son kayıt turu (UTC) 2026-12-23T02:00:05+00:00.
 Maç öncesi tahmin 1466, doğrulanmış sonuç 1164.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,10 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-23 | Madura United – Persita Tangerang | Hnd(+1) 2 | 4.18 | 3.99 | -4.55% |
+| 2026-12-23 | Madura United – Persita Tangerang | MS 1 | 2.26 | 2.34 | +3.54% |
+| 2026-12-23 | Madura United – Persita Tangerang | MS 2 | 2.20 | 2.13 | -3.18% |
 | 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 2 | 2.54 | 2.46 | -3.15% |
+| 2026-12-23 | Madura United – Persita Tangerang | 2Y 1 | 2.50 | 2.57 | +2.80% |
+| 2026-12-23 | Madura United – Persita Tangerang | 2Y 2 | 2.45 | 2.39 | -2.45% |
+| 2026-12-23 | Madura United – Persita Tangerang | Hnd(+1) 1 | 1.25 | 1.28 | +2.40% |
+| 2026-12-23 | Madura United – Persita Tangerang | ÇŞ 1X | 1.25 | 1.28 | +2.40% |
 | 2026-12-23 | Machida Zelvia – Kashiwa Reysol | 2Y 2 | 2.77 | 2.71 | -2.17% |
-| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 | 2.00 | 2.04 | +2.00% |
-| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | 2Y 1 | 2.32 | 2.36 | +1.72% |
-| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | İY ÇŞ 1X | 1.09 | 1.10 | +0.92% |
-| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | İY ÇŞ X2 | 1.17 | 1.16 | -0.85% |
-| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS X | 2.83 | 2.84 | +0.35% |
+| 2026-12-23 | Madura United – Persita Tangerang | Dep 1.5 Alt | 1.38 | 1.41 | +2.17% |
