@@ -1,19 +1,19 @@
 {
- "started_utc": "2026-12-23T17:15:54+00:00",
+ "started_utc": "2026-12-23T17:45:54+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 19,
-  "smarkets_markets": 1530,
-  "smarkets_contracts": 1955,
-  "smarkets_markets_illiquid": 361,
-  "smarkets_references": 15,
+  "smarkets_events": 17,
+  "smarkets_markets": 1388,
+  "smarkets_contracts": 1768,
+  "smarkets_markets_illiquid": 294,
+  "smarkets_references": 16,
   "smarkets_references_ah": 6,
   "matchbook_events": 104,
   "matchbook_references": 16,
   "matchbook_references_ah": 15,
-  "polymarket_events": 58,
+  "polymarket_events": 51,
   "polymarket_references": 9,
-  "the_odds_api_references": 1,
+  "the_odds_api_references": 0,
   "references_total": 319,
   "usable_refreshed": 41
  },
@@ -22,34 +22,34 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-22T11:53:34.145522Z",
+   "created": "2026-12-06T17:19:26.996249Z",
    "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/turkey-cup/2026/12/23/17-30/galatasaray-sk-vs-mus-spor",
+   "full_slug": "/sport/football/greece-super-league/2026/12/23/18-00/olympiacos-vs-aek-athens",
    "hidden": false,
-   "id": "45515832",
+   "id": "45487546",
    "inplay_enabled": true,
-   "modified": "2026-12-23T17:14:10.400527Z",
-   "name": "Galatasaray vs Mus Spor",
-   "parent_id": "31134073",
+   "modified": "2026-12-23T17:43:53.392599Z",
+   "name": "Olympiacos vs AEK Athens",
+   "parent_id": "25509325",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "GAL vs. MUS",
-   "slug": "galatasaray-sk-vs-mus-spor",
+   "short_name": "OLY vs. AEK",
+   "slug": "olympiacos-vs-aek-athens",
    "special_rules": null,
    "start_date": "2026-12-23",
-   "start_datetime": "2026-12-23T17:30:00Z",
+   "start_datetime": "2026-12-23T18:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 52652,
-    "city": "Turkey",
-    "country_code": "TUR",
-    "country_name": "Turkey",
-    "latitude": 41.102869,
-    "longitude": 28.990419,
-    "name": "Ali Sami Yen Spor Kompleksi",
+    "capacity": 33334,
+    "city": "Greece",
+    "country_code": "GRC",
+    "country_name": "Greece",
+    "latitude": 37.946718,
+    "longitude": 23.664382,
+    "name": "Stadio Georgios Karaiskákis",
     "neutral": false
    }
   },
@@ -85,48 +85,48 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 19,
-   "CORRECT_SCORE | Correct score": 19,
-   "BTTS | Both teams to score": 19,
-   "OVER_UNDER | Over/under 0.5": 19,
-   "OVER_UNDER | Over/under 1.5": 19,
-   "OVER_UNDER | Over/under 2.5": 19,
-   "OVER_UNDER | Over/under 3.5": 19,
-   "OVER_UNDER | Over/under 4.5": 19,
-   "OVER_UNDER | Over/under 5.5": 19,
-   "OVER_UNDER | Over/under 6.5": 19,
-   "WINNER_AND_BTTS | Winner and both teams to score": 19,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 19,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 19,
-   "DOUBLE_CHANCE | Double chance": 19,
-   "WINNER_DNB | Draw No Bet": 19,
-   "HALF_FULL | Half-time/full-time": 17,
-   "SCORE_RANGE | Goal range": 17,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 17,
-   "EXACT_GOALS | Exact goals": 17,
-   "ODD_EVEN | Odd or even score": 17,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 17,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 17,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 17,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 17,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 17,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 17,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 17,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 17,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 17,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 17,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 17,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 16,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 15,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 15,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 15,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 15,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 15,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 15,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 15,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 15,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 15,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 14,
+   "WINNER_3_WAY | Full-time result": 17,
+   "CORRECT_SCORE | Correct score": 17,
+   "BTTS | Both teams to score": 17,
+   "OVER_UNDER | Over/under 0.5": 17,
+   "OVER_UNDER | Over/under 1.5": 17,
+   "OVER_UNDER | Over/under 2.5": 17,
+   "OVER_UNDER | Over/under 3.5": 17,
+   "OVER_UNDER | Over/under 4.5": 17,
+   "OVER_UNDER | Over/under 5.5": 17,
+   "OVER_UNDER | Over/under 6.5": 17,
+   "WINNER_AND_BTTS | Winner and both teams to score": 17,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 17,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 17,
+   "DOUBLE_CHANCE | Double chance": 17,
+   "WINNER_DNB | Draw No Bet": 17,
+   "HALF_FULL | Half-time/full-time": 15,
+   "SCORE_RANGE | Goal range": 15,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 15,
+   "EXACT_GOALS | Exact goals": 15,
+   "ODD_EVEN | Odd or even score": 15,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 15,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 15,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 15,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 15,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 15,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 15,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 15,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 15,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 15,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 15,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 15,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 15,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 14,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 14,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 14,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 14,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 14,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 14,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 14,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 14,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 14,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 13,
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 4,
    "BTTS_AND_OVER | Both teams to score and over/under 4.5": 4,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 1,
@@ -140,11 +140,11 @@
    "ASIAN_HANDICAP | Asian Handicap Olympiacos -1.0 / AEK Athens +1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Olympiacos -0.5 / AEK Athens +0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Olympiacos +0.5 / AEK Athens -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Olympiacos +1.0 / AEK Athens -1.0": 1,
    "HANDICAP_3_WAY | Handicap Olympiacos -2.0 / AEK Athens +2.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Olympiacos -1.0 / AEK Athens +1.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Olympiacos +1.0 / AEK Athens -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Olympiacos +2.0 / AEK Athens -2.0 (3-way)": 1,
-   "WIN_MARGIN | Winning margin": 1
+   "HANDICAP_3_WAY | Handicap Olympiacos +2.0 / AEK Athens -2.0 (3-way)": 1
   },
   "smarkets_contract": {
    "competitor_id": 184639,
@@ -167,46 +167,46 @@
    "506369369": {
     "bids": [
      {
-      "price": 5376,
-      "quantity": 19770443
-     },
-     {
       "price": 5348,
-      "quantity": 8391075
-     },
-     {
-      "price": 5319,
-      "quantity": 17760059
+      "quantity": 208127
      },
      {
       "price": 5291,
-      "quantity": 5750103
+      "quantity": 2541292
      },
      {
-      "price": 5181,
-      "quantity": 2117156
+      "price": 5236,
+      "quantity": 1848620
+     },
+     {
+      "price": 5155,
+      "quantity": 83752
+     },
+     {
+      "price": 5025,
+      "quantity": 6064800
      }
     ],
     "offers": [
      {
+      "price": 5376,
+      "quantity": 3107655
+     },
+     {
       "price": 5405,
-      "quantity": 2220167
+      "quantity": 1571324
+     },
+     {
+      "price": 5435,
+      "quantity": 2190581
      },
      {
       "price": 5464,
-      "quantity": 6815901
+      "quantity": 4039502
      },
      {
       "price": 5495,
       "quantity": 2628733
-     },
-     {
-      "price": 5525,
-      "quantity": 2234637
-     },
-     {
-      "price": 5556,
-      "quantity": 6664200
      }
     ]
    }
@@ -805,59 +805,98 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35191734096200002,
-   "id": 35198355582700002,
+   "event-id": 35188975381800002,
+   "id": 35188978608500002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-23T17:30:00.000Z",
+   "start": "2026-12-23T18:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "-1.0/1.5",
+   "asian-handicap": "-0.0/0.5",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
+   "back-overround": 107.28944,
+   "lay-overround": 91.96087,
    "number-of-winners": 1,
    "runners": [
     {
-     "prices": [],
-     "last-price-update-time": "2026-12-23T16:43:13.495Z",
-     "event-id": 35191734096200002,
-     "id": 35198355583601002,
-     "market-id": 35198355582700002,
-     "name": "Galatasaray SK (-1.0/1.5)",
+     "prices": [
+      {
+       "available-amount": 268.12011,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.19,
+       "decimal-odds": 1.19,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 102.08941,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.31,
+       "decimal-odds": 1.31,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-23T16:01:46.157Z",
+     "event-id": 35188975381800002,
+     "id": 35188978609900002,
+     "market-id": 35188978608500002,
+     "name": "Maghreb de Fès (-0.0/0.5)",
      "status": "open",
-     "asian-handicap": "-1.0/1.5",
+     "asian-handicap": "-0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35191734100800002
+     "event-participant-id": 35188975384600002
     },
     {
-     "prices": [],
-     "last-price-update-time": "2026-12-23T16:43:13.495Z",
-     "event-id": 35191734096200002,
-     "id": 35198355583901002,
-     "market-id": 35198355582700002,
-     "name": "Mus Spor (+1.0/1.5)",
+     "prices": [
+      {
+       "available-amount": 15.46625,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 4.3,
+       "decimal-odds": 4.3,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 101.98653,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 6.4,
+       "decimal-odds": 6.4,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-23T16:01:46.157Z",
+     "event-id": 35188975381800002,
+     "id": 35188978610101002,
+     "market-id": 35188978608500002,
+     "name": "Moghreb Athletic Tétouan (+0.0/0.5)",
      "status": "open",
-     "asian-handicap": "+1.0/1.5",
+     "asian-handicap": "+0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35191734101100002
+     "event-participant-id": 35188975385101002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 259,
-   "total | Total": 134,
-   "total | 1st Half Total": 50,
-   "one_x_two | Match Odds": 17,
-   "both_to_score | Both Teams To Score": 17,
-   "correct_score | Correct Score": 17,
-   "other | Draw No Bet": 17,
-   "other | Double Chance": 17,
-   "other | Half-time Result": 17,
-   "half_time_full_time | Half Time/Full Time": 7,
+   "handicap | Handicap": 241,
+   "total | Total": 125,
+   "total | 1st Half Total": 47,
+   "one_x_two | Match Odds": 16,
+   "both_to_score | Both Teams To Score": 16,
+   "correct_score | Correct Score": 16,
+   "other | Double Chance": 16,
+   "other | Draw No Bet": 16,
+   "other | Half-time Result": 16,
+   "half_time_full_time | Half Time/Full Time": 6,
    "other | Match Result and Total Goals": 2,
-   "to_qualify | To Qualify": 1,
    "other | Odd or Even Total": 1,
    "other | Match Result and Both Teams To Score": 1
   }
@@ -865,19 +904,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-23T17:16:35+00:00",
+  "last_seen_utc": "2026-12-23T17:46:34+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 2,
-  "allowance": 22,
+  "credits_spent": 0,
+  "allowance": 20,
   "remaining": 154,
   "markets": "h2h,totals",
-  "leagues_due": 1,
-  "leagues_priced": 1,
-  "matches_priced": 1,
+  "leagues_due": 0,
+  "leagues_priced": 0,
+  "matches_priced": 0,
   "window_min": [
    2.0,
    45.0
@@ -886,6 +925,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-23T17:16:35+00:00",
+ "finished_utc": "2026-12-23T17:46:37+00:00",
  "refresh_status": "published"
 }
