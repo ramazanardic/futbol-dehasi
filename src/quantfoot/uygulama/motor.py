@@ -741,8 +741,8 @@ def ilk_motor_analiz(ev: str, dep: str, day: dt.date, now: dt.datetime | None = 
         bilgi["saat"] = None
     return {
         "tur": "ilk_motor", "motor": "İlk Motor",
-        "motor_notu": ("Keskin fiyat yok: İlk Motor yerel arşivden (2023+) zaman ağırlıklı gol ortalamaları ve "
-                       "lig içi Elo ile, geçmiş maçlardan öğrenilmiş katsayılarla skor tablosu kurar; yarılar Yarı Motoru'nun İY | MS tablosundan. "
+        "motor_notu": ("Keskin fiyat yok: İlk Motor yerel arşivden (2023+) zaman ağırlıklı gol ortalamaları, "
+                       "lig içi Elo ve takımların geçmiş maç fiyatlarıyla, öğrenilmiş modelle skor tablosu kurar; yarılar Yarı Motoru'nun İY | MS tablosundan. "
                        "Günün maçları raporundaki fiyatsız maç yolu."),
         "mac": bilgi, "fiyat": None,
         "ana": {k: yuzde(duz.get(k)) for k in ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var")},

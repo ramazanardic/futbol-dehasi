@@ -151,6 +151,7 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 | [`quantfoot.models.gap_ratings`](../src/quantfoot/models/gap_ratings.py) | Edward Wheatcroft (2020) Generalised Attacking Performance (GAP) Ratings. |
 | [`quantfoot.models.gas_poisson`](../src/quantfoot/models/gas_poisson.py) | Koopman & Lit (2015, 2019) Dual-Signal Score-Driven (GAS) Poisson State-Space Goal Model. |
 | [`quantfoot.models.glicko2`](../src/quantfoot/models/glicko2.py) | Adaptive Glicko-2 rating system for association football with off-season RD inflation. |
+| [`quantfoot.models.gol_modeli`](../src/quantfoot/models/gol_modeli.py) | Fiyatı olmayan maçın gol beklentisi: doğrusal Poisson tabanı + LightGBM düzeltmesi. |
 | [`quantfoot.models.guven_kademesi`](../src/quantfoot/models/guven_kademesi.py) | Ölçülen isabete göre güven kademesini belirler. |
 | [`quantfoot.models.kalman`](../src/quantfoot/models/kalman.py) | Laplace-Extended Kalman Filter State-Space Poisson Goal/xG/SOT Model. |
 | [`quantfoot.models.gol_uzmani`](../src/quantfoot/models/gol_uzmani.py) | Üst, KG ve ortak olay için gölge model. |

@@ -366,18 +366,38 @@ def _verified_sample(root, day, observed_at, spec):
     return pd.DataFrame(output, columns=FIELDS)
 
 
-def history(root, day, observed_at=None):
+FIYAT = ["PiyasaEv", "PiyasaDep"]
+
+
+def _gecmis_fiyatlar(root):
+    """Oynanmış maçların oranlarından piyasanın gol beklentisi (``FIYAT`` sütunları)."""
+    from quantfoot.models.gol_modeli import fiyattan_gol
+
+    path = root / "matches.csv"
+    oran = ["OddHome", "OddDraw", "OddAway", "Over25", "Under25"]
+    if not path.exists() or not set(oran) <= set(pd.read_csv(path, nrows=0).columns):
+        return pd.DataFrame(columns=FIELDS[:4] + FIYAT)
+    q = pd.read_csv(path, usecols=FIELDS[:4] + oran, low_memory=False)
+    q["MatchDate"] = pd.to_datetime(q.MatchDate, errors="coerce").dt.normalize()
+    q[oran] = q[oran].apply(pd.to_numeric, errors="coerce")
+    q = q[q.MatchDate >= "2020-01-01"].dropna(subset=oran[:3])
+    q[FIYAT] = fiyattan_gol(q[oran[:3]].to_numpy(), q[oran[3:]].to_numpy())
+    return q[FIELDS[:4] + FIYAT].dropna().drop_duplicates(FIELDS[:4])
+
+
+def history(root, day, observed_at=None, ilk_yil=2023):
     root = Path(root)
+    ilk_gun = f"{ilk_yil}-01-01"
     wanted = _wanted_codes()
     legacy_day = legacy_archive_day(day, observed_at)
-    frames = [load_archive_history(root, before_day=legacy_day, min_year=2023)[FIELDS]]
+    frames = [load_archive_history(root, before_day=legacy_day, min_year=ilk_yil)[FIELDS]]
     for name in ("maclar", "eksik_ligler_son_2_sezon"):
         path = root / "arsiv" / (name + ".csv.gz")
         if not path.exists():
             continue
         for part in pd.read_csv(path, usecols=["tarih", "yarisma", "ev", "dep", "hg", "ag", "durum"], chunksize=100000):
             q = part.loc[
-                (part.durum == "FT") & part.yarisma.isin(wanted) & (part.tarih >= "2023-01-01"),
+                (part.durum == "FT") & part.yarisma.isin(wanted) & (part.tarih >= ilk_gun),
                 ["tarih", "yarisma", "ev", "dep", "hg", "ag"],
             ].copy()
             if len(q):
@@ -400,12 +420,13 @@ def history(root, day, observed_at=None):
         df[k] = pd.to_numeric(df[k], errors="coerce")
         df = df[(df[k] >= 0) & (df[k] % 1 == 0)]
     df = df.dropna(subset=FIELDS)
-    df = df[(df.MatchDate < pd.Timestamp(day)) & (df.MatchDate >= "2023-01-01")]
+    df = df[(df.MatchDate < pd.Timestamp(day)) & (df.MatchDate >= ilk_gun)]
     df = df[df._timed | (df.MatchDate < pd.Timestamp(legacy_day))].drop(columns=["_timed"])
     if df.empty:
         return {}
     df = df[~df.HomeTeam.map(blocked) & ~df.AwayTeam.map(blocked) & ~df.Division.map(lambda d: excluded({"league": d}))]
     df = df.drop_duplicates(FIELDS).drop_duplicates(FIELDS[:4], keep=False)
+    df = df.merge(_gecmis_fiyatlar(root), on=FIELDS[:4], how="left")
     return {k: g.sort_values("MatchDate", kind="stable") for k, g in df.groupby("Division")}
 
 
@@ -634,19 +655,17 @@ def rates(home_games, away_games, league_games, day, elo_diff=0.0):
 
 def _estimate_grid(group, home, away, day):
     import numpy as np
+    from quantfoot.models import gol_modeli
     from quantfoot.models.kapanis_motoru import _grid, DEFAULT_RHO
 
-    games, lg, elo = defaultdict(list), [], defaultdict(float)
-    for t, _, h, a, x, y in group.itertuples(index=False, name=None):
-        if t.date() >= day:
-            continue
-        lg.append((t.date(), x, y))
-        games[h].append((t.date(), x, y))
-        games[a].append((t.date(), y, x))
-        elo_ekle(elo, h, a, x, y)
-    means = rates(games[home], games[away], lg, day, elo[home] - elo[away])
-    if means is None:
+    durum = gol_modeli.LigDurumu()
+    for t, _, h, a, x, y, *fiyat in group.reindex(columns=FIELDS + FIYAT).itertuples(index=False, name=None):
+        if t.date() < day:
+            durum.ekle(t.date(), h, a, x, y, *fiyat)
+    girdi = durum.girdi(home, away, day)
+    if girdi is None:
         return None
+    means = gol_modeli.beklenti(girdi)
     return _grid(np.array([means[0]]), np.array([means[1]]), DEFAULT_RHO)[0]
 
 
