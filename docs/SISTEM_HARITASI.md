@@ -51,9 +51,10 @@ Masaüstü uygulaması (`src/quantfoot/uygulama/`, `scripts/uygulama_baslat.pyw`
 pywebview penceresi, HTTP sunucusu yok. Günün listesi `gunun_maclari` mac_listesi + kapanis adımlarıyla; maç
 analizi fiyat varsa Kapanış + Yarı Motoru, yoksa İlk Motor ve otomatik araştırma. Motoru değiştirmez, depo
 verisini yerinde okur; önbellek, geçmiş ve logolar `%LOCALAPPDATA%\FutbolDehasi` altında, depoya girmez.
-Fiyatsız maçın İlk Motor yolu (`data/engine_archive.py` `rates`): zaman ağırlıklı hücum/savunma ve lig içi Elo,
-katsayılar `scripts/ilk_motor_gol.py --fit` ile öğrenilir (`data/calibration/ilk_motor_gol.json`, ölçüm
-`reports/research/ilk_motor_gol.md`). Eski ClubElo çarpanı ölçümde zarar verdiği için kaldırıldı.
+Fiyatsız maçın İlk Motor yolu (`models/gol_modeli.py`): zaman ağırlıklı hücum/savunma ve lig içi Elo ile doğrusal
+taban, üstüne takımların geçmiş maç fiyatlarını da kullanan LightGBM düzeltmesi (yoksa yalnız taban). İkisi
+`scripts/ilk_motor_gol.py --fit` ile 2020'den bu yana öğrenilir (`data/calibration/ilk_motor_gol.json`,
+`ilk_motor_duzeltme.txt`; ölçüm `reports/research/ilk_motor_gol.md`), canlı girdiler 2023+ arşivdendir. Eski ClubElo çarpanı ölçümde zarar verdiği için kaldırıldı.
 Kadın futbolu kuralı listede ve yazılan maçta uygulanır (`tests/test_uygulama.py`).
 Kendiliğinden çalışır (`otomatik.py`): açılışta, 15 dakikada bir (ayarlanabilir) ve uykudan uyanınca yalnız
 `git fetch` + ileri sarma (yerel değişiklik varsa çekmez, push etmez); yeni commit gelirse listeyi yeniden hesaplar.
