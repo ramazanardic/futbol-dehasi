@@ -484,20 +484,28 @@ ARASTIRMA_SIRASI = ("form", "ic_dis", "lig_durumu", "aralarindaki", "sakat_cezal
 
 def arastirma_paketi(mac: Any, day: dt.date, now: dt.datetime, *, ag: bool = True) -> dict[str, Any]:
     """``oto_arastirma.build_auto_research``: yerel arşivden form, iç/dış, lig durumu, aralarındaki maçlar;
-    FPL'den Premier Lig sakatları; ESPN'den hakem, stat, açıklandıysa ilk 11 ve haberler."""
+    FPL'den Premier Lig sakatları; ESPN'den hakem, stat, açıklandıysa ilk 11 ve haberler. Boş kalan başlıkları
+    ``takim_arastirmasi`` (devreler, oyuncular, muhtemel eksikler, hedef, seri) doldurur."""
+    from quantfoot.data import takim_arastirmasi
     from quantfoot.data.oto_arastirma import build_auto_research
 
     gm = _gm()
     auto, _ = build_auto_research([mac], day, now, allow_network=ag)
     hit = auto.get(mac.key) or {}
-    bas = hit.get("arastirma") or {}
+    bas = dict(hit.get("arastirma") or {})
+    kaynaklar = list(hit.get("kaynaklar") or [])
+    ek = {k: v for k, v in takim_arastirmasi.basliklar(mac.home, mac.away, day, ag=ag).items()
+          if not gm._research_found(str(bas.get(k) or "").strip())}
+    if ek:
+        bas.update(ek)
+        kaynaklar.append(f"{takim_arastirmasi.KAYNAK} - {day.isoformat()}")
     basliklar = []
     for k in ARASTIRMA_SIRASI:
         etiket = gm.ARASTIRMA_BASLIKLARI.get(k, (k, ""))[0]
         metin = str(bas.get(k) or "").strip()
         basliklar.append({"anahtar": k, "baslik": etiket, "metin": metin if gm._research_found(metin) else ""})
     bulunan = sum(1 for b in basliklar if b["metin"])
-    return {"basliklar": basliklar, "kaynaklar": list(hit.get("kaynaklar") or []), "bulunan": bulunan,
+    return {"basliklar": basliklar, "kaynaklar": kaynaklar, "bulunan": bulunan,
             "toplam": len(basliklar)}
 
 

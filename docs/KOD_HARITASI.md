@@ -58,6 +58,7 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 | [`quantfoot.data.sharp_sources`](../src/quantfoot/data/sharp_sources.py) | Unified sharp odds aggregation: The Odds API v4, football-data fixtures, and freshness merging. |
 | [`quantfoot.data.shot_xg_lineup`](../src/quantfoot/data/shot_xg_lineup.py) | Shot-level geometric xG model, confirmed lineup/fatigue impact, and open-data adapters. |
 | [`quantfoot.data.soccerdata_bridge`](../src/quantfoot/data/soccerdata_bridge.py) | Integration bridge for probberechts/soccerdata (https://github.com/probberechts/soccerdata). |
+| [`quantfoot.data.takim_arastirmasi`](../src/quantfoot/data/takim_arastirmasi.py) | Takımların ESPN arşivindeki son maçlarından form, devre, oyuncu, eksik ve hedef bilgisi. |
 | [`quantfoot.data.takim_karantina`](../src/quantfoot/data/takim_karantina.py) | Eşleşmeyen takım adları için hafif karantina kuyruğu. |
 | [`quantfoot.data.understat`](../src/quantfoot/data/understat.py) | Understat gerçek xG — sayfadaki gömülü ``JSON.parse('...')`` bloklarını çözer (resmî API yok). |
 | [`quantfoot.data.veri_kesimi`](../src/quantfoot/data/veri_kesimi.py) | Ortak veri başlangıcından eski maç ve sezonları eler. |

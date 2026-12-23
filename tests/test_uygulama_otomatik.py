@@ -153,7 +153,7 @@ SATIRLAR = [
     _satir("b", "Galatasaray", "Konyaspor", 13, lig_kodu="T1", lig="Süper Lig"),
     _satir("c", "Gama United", "Delta Rovers", 12),
     _satir("k", "Arsenal Women", "Chelsea Women", 11, lig="WSL"),
-    _satir("z", "Zeta FC", "Eta FC", 20),  # 6 saatlik pencerenin dışında
+    dict(_satir("z", "Zeta FC", "Eta FC", 20), baslama_utc="2026-12-21T20:00:00+00:00"),  # 24 saatlik pencerenin dışında
 ]
 
 
@@ -162,6 +162,17 @@ def test_oncelik_sirasi_buyuk_lig_ve_gol_fiyati_once_kadin_ve_pencere_disi_yok()
     assert sira == ["b", "c", "a"]
     markali = otomatik.oncelik_sirasi(SATIRLAR, NOW, markada_var=lambda ad: ad == "Alfa Kent")
     assert [s["anahtar"] for s in markali][:2] == ["b", "a"]
+
+
+def test_uzak_mac_sona_kalir_ve_fiyat_degisince_arka_planda_yenilenmez():
+    uzak = _satir("u", "Galatasaray", "Konyaspor", 20, lig_kodu="T1", lig="Süper Lig")
+    assert [s["anahtar"] for s in otomatik.oncelik_sirasi([uzak, *SATIRLAR], NOW)] == ["b", "c", "a", "u"]
+    kayit = {"hazirlanma_utc": NOW.isoformat(), "surum": "eski"}
+    assert otomatik.uzak_yeterli(kayit, uzak, NOW + dt.timedelta(hours=1))
+    assert not otomatik.uzak_yeterli(None, uzak, NOW)
+    assert not otomatik.uzak_yeterli(kayit, SATIRLAR[0], NOW)  # yakın maç her değişiklikte yenilenir
+    eski = {"hazirlanma_utc": (NOW - dt.timedelta(hours=7)).isoformat()}
+    assert not otomatik.uzak_yeterli(eski, uzak, NOW)
 
 
 @pytest.fixture

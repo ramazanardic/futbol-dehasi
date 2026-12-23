@@ -496,7 +496,8 @@ class Api:
         now = self._simdi()
         satirlar = [s for gun in self._gunler() for s in self._liste_satirlari(gun)]
         sira = otomatik.oncelik_sirasi(satirlar, now, self._logo_deposu().markada_var)
-        return [s for s in sira if not self._satir_hazir(s, now)]
+        return [s for s in sira if not self._satir_hazir(s, now)
+                and not otomatik.uzak_yeterli(otomatik.hazir_oku(s["anahtar"]), s, now)]
 
     def _hazirlik_turu(self, bekleme: float = HAZIRLIK_BEKLEME_SN) -> int:
         if not otomatik.ayar("oto_arastirma"):

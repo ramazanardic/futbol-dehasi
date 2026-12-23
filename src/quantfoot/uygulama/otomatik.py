@@ -23,7 +23,9 @@ _GIZLI = 0x08000000 if sys.platform == "win32" else 0  # CREATE_NO_WINDOW: pytho
 
 VARSAYILAN_AYAR = {"guncelleme_dk": 15, "oto_arastirma": True}
 ARALIKLAR = (5, 10, 15, 30, 60)
-PENCERE_SA = 6            # önceden hazırlanan maçlar: önümüzdeki 6 saatte başlayanlar
+PENCERE_SA = 24           # önceden hazırlanan maçlar: önümüzdeki 24 saatte başlayanlar
+YAKIN_SA = 6              # bu kadar kalan maç önce hazırlanır ve fiyat/ilk 11 değiştikçe yenilenir
+UZAK_YENILEME_SA = 6      # daha uzaktaki maç yalnız bu kadar eskiyince yenilenir (maç başı ~10 sn işlemci)
 HAZIR_EN_ESKI_SA = 3      # hazır analiz bundan eskiyse (araştırma bayatlar) yeniden yapılır
 ILK11_DK = 80             # başlamaya bu kadar kala ilk 11 yoksa ESPN'e yeniden bakılır
 ILK11_YOKLAMA_DK = 15     # ... en fazla bu sıklıkla
@@ -197,12 +199,28 @@ def hazir_gecerli(kayit: dict[str, Any] | None, satir: dict[str, Any], now: dt.d
     return True
 
 
+def uzak(satir: dict[str, Any], now: dt.datetime) -> bool:
+    ko = dt.datetime.fromisoformat(str(satir["baslama_utc"]).replace("Z", "+00:00"))
+    return ko > now + dt.timedelta(hours=YAKIN_SA)
+
+
+def uzak_yeterli(kayit: dict[str, Any] | None, satir: dict[str, Any], now: dt.datetime) -> bool:
+    """Maça çok varken hazır analiz fiyat değişse de arka planda yenilenmez; açılırsa zaten yeniden hesaplanır."""
+    if not kayit or not uzak(satir, now):
+        return False
+    try:
+        yas = now - dt.datetime.fromisoformat(kayit["hazirlanma_utc"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return dt.timedelta(0) <= yas <= dt.timedelta(hours=UZAK_YENILEME_SA)
+
+
 BUYUK_LIGLER = {"E0", "SP1", "D1", "I1", "F1", "T1", "P1", "N1", "E1", "B1"}
 
 
 def oncelik_sirasi(satirlar: list[dict[str, Any]], now: dt.datetime,
                    markada_var: Callable[[str], bool] = lambda _ad: False) -> list[dict[str, Any]]:
-    """Önümüzdeki ``PENCERE_SA`` saatte başlayan maçlar: önce büyük lig / marka kitinde logosu olan, keskin gol fiyatı
+    """Önümüzdeki ``PENCERE_SA`` saatte başlayan maçlar: önce yakın olan, sonra büyük lig / marka kitinde logosu olan, keskin gol fiyatı
     olan ve fiyatı taze olan, sonra başlama saati. Kadın maçı (ya da doğrulanamayan) hiçbir zaman girmez."""
     from quantfoot.uygulama import motor
 
@@ -218,8 +236,8 @@ def oncelik_sirasi(satirlar: list[dict[str, Any]], now: dt.datetime,
             continue
         onemli = s.get("lig_kodu") in BUYUK_LIGLER or markada_var(s.get("ev")) or markada_var(s.get("dep"))
         puan = 2 * bool(onemli) + bool(s.get("gol_fiyati")) + (not s.get("eski_fiyat"))
-        adaylar.append((-puan, ko, s))
-    adaylar.sort(key=lambda x: (x[0], x[1]))
+        adaylar.append((uzak(s, now), -puan, ko, s))
+    adaylar.sort(key=lambda x: x[:3])
     return [s for *_, s in adaylar]
 
 
