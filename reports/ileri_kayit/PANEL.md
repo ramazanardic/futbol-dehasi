@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T06:16:48+00:00.
-Maç öncesi tahmin 1497, doğrulanmış sonuç 1164.
+Son kayıt turu (UTC) 2026-12-23T06:20:43+00:00.
+Maç öncesi tahmin 1465, doğrulanmış sonuç 1296.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,14 +12,14 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 168 | %57.1 | 0.5649 | 0.9532 |
-| Kapanış | 168 | %54.2 | 0.5576 | 0.9452 |
-| Öğrenen karışım | 168 | %53.6 | 0.5594 | 0.9470 |
-| Log-Pool karışım | 168 | %53.6 | 0.5577 | 0.9452 |
+| Pro | 170 | %57.1 | 0.5652 | 0.9541 |
+| Kapanış | 170 | %54.1 | 0.5577 | 0.9455 |
+| Öğrenen karışım | 170 | %53.5 | 0.5597 | 0.9477 |
+| Log-Pool karışım | 170 | %53.5 | 0.5579 | 0.9456 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0272 / +0.0312, 168 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0085, gün kümeli bootstrap 95% aralığı -0.0270 / +0.0316, 170 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1222; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 104.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1190; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 104.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 96 | 77/19 | 77/19 | 0.5034 / 0.5042 |
-| 2.5 Üst | 96 | 58/38 | 60/36 | 0.6782 / 0.6624 |
-| 3.5 Üst | 96 | 61/35 | 62/34 | 0.6302 / 0.6328 |
-| 4.5 Üst | 96 | 73/23 | 73/23 | 0.5345 / 0.5238 |
-| KG Var | 96 | 58/38 | 63/33 | 0.6717 / 0.6527 |
-| Ev 1.5 Üst | 96 | 52/44 | 56/40 | 0.6802 / 0.6900 |
-| Dep 1.5 Üst | 96 | 65/31 | 64/32 | 0.6017 / 0.6018 |
+| 1.5 Üst | 98 | 79/19 | 79/19 | 0.4981 / 0.4988 |
+| 2.5 Üst | 98 | 59/39 | 62/36 | 0.6766 / 0.6611 |
+| 3.5 Üst | 98 | 62/36 | 63/35 | 0.6286 / 0.6355 |
+| 4.5 Üst | 98 | 74/24 | 74/24 | 0.5378 / 0.5335 |
+| KG Var | 98 | 60/38 | 64/34 | 0.6701 / 0.6533 |
+| Ev 1.5 Üst | 98 | 54/44 | 57/41 | 0.6747 / 0.6873 |
+| Dep 1.5 Üst | 98 | 66/32 | 65/33 | 0.6038 / 0.6058 |
 
 ## Nesine oran hareketleri
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-23 | Ntugasaze FC – UPDF FC | MS 1 | 2.86 | 3.28 | +14.69% |
+| 2026-12-23 | Madura United – Persita Tangerang | Hnd(+1) 2 | 4.18 | 3.64 | -12.92% |
 | 2026-12-23 | Johor Darul Ta'zim – Selangor FA | MS 2 | 6.55 | 7.37 | +12.52% |
+| 2026-12-23 | Ntugasaze FC – UPDF FC | 2Y 1 | 2.98 | 3.35 | +12.42% |
 | 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 | 3.90 | 4.35 | +11.54% |
-| 2026-12-23 | Madura United – Persita Tangerang | Hnd(+1) 2 | 4.18 | 3.75 | -10.29% |
+| 2026-12-23 | Madura United – Persita Tangerang | MS 1 | 2.26 | 2.52 | +11.50% |
+| 2026-12-23 | Madura United – Persita Tangerang | MS 2 | 2.20 | 1.97 | -10.45% |
+| 2026-12-23 | Ntugasaze FC – UPDF FC | 2.5 Üst | 1.54 | 1.69 | +9.74% |
 | 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | Hnd(-2) 1 | 1.88 | 2.06 | +9.57% |
 | 2026-12-23 | Ajman Club – Al Wasl FC | 2Y 1 | 3.64 | 3.98 | +9.34% |
-| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | 2Y 2 | 12.40 | 11.25 | -9.27% |
-| 2026-12-23 | Johor Darul Ta'zim – Selangor FA | 2Y 2 | 5.54 | 6.05 | +9.21% |
-| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | Hnd(-2) 2 | 2.18 | 1.99 | -8.72% |
-| 2026-12-23 | Madura United – Persita Tangerang | MS 1 | 2.26 | 2.45 | +8.41% |
-| 2026-12-23 | Madura United – Persita Tangerang | MS 2 | 2.20 | 2.02 | -8.18% |

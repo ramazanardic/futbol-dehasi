@@ -1,27 +1,27 @@
 {
- "uretim_utc": "2026-12-23T06:18:25+00:00",
+ "uretim_utc": "2026-12-23T06:22:42+00:00",
  "kural": {
   "min_olasilik": 0.55,
   "taban_oran": 1.3
  },
  "toplam": {
-  "secim": 10,
-  "tuttu": 5,
-  "isabet": 0.5,
-  "oran": 1.569,
-  "getiri": -0.255,
-  "aralik": 0.4948,
-  "kar_birim": -2.55
+  "secim": 11,
+  "tuttu": 6,
+  "isabet": 0.5455,
+  "oran": 1.592,
+  "getiri": -0.1573,
+  "aralik": 0.4869,
+  "kar_birim": -1.73
  },
  "pazar": {
   "MS": {
-   "secim": 10,
-   "tuttu": 5,
-   "isabet": 0.5,
-   "oran": 1.569,
-   "getiri": -0.255,
-   "aralik": 0.4948,
-   "kar_birim": -2.55
+   "secim": 11,
+   "tuttu": 6,
+   "isabet": 0.5455,
+   "oran": 1.592,
+   "getiri": -0.1573,
+   "aralik": 0.4869,
+   "kar_birim": -1.73
   },
   "2.5": {
    "secim": 0
@@ -95,6 +95,23 @@
    "lig": "I1",
    "oran": 1.3,
    "pinnacle_oran": 1.27,
+   "secim": "MS 2",
+   "tuttu": 1
+  },
+  {
+   "adil_p": 0.55771,
+   "away": "Hiroshima Sanfrecce FC",
+   "buro": "onexbet",
+   "fark": 0.01504,
+   "fetched_utc": "2026-12-19T04:34:54+00:00",
+   "home": "Nagoya Grampus",
+   "id": "202612190500-nagoya-grampus-sanfrecce-hiroshima",
+   "kayit_utc": "2026-12-19T04:36:35+00:00",
+   "kickoff_utc": "2026-12-19T05:00:00+00:00",
+   "kural": "p>=0.55, oran>=1.30, oran>adil",
+   "lig": null,
+   "oran": 1.82,
+   "pinnacle_oran": 1.76,
    "secim": "MS 2",
    "tuttu": 1
   },
