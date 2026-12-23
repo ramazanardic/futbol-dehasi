@@ -89,6 +89,16 @@ def test_same_day_and_weights():
     assert weight(p) == 0 and weight(p.assign(sonuc=1)) == 0.5 and weight(p.head()) == 0
 
 
+def test_gol_modeli_sizinti_yok_ve_elo_yonu():
+    past = [(DAY - dt.timedelta(days=i), 1, 1) for i in range(9, 0, -1)]
+    esit, guclu = ea.rates(past, past, past, DAY), ea.rates(past, past, past, DAY, 200)
+    assert guclu[0] > esit[0] and guclu[1] < esit[1]
+    assert ea.rates(past[:3], past, past, DAY) is None
+    g = fixtures()
+    kirli = pd.concat([g, g.tail(3).assign(MatchDate=pd.Timestamp(DAY), FTHome=9, FTAway=0)])
+    assert ea.estimate(g, "Gaziantep", "Besiktas", DAY) == ea.estimate(kirli, "Gaziantep", "Besiktas", DAY)
+
+
 def test_report_hides_unlisted(tmp_path):
     import json
 
@@ -114,7 +124,7 @@ def test_report_hides_unlisted(tmp_path):
 
 def test_independent_halves_and_provenance():
     g = fixtures()
-    full, half = ea.estimate_with_halves(g, "Gaziantep", "Besiktas", DAY, {}, division="T1")
+    full, half = ea.estimate_with_halves(g, "Gaziantep", "Besiktas", DAY, division="T1")
     assert abs(full["MS 1"] + full["MS X"] + full["MS 2"] - 1.0) < 1e-6
     assert abs(half["İY 1"] + half["İY X"] + half["İY 2"] - 1.0) < 1e-6
     assert abs(half["2Y 1"] + half["2Y X"] + half["2Y 2"] - 1.0) < 1e-6
@@ -208,7 +218,7 @@ def test_multi_code_fc_leagues_merge_and_estimate():
     assert reason is None and pair == ("fc/germany3|openligadb/bl3", "Dynamo Dresden", "Hansa Rostock")
     merged = groups[pair[0]]
     assert len(merged) == 6
-    probs = ea.estimate(merged, "Dynamo Dresden", "Hansa Rostock", DAY, {})
+    probs = ea.estimate(merged, "Dynamo Dresden", "Hansa Rostock", DAY)
     assert abs(probs["MS 1"] + probs["MS X"] + probs["MS 2"] - 1.0) < 1e-6
 
 

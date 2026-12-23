@@ -22,7 +22,7 @@ def test_official_alias_resolves_inside_its_own_competition(league, code, home, 
     fixture = {"league": league, "home": home, "away": away}
     pair, error = archive.resolve(fixture, {code: data})
     assert error is None and pair == (code, official_home, official_away)
-    assert archive.estimate(data, official_home, official_away, today, {})
+    assert archive.estimate(data, official_home, official_away, today)
     assert archive.resolve(fixture, {code: data.iloc[:3]}) == (None, "dort_mac_yok")
     assert archive.resolve(fixture, {"unrelated": data}) == (None, "lig_yok")
 

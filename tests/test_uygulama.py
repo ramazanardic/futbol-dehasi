@@ -114,7 +114,7 @@ def test_ilk_motor_engine_archive_ile_ayni():
 
     s = motor.ilk_motor_analiz("Galatasaray", "Fenerbahce", GUN, NOW, ag=False)
     div, h, a = motor.arsiv_takimlari("Galatasaray", "Fenerbahce", GUN, NOW)
-    probs, _ = ea.estimate_with_halves(motor._arsiv_gruplari(GUN, NOW)[div], h, a, GUN, motor._elo(GUN), division=div)
+    probs, _ = ea.estimate_with_halves(motor._arsiv_gruplari(GUN, NOW)[div], h, a, GUN, division=div)
     assert s["motor"] == "İlk Motor"
     for k in ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var"):
         assert s["ana"][k] == motor.yuzde(probs[k]), k

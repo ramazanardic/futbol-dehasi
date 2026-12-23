@@ -636,19 +636,6 @@ def _arsiv_gruplari(day: dt.date, now: dt.datetime) -> dict:
         return _TARIH_ONBELLEK[k]
 
 
-def _elo(day: dt.date) -> dict:
-    """gunun_maclari.st_ilk_motor ile aynı: yerel Elo yalnız maç gününden önceki sonuçlarla ilerletildiyse."""
-    from quantfoot.data.oto_arastirma import load_elo_map
-
-    try:
-        stamp = json.loads((ROOT / "data/clubelo_fallback.json").read_text(encoding="utf-8"))["through_date"]
-        if dt.date.fromisoformat(stamp) < day:
-            return load_elo_map(ROOT / "data")
-    except (OSError, ValueError, TypeError, KeyError):
-        pass
-    return {}
-
-
 def arsiv_takimlari(ev: str, dep: str, day: dt.date, now: dt.datetime, lig: str | None = None):
     """İki takımı aynı yarışmanın yerel arşivinde bulur: (bölüm, ev, dep) ya da None.
 
@@ -699,9 +686,8 @@ def ilk_motor_analiz(ev: str, dep: str, day: dt.date, now: dt.datetime | None = 
                          "analiz yapılmadı.")
     div, h, a = pair
     group = _arsiv_gruplari(day, now)[div]
-    elo = _elo(day)
-    probs, halves = ea.estimate_with_halves(group, h, a, day, elo, division=div)
-    grid = ea._estimate_grid(group, h, a, day, elo)
+    probs, halves = ea.estimate_with_halves(group, h, a, day, division=div)
+    grid = ea._estimate_grid(group, h, a, day)
     if not probs or grid is None:
         _bildir(ilerleme, "ilk_motor", "hata")
         raise KapsamDisi("İlk Motor bu iki takım için yeterli geçmiş bulamadı (son 25 maçta en az 4).")
@@ -732,10 +718,8 @@ def ilk_motor_analiz(ev: str, dep: str, day: dt.date, now: dt.datetime | None = 
         arastirma = {"basliklar": [], "kaynaklar": [], "bulunan": 0, "toplam": 0,
                      "hata": _arastirma_hatasi(exc)}
         _bildir(ilerleme, "arastirma", "hata")
-    eksikler = ["Keskin piyasa fiyatı yok: olasılıklar yalnız yerel arşivdeki gol ortalamaları ve Elo'dan; "
+    eksikler = ["Keskin piyasa fiyatı yok: olasılıklar yalnız yerel arşivdeki sonuçlardan; "
                 "fiyatlı maçlara göre güven düşük."]
-    if not elo:
-        eksikler.append("Yerel Elo maç gününden önce ilerletilmemiş: Elo eğimi kullanılmadı.")
     if (day - son).days > 90:
         eksikler.append(f"Arşivdeki son maç {son}: 90 günden eski, form bilgisi bayat.")
     eksikler.append("Korner ve kart lig tabanından (takıma özel model keskin fiyat ister).")
@@ -751,7 +735,7 @@ def ilk_motor_analiz(ev: str, dep: str, day: dt.date, now: dt.datetime | None = 
     return {
         "tur": "ilk_motor", "motor": "İlk Motor",
         "motor_notu": ("Keskin fiyat yok: İlk Motor yerel arşivden (2023+) zaman ağırlıklı gol ortalamaları ve "
-                       "varsa yerel Elo ile skor tablosu kurar; yarılar Yarı Motoru'nun İY | MS tablosundan. "
+                       "lig içi Elo ile, geçmiş maçlardan öğrenilmiş katsayılarla skor tablosu kurar; yarılar Yarı Motoru'nun İY | MS tablosundan. "
                        "Günün maçları raporundaki fiyatsız maç yolu."),
         "mac": bilgi, "fiyat": None,
         "ana": {k: yuzde(duz.get(k)) for k in ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var")},

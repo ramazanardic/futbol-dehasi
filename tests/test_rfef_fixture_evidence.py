@@ -50,7 +50,7 @@ def test_group1_verified_results_are_available_only_for_exact_observed_fixture()
             matched.append(code)
             div, home, away = link
             assert div == evidence.GROUP1 and home.endswith(" U19") and away.endswith(" U19")
-            assert archive.estimate(result[div], home, away, DAY, {})["MS 1"] > 0
+            assert archive.estimate(result[div], home, away, DAY)["MS 1"] > 0
     assert len(matched) == 6
 
 
