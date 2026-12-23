@@ -98,3 +98,16 @@ def test_market_report_rejects_closed_and_stale_inputs_even_with_complete_vector
     for bad in ({"pazar_durum": {"MS": "kapalı"}}, {"fiyat_eski": True}):
         assert summarize([{**base, **bad}], outcome)["MS"]["dogrulanmis"]["motor"]["n"] == 0
     assert summarize([base], outcome)["MS"]["dogrulanmis"]["motor"]["n"] == 1
+
+
+def test_nesine_probability_is_proportional_not_power():
+    import math
+
+    base = {"id": "a", "kickoff_utc": "2026-12-12T12:00Z"}
+    odds = {"MS 1": 1.16, "MS X": 4.18, "MS 2": 6.82}
+    inv = sum(1 / o for o in odds.values())
+    fair = {k: 1 / o / inv for k, o in odds.items()}
+    row = {**base, "kayit_utc": "2026-12-12T10:30Z", "oranlar": odds, "motor_p": fair}
+    s = summarize([row], [{**base, "ft": [1, 0]}])["MS"]["eski"]
+    # Motor, Nesine'nin orantılı olasılığını birebir söylüyorsa iki taraf da aynı puanı almalı.
+    assert math.isclose(s["motor"]["logloss"], s["nesine"]["logloss"], abs_tol=1e-6)

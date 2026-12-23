@@ -125,7 +125,7 @@ def summarize(snapshots, outcomes):
                 continue
             p = _values(row, "motor_p", keys, min_value=0, max_value=1)
             odds = offered_odds(row, market, keys)
-            if not p or abs(sum(p) - 1) > 0.005 or not odds or not (q := IK.devig_power(odds)):
+            if not p or abs(sum(p) - 1) > 0.005 or not odds or not (q := IK.nesine_adil(odds)):
                 continue
             key = (mid, market, cohort)
             if key not in first or first[key][0] > stamp:
@@ -156,7 +156,7 @@ def render(snapshots, outcomes):
     lines = [
         "# Motor ve Nesine: aynı maç, aynı kayıt", "",
         "Her pazar ve dönem için bir maç bir kez, ilk tam uygun satırla sayılır. Motor olasılıkları ve "
-        "Nesine oranları aynı kayıt satırından alınır. Oranların marjı Power yöntemiyle arındırılır. "
+        "Nesine oranları aynı kayıt satırından alınır. Nesine'nin payı orantılı yöntemle (1/oran ÷ toplam) çıkarılır. "
         "İsabet en yüksek olasılıklı seçimin tutma oranıdır; log-loss ve Brier'da düşük değer daha iyi.", "",
         "Zamanı doğrulanmış bölümde motorun kullandığı MS ve varsa 2.5 girdi fiyatı en fazla 2 saat, Nesine bülteni en fazla "
         "5 dakika eski olabilir. Eski kayıtlarda girdi saati kanıtlanmadığı için ayrıca gösterilir. "
