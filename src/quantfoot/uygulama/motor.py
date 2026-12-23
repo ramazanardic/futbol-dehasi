@@ -23,8 +23,10 @@ from typing import Any, Callable
 
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.paths import REPO_ROOT
+from quantfoot.uygulama import ligler
 
 ROOT = REPO_ROOT
+ILERI_KAYIT = ROOT / "data" / "ileri_kayit"
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -161,7 +163,8 @@ def referanslar(path: Path | None = None) -> dict[str, Any]:
 
 
 def lig_adi(kod: Any) -> str | None:
-    """football-data kodu ("T1") -> okunur lig adı; tanınmayan değerler None (sağlayıcı kimliği gösterilmez)."""
+    """football-data kodu ("T1") ya da fiyat kaynağının lig kimliği -> okunur lig adı; tanınmayan değerler None
+    (sağlayıcı kimliği gösterilmez)."""
     from quantfoot.data.engine_archive import LEAGUES
 
     k = str(kod or "").strip()
@@ -170,29 +173,40 @@ def lig_adi(kod: Any) -> str | None:
     for name, code in LEAGUES.items():
         if code == k:
             return name
+    if k in ligler.KAYNAK_LIGI:
+        return ligler.KAYNAK_LIGI[k]
     if k.replace("-", "").isalpha() and "-" in k and not k.endswith("games"):
         return " ".join(w.capitalize() for w in k.split("-") if not w.isdigit())
     return None
 
 
 def _ham_lig(m: Any, refs: list[dict]) -> str | None:
-    """Maçın fiyat satırlarındaki ilk okunur lig adı (gunun_maclari yalnız football-data kodunu tutar)."""
+    """Maçın fiyat satırlarındaki ilk okunur lig adı (gunun_maclari yalnız football-data kodunu tutar); hiçbirinde
+    yoksa aynı maçın ileri kayıttaki Nesine lig adı."""
     gm = _gm()
     if m.league and (ad := lig_adi(m.league)):
         return ad
+    kimlikler = []
     for r in refs:
         try:
             if gm.same_match({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, r):
                 if ad := lig_adi(r.get("league")):
                     return ad
+                # ileri_kayit._match_id ile aynı kimlik; aynı maç başka kaynağın takım adıyla kayıtlı olabilir
+                kimlikler.append(f"{gm._utc(r['kickoff_utc']):%Y%m%d%H%M}-{gm._slug(str(r['home']))}-"
+                                 f"{gm._slug(str(r['away']))}")
         except (KeyError, TypeError, ValueError):
             continue
-    return None
+    nesine = ligler.nesine_ligleri(ILERI_KAYIT)
+    return next((nesine[k] for k in kimlikler if k in nesine), None)
 
 
 # ---------------------------------------------------------------------------------------------------- ESPN
 # football-data kodu -> marka kitindeki lig logosu (logolar/lig/<anahtar>.png). ESPN'in lig logo kimliği fikstür
 # verisinden güvenilir çıkmadığı (uid lig kimliği logo kimliği değil) için başka lig logosu indirilmez.
+# Adında kadın işareti olmayan ESPN kadın ligleri (Fransa Première Ligue, ABD USL Super League): takım adları erkek
+# takımıyla aynı yazıldığı için ("PSG - Toulouse") yalnız ESPN lig kimliğinden ayrılır.
+ESPN_KADIN_LIG = {"20955", "23633"}
 MARKA_LIG = {"E0": "eng.1", "SP1": "esp.1", "F1": "fra.1", "D1": "ger.1", "I1": "ita.1", "P1": "por.1", "T1": "tur.1"}
 
 
@@ -240,8 +254,12 @@ def espn_gunu(day: dt.date) -> list[dict[str, Any]]:
             if not sides["home"]["names"] or not sides["away"]["names"]:
                 continue
             slug = str((ev.get("season") or {}).get("slug") or "")
-            lig = (ev.get("league") or {}).get("name") or _slug_ligi(slug)
-            kadin =(excluded(ev) or excluded(ev.get("season") or {})
+            # altGameNote yarışmanın ESPN'deki adıdır ("Greek Super League", "Coupe de France, Round of 64")
+            yarisma = str(comp.get("altGameNote") or "")
+            lig = (ev.get("league") or {}).get("name") or yarisma.split(", ")[0].strip() or _slug_ligi(slug)
+            kadin = (excluded(ev) or excluded({"league": yarisma})
+                     or any(f"~l:{k}~" in str(ev.get("uid") or "") for k in ESPN_KADIN_LIG)
+                     or excluded(ev.get("season") or {})
                      or excluded({"home": sides["home"]["names"][0], "away": sides["away"]["names"][0],
                                   "league": lig or ""})
                      or any(excluded((cs.get(s) or {}).get("team") or {}) for s in ("home", "away")))
@@ -316,7 +334,7 @@ def _liste_satiri(m: Any, now: dt.datetime, lig: str | None, espn: dict | None) 
     return {
         "anahtar": m.key, "gun": ko.date().isoformat(), "saat": f"{ko:%H:%M}", "baslama_utc": m.kickoff_utc,
         "ev": m.home, "dep": m.away,
-        "lig": (lig_adi(m.league) if m.league else None) or (espn or {}).get("lig") or lig or "Diğer ligler",
+        "lig": (lig_adi(m.league) if m.league else None) or lig or (espn or {}).get("lig") or "Diğer ligler",
         "lig_kodu": m.league, "lig_logo": MARKA_LIG.get(m.league or ""),
         "logo_ev": ((espn or {}).get("home") or {}).get("logo"),
         "logo_dep": ((espn or {}).get("away") or {}).get("logo"),

@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from quantfoot.uygulama import kopru, motor, otomatik, yollar
+from quantfoot.uygulama import karne, kopru, motor, otomatik, yollar
 from quantfoot.uygulama.logolar import Logolar
 
 NOW = dt.datetime(2026, 12, 19, 9, 0, tzinfo=dt.timezone.utc)
@@ -24,6 +24,7 @@ def yerel_durum(tmp_path, monkeypatch):
     monkeypatch.setenv("FUTBOL_DEHASI_VERI", str(tmp_path / "durum"))
     monkeypatch.setenv("FUTBOL_DEHASI_BASLANGIC", str(tmp_path / "baslangic"))
     monkeypatch.setenv("QF_WEB_RESEARCH", "0")
+    monkeypatch.setattr(karne, "tablo", lambda: {})  # yeni veri gelince arka planda gerçek defter hesaplanmasın
 
 
 class SahtePencere:

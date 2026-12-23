@@ -3,7 +3,7 @@
 
 const durum = {
   ekran: "liste", gun: null, bugun: null, yarin: null, listeler: {}, filtre: "", sadeceGol: false,
-  aktifIs: null, sorgu: null, detayGeri: "liste", sonuc: null, baslangic: null, hazirlar: {}, oto: null,
+  aktifIs: null, sorgu: null, detayGeri: "liste", sonuc: null, baslangic: null, hazirlar: {}, oto: null, karne: null, karneGun: null, dilimPazar: "MS (1X2)",
 };
 const logoOnbellek = new Map();
 
@@ -80,6 +80,8 @@ window.uyg = {
         window.scrollTo(0, y);
       }
       hazirlariYukle(veri.gun);
+    } else if (ad === "karne") {
+      if (durum.ekran === "karne") karneYukle(durum.karneGun);
     } else if (ad === "durum" && veri) {
       durumCiz(veri);
     } else if (ad === "hazir" && veri && veri.gun) {
@@ -128,6 +130,7 @@ function goster(ekran) {
   if (ekran === "liste") listeYukle(durum.gun);
   if (ekran === "analiz") analizCiz();
   if (ekran === "gecmis") gecmisCiz();
+  if (ekran === "karne") karneYukle(durum.karneGun);
 }
 document.addEventListener("click", (e) => {
   const git = e.target.closest("[data-git]");
@@ -139,7 +142,7 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     const a = $("#liste-ara"); if (a) a.focus();
   }
-  if (e.altKey && ["1", "2", "3"].includes(e.key)) { goster(["liste", "analiz", "gecmis"][Number(e.key) - 1]); }
+  if (e.altKey && ["1", "2", "3", "4"].includes(e.key)) { goster(["liste", "analiz", "gecmis", "karne"][Number(e.key) - 1]); }
 });
 
 /* ------------------------------------------------------------------ günün tahminleri */
@@ -735,6 +738,219 @@ async function gecmisAc(g) {
   sonucCiz(s);
 }
 
+/* ------------------------------------------------------------------ karne */
+const KARNE_AD = { "MS (1X2)": "Maç sonucu", "KG": "Karşılıklı gol", "İY (1X2)": "İlk yarı", "2Y (1X2)": "İkinci yarı" };
+function pazarAdi(ad) { return KARNE_AD[ad] || ad.replace(/(\d)\.5/, "$1,5"); }
+function secimAdi(s) { return s.replace(/(\d)\.5/, "$1,5"); }
+function kisaTarih(iso) { const [, m, d] = iso.split("-").map(Number); return `${d} ${AYLAR[m - 1].slice(0, 3)}`; }
+function gunEkle(iso, n) {
+  const t = new Date(`${iso}T00:00:00Z`);
+  t.setUTCDate(t.getUTCDate() + n);
+  return t.toISOString().slice(0, 10);
+}
+function farkYazi(v) { return `${v < -0.05 ? "−" : v > 0.05 ? "+" : ""}${sayi(Math.abs(v))}`; }
+
+async function karneYukle(gun) {
+  await hazir;
+  durum.karneGun = gun;
+  const kok = $("#ekran-karne");
+  if (!kok.childElementCount) {
+    kok.replaceChildren(h("p", { class: "kategori" }, "KARNE"),
+      h("h1", { class: "baslik", id: "karne-baslik" }, "Karne hazırlanıyor"),
+      ...Array.from({ length: 8 }, () => h("div", { class: "iskelet" })));
+  }
+  let k;
+  try { k = await api().karne(gun); } catch (err) {
+    k = { hata: "Karne hazırlanamadı: uygulama motoruna ulaşılamadı. Yeniden deneyin; sürerse uygulamayı kapatıp açın." };
+  }
+  if (durum.karneGun !== gun) return;  // bu arada başka gün seçildi
+  const y = window.scrollY;
+  karneCiz(k);
+  window.scrollTo(0, y);
+}
+
+function karneBasligi(k) {
+  const son = k.gunler[k.gunler.length - 1], ilk = k.gunler[0];
+  const git = (g) => karneYukle(g === k.dun ? null : g);
+  const gunler = [...new Set([...k.gunler, k.gun, k.dun])].sort().reverse();
+  const ad = (g) => `${tarihYazi(g)}${g === k.dun ? " · dün" : g === k.bugun ? " · bugün" : ""}`;
+  return [
+    h("p", { class: "kategori" }, "KARNE · MAÇ ÖNCESİ TAHMİN, MAÇ SONU SONUÇ"),
+    h("div", { class: "ust-satir" },
+      h("h1", { class: "baslik", id: "karne-baslik" }, ad(k.gun)),
+      h("div", { class: "sag" },
+        h("button", { type: "button", class: "gun-ok", "aria-label": "Önceki gün", disabled: !ilk || k.gun <= ilk,
+          onclick: () => git(gunEkle(k.gun, -1)) }, "←"),
+        h("select", { class: "gun-sec", id: "karne-gun", "aria-label": "Gün", onchange: (e) => git(e.target.value) },
+          gunler.map((g) => h("option", { value: g, selected: g === k.gun }, ad(g)))),
+        h("button", { type: "button", class: "gun-ok", "aria-label": "Sonraki gün", disabled: !son || k.gun >= son,
+          onclick: () => git(gunEkle(k.gun, 1)) }, "→"))),
+  ];
+}
+
+function beklemeYazi(b) {
+  return [[b.baslamadi, "başlamadı"], [b.erken, "sürüyor ya da yeni bitti"], [b.dogrulanmadi, "sonuç aranıyor, henüz doğrulanamadı"],
+    [b.pencere_disi, "arama süresi doldu, doğrulanamadı"]].filter(([n]) => n).map(([n, m]) => `${n} maç: ${m}`).join(" · ");
+}
+
+function karneCiz(k) {
+  const kok = $("#ekran-karne");
+  if (k.hata) {
+    kok.replaceChildren(h("p", { class: "kategori risk" }, "KARNE"),
+      h("h1", { class: "baslik", id: "karne-baslik" }, "Karne hazırlanamadı"),
+      h("div", { class: "bos" }, h("p", {}, k.hata),
+        h("button", { class: "dugme", type: "button", onclick: () => karneYukle(durum.karneGun) }, "Yeniden dene")));
+    return;
+  }
+  durum.karne = k;
+  const ms = k.pazarlar[0];
+  const ozet = h("div", { class: "karne-ozet" },
+    h("div", { class: "kahraman-sayi sayi" }, ms.n ? [ms.dogru, h("span", { class: "bolu" }, `/${ms.n}`)] : h("span", { class: "yer-tutucu" }, "?")),
+    h("div", { class: "kahraman-metin" },
+      h("p", { class: "etiket kobalt-yazi" }, "MAÇ SONUCU TAHMİNİ TUTTU"),
+      h("p", { class: "ozet-cumle" }, ms.n ? `${ms.dogru} doğru, ${ms.n - ms.dogru} yanlış. Modelin beklediği ${sayi(ms.beklenen)} doğruydu.`
+        : k.kayitli ? "Bu günün henüz doğrulanmış sonucu yok." : "Bu gün için maç öncesi kayıt yok."),
+      h("p", { class: "ozet-maclar" }, h("b", {}, k.kayitli), " maç kayıtlı · ", h("b", {}, k.dogrulanan), " sonucu doğrulandı · ",
+        h("b", { class: k.bekleyen ? "uyari-isaret" : "" }, k.bekleyen), " sonuç bekliyor"),
+      k.bekleyen ? h("p", { class: "not" }, `${beklemeYazi(k.bekleme)}. Bekleyen maçlar sayılara girmez.`) : null,
+      k.yenileniyor ? h("p", { class: "not" }, "Yeni kayıtlar geldi, karne yenileniyor.") : null));
+  kok.replaceChildren(...karneBasligi(k), ozet,
+    h("div", { class: "izgara karne-izgara" },
+      k.dogrulanan ? karnePazarlar(k) : null, k.dogrulanan ? karneYanilan(k) : null,
+      h("div", {}, karneSeri(k), karneDilimler(k)), karneDonem(k)),
+    k.maclar.length ? karneMaclar(k) : null);
+}
+
+/* Doğru sayısı çubuk (kobalt), modelin beklediği dikey çizgi: ikisi aynı ölçekte. */
+function beklenenCubugu(o) {
+  return h("div", { class: "bek-cubuk", "aria-hidden": "true" },
+    h("span", { class: "gercek", style: { width: `${100 * o.dogru / o.n}%` } }),
+    h("span", { class: "bek", style: { left: `${100 * o.beklenen / o.n}%` } }));
+}
+function lejant() {
+  return h("p", { class: "lejant" }, h("span", { class: "l-gercek" }), "Doğru", h("span", { class: "l-bek" }), "Modelin beklediği");
+}
+
+function karnePazarlar(k) {
+  const satir = (o) => !o.n ? h("tr", {}, h("th", { scope: "row" }, pazarAdi(o.ad)), h("td", { colspan: 5, class: "yer-tutucu" }, "ölçülen maç yok"))
+    : h("tr", {}, h("th", { scope: "row" }, pazarAdi(o.ad)), h("td", { class: "cubuk-h" }, beklenenCubugu(o)),
+      h("td", { class: "kobalt-yazi" }, o.dogru), h("td", { class: "uyari-isaret" }, o.n - o.dogru),
+      h("td", { class: "bek-sayi" }, sayi(o.beklenen)), h("td", { class: "soluk-yazi" }, o.n));
+  return blok("Pazar pazar", "EN OLASI SEÇENEK TUTTU MU", [
+    h("table", { class: "karne-tablo" }, h("thead", {}, h("tr", {}, h("th", {}, "Pazar"), h("th", { class: "cubuk-h" }, ""),
+      ["Doğru", "Yanlış", "Beklenen", "Maç"].map((b) => h("th", { scope: "col" }, b)))),
+      h("tbody", {}, k.pazarlar.map(satir))),
+    lejant(),
+    h("p", { class: "ipucu" }, "Beklenen: modelin en olası seçeneklere verdiği olasılıkların toplamı. Doğru sayısı buna yakınsa yüzdeler gerçeği yansıtıyor. "
+      + `Tek günün ${k.dogrulanan} maçı kalıp göstermez.`)]);
+}
+
+function karneYanilan(k) {
+  const g = k.guven;
+  const satirlar = k.yanilan.map((y) => h("div", { class: "yanilan-satir" },
+    h("span", { class: "sayi p" }, yuzdeEl(y.p)),
+    h("span", { class: "secim-ad" }, y.pazar === "MS (1X2)" ? msAdi(y.secim, y) : secimAdi(y.secim)),
+    h("span", { class: "mac-ad" }, logoEl(y.ev, y.logo_ev), h("span", { class: "ad" }, `${y.ev} – ${y.dep}`), logoEl(y.dep, y.logo_dep)),
+    h("span", { class: "skor sayi" }, `${y.ft[0]}-${y.ft[1]}`)));
+  return blok("Nerede yanıldı", "EN GÜVENLİ SÖYLEYİP TUTMAYANLAR", [
+    g.n ? h("p", { class: "not-satiri risk" }, `%${Math.round(100 * g.esik)} ve üstü güvenle söylenen ${g.n} tahminin ${g.tutmayan} tanesi tutmadı.`,
+      h("span", { class: "ince" }, `Bu yüzdelerle ${sayi(g.beklenen_tutmayan)} tanesinin tutmaması zaten bekleniyordu. Aynı maçın pazarları birbirine bağlıdır.`)) : null,
+    satirlar.length ? satirlar : h("p", { class: "ipucu" }, "Bu gün ölçülen tahminlerin hepsi tuttu.")]);
+}
+function msAdi(secim, m) { return secim === "MS X" ? "Beraberlik" : `${secim === "MS 1" ? m.ev : m.dep} kazanır`; }
+
+function karneSeri(k) {
+  const sutun = (g) => {
+    const metin = g.n ? `${tarihYazi(g.gun)}: ${g.n} maçta ${g.dogru} doğru (${yuzde(g.dogru / g.n)}), beklenen ${sayi(g.beklenen)} (${yuzde(g.beklenen / g.n)})`
+      : `${tarihYazi(g.gun)}: doğrulanmış sonuç yok`;
+    return h("button", { type: "button", class: "gun-sutun", title: metin, "aria-label": metin, "aria-pressed": String(g.gun === k.gun),
+      onclick: () => karneYukle(g.gun === k.dun ? null : g.gun) },
+      h("span", { class: "oran" }, g.n ? yuzde(g.dogru / g.n) : "?"),
+      h("span", { class: "alan-c" }, g.n ? [h("span", { class: "gercek", style: { height: `${100 * g.dogru / g.n}%` } }),
+        h("span", { class: "bek", style: { bottom: `${100 * g.beklenen / g.n}%` } })] : null),
+      h("span", { class: "gun-ad" }, kisaTarih(g.gun)), h("span", { class: "gun-n" }, g.n ? `${g.dogru}/${g.n}` : "—"));
+  };
+  return blok("Son 14 gün", "MAÇ SONUCU · DOĞRU ORANI", k.seri.length ? [h("div", { class: "seri" }, k.seri.map(sutun)), lejant(),
+    h("p", { class: "ipucu" }, k.seri.length < 14 ? `Bu aralıkta ${k.seri.length} günün kaydı var. Az maçlı günlerde oran şansla çok oynar.`
+      : "Az maçlı günlerde oran şansla çok oynar.")] : h("p", { class: "ipucu" }, "Son 14 günde kayıt yok."));
+}
+
+function karneDilimler(k) {
+  const pazarlar = Object.keys(k.donem.dilimler || {});
+  if (!pazarlar.length) return null;
+  const secili = pazarlar.includes(durum.dilimPazar) ? durum.dilimPazar : pazarlar[0];
+  const satirlar = k.donem.dilimler[secili];
+  const disi = satirlar.filter((o) => o.aralik_disi && o.ad !== "Toplam");
+  const bolum = blok("Ne kadar eminse o kadar tutuyor mu?", "TÜM DÖNEM", [
+    h("div", { class: "hap-grup dilim-sec", role: "group", "aria-label": "Pazar" }, pazarlar.map((p) =>
+      h("button", { type: "button", "aria-pressed": String(p === secili), onclick: () => {
+        durum.dilimPazar = p;
+        const yeni = karneDilimler(k);
+        bolum.replaceWith(yeni);
+        yeni.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      } }, pazarAdi(p)))),
+    h("table", { class: "karne-tablo dilim" },
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Olasılık"), h("th", { class: "cubuk-h" }, ""),
+        ["Maç", "Tutan", "Tuttu", "Beklenen", "%95 aralık"].map((b) => h("th", { scope: "col" }, b)))),
+      h("tbody", {}, satirlar.map((o) => h("tr", { class: o.ad === "Toplam" ? "toplam" : "" }, h("th", { scope: "row" }, o.ad),
+        h("td", { class: "cubuk-h" }, beklenenCubugu(o)), h("td", { class: "soluk-yazi" }, o.n), h("td", {}, o.dogru),
+        h("td", { class: "kobalt-yazi" }, yuzde(o.dogru / o.n, 1)), h("td", { class: "bek-sayi" }, yuzde(o.beklenen / o.n, 1)),
+        h("td", { class: "soluk-yazi" }, `${sayi(100 * o.alt, 0)}–${sayi(100 * o.ust, 0)}`))))),
+    lejant(),
+    h("p", { class: "donem-not" }, disi.length ? `Beklenen oran şu dilimlerde %95 aralığın dışında: ${disi.map((o) => o.ad).join(", ")}.`
+      : "Her dilimde beklenen oran %95 aralığın içinde: söylenen yüzdelerle görülen fark şanstan ayırt edilemez."),
+    h("p", { class: "donem-not" }, "Yüksek ihtimalli sonucun oranı da düşüktür; çok tutması kârlı olduğu anlamına gelmez.")]);
+  bolum.classList.add("dilimler");
+  return bolum;
+}
+
+function karneDonem(k) {
+  const d = k.donem;
+  if (!d.mac) return blok("Tüm dönem", "", h("p", { class: "ipucu" }, "Henüz sonuçlanmış maç yok."));
+  const yargi = { orneklem_kucuk: `Örneklem küçük (${k.kucuk_orneklem} maçtan az)`, sans: "Şanstan ayırt edilemez",
+    eksik: "Beklenenden az doğru", fazla: "Beklenenden çok doğru" };
+  const pazarlar = Object.entries(d.pazarlar);
+  const belirgin = pazarlar.filter(([, o]) => o.yargi === "eksik");
+  const disi = d.bantlar.filter((b) => b.aralik_disi);
+  const x = d.beraberlik;
+  return blok("Tüm dönem", `${d.mac.toLocaleString("tr-TR")} MAÇ · ${trUpper(kisaTarih(d.ilk))} – ${trUpper(kisaTarih(d.son))}`, [
+    h("p", { class: `not-satiri${belirgin.length ? " risk" : ""}` }, belirgin.length
+      ? `Beklenenden belirgin az tutan pazar: ${belirgin.map(([ad]) => pazarAdi(ad)).join(", ")}.`
+      : "Hiçbir pazarda beklenenden belirgin az doğru yok.",
+      h("span", { class: "ince" }, "Birden çok pazara birlikte bakılınca birinin sınırı şansla aşması da olağandır.")),
+    h("table", { class: "karne-tablo donem" }, h("thead", {}, h("tr", {}, ["Pazar", "Maç", "Doğru", "Beklenen", "Fark", "Yorum"].map((b) => h("th", { scope: "col" }, b)))),
+      h("tbody", {}, pazarlar.map(([ad, o]) => h("tr", {}, h("th", { scope: "row" }, pazarAdi(ad)), h("td", { class: "soluk-yazi" }, o.n),
+        h("td", { class: "kobalt-yazi" }, o.dogru), h("td", { class: "bek-sayi" }, sayi(o.beklenen)), h("td", {}, farkYazi(o.fark)),
+        h("td", { class: `yorum${o.yargi === "eksik" ? " uyari-isaret" : ""}` }, yargi[o.yargi]))))),
+    x ? h("p", { class: "donem-not" }, h("b", {}, "Beraberlik. "), `${x.mac.toLocaleString("tr-TR")} maçın ${x.gercek_x} tanesi berabere bitti, modelin beklediği ${sayi(x.beklenen_x)}. `
+      + `Bunların ${x.kacan_x} tanesinde model başka sonucu daha olası gördü: beraberlik nadiren tek başına en olası sonuçtur.`) : null,
+    h("p", { class: "donem-not" }, h("b", {}, "Maç sonucu yüzdeleri. "), disi.length
+      ? `Şu bantlarda gerçekleşen oran beklenen aralığın dışında: ${disi.map((b) => `${b.bant.replace("-", "–")} (söylenen ${yuzde(b.tahmin, 1)}, gerçekleşen ${yuzde(b.gercek, 1)}, ${b.n} seçenek)`).join("; ")}. Öbür bantlar uyumlu.`
+      : "Bütün olasılık bantlarında gerçekleşen oran söylenenle uyumlu.")]);
+}
+
+function karneMaclar(k) {
+  const satir = (m) => {
+    const t = m.ms;
+    const bitti = m.ft !== null;
+    const sonuc = !bitti ? h("span", { class: "sonuc bekler" }, "Sonuç bekliyor")
+      : !t || t.tuttu === null ? h("span", { class: "sonuc bekler" }, "Ölçülmedi")
+        : h("span", { class: `sonuc ${t.tuttu ? "tuttu" : "kacti"}` }, h("span", { "aria-hidden": "true" }, t.tuttu ? "✓" : "×"), t.tuttu ? "Tuttu" : "Tutmadı");
+    return h("div", { class: "karne-mac" },
+      h("span", { class: "saat" }, m.saat),
+      h("span", { class: "takim ev" }, h("span", { class: "ad", title: m.ev }, m.ev), logoEl(m.ev, m.logo_ev)),
+      h("span", { class: "skor sayi" }, bitti ? `${m.ft[0]}-${m.ft[1]}` : h("span", { class: "yer-tutucu" }, "?-?"),
+        m.ht ? h("span", { class: "iy" }, `İY ${m.ht[0]}-${m.ht[1]}`) : null),
+      h("span", { class: "takim" }, logoEl(m.dep, m.logo_dep), h("span", { class: "ad", title: m.dep }, m.dep)),
+      h("span", { class: "mac-lig etiket", title: m.lig || "" }, m.lig || ""),
+      h("span", { class: "tahmin" }, t ? [h("span", { class: "ad" }, msAdi(t.secim, m)), h("b", { class: "sayi" }, yuzde(t.p))] : "—"),
+      sonuc);
+  };
+  return h("section", { class: "blok karne-maclar" },
+    h("div", { class: "blok-baslik" }, h("h2", {}, "Maç maç"), h("span", { class: "etiket" }, "EN OLASI MAÇ SONUCU VE OLASILIĞI")),
+    k.maclar.map(satir));
+}
+
 /* ------------------------------------------------------------------ veri güncelleme ve açılış */
 $("#yenile-dugmesi").addEventListener("click", async (e) => {
   const b = e.currentTarget;
@@ -748,6 +964,7 @@ $("#yenile-dugmesi").addEventListener("click", async (e) => {
     if (r.tamam) {
       if (r.fiyat_dosyasi_utc) veriZamani(r.fiyat_dosyasi_utc);
       if (r.degisti) { durum.listeler = {}; if (durum.ekran === "liste") listeYukle(durum.gun, true); }
+      if (r.degisti && durum.ekran === "karne") karneYukle(durum.karneGun);
     }
   } finally {
     b.disabled = false;
