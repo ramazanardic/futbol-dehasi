@@ -13,7 +13,7 @@ _MARKER = re.compile(
     r"\b(?:kadin(?:lar)?|bayan(?:lar)?|women(?:['’]?s)?|woman|ladies|girls?|female|"
     r"frauen(?:liga|bundesliga|fussball)?|damen\w*|vrouwen\w*|femenin\w*|feminin\w*|femminil\w*|femeni|femenil|liga f|fem|"
     r"damallsvenskan|nwsl|wsl2?|uwcl|wwc|wleague|wfc|superligafemenina|"
-    r"copa de la reina|shebelieves|herlens|arnold[\s.]+clark|pinatar[\s.]+cup)\b"
+    r"usl super league|concacaf w|french premiere ligue|copa de la reina|shebelieves|herlens|arnold[\s.]+clark|pinatar[\s.]+cup)\b"
     r"|[\[(]\s*(?:k|w|f|kad|fem)\s*[\])]|\.w\.(?=[a-z0-9])|\bfc\.w[a-z]+\d+\b"
 )
 _TEAM_SUFFIX = re.compile(r"\s+w(?:\s+u-?\d{2})?$", re.I)
@@ -21,6 +21,11 @@ _TEAM_SUFFIX = re.compile(r"\s+w(?:\s+u-?\d{2})?$", re.I)
 # A lone trailing K is too weak (men's clubs exist), so it excludes only when both sides carry it.
 _PAIR_SUFFIX = re.compile(r"\s+[kw]$", re.I)
 _PAIR_ID = re.compile(r"^\d{12}-.+-(?:k|w|women)-.+-(?:k|w|women)$")
+
+# Adında kadın işareti olmayan ESPN kadın ligleri; takım adları da erkek kulübüyle aynı yazılır, yalnız kimlik ayırır:
+# Première Ligue (Fransa), USL Super League (ABD), Northern Super League (Kanada), Concacaf W Gold / Champions Cup.
+_ESPN_LEAGUE_IDS = frozenset({"20955", "23633", "23286", "22060", "22946"})
+_ESPN_UID_LEAGUE = re.compile(r"~l:(\d+)")
 
 
 # Exact IDs of excluded historical fixtures removed from raw ledger files.
@@ -104,6 +109,9 @@ def excluded(row: Mapping) -> bool:
     if not isinstance(row, Mapping):
         return _marked(str(row or ""), False)
     if isinstance(row.get("id"), str) and (row["id"] in _LEGACY_EXCLUDED_IDS or _PAIR_ID.match(row["id"])):
+        return True
+    uid = _ESPN_UID_LEAGUE.search(str(row.get("uid") or ""))
+    if (uid and uid[1] in _ESPN_LEAGUE_IDS) or str(row.get("l") or "") in _ESPN_LEAGUE_IDS:
         return True
     if row.get("isWomen") is True or row.get("women") is True:
         return True

@@ -204,9 +204,6 @@ def _ham_lig(m: Any, refs: list[dict]) -> str | None:
 # ---------------------------------------------------------------------------------------------------- ESPN
 # football-data kodu -> marka kitindeki lig logosu (logolar/lig/<anahtar>.png). ESPN'in lig logo kimliği fikstür
 # verisinden güvenilir çıkmadığı (uid lig kimliği logo kimliği değil) için başka lig logosu indirilmez.
-# Adında kadın işareti olmayan ESPN kadın ligleri (Fransa Première Ligue, ABD USL Super League): takım adları erkek
-# takımıyla aynı yazıldığı için ("PSG - Toulouse") yalnız ESPN lig kimliğinden ayrılır.
-ESPN_KADIN_LIG = {"20955", "23633"}
 MARKA_LIG = {"E0": "eng.1", "SP1": "esp.1", "F1": "fra.1", "D1": "ger.1", "I1": "ita.1", "P1": "por.1", "T1": "tur.1"}
 
 
@@ -258,7 +255,6 @@ def espn_gunu(day: dt.date) -> list[dict[str, Any]]:
             yarisma = str(comp.get("altGameNote") or "")
             lig = (ev.get("league") or {}).get("name") or yarisma.split(", ")[0].strip() or _slug_ligi(slug)
             kadin = (excluded(ev) or excluded({"league": yarisma})
-                     or any(f"~l:{k}~" in str(ev.get("uid") or "") for k in ESPN_KADIN_LIG)
                      or excluded(ev.get("season") or {})
                      or excluded({"home": sides["home"]["names"][0], "away": sides["away"]["names"][0],
                                   "league": lig or ""})
