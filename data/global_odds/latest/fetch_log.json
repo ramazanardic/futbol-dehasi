@@ -1,51 +1,51 @@
 {
- "started_utc": "2026-12-23T19:01:27+00:00",
+ "started_utc": "2026-12-23T19:31:27+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 13,
-  "smarkets_markets": 1008,
-  "smarkets_contracts": 1308,
-  "smarkets_markets_illiquid": 241,
-  "smarkets_references": 12,
-  "smarkets_references_ah": 4,
-  "matchbook_events": 101,
-  "matchbook_references": 12,
-  "matchbook_references_ah": 10,
+  "smarkets_markets": 927,
+  "smarkets_contracts": 1227,
+  "smarkets_markets_illiquid": 225,
+  "smarkets_references": 11,
+  "smarkets_references_ah": 3,
+  "matchbook_events": 103,
+  "matchbook_references": 11,
+  "matchbook_references_ah": 11,
   "polymarket_events": 39,
   "polymarket_references": 3,
   "the_odds_api_references": 0,
   "references_total": 320,
-  "usable_refreshed": 27
+  "usable_refreshed": 25
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-19T15:13:13.966263Z",
+   "created": "2026-12-19T15:13:47.638231Z",
    "description": null,
    "display_order": 20,
    "end_date": null,
-   "full_slug": "/sport/football/scotland-championship/2026/12/23/19-30/arbroath-vs-inverness-caledonian-thistle",
+   "full_slug": "/sport/football/scotland-championship/2026/12/23/19-45/ayr-united-vs-greenock-morton",
    "hidden": false,
-   "id": "45511593",
+   "id": "45511594",
    "inplay_enabled": true,
-   "modified": "2026-12-23T19:00:44.561337Z",
-   "name": "Arbroath vs Inverness",
+   "modified": "2026-12-23T19:00:44.614250Z",
+   "name": "Ayr vs Morton",
    "parent_id": "28959446",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ARB vs. INV",
-   "slug": "arbroath-vs-inverness-caledonian-thistle",
+   "short_name": "AYR vs. GRE",
+   "slug": "ayr-united-vs-greenock-morton",
    "special_rules": null,
    "start_date": "2026-12-23",
-   "start_datetime": "2026-12-23T19:30:00Z",
+   "start_datetime": "2026-12-23T19:45:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 6488,
-    "city": "World",
-    "name": "Gayfield Park",
+    "capacity": 10185,
+    "city": "Scotland",
+    "name": "Somerset Park",
     "neutral": false
    }
   },
@@ -96,35 +96,35 @@
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 13,
    "DOUBLE_CHANCE | Double chance": 13,
    "WINNER_DNB | Draw No Bet": 13,
-   "HALF_FULL | Half-time/full-time": 11,
-   "SCORE_RANGE | Goal range": 11,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 11,
-   "EXACT_GOALS | Exact goals": 11,
-   "ODD_EVEN | Odd or even score": 11,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 11,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 11,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 11,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 11,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 11,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 11,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 11,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 11,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 11,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 11,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 11,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 11,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 10,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 10,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 10,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 10,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 10,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 10,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 10,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 10,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 10,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 9,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 3,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 3,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 12,
+   "HALF_FULL | Half-time/full-time": 10,
+   "SCORE_RANGE | Goal range": 10,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 10,
+   "EXACT_GOALS | Exact goals": 10,
+   "ODD_EVEN | Odd or even score": 10,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 10,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 10,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 10,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 10,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 10,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 10,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 10,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 10,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 9,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 9,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 9,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 9,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 9,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 9,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 9,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 9,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 9,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 8,
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 2,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 2,
    "ASIAN_HANDICAP | Asian Handicap Tondela -2.5 / Benfica B +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Tondela -2.0 / Benfica B +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Tondela -1.5 / Benfica B +1.5": 1,
@@ -163,38 +163,26 @@
    "511653544": {
     "bids": [
      {
-      "price": 4505,
-      "quantity": 271444
-     },
-     {
-      "price": 4464,
-      "quantity": 95800
+      "price": 4425,
+      "quantity": 512993
      },
      {
       "price": 4310,
-      "quantity": 5002400
+      "quantity": 4422700
      }
     ],
     "offers": [
      {
-      "price": 4587,
-      "quantity": 457014
+      "price": 4545,
+      "quantity": 342257
      },
      {
-      "price": 4630,
-      "quantity": 364384
+      "price": 4673,
+      "quantity": 1825704
      },
      {
       "price": 4808,
       "quantity": 18346000
-     },
-     {
-      "price": 5000,
-      "quantity": 205859
-     },
-     {
-      "price": 5076,
-      "quantity": 19594
      }
     ]
    }
@@ -793,103 +781,103 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35173632317200002,
-   "id": 35173634037600002,
+   "event-id": 35174487152400002,
+   "id": 35174488564500002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-23T19:30:00.000Z",
+   "start": "2026-12-23T19:45:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": 1.5,
+   "handicap": 0.5,
    "in-running-flag": false,
    "allow-live-betting": true,
-   "volume": 0.0,
-   "back-overround": 103.38017,
-   "lay-overround": 96.73831,
+   "volume": 7.39441,
+   "back-overround": 101.22503,
+   "lay-overround": 98.91556,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 500.88143,
+       "available-amount": 2.54977,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.35,
-       "decimal-odds": 1.35,
+       "odds": 1.41,
+       "decimal-odds": 1.41,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 86.78137,
+       "available-amount": 19.12331,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.42,
-       "decimal-odds": 1.42,
+       "odds": 1.43,
+       "decimal-odds": 1.43,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-23T19:01:27.247Z",
-     "event-id": 35173632317200002,
-     "id": 35173634040401002,
-     "market-id": 35173634037600002,
-     "name": "Arbroath +1.5",
+     "last-price-update-time": "2026-12-23T19:31:26.030Z",
+     "event-id": 35174487152400002,
+     "id": 35174488565300002,
+     "market-id": 35174488564500002,
+     "name": "Alloa Athletic +0.5",
      "status": "open",
-     "handicap": 1.5,
-     "volume": 0.0,
-     "event-participant-id": 35173632321300002
+     "handicap": 0.5,
+     "volume": 6.11832,
+     "event-participant-id": 35174487155400002
     },
     {
      "prices": [
       {
-       "available-amount": 45.37329,
+       "available-amount": 13.32257,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.35,
-       "decimal-odds": 3.35,
+       "odds": 3.3,
+       "decimal-odds": 3.3,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 63.63601,
+       "available-amount": 4.87007,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.85,
-       "decimal-odds": 3.85,
+       "odds": 3.45,
+       "decimal-odds": 3.45,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-23T19:01:27.247Z",
-     "event-id": 35173632317200002,
-     "id": 35173634040701002,
-     "market-id": 35173634037600002,
-     "name": "Inverness Caledonian Thistle -1.5",
+     "last-price-update-time": "2026-12-23T19:31:26.030Z",
+     "event-id": 35174487152400002,
+     "id": 35174488565500002,
+     "market-id": 35174488564500002,
+     "name": "East Fife -0.5",
      "status": "open",
-     "handicap": -1.5,
-     "volume": 0.0,
-     "event-participant-id": 35173632321700002
+     "handicap": -0.5,
+     "volume": 1.27609,
+     "event-participant-id": 35174487155601002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 179,
-   "total | Total": 96,
-   "total | 1st Half Total": 36,
-   "one_x_two | Match Odds": 12,
-   "both_to_score | Both Teams To Score": 12,
-   "correct_score | Correct Score": 12,
-   "other | Double Chance": 12,
-   "other | Draw No Bet": 12,
-   "other | Half-time Result": 12,
-   "half_time_full_time | Half Time/Full Time": 5
+   "handicap | Handicap": 167,
+   "total | Total": 88,
+   "total | 1st Half Total": 33,
+   "one_x_two | Match Odds": 11,
+   "both_to_score | Both Teams To Score": 11,
+   "correct_score | Correct Score": 11,
+   "other | Draw No Bet": 11,
+   "other | Double Chance": 11,
+   "other | Half-time Result": 11,
+   "half_time_full_time | Half Time/Full Time": 4
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-23T19:01:56+00:00",
+  "last_seen_utc": "2026-12-23T19:31:56+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -910,6 +898,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-23T19:01:56+00:00",
+ "finished_utc": "2026-12-23T19:31:56+00:00",
  "refresh_status": "published"
 }
