@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T05:16:01+00:00.
+Son kayıt turu (UTC) 2026-12-23T06:16:48+00:00.
 Maç öncesi tahmin 1497, doğrulanmış sonuç 1164.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-23 | Johor Darul Ta'zim – Selangor FA | MS 2 | 6.55 | 7.37 | +12.52% |
 | 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 | 3.90 | 4.35 | +11.54% |
-| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | 2Y 2 | 12.40 | 11.20 | -9.68% |
+| 2026-12-23 | Madura United – Persita Tangerang | Hnd(+1) 2 | 4.18 | 3.75 | -10.29% |
+| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | Hnd(-2) 1 | 1.88 | 2.06 | +9.57% |
 | 2026-12-23 | Ajman Club – Al Wasl FC | 2Y 1 | 3.64 | 3.98 | +9.34% |
-| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | Hnd(-2) 1 | 1.88 | 2.05 | +9.04% |
-| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | Hnd(-2) 2 | 2.18 | 2.00 | -8.26% |
-| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | Ev 2.5 Üst | 1.60 | 1.72 | +7.50% |
-| 2026-12-23 | Madura United – Persita Tangerang | Hnd(+1) 2 | 4.18 | 3.88 | -7.18% |
-| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | Ev 2.5 Alt | 1.60 | 1.49 | -6.88% |
-| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | 2.5 Alt | 1.96 | 1.83 | -6.63% |
-| 2026-12-23 | Ajman Club – Al Wasl FC | MS X | 3.80 | 4.05 | +6.58% |
+| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | 2Y 2 | 12.40 | 11.25 | -9.27% |
+| 2026-12-23 | Johor Darul Ta'zim – Selangor FA | 2Y 2 | 5.54 | 6.05 | +9.21% |
+| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | Hnd(-2) 2 | 2.18 | 1.99 | -8.72% |
+| 2026-12-23 | Madura United – Persita Tangerang | MS 1 | 2.26 | 2.45 | +8.41% |
+| 2026-12-23 | Madura United – Persita Tangerang | MS 2 | 2.20 | 2.02 | -8.18% |
