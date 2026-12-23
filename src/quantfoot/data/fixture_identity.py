@@ -70,6 +70,10 @@ _FIXTURE_NAME_ALIASES = {
     "hearts": "heart of midlothian", "agf aarhus": "agf", "aarhus": "agf",
     "kopenhagen": "copenhagen", "kobenhavn": "copenhagen", "kbenhavn": "copenhagen", "karabag": "qarabag",
     "hyderabad": "sporting club delhi",  # 2025'te Sporting Club Delhi adını aldı; ESPN aynı saatte bu adla yazıyor
+    # Aynı saat, aynı rakip ve aynı fiyatla iki kez kaydedilen adlar (23 Ara 2026 defter denetimi)
+    "inter milano": "internazionale", "sporting": "sporting cp", "sporting lisbon": "sporting cp",
+    "sp lisbon": "sporting cp", "gyori eto": "wkw eto gyor", "ofi crete": "ofi", "willem ii tilburg": "willem ii",
+    "racing santander": "real racing",
 }
 
 

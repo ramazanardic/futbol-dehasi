@@ -36,6 +36,13 @@ def test_lookalike_fixtures_stay_apart(a, b):
     assert not same_fixture_names(*a, *b)
 
 
+def test_audited_aliases_join_without_merging_reserves():
+    assert same_fixture_names("Inter Milan", "Lazio", "Inter Milano", "Lazio Rome", X, X)
+    assert same_fixture_names("Sporting CP", "Estoril-Praia", "Sporting Lisbon", "Estoril", X, X)
+    assert not same_fixture_names("Sporting CP", "Estoril", "Sporting CP B", "Estoril", X, X)
+    assert not same_fixture_names("Sporting CP", "Estoril", "Sporting Gijon", "Estoril", X, X)
+
+
 def test_contradicting_price_vetoes_same_names():
     assert not same_fixture_names("Arsenal", "Everton", "Arsenal", "Everton", [1.2, 7, 15], [4, 3.5, 1.9])
 
