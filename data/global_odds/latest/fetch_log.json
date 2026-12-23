@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-23T04:44:42+00:00",
+ "started_utc": "2026-12-23T05:14:42+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 13,
-  "smarkets_markets": 1081,
-  "smarkets_contracts": 1394,
-  "smarkets_markets_illiquid": 328,
-  "smarkets_references": 11,
-  "smarkets_references_ah": 1,
-  "matchbook_events": 89,
-  "matchbook_references": 14,
-  "matchbook_references_ah": 14,
+  "smarkets_events": 19,
+  "smarkets_markets": 1617,
+  "smarkets_contracts": 2072,
+  "smarkets_markets_illiquid": 477,
+  "smarkets_references": 16,
+  "smarkets_references_ah": 4,
+  "matchbook_events": 90,
+  "matchbook_references": 22,
+  "matchbook_references_ah": 21,
   "polymarket_events": 32,
-  "polymarket_references": 5,
+  "polymarket_references": 8,
   "the_odds_api_references": 0,
-  "references_total": 297,
-  "usable_refreshed": 30
+  "references_total": 299,
+  "usable_refreshed": 46
  },
  "samples": {
   "smarkets_event": {
@@ -59,13 +59,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-18T12:16:27.309Z",
+   "created": "2026-12-14T19:03:52.788Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45509302",
+   "event_id": "45502354",
    "hidden": false,
-   "id": "186451622",
+   "id": "185718701",
    "info": {
     "reason": ""
    },
@@ -73,127 +73,135 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-18T12:16:48.092Z",
+   "modified": "2026-12-15T13:01:23.157Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 13,
-   "CORRECT_SCORE | Correct score": 13,
-   "BTTS | Both teams to score": 13,
-   "OVER_UNDER | Over/under 0.5": 13,
-   "OVER_UNDER | Over/under 1.5": 13,
-   "OVER_UNDER | Over/under 2.5": 13,
-   "OVER_UNDER | Over/under 3.5": 13,
-   "OVER_UNDER | Over/under 4.5": 13,
-   "OVER_UNDER | Over/under 5.5": 13,
-   "OVER_UNDER | Over/under 6.5": 13,
-   "WINNER_AND_BTTS | Winner and both teams to score": 13,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 13,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 13,
-   "DOUBLE_CHANCE | Double chance": 13,
-   "WINNER_DNB | Draw No Bet": 13,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 13,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 12,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 12,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 12,
-   "HALF_FULL | Half-time/full-time": 12,
-   "SCORE_RANGE | Goal range": 12,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 12,
-   "EXACT_GOALS | Exact goals": 12,
-   "ODD_EVEN | Odd or even score": 12,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 12,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 12,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 12,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 12,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 12,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 12,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 12,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 12,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 12,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 12,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 12,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 12,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 12,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 12,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 12,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 12,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 12,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 11,
-   "TO_QUALIFY | To qualify": 6,
-   "METHOD_OF_QUALIFICATION | Method of qualification": 6,
-   "ASIAN_HANDICAP | Asian Handicap Madura United FC -1.5 / Persita Tangerang +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Madura United FC -1.0 / Persita Tangerang +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Madura United FC -0.5 / Persita Tangerang +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Madura United FC +0.5 / Persita Tangerang -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Madura United FC +1.0 / Persita Tangerang -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Madura United FC +1.5 / Persita Tangerang -1.5": 1,
-   "HANDICAP_3_WAY | Handicap Madura United FC +1.0 / Persita Tangerang -1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Madura United FC -0.5 / Persita Tangerang +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Madura United FC +0.5 / Persita Tangerang -0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Madura United FC +1.0 / Persita Tangerang -1.0": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Madura United FC -2.0 / Persita Tangerang +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Madura United FC -1.0 / Persita Tangerang +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Madura United FC +1.0 / Persita Tangerang -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Madura United FC +2.0 / Persita Tangerang -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Madura United FC over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Madura United FC over/under 1.5 goals": 1
+   "WINNER_3_WAY | Full-time result": 19,
+   "CORRECT_SCORE | Correct score": 19,
+   "BTTS | Both teams to score": 19,
+   "OVER_UNDER | Over/under 0.5": 19,
+   "OVER_UNDER | Over/under 1.5": 19,
+   "OVER_UNDER | Over/under 2.5": 19,
+   "OVER_UNDER | Over/under 3.5": 19,
+   "OVER_UNDER | Over/under 4.5": 19,
+   "OVER_UNDER | Over/under 5.5": 19,
+   "OVER_UNDER | Over/under 6.5": 19,
+   "WINNER_AND_BTTS | Winner and both teams to score": 19,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 19,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 19,
+   "DOUBLE_CHANCE | Double chance": 19,
+   "WINNER_DNB | Draw No Bet": 19,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 19,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 18,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 18,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 18,
+   "HALF_FULL | Half-time/full-time": 18,
+   "SCORE_RANGE | Goal range": 18,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 18,
+   "EXACT_GOALS | Exact goals": 18,
+   "ODD_EVEN | Odd or even score": 18,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 18,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 18,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 18,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 18,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 18,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 18,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 18,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 18,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 18,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 18,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 18,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 18,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 18,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 18,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 18,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 18,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 18,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 17,
+   "TO_QUALIFY | To qualify": 8,
+   "METHOD_OF_QUALIFICATION | Method of qualification": 7,
+   "ASIAN_HANDICAP | Asian Handicap Aris Thessaloniki -3.5 / Niki Volos FC +3.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Aris Thessaloniki -2.5 / Niki Volos FC +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Aris Thessaloniki -2.0 / Niki Volos FC +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Aris Thessaloniki -1.5 / Niki Volos FC +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Aris Thessaloniki -1.0 / Niki Volos FC +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Aris Thessaloniki -0.5 / Niki Volos FC +0.5": 1,
+   "HANDICAP_3_WAY | Handicap Aris Thessaloniki -2.0 / Niki Volos FC +2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Aris Thessaloniki -2.0 / Niki Volos FC +2.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Aris Thessaloniki -1.5 / Niki Volos FC +1.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Aris Thessaloniki -1.0 / Niki Volos FC +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Aris Thessaloniki -0.5 / Niki Volos FC +0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Aris Thessaloniki -2.0 / Niki Volos FC +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Aris Thessaloniki -1.0 / Niki Volos FC +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Aris Thessaloniki +1.0 / Niki Volos FC -1.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Aris Thessaloniki over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Aris Thessaloniki over/under 1.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 199142,
+   "competitor_id": 198202,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-18T12:16:27.378Z",
+   "created": "2026-12-14T19:03:52.816Z",
    "display_order": 0,
    "hidden": false,
-   "id": "512825148",
+   "id": "511088991",
    "info": {},
-   "market_id": "186451622",
-   "modified": "2026-12-18T12:16:27.378Z",
-   "name": "Madura United FC",
+   "market_id": "185718701",
+   "modified": "2026-12-14T19:03:52.816Z",
+   "name": "Aris Thessaloniki",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "512825148": {
+   "511088991": {
     "bids": [
      {
-      "price": 2985,
-      "quantity": 9445500
+      "price": 8333,
+      "quantity": 11067246
      },
      {
-      "price": 2941,
-      "quantity": 10119700
+      "price": 8264,
+      "quantity": 296178
      },
      {
-      "price": 2857,
-      "quantity": 3150157
+      "price": 8130,
+      "quantity": 348600
      },
      {
-      "price": 2174,
-      "quantity": 4599816
+      "price": 8065,
+      "quantity": 9670
+     },
+     {
+      "price": 8000,
+      "quantity": 936746
      }
     ],
     "offers": [
      {
-      "price": 3497,
-      "quantity": 4376900
+      "price": 8475,
+      "quantity": 296388
      },
      {
-      "price": 3906,
-      "quantity": 1476862
+      "price": 8547,
+      "quantity": 293755
      },
      {
-      "price": 4132,
-      "quantity": 1533742
+      "price": 8621,
+      "quantity": 15950659
      },
      {
-      "price": 4545,
-      "quantity": 1833181
+      "price": 8696,
+      "quantity": 8216500
+     },
+     {
+      "price": 8850,
+      "quantity": 6495772
      }
     ]
    }
@@ -873,24 +881,24 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 217,
-   "total | Total": 114,
-   "total | 1st Half Total": 43,
-   "one_x_two | Match Odds": 15,
-   "both_to_score | Both Teams To Score": 15,
-   "correct_score | Correct Score": 15,
-   "other | Draw No Bet": 15,
-   "other | Double Chance": 15,
-   "other | Half-time Result": 14,
-   "half_time_full_time | Half Time/Full Time": 8,
-   "to_qualify | To Qualify": 5,
-   "other | Half Time Result": 1
+   "handicap | Handicap": 350,
+   "total | Total": 183,
+   "total | 1st Half Total": 71,
+   "one_x_two | Match Odds": 25,
+   "both_to_score | Both Teams To Score": 25,
+   "correct_score | Correct Score": 25,
+   "other | Draw No Bet": 25,
+   "other | Double Chance": 25,
+   "other | Half-time Result": 19,
+   "half_time_full_time | Half Time/Full Time": 11,
+   "other | Half Time Result": 6,
+   "to_qualify | To Qualify": 5
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-23T04:45:24+00:00",
+  "last_seen_utc": "2026-12-23T05:15:27+00:00",
   "last_used": 344,
   "last_remaining": 156
  },
@@ -911,6 +919,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-23T04:45:25+00:00",
+ "finished_utc": "2026-12-23T05:15:27+00:00",
  "refresh_status": "published"
 }
