@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T03:16:02+00:00.
-Maç öncesi tahmin 1470, doğrulanmış sonuç 1164.
+Son kayıt turu (UTC) 2026-12-23T04:16:07+00:00.
+Maç öncesi tahmin 1496, doğrulanmış sonuç 1164.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0272 / +0.0312, 168 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1195; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 104.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1221; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 104.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -46,9 +46,9 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-23 | Madura United – Persita Tangerang | MS 2 | 2.20 | 2.06 | -6.36% |
 | 2026-12-23 | Madura United – Persita Tangerang | MS 1 | 2.26 | 2.40 | +6.19% |
 | 2026-12-23 | Madura United – Persita Tangerang | 2Y 1 | 2.50 | 2.62 | +4.80% |
-| 2026-12-23 | Machida Zelvia – Kashiwa Reysol | 6+ Gol | 14.25 | 13.60 | -4.56% |
 | 2026-12-23 | Madura United – Persita Tangerang | 2Y 2 | 2.45 | 2.34 | -4.49% |
 | 2026-12-23 | Madura United – Persita Tangerang | Ev 1.5 Üst | 1.94 | 2.02 | +4.12% |
 | 2026-12-23 | Madura United – Persita Tangerang | Hnd(+1) 1 | 1.25 | 1.30 | +4.00% |
+| 2026-12-23 | Rasisalai United – Prachuap FC | MS 1 | 5.02 | 4.82 | -3.98% |
+| 2026-12-23 | Rasisalai United – Prachuap FC | 2Y 1 | 4.52 | 4.37 | -3.32% |
 | 2026-12-23 | Madura United – Persita Tangerang | ÇŞ 1X | 1.25 | 1.29 | +3.20% |
-| 2026-12-23 | Madura United – Persita Tangerang | Dep 1.5 Üst | 1.90 | 1.84 | -3.16% |
