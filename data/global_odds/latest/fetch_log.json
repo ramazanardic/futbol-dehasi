@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-23T23:17:01+00:00",
+ "started_utc": "2026-12-23T23:47:00+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 3,
   "smarkets_markets": 150,
   "smarkets_contracts": 229,
-  "smarkets_markets_illiquid": 56,
-  "smarkets_references": 2,
+  "smarkets_markets_illiquid": 45,
+  "smarkets_references": 3,
   "smarkets_references_ah": 0,
   "matchbook_events": 99,
   "matchbook_references": 1,
   "matchbook_references_ah": 1,
-  "polymarket_events": 5,
+  "polymarket_events": 9,
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 300,
-  "usable_refreshed": 4
+  "usable_refreshed": 5
  },
  "samples": {
   "smarkets_event": {
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45514761",
    "inplay_enabled": true,
-   "modified": "2026-12-23T23:02:30.163039Z",
+   "modified": "2026-12-23T23:29:14.470049Z",
    "name": "Waterhouse vs Humble Lion FC",
    "parent_id": "42638193",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -162,14 +162,22 @@
    "514921333": {
     "bids": [
      {
-      "price": 9091,
-      "quantity": 343724
+      "price": 9174,
+      "quantity": 619130
+     },
+     {
+      "price": 9009,
+      "quantity": 6103269
      }
     ],
     "offers": [
      {
-      "price": 9524,
-      "quantity": 8580189
+      "price": 9346,
+      "quantity": 4658300
+     },
+     {
+      "price": 9434,
+      "quantity": 6909505
      }
     ]
    }
@@ -784,7 +792,7 @@
    "runners": [
     {
      "prices": [],
-     "last-price-update-time": "2026-12-23T23:08:24.450Z",
+     "last-price-update-time": "2026-12-23T23:44:23.931Z",
      "event-id": 35194074936700002,
      "id": 35195500202001002,
      "market-id": 35195500198600002,
@@ -796,7 +804,7 @@
     },
     {
      "prices": [],
-     "last-price-update-time": "2026-12-23T23:08:24.450Z",
+     "last-price-update-time": "2026-12-23T23:44:23.931Z",
      "event-id": 35194074936700002,
      "id": 35195500202301002,
      "market-id": 35195500198600002,
@@ -809,8 +817,8 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 31,
-   "total | Total": 16,
+   "handicap | Handicap": 35,
+   "total | Total": 17,
    "total | 1st Half Total": 6,
    "one_x_two | Match Odds": 2,
    "both_to_score | Both Teams To Score": 2,
@@ -824,7 +832,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-23T23:17:25+00:00",
+  "last_seen_utc": "2026-12-23T23:47:25+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -845,6 +853,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-23T23:17:29+00:00",
+ "finished_utc": "2026-12-23T23:47:25+00:00",
  "refresh_status": "published"
 }
