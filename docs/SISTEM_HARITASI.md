@@ -62,7 +62,7 @@ kadın maçı girmez), logoları 6 eşzamanlı indirir. "Bilgisayar açılınca 
 Araştırmanın boş kalan başlıklarını `data/takim_arastirmasi.py` doldurur: form, iç/dış, devrelere göre goller, son
 karşılaşmalar, golcüler ve kaleci, muhtemel eksikler, puan durumu, hedef ve seri. Son arşiv maçı 30 günden eski takım
 güncel sayılmaz, boş bırakılır. Bu bilgiler olasılıkları değiştirmez (`tests/test_takim_arastirmasi.py`).
-Günde en fazla 10 maçın haberlerini `yapay_zeka.py` NVIDIA'daki bir modele okutur (`NVIDIA_API_KEY` ortam değişkeni; yoksa
+Günün bütün maçlarının haberlerini `yapay_zeka.py` NVIDIA'daki bir modele okutur (`NVIDIA_API_KEY` ortam değişkeni; yoksa
 kapalı): sakat/cezalı, muhtemel 11, hoca, hedef. Yalnız alıntısı haberde birebir geçen bilgi, kaynağı ve tarihiyle eklenir.
 Olasılıkları değiştirmez; ölçülmek üzere `yapay_zeka/kayit.jsonl`'e yazılır (`tests/test_uygulama_yapay_zeka.py`).
 Karne ekranı (`karne.py`) ileri kaydı okur: seçilen günün (varsayılan dün) pazar pazar doğru, yanlış ve modelin

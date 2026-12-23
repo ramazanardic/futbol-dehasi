@@ -1032,7 +1032,7 @@ function ayarlarCiz(a) {
     h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-yapay-zeka" }, "Yapay zekâ ile haber araştırma"),
       anahtarEl("ayar-yapay-zeka", a.yapay_zeka, (v) => ayarDegistir("yapay_zeka", v)),
       h("p", { class: "aciklama" }, a.yapay_zeka_anahtar
-        ? "Günde en fazla 10 maçın haberlerini okuyup boş kalan başlıkları kaynağıyla doldurur. Olasılıkları değiştirmez."
+        ? "Günün bütün maçlarının haberlerini okuyup bulduğunu kaynağıyla başlıklara ekler. Olasılıkları değiştirmez."
         : "NVIDIA_API_KEY bulunamadı: anahtar kaydedilene kadar çalışmaz.")),
     h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-windows" }, "Bilgisayar açılınca başlat"),
       anahtarEl("ayar-windows", a.windows_baslat, (v) => ayarDegistir("windows_baslat", v)),

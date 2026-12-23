@@ -1,14 +1,15 @@
-"""Haber araştırması: kaynaksız bilgi atılır, kadın futbolu girmez, günlük sınır aşılmaz, anahtar hiçbir yere yazılmaz."""
+"""Haber araştırması: kaynaksız bilgi atılır, kadın futbolu girmez, günün bütün maçları okunur, anahtar hiçbir yere yazılmaz."""
 
 from __future__ import annotations
 
 import datetime as dt
 import json
+import threading
 
 import pytest
 import requests
 
-from quantfoot.uygulama import kopru, otomatik, yapay_zeka, yollar
+from quantfoot.uygulama import kopru, otomatik, yapay_zeka
 
 NOW = dt.datetime(2026, 12, 19, 9, 0, tzinfo=dt.timezone.utc)
 GIZLI = "test-gizli-deger"
@@ -75,17 +76,47 @@ def test_ilgisiz_eski_ve_oran_sayfalari_elenir():
     assert yapay_zeka._gecer("Portimonense SAD", "Portimonense perde o capitão")
 
 
-def test_gunluk_sinir_yalniz_modele_sorulan_maclari_sayar():
-    sorulan = []
+def test_haberi_olmayan_mac_icin_modele_gidilmez():
+    assert yapay_zeka.arastir(_mac(), NOW, topla=lambda *a: [], sor=None)
+    assert yapay_zeka.oku("m1")["bilgiler"] == []
 
-    def sor(m, k):
-        sorulan.append(m)
-        return _yanit()
 
-    assert yapay_zeka.arastir(_mac(0), NOW, topla=lambda *a: [], sor=sor) and not sorulan
-    for n in range(1, yapay_zeka.GUNLUK_MAC + 3):
-        yapay_zeka.arastir(_mac(n), NOW, topla=lambda *a: [_haber()], sor=sor)
-    assert len(sorulan) == yapay_zeka.GUNLUK_MAC
+def test_gunun_butun_maclari_okunur_hazirlik_kendi_haberini_bekler(monkeypatch):
+    api = kopru.Api(simdi=lambda: NOW, ag=False)
+    plan = [_mac(n) for n in range(60)]
+    okunan, hazir = [], []
+
+    def oku(s):
+        if s["anahtar"] == "m3":
+            raise RuntimeError("bir maç düşse de öbürleri sürer")
+        okunan.append(s["anahtar"])
+
+    def hazirla(s):
+        assert s["anahtar"] == "m3" or s["anahtar"] in okunan
+        hazir.append(s["anahtar"])
+        return True
+
+    monkeypatch.setattr(threading, "excepthook", lambda a: None)
+    monkeypatch.setattr(api, "_hazirlik_plani", lambda: plan)
+    monkeypatch.setattr(api, "_yapay_zeka", oku)
+    monkeypatch.setattr(api, "_hazirla", hazirla)
+    assert api._hazirlik_turu(bekleme=0) == 60 and len(okunan) == 59
+
+
+def test_cok_istek_yaniti_beklenip_yeniden_denenir(monkeypatch):
+    def yanit(kod, govde=b"{}"):
+        r = requests.Response()
+        r.status_code, r._content = kod, govde
+        return r
+
+    sira = [yanit(429), yanit(200, b'{"choices": [{"message": {"content": "tamam"}}]}')]
+    uyku = []
+    monkeypatch.setattr(requests, "post", lambda *a, **k: sira.pop(0))
+    monkeypatch.setattr(yapay_zeka.time, "sleep", uyku.append)
+    assert yapay_zeka._sor("x", GIZLI) == "tamam" and uyku == [20]
+    sira += [yanit(429)] * 3
+    with pytest.raises(requests.HTTPError):
+        yapay_zeka._sor("x", GIZLI)
 
 
 def test_maca_yakin_bir_kez_yenilenir():
@@ -95,13 +126,13 @@ def test_maca_yakin_bir_kez_yenilenir():
     assert [calis(s) for s in (0, 2, 7.5, 8, 11)] == [True, False, True, False, False]
 
 
-def test_internet_yoksa_hak_harcanmaz():
+def test_internet_yoksa_kayit_yazilmaz():
     def ara(q):
         raise requests.ConnectionError
 
     assert yapay_zeka.haber_topla("A", "B", NOW, ara=ara) is None
     assert not yapay_zeka.arastir(_mac(), NOW, topla=lambda *a: None, sor=None)
-    assert not (yollar.alt_klasor("yapay_zeka") / "sayac.json").exists()
+    assert yapay_zeka.oku("m1") is None
 
 
 def test_koprude_ayar_kapaliysa_calismaz_hata_gunluge_yazilir(monkeypatch):

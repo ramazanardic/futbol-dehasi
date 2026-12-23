@@ -14,6 +14,8 @@ import json
 import os
 import re
 import sys
+import threading
+import time
 import unicodedata
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -39,8 +41,8 @@ BASLIKLAR = {
     "hava_saha": "hava, zemin, seyirci yasağı",
     "haberler": "maçı etkileyebilecek başka haber (transfer, kaza, ceza, mali sorun)",
 }
-GUNLUK_MAC = 10        # günde en fazla bu kadar ayrı maç
-MAC_BASI = 2           # maç başına günde en fazla: bir önceden, bir maça yakın
+ES_ZAMANLI = 4         # aynı anda okunan maç (dakikada ~10 istek)
+BEKLEME_SN = (20, 60)  # sağlayıcı "çok istek" (429) derse yeniden denemeden önce
 YAKIN_SA = 3           # başlamaya bu kadar kala bir kez yenilenir
 GECERLI_SA = 20
 HABER_GUN = 7
@@ -51,6 +53,7 @@ _GENEL = set("athletic atletico athletico united city club sporting academy rove
              "racing union deportivo olympique dynamo dinamo spartak lokomotiv".split())
 _ISE_YARAMAZ = re.compile(r"\b(odds|bet builder|betting tips?|live scores?|livescores?|h2h|head to head|live stream|"
                           r"where to watch|how to watch|canlı (?:skor|izle)|iddaa)\b", re.I)
+_kayit_kilidi = threading.Lock()
 _BASLIK = {"User-Agent": "Mozilla/5.0"}
 
 
@@ -179,10 +182,14 @@ Yalnız JSON yaz: {{"bilgiler": [{{"baslik": "...", "metin": "...", "haber": 1, 
 
 
 def _sor(metin: str, key: str) -> str:
-    r = requests.post(API, headers={"Authorization": f"Bearer {key}"}, timeout=120, json={
-        "model": MODEL, "messages": [{"role": "user", "content": metin}], "temperature": 0, "max_tokens": 4000,
-        # Düşünme açıkken yanıt hakkının tümü düşünmeye gidiyor, içerik boş dönüyordu (109 sn); kapalıyken 32 sn.
-        "chat_template_kwargs": {"enable_thinking": False}})
+    for bekle in (*BEKLEME_SN, None):
+        r = requests.post(API, headers={"Authorization": f"Bearer {key}"}, timeout=120, json={
+            "model": MODEL, "messages": [{"role": "user", "content": metin}], "temperature": 0, "max_tokens": 4000,
+            # Düşünme açıkken yanıt hakkının tümü düşünmeye gidiyor, içerik boş dönüyordu (109 sn); kapalıyken 32 sn.
+            "chat_template_kwargs": {"enable_thinking": False}})
+        if r.status_code != 429 or bekle is None:
+            break
+        time.sleep(bekle)
     r.raise_for_status()
     return r.json()["choices"][0]["message"].get("content") or ""
 
@@ -241,25 +248,16 @@ def arastir(s: dict[str, Any], now: dt.datetime, *, topla: Callable = haber_topl
     ko = dt.datetime.fromisoformat(str(s["baslama_utc"]).replace("Z", "+00:00"))
     if not _gerekli(oku(s["anahtar"]), ko, now):
         return False
-    sayac_yolu = yollar.alt_klasor("yapay_zeka") / "sayac.json"
-    gun = now.date().isoformat()
-    sayac = yollar.json_oku(sayac_yolu, {})
-    maclar = dict(sayac.get("maclar") or {}) if sayac.get("gun") == gun else {}
-    n = maclar.get(s["anahtar"], 0)
-    if n >= MAC_BASI or (n == 0 and len(maclar) >= GUNLUK_MAC):
-        return False
     haberler = topla(ev, dep, now)
-    if haberler is None:  # internet yok: hak harcanmaz
+    if haberler is None:  # internet yok: sonra yeniden denenir
         return False
     bilgiler = []
-    if haberler:  # haberi olmayan maç günlük haktan yemez
-        maclar[s["anahtar"]] = n + 1
-        yollar.json_yaz(sayac_yolu, {"gun": gun, "maclar": maclar})
+    if haberler:  # haberi olmayan maç için modele gidilmez
         bilgiler = ayikla(sor(istem(ev, dep, lig, ko.isoformat(), haberler), key), haberler)
     kayit = {"anahtar": s["anahtar"], "ev": ev, "dep": dep, "lig": lig, "baslama_utc": ko.isoformat(),
              "zaman": now.isoformat(), "model": MODEL, "haber_sayisi": len(haberler), "bilgiler": bilgiler}
     yollar.json_yaz(_yol(s["anahtar"]), kayit)
-    with (yollar.alt_klasor("yapay_zeka") / "kayit.jsonl").open("a", encoding="utf-8") as f:
+    with _kayit_kilidi, (yollar.alt_klasor("yapay_zeka") / "kayit.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
     return True
 

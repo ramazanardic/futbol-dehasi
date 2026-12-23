@@ -504,9 +504,12 @@ class Api:
             return 0
         t0 = time.perf_counter()
         yapilan = 0
-        for s in self._hazirlik_plani():
+        plan = self._hazirlik_plani()
+        haber = self._haberleri_baslat(plan)
+        for s in plan:
             if self._dur.is_set() or not otomatik.ayar("oto_arastirma"):
                 break
+            haber[s["anahtar"]].wait()
             self._kullaniciyi_bekle()
             if self._hazirla(s):
                 yapilan += 1
@@ -522,7 +525,6 @@ class Api:
         self._durum["hazirlanan"] = f"{s.get('ev')} – {s.get('dep')}"
         self._it("durum", self.otomatik_durum())
         try:
-            self._yapay_zeka(s)
             with self._motor_kilidi:
                 now = self._simdi()
                 if self._satir_hazir(s, now):  # kullanıcı bu arada açtıysa
@@ -538,6 +540,27 @@ class Api:
         finally:
             self._durum["hazirlanan"] = None
             self._it("durum", self.otomatik_durum())
+
+    def _haberleri_baslat(self, plan: list[dict[str, Any]]) -> dict[str, threading.Event]:
+        """Plandaki bütün maçların haberleri arka planda, aynı anda birkaçı okunur; maç hazırlanmadan kendi haberi beklenir."""
+        bitti = {s["anahtar"]: threading.Event() for s in plan}
+        sira, kilit = iter(plan), threading.Lock()
+
+        def calis() -> None:
+            while True:
+                with kilit:
+                    s = next(sira, None)
+                if s is None:
+                    return
+                try:
+                    if not self._dur.is_set() and otomatik.ayar("oto_arastirma"):
+                        self._yapay_zeka(s)
+                finally:
+                    bitti[s["anahtar"]].set()
+
+        for _ in range(min(yapay_zeka.ES_ZAMANLI, len(plan))):
+            threading.Thread(target=calis, daemon=True, name="haber").start()
+        return bitti
 
     def _yapay_zeka(self, s: dict[str, Any]) -> None:
         """Haberleri modele okutur; motor kilidi dışında çalışır, düşerse maç yine hazırlanır."""
