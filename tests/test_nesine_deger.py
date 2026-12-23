@@ -94,8 +94,12 @@ def test_low_odds_are_kept_and_implausible_edges_are_dropped():
 def test_pinnacle_preferred_over_exchange():
     m = nd.parse_prebulten(_payload())
     ex = _ref(source="Smarkets (borsa)", x12=[2.5, 3.4, 3.0])
-    rows = nd.value_bets(m, [ex, _ref()], now=NOW, min_ev=-1.0)
-    assert {r["sharp_source"] for r in rows} == {"Pinnacle (TheOddsAPI)"}
+    pin = _ref()
+    assert nd.match_reference(m[0], [ex, pin]) is pin
+    # Borsa daha yüksek olasılık söylese de değer Pinnacle'ınkini aşan bir olasılıkla hesaplanmaz.
+    fair = nd.sharp_fair(pin)
+    rows = nd.value_bets(m, [ex, pin], now=NOW, min_ev=-1.0)
+    assert rows and all(r["fair_prob"] <= round(fair[r["selection"]], 4) for r in rows)
 
 
 def test_stale_pinnacle_does_not_hide_fresh_exchange_price():
@@ -195,3 +199,54 @@ def test_equivalent_extra_market_quotes_collapse_but_suspended_copy_is_ignored()
     pair = {"MTID": 38, "MS": 1, "OCA": [{"N": 1, "O": 1.9}, {"N": 2, "O": 1.9}]}
     stale = {"MTID": 38, "MS": 0, "OCA": [{"N": 1, "O": 1.5}, {"N": 2, "O": 2.5}]}
     assert nd.extended_markets([stale, pair, pair]) == {"KG Var": 1.9, "KG Yok": 1.9}
+
+
+# 21 Aralık 2026, Bac Ninh - Dong A Thanh Hoa: references.json'daki gerçek iki satır (git c6c9d111) ve Nesine oranı.
+_BAC_NOW = dt.datetime(2026, 12, 21, 9, 46, tzinfo=dt.timezone.utc)
+_BAC_ESKI = {"home": "Bac Ninh FC", "away": "Thanh Hóa FC", "source": "Smarkets (borsa)",
+             "kickoff_utc": "2026-12-21T11:00:00Z", "fetched_utc": "2026-12-21T08:40:00+00:00",
+             "x12": [2.4292, 3.377, 3.4222]}
+_BAC_TAZE = {"home": "Bac Ninh FC", "away": "Dong A Thanh Hoa", "source": "Matchbook (borsa)",
+             "kickoff_utc": "2026-12-21T11:00:00.000Z", "fetched_utc": "2026-12-21T09:40:04+00:00",
+             "x12": [1.8739, 3.6298, 5.2398]}
+
+
+def _bac(away="Thanh Hóa FC", **odds):
+    return [{"home": "Bac Ninh", "away": away, "kickoff_utc": "2026-12-21T11:00:00+00:00",
+             "odds": odds or {"MS 2": 3.84}}]
+
+
+def test_older_exchange_price_cannot_create_value_the_fresh_one_denies():
+    assert nd.value_bets(_bac(), [_BAC_ESKI], now=_BAC_NOW)  # tek fiyat eskisi olsaydı +%12 değer yazılırdı
+    for away in ("Thanh Hóa FC", "Dong A Thanh Hoa"):  # ad yazımı sonucu değiştirmez
+        for refs in ([_BAC_ESKI, _BAC_TAZE], [_BAC_TAZE, _BAC_ESKI]):
+            assert nd.value_bets(_bac(away), refs, now=_BAC_NOW) == []
+            assert nd.match_reference(_bac(away)[0], refs) is _BAC_TAZE
+
+
+def test_value_confirmed_by_every_price_is_kept_with_the_lowest_probability():
+    [row] = nd.value_bets(_bac(**{"MS 2": 5.9}), [_BAC_ESKI, _BAC_TAZE], now=_BAC_NOW)
+    assert row["sharp_source"] == "Matchbook (borsa)" and row["sharp_fetched_utc"] == _BAC_TAZE["fetched_utc"]
+    assert row["fair_prob"] == round(nd.sharp_fair(_BAC_TAZE)["MS 2"], 4)
+
+
+def test_soft_bookmaker_row_does_not_veto_exchange_value():
+    ucuz = {**_BAC_TAZE, "source": "football-data", "x12": [1.5, 4.2, 7.5]}
+    [row] = nd.value_bets(_bac(**{"MS 2": 5.9}), [_BAC_TAZE, ucuz], now=_BAC_NOW)
+    assert row["sharp_source"] == "Matchbook (borsa)"
+
+
+def test_leftover_price_does_not_block_value_the_fresh_exchanges_agree_on():
+    # 20 Aralık 2026, Wiliete - Nouadhibou, 15:09 UTC: piyasa döndü, Smarkets fiyatı önceki turdan kaldı.
+    now = dt.datetime(2026, 12, 20, 15, 10, tzinfo=dt.timezone.utc)
+
+    def ref(source, minute, p2):
+        rest = (1 - p2) / 2
+        return {"home": "Wiliete", "away": "Nouadhibou", "source": source, "kickoff_utc": "2026-12-20T16:00:00Z",
+                "fetched_utc": f"2026-12-20T{minute}:00+00:00", "x12": [1 / rest, 1 / rest, 1 / p2]}
+
+    m = [{"home": "Wiliete", "away": "Nouadhibou", "kickoff_utc": "2026-12-20T16:00:00Z", "odds": {"MS 2": 3.8}}]
+    fresh = [ref("Polymarket (borsa)", "15:09", 0.300), ref("Matchbook (borsa)", "15:08", 0.296)]
+    [row] = nd.value_bets(m, [ref("Smarkets (borsa)", "14:38", 0.183), *fresh], now=now)
+    assert row["sharp_source"] == "Matchbook (borsa)" and row["fair_prob"] == 0.296
+    assert nd.value_bets(m, [ref("Smarkets (borsa)", "15:07", 0.183), *fresh], now=now) == []
