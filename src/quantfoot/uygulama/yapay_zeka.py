@@ -27,6 +27,7 @@ from urllib.parse import parse_qs, urlparse
 import requests
 
 from quantfoot.data import fixture_scope
+from quantfoot.paths import REPO_ROOT
 from quantfoot.uygulama import yollar
 
 MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"  # 23.12.2026 denemesi: öbür çalışan modeller 10 kat yavaş
@@ -53,6 +54,7 @@ _GENEL = set("athletic atletico athletico united city club sporting academy rove
              "racing union deportivo olympique dynamo dinamo spartak lokomotiv".split())
 _ISE_YARAMAZ = re.compile(r"\b(odds|bet builder|betting tips?|live scores?|livescores?|h2h|head to head|live stream|"
                           r"where to watch|how to watch|canlı (?:skor|izle)|iddaa)\b", re.I)
+SUNUCU = REPO_ROOT / "data" / "haber"  # bilgisayar kapalıyken GitHub'da bulunanlar (scripts/haber_arastir.py), gün başına dosya
 _kayit_kilidi = threading.Lock()
 _BASLIK = {"User-Agent": "Mozilla/5.0"}
 
@@ -223,8 +225,12 @@ def _yol(mac_anahtari: str) -> Path:
 
 
 def oku(mac_anahtari: str) -> dict[str, Any] | None:
-    v = yollar.json_oku(_yol(mac_anahtari), None)
-    return v if isinstance(v, dict) and v.get("anahtar") == mac_anahtari else None
+    """Bu bilgisayarın ve sunucunun kayıtlarından en yenisi."""
+    adaylar = [yollar.json_oku(_yol(mac_anahtari), None)]
+    for p in sorted(SUNUCU.glob("*.jsonl"))[-3:]:
+        adaylar += [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if mac_anahtari in x]
+    return max((v for v in adaylar if isinstance(v, dict) and v.get("anahtar") == mac_anahtari),
+               key=lambda v: v["zaman"], default=None)
 
 
 def _gerekli(kayit: dict[str, Any] | None, ko: dt.datetime, now: dt.datetime) -> bool:
