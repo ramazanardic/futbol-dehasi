@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T14:47:40+00:00.
-Maç öncesi tahmin 1481, doğrulanmış sonuç 1308.
+Son kayıt turu (UTC) 2026-12-23T15:47:15+00:00.
+Maç öncesi tahmin 1481, doğrulanmış sonuç 1313.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-23 | Smouha SC – Pyramids FC | MS X + 2.5 Üst | 23.60 | 34.00 | +44.07% |
 | 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 + 3.5 Üst | 9.09 | 13.00 | +43.01% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS X + 3.5 Üst | 23.15 | 32.50 | +40.39% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS X + 2.5 Üst | 23.60 | 33.00 | +39.83% |
+| 2026-12-23 | Smouha SC – Pyramids FC | MS X + 3.5 Üst | 23.15 | 33.00 | +42.55% |
+| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + 2.5 Üst | 13.30 | 18.80 | +41.35% |
+| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + KG Var | 14.65 | 20.55 | +40.27% |
+| 2026-12-23 | Al Hussein SC – Shabab Al-Ordon | MS 2 | 8.92 | 5.58 | -37.44% |
 | 2026-12-23 | Erzurum FK – Antalyaspor | 0-1 Gol | 6.42 | 8.79 | +36.92% |
 | 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 + 3.5 Üst | 6.60 | 9.00 | +36.36% |
 | 2026-12-23 | CD Tondela – SL Benfica B | MS X + KG Yok | 10.95 | 14.90 | +36.07% |
-| 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 + 2.5 Üst | 5.24 | 7.05 | +34.54% |
-| 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 + KG Var | 5.81 | 7.75 | +33.39% |
-| 2026-12-23 | CD Tondela – SL Benfica B | 6+ Gol | 11.75 | 7.84 | -33.28% |
-| 2026-12-23 | AS Áris Thessaloníkis – GS Níki Vólou | KG Var | 2.44 | 3.23 | +32.38% |
+| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + 1.5 Üst | 9.65 | 13.10 | +35.75% |
