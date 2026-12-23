@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T19:02:37+00:00.
-Maç öncesi tahmin 1484, doğrulanmış sonuç 1321.
+Son kayıt turu (UTC) 2026-12-23T20:02:40+00:00.
+Maç öncesi tahmin 1484, doğrulanmış sonuç 1327.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | Hnd(-1) 1 | 3.42 | 3.52 | +2.92% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | Hnd(-1) 1 | 3.42 | 3.55 | +3.80% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Üst | 1.81 | 1.87 | +3.31% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Alt | 1.58 | 1.53 | -3.16% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Alt | 1.44 | 1.40 | -2.78% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | İY 1.5 Üst | 2.33 | 2.39 | +2.58% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | MS X | 2.80 | 2.73 | -2.50% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Üst | 1.81 | 1.85 | +2.21% |
+| 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Üst | 1.63 | 1.67 | +2.45% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | ÇŞ X2 | 1.38 | 1.35 | -2.17% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | Hnd(-1) 2 | 1.39 | 1.36 | -2.16% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | MS 1 | 1.87 | 1.91 | +2.14% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Alt | 1.44 | 1.41 | -2.08% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | 2Y 1 | 2.20 | 2.23 | +1.36% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | 2Y X | 2.20 | 2.17 | -1.36% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | İY 1.5 Üst | 2.33 | 2.36 | +1.29% |
