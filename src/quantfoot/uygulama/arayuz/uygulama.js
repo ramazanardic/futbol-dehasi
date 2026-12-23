@@ -1029,6 +1029,11 @@ function ayarlarCiz(a) {
     h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-arastirma" }, "Otomatik araştırma"),
       anahtarEl("ayar-arastirma", a.oto_arastirma, (v) => ayarDegistir("oto_arastirma", v)),
       h("p", { class: "aciklama" }, "Önümüzdeki 6 saatte başlayan maçları arka planda analiz eder; tıklayınca anında açılır. İlk 11 açıklanınca yeniden yapılır. Geçmişe yalnız sizin açtıklarınız yazılır.")),
+    h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-yapay-zeka" }, "Yapay zekâ ile haber araştırma"),
+      anahtarEl("ayar-yapay-zeka", a.yapay_zeka, (v) => ayarDegistir("yapay_zeka", v)),
+      h("p", { class: "aciklama" }, a.yapay_zeka_anahtar
+        ? "Günde en fazla 10 maçın haberlerini okuyup boş kalan başlıkları kaynağıyla doldurur. Olasılıkları değiştirmez."
+        : "NVIDIA_API_KEY bulunamadı: anahtar kaydedilene kadar çalışmaz.")),
     h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-windows" }, "Bilgisayar açılınca başlat"),
       anahtarEl("ayar-windows", a.windows_baslat, (v) => ayarDegistir("windows_baslat", v)),
       h("p", { class: "aciklama" }, "Başlangıç klasörüne kısayol koyar. Pencereyi kapatınca uygulama tamamen kapanır.")),

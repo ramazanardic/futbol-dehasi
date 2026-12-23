@@ -18,7 +18,7 @@ import uuid
 from typing import Any, Callable
 
 from quantfoot.uygulama import karne as karne_verisi
-from quantfoot.uygulama import motor, otomatik, yollar
+from quantfoot.uygulama import motor, otomatik, yapay_zeka, yollar
 from quantfoot.uygulama.logolar import Logolar
 
 LISTE_TAZE_SN = 15 * 60
@@ -522,6 +522,7 @@ class Api:
         self._durum["hazirlanan"] = f"{s.get('ev')} – {s.get('dep')}"
         self._it("durum", self.otomatik_durum())
         try:
+            self._yapay_zeka(s)
             with self._motor_kilidi:
                 now = self._simdi()
                 if self._satir_hazir(s, now):  # kullanıcı bu arada açtıysa
@@ -537,6 +538,15 @@ class Api:
         finally:
             self._durum["hazirlanan"] = None
             self._it("durum", self.otomatik_durum())
+
+    def _yapay_zeka(self, s: dict[str, Any]) -> None:
+        """Haberleri modele okutur; motor kilidi dışında çalışır, düşerse maç yine hazırlanır."""
+        if not self._ag or not otomatik.ayar("yapay_zeka"):
+            return
+        try:
+            yapay_zeka.arastir(s, self._simdi())
+        except Exception as exc:  # noqa: BLE001 - ağ, kota ya da bozuk yanıt
+            yollar.gunluge_yaz("Yapay zekâ araştırması", exc)
 
     def _satir_hazir(self, s: dict[str, Any], now: dt.datetime) -> bool:
         kayit = otomatik.hazir_oku(s["anahtar"])
@@ -575,6 +585,7 @@ class Api:
         a = yollar.ayarlar()
         return {"guncelleme_dk": int(otomatik.ayar("guncelleme_dk")), "aralik_secenekleri": list(otomatik.ARALIKLAR),
                 "oto_arastirma": bool(otomatik.ayar("oto_arastirma")), "windows_baslat": otomatik.baslangicta_acik(),
+                "yapay_zeka": bool(otomatik.ayar("yapay_zeka")), "yapay_zeka_anahtar": bool(yapay_zeka.anahtar()),
                 "marka_klasoru": a.get("marka_klasoru"),
                 "marka_var": (yollar.Path(a.get("marka_klasoru") or "") / "logolar").is_dir(),
                 "durum_klasoru": str(yollar.durum_klasoru())}
@@ -589,6 +600,8 @@ class Api:
                 yollar.ayar_kaydet(oto_arastirma=bool(deger))
                 if deger:
                     self._hazirla_uyandir.set()
+            elif ad == "yapay_zeka":
+                yollar.ayar_kaydet(yapay_zeka=bool(deger))
             elif ad == "windows_baslat":
                 otomatik.baslangic_ayarla(bool(deger))
             elif ad == "marka_klasoru":

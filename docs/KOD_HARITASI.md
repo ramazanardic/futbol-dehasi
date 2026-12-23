@@ -192,4 +192,5 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 | [`quantfoot.uygulama.motor`](../src/quantfoot/uygulama/motor.py) | Arayüzden mevcut tahmin motorlarını çalıştırır. |
 | [`quantfoot.uygulama.otomatik`](../src/quantfoot/uygulama/otomatik.py) | Veri güncellemesini ve analizlerin önceden hazırlanmasını yönetir. |
 | [`quantfoot.uygulama.pencere`](../src/quantfoot/uygulama/pencere.py) | Masaüstü penceresini açar ve konumunu saklar. |
+| [`quantfoot.uygulama.yapay_zeka`](../src/quantfoot/uygulama/yapay_zeka.py) | Maç haberlerini NVIDIA'daki modele okutup kaynaklı bilgilere ayırır. |
 | [`quantfoot.uygulama.yollar`](../src/quantfoot/uygulama/yollar.py) | Yerel uygulama klasörlerini ve ayarlarını yönetir. |

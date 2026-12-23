@@ -485,9 +485,11 @@ ARASTIRMA_SIRASI = ("form", "ic_dis", "lig_durumu", "aralarindaki", "sakat_cezal
 def arastirma_paketi(mac: Any, day: dt.date, now: dt.datetime, *, ag: bool = True) -> dict[str, Any]:
     """``oto_arastirma.build_auto_research``: yerel arşivden form, iç/dış, lig durumu, aralarındaki maçlar;
     FPL'den Premier Lig sakatları; ESPN'den hakem, stat, açıklandıysa ilk 11 ve haberler. Boş kalan başlıkları
-    ``takim_arastirmasi`` (devreler, oyuncular, muhtemel eksikler, hedef, seri) doldurur."""
+    ``takim_arastirmasi`` (devreler, oyuncular, muhtemel eksikler, hedef, seri) doldurur; varsa ``yapay_zeka``
+    kaydındaki haberler dolu başlığın da sonuna eklenir (gerçek ceza haberi, tahmini eksik listesinin altında kalmasın)."""
     from quantfoot.data import takim_arastirmasi
     from quantfoot.data.oto_arastirma import build_auto_research
+    from quantfoot.uygulama import yapay_zeka
 
     gm = _gm()
     auto, _ = build_auto_research([mac], day, now, allow_network=ag)
@@ -499,6 +501,11 @@ def arastirma_paketi(mac: Any, day: dt.date, now: dt.datetime, *, ag: bool = Tru
     if ek:
         bas.update(ek)
         kaynaklar.append(f"{takim_arastirmasi.KAYNAK} - {day.isoformat()}")
+    yz, yz_kaynak = yapay_zeka.basliklar(mac.key)
+    for k, v in yz.items():
+        eski = str(bas.get(k) or "").strip()
+        bas[k] = f"{eski} | Haberlerden: {v}" if gm._research_found(eski) else v
+        kaynaklar += [x for x in yz_kaynak[k] if x not in kaynaklar]
     basliklar = []
     for k in ARASTIRMA_SIRASI:
         etiket = gm.ARASTIRMA_BASLIKLARI.get(k, (k, ""))[0]
