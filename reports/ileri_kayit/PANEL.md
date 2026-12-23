@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T11:31:35+00:00.
-Maç öncesi tahmin 1475, doğrulanmış sonuç 1298.
+Son kayıt turu (UTC) 2026-12-23T12:31:57+00:00.
+Maç öncesi tahmin 1478, doğrulanmış sonuç 1301.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0085, gün kümeli bootstrap 95% aralığı -0.0270 / +0.0316, 170 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1194; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1197; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -44,6 +44,7 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 |---|---|---|---:|---:|---:|
 | 2026-12-23 | Erzurum FK – Antalyaspor | 0-1 Gol | 6.42 | 8.79 | +36.92% |
 | 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 + 3.5 Üst | 6.60 | 9.00 | +36.36% |
+| 2026-12-23 | Al-Salt SC – Doqarah FC | Hnd(-1) 1 | 3.12 | 4.13 | +32.37% |
 | 2026-12-23 | Erzurum FK – Antalyaspor | MS 2 + 2.5 Alt | 20.90 | 27.50 | +31.58% |
 | 2026-12-23 | Erzurum FK – Antalyaspor | MS 2 + KG Yok | 18.95 | 24.85 | +31.13% |
 | 2026-12-23 | Bandirmaspor – Gençlerbirligi SK | MS 1 + 2.5 Üst | 15.80 | 11.00 | -30.38% |
@@ -51,4 +52,3 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-23 | Bandirmaspor – Gençlerbirligi SK | MS 1 + 1.5 Üst | 12.40 | 8.75 | -29.44% |
 | 2026-12-23 | Bandirmaspor – Gençlerbirligi SK | MS 1 + KG Var | 17.00 | 12.00 | -29.41% |
 | 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 + 3.5 Üst | 9.09 | 11.75 | +29.26% |
-| 2026-12-23 | Erzurum FK – Antalyaspor | MS X + 2.5 Alt | 8.29 | 10.65 | +28.47% |
