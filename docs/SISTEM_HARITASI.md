@@ -54,8 +54,11 @@ verisini yerinde okur; önbellek, geçmiş ve logolar `%LOCALAPPDATA%\FutbolDeha
 Kadın futbolu kuralı listede ve yazılan maçta uygulanır (`tests/test_uygulama.py`).
 Kendiliğinden çalışır (`otomatik.py`): açılışta, 15 dakikada bir (ayarlanabilir) ve uykudan uyanınca yalnız
 `git fetch` + ileri sarma (yerel değişiklik varsa çekmez, push etmez); yeni commit gelirse listeyi yeniden hesaplar.
-Önümüzdeki 6 saatin maç analizlerini düşük öncelikle önceden hazırlar (ilk 11 gelince yeniler, geçmişe yazmaz,
+Önümüzdeki 24 saatin maç analizlerini (araştırmasıyla) düşük öncelikle, yakın maçtan başlayarak önceden hazırlar (ilk 11 gelince yeniler, geçmişe yazmaz,
 kadın maçı girmez), logoları 6 eşzamanlı indirir. "Bilgisayar açılınca başlat" isteğe bağlıdır (varsayılan kapalı).
+Araştırmanın boş kalan başlıklarını `data/takim_arastirmasi.py` doldurur: form, iç/dış, devrelere göre goller, son
+karşılaşmalar, golcüler ve kaleci, muhtemel eksikler, puan durumu, hedef ve seri. Son arşiv maçı 30 günden eski takım
+güncel sayılmaz, boş bırakılır. Bu bilgiler olasılıkları değiştirmez (`tests/test_takim_arastirmasi.py`).
 Karne ekranı (`karne.py`) ileri kaydı okur: seçilen günün (varsayılan dün) pazar pazar doğru, yanlış ve modelin
 beklediği doğru sayısı, yanılan güvenli tahminler, tüm dönem ve olasılık dilimleri. Sayım `evaluation/ileri_kayit.py`
 fonksiyonlarındandır, günlük raporla aynıdır (`tests/test_uygulama_karne.py`). Lig adları `ligler.py` tablosundan.
