@@ -8,10 +8,10 @@ Kapsam her motorun kendi zaman damgalı maçlarıdır. Beklenen X, beraberlik ol
 
 | Motor ve pazar | Maç | Yanlış ilk tercih | Gerçek X | Beklenen X | Kaçan X |
 |---|---:|---:|---:|---:|---:|
-| Kapanış · MS | 1313 | 603 | 328 | 312.54 | 326 |
-| Yarı · İY | 1298 | 695 | 490 | 502.43 | 190 |
+| Kapanış · MS | 1314 | 603 | 328 | 312.74 | 326 |
+| Yarı · İY | 1299 | 695 | 490 | 502.78 | 190 |
 | Pro · MS | 273 | 125 | 68 | 68.34 | 68 |
-| Yarı · 2Y | 1086 | 570 | 342 | 357.57 | 248 |
+| Yarı · 2Y | 1087 | 570 | 342 | 357.87 | 248 |
 
 Sonuçlanan 6 değerli seçimden 2 tuttu; beklenen 1.68 (z = 0.31). Kâr/zarar -0.11 birim, getiri %-1,8, kapanışa göre CLV %-22,9.
 
