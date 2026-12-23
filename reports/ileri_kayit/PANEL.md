@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-23T16:47:19+00:00.
-Maç öncesi tahmin 1482, doğrulanmış sonuç 1314.
+Son kayıt turu (UTC) 2026-12-23T17:17:14+00:00.
+Maç öncesi tahmin 1484, doğrulanmış sonuç 1316.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0085, gün kümeli bootstrap 95% aralığı -0.0270 / +0.0316, 170 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1201; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1203; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 + 3.5 Üst | 9.09 | 13.00 | +43.01% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + 2.5 Üst | 13.30 | 18.70 | +40.60% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + KG Var | 14.65 | 20.30 | +38.57% |
+| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + 2.5 Üst | 13.30 | 19.00 | +42.86% |
+| 2026-12-23 | Smouha SC – Pyramids FC | MS X + 2.5 Üst | 23.60 | 33.50 | +41.95% |
+| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + KG Var | 14.65 | 20.65 | +40.96% |
+| 2026-12-23 | Smouha SC – Pyramids FC | MS X + 3.5 Üst | 23.15 | 32.50 | +40.39% |
+| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + 1.5 Üst | 9.65 | 13.30 | +37.82% |
 | 2026-12-23 | Al Hussein SC – Shabab Al-Ordon | MS 2 | 8.92 | 5.58 | -37.44% |
 | 2026-12-23 | Erzurum FK – Antalyaspor | 0-1 Gol | 6.42 | 8.79 | +36.92% |
 | 2026-12-23 | Machida Zelvia – Kashiwa Reysol | MS 1 + 3.5 Üst | 6.60 | 9.00 | +36.36% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS X + 3.5 Üst | 23.15 | 31.50 | +36.07% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS 1 + 1.5 Üst | 9.65 | 13.10 | +35.75% |
-| 2026-12-23 | Smouha SC – Pyramids FC | MS X + 2.5 Üst | 23.60 | 32.00 | +35.59% |
 | 2026-12-23 | Ajman Club – Al Wasl FC | MS 1 + 2.5 Üst | 5.24 | 7.05 | +34.54% |
