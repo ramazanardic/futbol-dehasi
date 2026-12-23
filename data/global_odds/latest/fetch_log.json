@@ -1,53 +1,53 @@
 {
- "started_utc": "2026-12-23T09:30:15+00:00",
+ "started_utc": "2026-12-23T10:00:15+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 27,
-  "smarkets_markets": 2334,
-  "smarkets_contracts": 2972,
-  "smarkets_markets_illiquid": 585,
+  "smarkets_events": 25,
+  "smarkets_markets": 2149,
+  "smarkets_contracts": 2744,
+  "smarkets_markets_illiquid": 547,
   "smarkets_references": 23,
-  "smarkets_references_ah": 15,
-  "matchbook_events": 98,
-  "matchbook_references": 31,
+  "smarkets_references_ah": 14,
+  "matchbook_events": 99,
+  "matchbook_references": 32,
   "matchbook_references_ah": 29,
   "polymarket_events": 77,
-  "polymarket_references": 13,
+  "polymarket_references": 18,
   "the_odds_api_references": 0,
   "references_total": 324,
-  "usable_refreshed": 67
+  "usable_refreshed": 73
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-21T09:30:00.807777Z",
+   "created": "2026-12-21T10:00:10.424432Z",
    "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/japan-emperor-s-cup/2026/12/23/09-30/sanfrecce-hiroshima-vs-gamba-osaka",
+   "full_slug": "/sport/football/japan-emperor-s-cup/2026/12/23/10-00/yokohama-fc-vs-yokohama-f-marinos",
    "hidden": false,
-   "id": "45513646",
+   "id": "45513987",
    "inplay_enabled": true,
-   "modified": "2026-12-23T09:22:05.972668Z",
-   "name": "Sanfrecce Hiroshima vs Gamba Osaka",
+   "modified": "2026-12-23T09:37:28.009099Z",
+   "name": "Yokohama FC vs Yokohama F. Marinos",
    "parent_id": "42002336",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "SAN vs. GAM",
-   "slug": "sanfrecce-hiroshima-vs-gamba-osaka",
+   "short_name": "YOK vs. YOK",
+   "slug": "yokohama-fc-vs-yokohama-f-marinos",
    "special_rules": null,
    "start_date": "2026-12-23",
-   "start_datetime": "2026-12-23T09:30:00Z",
+   "start_datetime": "2026-12-23T10:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 50000,
+    "capacity": 15046,
     "city": "Japan",
     "country_code": "JPN",
     "country_name": "Japan",
-    "name": "Hiroshima Big Arch",
+    "name": "Mitsuzawa Stadium",
     "neutral": false
    }
   },
@@ -83,50 +83,50 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 27,
-   "CORRECT_SCORE | Correct score": 27,
-   "BTTS | Both teams to score": 27,
-   "OVER_UNDER | Over/under 0.5": 27,
-   "OVER_UNDER | Over/under 1.5": 27,
-   "OVER_UNDER | Over/under 2.5": 27,
-   "OVER_UNDER | Over/under 3.5": 27,
-   "OVER_UNDER | Over/under 4.5": 27,
-   "OVER_UNDER | Over/under 5.5": 27,
-   "OVER_UNDER | Over/under 6.5": 27,
-   "WINNER_AND_BTTS | Winner and both teams to score": 27,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 27,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 27,
-   "DOUBLE_CHANCE | Double chance": 27,
-   "WINNER_DNB | Draw No Bet": 27,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 27,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 26,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 26,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 26,
-   "HALF_FULL | Half-time/full-time": 26,
-   "SCORE_RANGE | Goal range": 26,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 26,
-   "EXACT_GOALS | Exact goals": 26,
-   "ODD_EVEN | Odd or even score": 26,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 26,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 26,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 26,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 26,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 26,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 26,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 26,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 26,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 26,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 26,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 26,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 26,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 26,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 26,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 26,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 26,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 26,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 23,
-   "TO_QUALIFY | To qualify": 12,
-   "METHOD_OF_QUALIFICATION | Method of qualification": 8,
+   "WINNER_3_WAY | Full-time result": 25,
+   "CORRECT_SCORE | Correct score": 25,
+   "BTTS | Both teams to score": 25,
+   "OVER_UNDER | Over/under 0.5": 25,
+   "OVER_UNDER | Over/under 1.5": 25,
+   "OVER_UNDER | Over/under 2.5": 25,
+   "OVER_UNDER | Over/under 3.5": 25,
+   "OVER_UNDER | Over/under 4.5": 25,
+   "OVER_UNDER | Over/under 5.5": 25,
+   "OVER_UNDER | Over/under 6.5": 25,
+   "WINNER_AND_BTTS | Winner and both teams to score": 25,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 25,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 25,
+   "DOUBLE_CHANCE | Double chance": 25,
+   "WINNER_DNB | Draw No Bet": 25,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 25,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 24,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 24,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 24,
+   "HALF_FULL | Half-time/full-time": 24,
+   "SCORE_RANGE | Goal range": 24,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 24,
+   "EXACT_GOALS | Exact goals": 24,
+   "ODD_EVEN | Odd or even score": 24,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 24,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 24,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 24,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 24,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 24,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 24,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 24,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 24,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 24,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 24,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 24,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 24,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 24,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 24,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 24,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 24,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 24,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 20,
+   "TO_QUALIFY | To qualify": 10,
+   "METHOD_OF_QUALIFICATION | Method of qualification": 6,
    "ASIAN_HANDICAP | Asian Handicap OFI Crete -2.0 / Asteras Tripolis +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap OFI Crete -1.5 / Asteras Tripolis +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap OFI Crete -1.0 / Asteras Tripolis +1.0": 1,
@@ -165,8 +165,12 @@
    "511087929": {
     "bids": [
      {
+      "price": 4587,
+      "quantity": 7070244
+     },
+     {
       "price": 4425,
-      "quantity": 3152907
+      "quantity": 2267456
      },
      {
       "price": 4348,
@@ -174,21 +178,25 @@
      },
      {
       "price": 4310,
-      "quantity": 7465586
+      "quantity": 5145400
+     },
+     {
+      "price": 4274,
+      "quantity": 2339729
      }
     ],
     "offers": [
      {
-      "price": 4587,
-      "quantity": 450142
-     },
-     {
       "price": 4673,
-      "quantity": 2592444
+      "quantity": 15383838
      },
      {
       "price": 4717,
-      "quantity": 7301064
+      "quantity": 1892864
+     },
+     {
+      "price": 4762,
+      "quantity": 5454500
      }
     ]
    }
@@ -787,105 +795,108 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35189033790300002,
-   "id": 35197796294300002,
+   "event-id": 35189010532300002,
+   "id": 35189011866400002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-23T10:00:00.000Z",
+   "start": "2026-12-23T11:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "+0.0/0.5",
+   "asian-handicap": "+0.5/1.0",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 109.375,
-   "lay-overround": 90.23228,
+   "back-overround": 104.20025,
+   "lay-overround": 95.92652,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 24.65475,
+       "available-amount": 37.55698,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.2,
-       "decimal-odds": 3.2,
+       "odds": 2.14,
+       "decimal-odds": 2.14,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 108.76551,
+       "available-amount": 51.09793,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.6,
-       "decimal-odds": 4.6,
+       "odds": 2.34,
+       "decimal-odds": 2.34,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-23T09:22:02.891Z",
-     "event-id": 35189033790300002,
-     "id": 35197796296900002,
-     "market-id": 35197796294300002,
-     "name": "Bandirmaspor (+0.0/0.5)",
+     "last-price-update-time": "2026-12-23T10:00:20.708Z",
+     "event-id": 35189010532300002,
+     "id": 35189011869900002,
+     "market-id": 35189011866400002,
+     "name": "Rasisalai United FC (+0.5/1.0)",
      "status": "open",
-     "asian-handicap": "+0.0/0.5",
+     "asian-handicap": "+0.5/1.0",
      "volume": 0.0,
-     "event-participant-id": 35189033793400002
+     "event-participant-id": 35189010536600002
     },
     {
      "prices": [
       {
-       "available-amount": 194.18489,
+       "available-amount": 137.5173,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.28,
-       "decimal-odds": 1.28,
+       "odds": 1.74,
+       "decimal-odds": 1.74,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 108.46812,
+       "available-amount": 85.52005,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.46,
-       "decimal-odds": 1.46,
+       "odds": 1.88,
+       "decimal-odds": 1.88,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-23T09:22:02.891Z",
-     "event-id": 35189033790300002,
-     "id": 35197796297101002,
-     "market-id": 35197796294300002,
-     "name": "Gençlerbirligi SK (-0.0/0.5)",
+     "last-price-update-time": "2026-12-23T10:00:20.708Z",
+     "event-id": 35189010532300002,
+     "id": 35189011870200002,
+     "market-id": 35189011866400002,
+     "name": "Prachuap FC (-0.5/1.0)",
      "status": "open",
-     "asian-handicap": "-0.0/0.5",
+     "asian-handicap": "-0.5/1.0",
      "volume": 0.0,
-     "event-participant-id": 35189033795101002
+     "event-participant-id": 35189010538600002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 479,
-   "total | Total": 252,
-   "total | 1st Half Total": 96,
-   "one_x_two | Match Odds": 33,
-   "both_to_score | Both Teams To Score": 33,
-   "correct_score | Correct Score": 33,
-   "other | Draw No Bet": 33,
-   "other | Double Chance": 33,
-   "other | Half-time Result": 26,
+   "handicap | Handicap": 528,
+   "total | Total": 279,
+   "total | 1st Half Total": 106,
+   "one_x_two | Match Odds": 36,
+   "both_to_score | Both Teams To Score": 36,
+   "correct_score | Correct Score": 36,
+   "other | Double Chance": 36,
+   "other | Draw No Bet": 36,
+   "other | Half-time Result": 29,
    "half_time_full_time | Half Time/Full Time": 16,
-   "to_qualify | To Qualify": 9,
-   "other | Half Time Result": 7
+   "to_qualify | To Qualify": 8,
+   "other | Half Time Result": 7,
+   "other | Match Result and Total Goals": 2,
+   "other | Odd or Even Total": 1,
+   "other | Match Result and Both Teams To Score": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-23T09:30:58+00:00",
+  "last_seen_utc": "2026-12-23T10:01:04+00:00",
   "last_used": 344,
   "last_remaining": 156
  },
@@ -906,6 +917,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-23T09:30:58+00:00",
+ "finished_utc": "2026-12-23T10:01:07+00:00",
  "refresh_status": "published"
 }
