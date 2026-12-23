@@ -1,4 +1,4 @@
-{"kayit_utc": "2026-12-23T23:02:33+00:00", "kaynak": "Nesine maç öncesi bülteni", "mac_sayisi": 37, "not": "Yalnız açık pazarların oranı yazılır; durum kapalı olan pazar o an oynanamaz.", "ufuk_saat": 24.0, "maclar": [
+{"kayit_utc": "2026-12-23T23:18:55+00:00", "kaynak": "Nesine maç öncesi bülteni", "mac_sayisi": 37, "not": "Yalnız açık pazarların oranı yazılır; durum kapalı olan pazar o an oynanamaz.", "ufuk_saat": 24.0, "maclar": [
 {"dep": "Humble Lions", "durum": {"MS": "açık"}, "ev": "Waterhouse", "kickoff_utc": "2026-12-24T00:00:00+00:00", "kod": 3466185, "lig": "Jamaika Premier Lig", "oranlar": {}},
 {"dep": "CS Cartagines", "durum": {"2,5 Alt/Üst": "açık", "MS": "açık"}, "ev": "Alajuelense", "kickoff_utc": "2026-12-24T02:00:00+00:00", "kod": 3494874, "lig": "K. Rika Prmr Division, Apertura", "oranlar": {"2.5 Alt": 1.35, "2.5 Üst": 1.99, "MS 1": 1.95, "MS 2": 2.96, "MS X": 2.53}},
 {"dep": "Arema", "durum": {"2,5 Alt/Üst": "açık", "MS": "açık"}, "ev": "Pusamania Borneo", "kickoff_utc": "2026-12-24T08:30:00+00:00", "kod": 3400690, "lig": "Endonezya 1. Lig", "oranlar": {"2.5 Alt": 1.84, "2.5 Üst": 1.41, "MS 1": 1.35, "MS 2": 4.41, "MS X": 3.52}},
