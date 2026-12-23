@@ -10,14 +10,14 @@ Pro Motoru maç öncesi 1X2 kaydı: 281. Aynı karar penceresinde sonuçlanan or
 
 [Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · [Motor ve oran paneli](PANEL.md)
 
-Kayıtlı maç: 1485, sonucu doğrulanan: 1337, sonuç bekleyen ya da doğrulanamayan: 148. Seçim: 1362.
-LiveScore üzerinden doğrulanan sonuç: 676.
+Kayıtlı maç: 1485, sonucu doğrulanan: 1338, sonuç bekleyen ya da doğrulanamayan: 147. Seçim: 1362.
+LiveScore üzerinden doğrulanan sonuç: 677.
 Nesine sonuç akışından (ev bilgisayarı, maç koduyla) doğrulanan sonuç: 37.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
-İlk yarı skoru doğrulanan: 1321/1337 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 389; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-23T22:02:45+00:00): 150 arandı, 9 eklendi; 146 bitmiş ESPN maçına eşleşmedi, 2 skor teyidi yok, 0 özet erişim hatası.
-Son tur saatine göre açık kayıtlar: 4 başlamamış, 0 ilk 90 dakikada, 141 arama penceresinde ama doğrulanmamış, 3 arama penceresinden eski.
+İlk yarı skoru doğrulanan: 1322/1338 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
+Çalışma: 390; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-23T23:02:31+00:00): 141 arandı, 1 eklendi; 139 bitmiş ESPN maçına eşleşmedi, 2 skor teyidi yok, 0 özet erişim hatası.
+Son tur saatine göre açık kayıtlar: 4 başlamamış, 0 ilk 90 dakikada, 140 arama penceresinde ama doğrulanmamış, 3 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -25,28 +25,28 @@ Son tur saatine göre açık kayıtlar: 4 başlamamış, 0 ilk 90 dakikada, 141 
 
 | Motor | Pazar | Maç | İsabet | Taban | Beceri | Brier | Log-loss | Ortak maç | Ortak log-loss (motor / piyasa) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kapanış | MS (1X2) | 1337 | %54.1 ±2.7 | %43.7 | +0.128 | 0.566 | 0.951 | 1324 | 0.950 / 0.943 |
-| Kapanış | 1.5 Alt/Üst | 1034 | %77.6 ±2.5 | %77.6 | +0.023 | 0.340 | 0.522 | - | - |
-| Kapanış | 2.5 Alt/Üst | 1034 | %59.4 ±3.0 | %53.0 | +0.047 | 0.475 | 0.667 | 945 | 0.667 / 0.667 |
-| Kapanış | 3.5 Alt/Üst | 1034 | %66.8 ±2.9 | %65.8 | +0.053 | 0.427 | 0.616 | - | - |
-| Kapanış | KG | 1034 | %56.8 ±3.0 | %55.4 | +0.015 | 0.487 | 0.680 | - | - |
-| Kapanış | Ev 1.5 Üst | 1034 | %63.9 ±2.9 | %56.4 | +0.100 | 0.443 | 0.633 | - | - |
-| Kapanış | Dep 1.5 Üst | 1034 | %68.0 ±2.8 | %63.3 | +0.099 | 0.418 | 0.606 | - | - |
-| Yarı | İY (1X2) | 1321 | %46.6 ±2.7 | %37.6 | +0.070 | 0.615 | 1.016 | - | - |
-| Yarı | 2Y (1X2) | 1109 | %47.7 ±2.9 | %38.6 | +0.072 | 0.615 | 1.021 | - | - |
-| Yarı | İY/MS | 1321 | %34.2 ±2.6 | %26.1 | +0.061 | 0.787 | 1.841 | - | - |
-| Yarı | İY 1.5 Üst | 1020 | %65.2 ±2.9 | %65.1 | +0.018 | 0.446 | 0.638 | - | - |
-| Yarı | 2Y 1.5 Üst | 1020 | %56.7 ±3.0 | %52.7 | +0.017 | 0.490 | 0.683 | - | - |
-| Yarı | İki Yarıda KG | 1020 | %94.2 ±1.4 | %94.2 | +0.002 | 0.109 | 0.220 | - | - |
-| Yarı | 5.5 Alt/Üst | 950 | %92.2 ±1.7 | %92.2 | +0.045 | 0.137 | 0.254 | - | - |
-| Yarı | 6.5 Alt/Üst | 950 | %97.1 ±1.1 | %97.1 | +0.026 | 0.056 | 0.124 | - | - |
-| Yarı | İY 0.5 Üst | 414 | %71.5 ±4.3 | %71.5 | +0.017 | 0.401 | 0.590 | - | - |
-| Yarı | İY KG | 414 | %80.4 ±3.8 | %80.4 | +0.006 | 0.313 | 0.491 | - | - |
-| Yarı | 2Y KG | 414 | %70.5 ±4.4 | %70.5 | +0.006 | 0.413 | 0.603 | - | - |
-| Yarı | İki Yarıda 1.5 Üst | 414 | %81.9 ±3.7 | %81.9 | +0.020 | 0.291 | 0.463 | - | - |
-| Yarı | Gol aralığı | 416 | %43.5 ±4.8 | %44.2 | +0.015 | 0.672 | 1.218 | - | - |
-| Yarı | İY skoru | 936 | %29.5 ±2.9 | %27.6 | +0.019 | 0.815 | 1.975 | - | - |
-| Yarı | 2Y skoru | 936 | %20.0 ±2.6 | %20.4 | +0.008 | 0.872 | 2.280 | - | - |
+| Kapanış | MS (1X2) | 1338 | %54.0 ±2.7 | %43.6 | +0.128 | 0.566 | 0.952 | 1325 | 0.950 / 0.944 |
+| Kapanış | 1.5 Alt/Üst | 1035 | %77.6 ±2.5 | %77.6 | +0.023 | 0.340 | 0.522 | - | - |
+| Kapanış | 2.5 Alt/Üst | 1035 | %59.4 ±3.0 | %53.0 | +0.047 | 0.475 | 0.667 | 946 | 0.667 / 0.667 |
+| Kapanış | 3.5 Alt/Üst | 1035 | %66.8 ±2.9 | %65.7 | +0.052 | 0.427 | 0.617 | - | - |
+| Kapanış | KG | 1035 | %56.8 ±3.0 | %55.5 | +0.015 | 0.486 | 0.679 | - | - |
+| Kapanış | Ev 1.5 Üst | 1035 | %63.9 ±2.9 | %56.3 | +0.100 | 0.443 | 0.633 | - | - |
+| Kapanış | Dep 1.5 Üst | 1035 | %67.9 ±2.8 | %63.3 | +0.099 | 0.419 | 0.607 | - | - |
+| Yarı | İY (1X2) | 1322 | %46.6 ±2.7 | %37.7 | +0.070 | 0.615 | 1.016 | - | - |
+| Yarı | 2Y (1X2) | 1110 | %47.7 ±2.9 | %38.6 | +0.072 | 0.615 | 1.021 | - | - |
+| Yarı | İY/MS | 1322 | %34.2 ±2.6 | %26.1 | +0.061 | 0.787 | 1.841 | - | - |
+| Yarı | İY 1.5 Üst | 1021 | %65.1 ±2.9 | %65.0 | +0.018 | 0.447 | 0.638 | - | - |
+| Yarı | 2Y 1.5 Üst | 1021 | %56.6 ±3.0 | %52.7 | +0.017 | 0.490 | 0.683 | - | - |
+| Yarı | İki Yarıda KG | 1021 | %94.1 ±1.4 | %94.1 | +0.002 | 0.110 | 0.222 | - | - |
+| Yarı | 5.5 Alt/Üst | 951 | %92.2 ±1.7 | %92.2 | +0.046 | 0.137 | 0.254 | - | - |
+| Yarı | 6.5 Alt/Üst | 951 | %97.1 ±1.1 | %97.1 | +0.026 | 0.056 | 0.124 | - | - |
+| Yarı | İY 0.5 Üst | 415 | %71.6 ±4.3 | %71.6 | +0.017 | 0.400 | 0.589 | - | - |
+| Yarı | İY KG | 415 | %80.2 ±3.8 | %80.2 | +0.006 | 0.315 | 0.494 | - | - |
+| Yarı | 2Y KG | 415 | %70.4 ±4.4 | %70.4 | +0.006 | 0.415 | 0.605 | - | - |
+| Yarı | İki Yarıda 1.5 Üst | 415 | %81.7 ±3.7 | %81.7 | +0.019 | 0.293 | 0.466 | - | - |
+| Yarı | Gol aralığı | 417 | %43.4 ±4.8 | %44.1 | +0.015 | 0.673 | 1.218 | - | - |
+| Yarı | İY skoru | 937 | %29.5 ±2.9 | %27.5 | +0.019 | 0.815 | 1.975 | - | - |
+| Yarı | 2Y skoru | 937 | %20.0 ±2.6 | %20.4 | +0.009 | 0.872 | 2.279 | - | - |
 
 Kalibrasyon tablolarında gerçekleşenin yanındaki aralık 95% Wilson aralığıdır; tahmin bu aralığın dışındaysa bant "dışında" diye işaretlenir (ortalama sapma düşük olasılık bantlarındaki hatayı gizleyebilir).
 
@@ -56,9 +56,9 @@ Kalibrasyon tablolarında gerçekleşenin yanındaki aralık 95% Wilson aralığ
 | --- | ---: | ---: | ---: | --- |
 | %0-10 | 213 | %6.5 | %4.2 (%2.2-7.8) | aralıkta |
 | %10-20 | 560 | %16.0 | %15.0 (%12.3-18.2) | aralıkta |
-| %20-30 | 1454 | %25.2 | %25.9 (%23.7-28.2) | aralıkta |
+| %20-30 | 1456 | %25.2 | %26.0 (%23.8-28.3) | aralıkta |
 | %30-40 | 654 | %34.4 | %33.5 (%30.0-37.2) | aralıkta |
-| %40-50 | 430 | %44.8 | %44.7 (%40.0-49.4) | aralıkta |
+| %40-50 | 431 | %44.8 | %44.5 (%39.9-49.3) | aralıkta |
 | %50-60 | 325 | %54.6 | %55.4 (%49.9-60.7) | aralıkta |
 | %60-70 | 180 | %64.6 | %65.0 (%57.8-71.6) | aralıkta |
 | %70-80 | 118 | %75.1 | %76.3 (%67.8-83.0) | aralıkta |
@@ -72,7 +72,7 @@ Kalibrasyon tablolarında gerçekleşenin yanındaki aralık 95% Wilson aralığ
 | %20-30 | 7 | %29.1 | %14.3 (%2.6-51.3) | aralıkta |
 | %30-40 | 54 | %36.3 | %37.0 (%25.4-50.4) | aralıkta |
 | %40-50 | 223 | %46.0 | %39.5 (%33.3-46.0) | dışında |
-| %50-60 | 433 | %54.7 | %52.9 (%48.2-57.5) | aralıkta |
+| %50-60 | 434 | %54.7 | %53.0 (%48.3-57.6) | aralıkta |
 | %60-70 | 231 | %64.3 | %64.5 (%58.1-70.4) | aralıkta |
 | %70-80 | 74 | %73.9 | %68.9 (%57.7-78.3) | aralıkta |
 | %80-90 | 12 | %82.6 | %83.3 (%55.2-95.3) | aralıkta |
@@ -84,7 +84,7 @@ Kalibrasyon tablolarında gerçekleşenin yanındaki aralık 95% Wilson aralığ
 | %20-30 | 1 | %28.1 | %0.0 (%0.0-79.3) | aralıkta |
 | %30-40 | 29 | %37.8 | %41.4 (%25.5-59.3) | aralıkta |
 | %40-50 | 182 | %46.3 | %47.8 (%40.7-55.0) | aralıkta |
-| %50-60 | 594 | %55.2 | %55.2 (%51.2-59.2) | aralıkta |
+| %50-60 | 595 | %55.2 | %55.3 (%51.3-59.2) | aralıkta |
 | %60-70 | 208 | %63.4 | %63.0 (%56.2-69.3) | aralıkta |
 | %70-80 | 20 | %72.6 | %75.0 (%53.1-88.8) | aralıkta |
 
@@ -92,9 +92,9 @@ Kalibrasyon tablolarında gerçekleşenin yanındaki aralık 95% Wilson aralığ
 
 | Band | n | Tahmin | Gerçekleşen (95% aralık) | Uyum |
 | --- | ---: | ---: | ---: | --- |
-| %0-10 | 6768 | %4.4 | %4.4 (%3.9-4.9) | aralıkta |
-| %10-20 | 3552 | %14.7 | %14.7 (%13.6-15.9) | aralıkta |
-| %20-30 | 868 | %23.8 | %23.3 (%20.6-26.2) | aralıkta |
+| %0-10 | 6773 | %4.4 | %4.4 (%3.9-4.9) | aralıkta |
+| %10-20 | 3555 | %14.7 | %14.7 (%13.6-15.9) | aralıkta |
+| %20-30 | 869 | %23.8 | %23.2 (%20.6-26.2) | aralıkta |
 | %30-40 | 382 | %34.2 | %33.8 (%29.2-38.7) | aralıkta |
 | %40-50 | 172 | %44.2 | %44.8 (%37.5-52.2) | aralıkta |
 | %50-60 | 88 | %53.9 | %61.4 (%50.9-70.9) | aralıkta |
@@ -102,18 +102,18 @@ Kalibrasyon tablolarında gerçekleşenin yanındaki aralık 95% Wilson aralığ
 | %70-80 | 12 | %74.1 | %58.3 (%32.0-80.7) | aralıkta |
 | %80-90 | 1 | %82.2 | %100.0 (%20.7-100.0) | aralıkta |
 
-### Kalibrasyon: İki Yarıda KG Var (ortalama sapma %0.7)
+### Kalibrasyon: İki Yarıda KG Var (ortalama sapma %0.8)
 
 | Band | n | Tahmin | Gerçekleşen (95% aralık) | Uyum |
 | --- | ---: | ---: | ---: | --- |
-| %0-10 | 940 | %5.7 | %5.9 (%4.5-7.5) | aralıkta |
+| %0-10 | 941 | %5.7 | %6.0 (%4.6-7.6) | aralıkta |
 | %10-20 | 80 | %12.0 | %5.0 (%2.0-12.2) | aralıkta |
 
 ### Kalibrasyon: 5.5 Üst (ortalama sapma %0.8)
 
 | Band | n | Tahmin | Gerçekleşen (95% aralık) | Uyum |
 | --- | ---: | ---: | ---: | --- |
-| %0-10 | 726 | %5.8 | %5.2 (%3.8-7.1) | aralıkta |
+| %0-10 | 727 | %5.8 | %5.2 (%3.8-7.1) | aralıkta |
 | %10-20 | 195 | %13.3 | %14.4 (%10.1-20.0) | aralıkta |
 | %20-30 | 26 | %23.4 | %26.9 (%13.7-46.1) | aralıkta |
 | %30-40 | 3 | %32.0 | %33.3 (%6.1-79.2) | aralıkta |
@@ -126,7 +126,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 5 | 5 | 2 | 3.60 | +0.89 | +%17.8 ±151.9 | −%23.40 ±7.33 (n 3) |
 | Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 19 | 17 | 3 | 5.80 | -8.41 | −%49.5 ±57.5 | −%20.05 ±6.22 (n 15) |
-| Maç başına en olası seçenek (bilgi, oynanmaz) | 1332 | 1257 | 672 | 1.62 | -248.54 | −%19.8 ±4.4 | −%17.74 ±0.33 (n 1221) |
+| Maç başına en olası seçenek (bilgi, oynanmaz) | 1332 | 1258 | 673 | 1.62 | -248.00 | −%19.7 ±4.4 | −%17.74 ±0.33 (n 1221) |
 | Motor değerli seçimi (kayıt anındaki eşik) | 4 | 4 | 1 | 3.54 | -1.95 | −%48.8 ±100.4 | −%26.80 ±5.28 (n 2) |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | 1 | 0 | 2.55 | -1.00 | −%100.0 ±0.0 | - (n 0) |
 | Yarı Motoru değerli seçimi (İY, İY/MS; kayıt anındaki eşik) | 1 | 1 | 0 | 6.55 | -1.00 | −%100.0 ±0.0 | −%21.20 (n 1) |
