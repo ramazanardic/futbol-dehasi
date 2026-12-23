@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-23T18:31:27+00:00",
+ "started_utc": "2026-12-23T19:01:27+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 13,
   "smarkets_markets": 1008,
   "smarkets_contracts": 1308,
-  "smarkets_markets_illiquid": 226,
-  "smarkets_references": 13,
-  "smarkets_references_ah": 6,
-  "matchbook_events": 102,
+  "smarkets_markets_illiquid": 241,
+  "smarkets_references": 12,
+  "smarkets_references_ah": 4,
+  "matchbook_events": 101,
   "matchbook_references": 12,
-  "matchbook_references_ah": 12,
-  "polymarket_events": 43,
+  "matchbook_references_ah": 10,
+  "polymarket_events": 39,
   "polymarket_references": 3,
   "the_odds_api_references": 0,
   "references_total": 320,
-  "usable_refreshed": 28
+  "usable_refreshed": 27
  },
  "samples": {
   "smarkets_event": {
@@ -29,8 +29,8 @@
    "full_slug": "/sport/football/scotland-championship/2026/12/23/19-30/arbroath-vs-inverness-caledonian-thistle",
    "hidden": false,
    "id": "45511593",
-   "inplay_enabled": false,
-   "modified": "2026-12-23T18:02:28.680713Z",
+   "inplay_enabled": true,
+   "modified": "2026-12-23T19:00:44.561337Z",
    "name": "Arbroath vs Inverness",
    "parent_id": "28959446",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -163,12 +163,16 @@
    "511653544": {
     "bids": [
      {
-      "price": 4545,
-      "quantity": 104950
+      "price": 4505,
+      "quantity": 271444
      },
      {
-      "price": 4348,
-      "quantity": 5914600
+      "price": 4464,
+      "quantity": 95800
+     },
+     {
+      "price": 4310,
+      "quantity": 5002400
      }
     ],
     "offers": [
@@ -177,12 +181,8 @@
       "quantity": 457014
      },
      {
-      "price": 4717,
-      "quantity": 1135718
-     },
-     {
-      "price": 4762,
-      "quantity": 83713
+      "price": 4630,
+      "quantity": 364384
      },
      {
       "price": 4808,
@@ -191,6 +191,10 @@
      {
       "price": 5000,
       "quantity": 205859
+     },
+     {
+      "price": 5076,
+      "quantity": 19594
      }
     ]
    }
@@ -801,23 +805,23 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 102.84346,
-   "lay-overround": 97.08919,
+   "back-overround": 103.38017,
+   "lay-overround": 96.73831,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 24.22529,
+       "available-amount": 500.88143,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.37,
-       "decimal-odds": 1.37,
+       "odds": 1.35,
+       "decimal-odds": 1.35,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 25.52393,
+       "available-amount": 86.78137,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.42,
@@ -826,7 +830,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-23T18:31:29.235Z",
+     "last-price-update-time": "2026-12-23T19:01:27.247Z",
      "event-id": 35173632317200002,
      "id": 35173634040401002,
      "market-id": 35173634037600002,
@@ -839,7 +843,7 @@
     {
      "prices": [
       {
-       "available-amount": 38.93613,
+       "available-amount": 45.37329,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 3.35,
@@ -848,16 +852,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 8.96336,
+       "available-amount": 63.63601,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.75,
-       "decimal-odds": 3.75,
+       "odds": 3.85,
+       "decimal-odds": 3.85,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-23T18:31:29.235Z",
+     "last-price-update-time": "2026-12-23T19:01:27.247Z",
      "event-id": 35173632317200002,
      "id": 35173634040701002,
      "market-id": 35173634037600002,
@@ -885,7 +889,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-23T18:31:56+00:00",
+  "last_seen_utc": "2026-12-23T19:01:56+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -906,6 +910,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-23T18:31:56+00:00",
+ "finished_utc": "2026-12-23T19:01:56+00:00",
  "refresh_status": "published"
 }
