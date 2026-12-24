@@ -566,13 +566,20 @@ _source_rank = source_rank
 def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
                     min_score: float = MIN_NAME_SCORE) -> Mapping[str, Any] | None:
     """Ad benzerliği eşiği + başlama saati ile eşleşen keskin referanslardan kaynak önceliği en yüksek olanı
-    (Pinnacle önce); aynı kaynakta ad benzerliği yüksek olan."""
+    (Pinnacle önce); eşit öncelikte en yeni fiyat, sonra ad benzerliği yüksek olan."""
+    adaylar = matched_references(match, refs, min_score)
+    return adaylar[0] if adaylar else None
+
+
+def matched_references(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
+                       min_score: float = MIN_NAME_SCORE) -> list[Mapping[str, Any]]:
+    """Maçla eşleşen bütün keskin referanslar, ``match_reference`` öncelik sırasıyla."""
     from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
 
     if excluded(match):
-        return None
+        return []
     ko = _parse_time(match.get("kickoff_utc"))
-    best, best_key = None, None
+    found: list[tuple[tuple[float, float, float], Mapping[str, Any]]] = []
     for r in refs:
         if excluded(r):
             continue
@@ -587,16 +594,40 @@ def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
             continue
         # Eşik (0,80) aynı maçı zaten garanti ediyor; eşiği geçenler arasında kaynak önceliği ad benzerliğinden önce
         # gelir. Önceden ad yazımı biraz daha benzeyen zayıf kaynak (football-data dosyası) Pinnacle'ın önüne geçiyordu.
-        key = (_source_rank(str(r.get("source"))), -(sh + sa))
-        if best_key is None or key < best_key:
-            best, best_key = r, key
-    return best
+        # Eşit öncelikli iki borsadan yenisi kullanılır: 21 Ara'da Bac Ninh maçında 66 dakikalık Smarkets fiyatı, adı
+        # Nesine yazımına daha çok benzediği için 6 dakikalık Matchbook fiyatının önüne geçmişti.
+        fetched = _parse_time(r.get("fetched_utc"))
+        found.append(((_source_rank(str(r.get("source"))), -fetched.timestamp() if fetched else math.inf, -(sh + sa)), r))
+    return [r for _key, r in sorted(found, key=lambda item: item[0])]
+
+
+# Aynı çekim turunda alınan borsa fiyatlarının saatleri arasındaki en büyük fark (turda ölçülen fark birkaç dakika,
+# turlar arası yarım saat). Eşik seçimi değil, "aynı tur mu" sorusudur.
+AYNI_TUR_DK = 10
+
+
+def _dogrulayan_fiyatlar(refs: list[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    """Değeri doğrulaması gereken fiyatlar: varsa Pinnacle ve en yeni turdaki bütün borsalar; yoksa öncelikli referans.
+
+    Önceki turdan kalan borsa fiyatı ne değer yazdırır (Bac Ninh, 21 Ara) ne de taze borsaların birlikte gösterdiği
+    değeri engeller (Wiliete - Nouadhibou, 20 Ara: iki taze borsa +%12, 32 dakikalık Smarkets -%30).
+    """
+    pinnacle = [r for r in refs if _source_rank(str(r.get("source"))) == 0][:1]
+    borsa = [r for r in refs if _source_rank(str(r.get("source"))) == 1]
+    saat = [_parse_time(r.get("fetched_utc")) for r in borsa]
+    en_yeni = max((t for t in saat if t), default=None)
+    tur = [r for r, t in zip(borsa, saat)
+           if t and en_yeni and (en_yeni - t).total_seconds() <= AYNI_TUR_DK * 60]
+    return pinnacle + tur or refs[:1]
 
 
 def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], *, min_ev: float = MIN_EV,
                min_odds: float = 1.0, max_ev: float = MAX_EV, now: dt.datetime | None = None,
                max_age_h: float = MAX_SHARP_AGE_H, clock_skew_minutes: float = 0, dislanan: Iterable[str] | None = None) -> list[dict[str, Any]]:
     """Nesine oranı × keskin adil olasılık − 1 ≥ ``min_ev`` olan seçimler, EV'ye göre azalan.
+
+    Olasılık, Pinnacle ile en yeni turdaki borsa fiyatlarının en düşüğüdür: değer, hepsi doğrularsa yazılır
+    (``_dogrulayan_fiyatlar``).
 
     Her satırda ``miktar_pay``: kasanın önerilen oranı (``strategy/bahis_miktari.py``; 0 = Pas).
     ``dislanan``: lig karnesinin çıkardığı Nesine lig adları (``evaluation/lig_karnesi.py``); bu liglerin maçları
@@ -620,18 +651,14 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
         kickoff = _parse_time(m.get("kickoff_utc"))
         if kickoff is None or kickoff <= now or (skip and str(m.get("league") or "") in skip):
             continue
-        ref = match_reference(m, refs)
-        if ref is None:
-            continue
-        fetched = _parse_time(ref.get("fetched_utc"))
-        age_h = (now - fetched).total_seconds() / 3600 if fetched else None
-        if age_h is not None and age_h > max_age_h:
-            continue
-        fair = sharp_fair(ref)
+        adil = [(sharp_fair(r), r) for r in _dogrulayan_fiyatlar(matched_references(m, refs))]
         for sel, o in (m.get("odds") or {}).items():
-            p = fair.get(sel)
-            if p is None or o < min_odds:
+            fiyatlar = [(f[sel], r) for f, r in adil if f.get(sel) is not None]
+            if not fiyatlar or o < min_odds:
                 continue
+            p, ref = min(fiyatlar, key=lambda item: item[0])
+            fetched = _parse_time(ref.get("fetched_utc"))
+            age_h = (now - fetched).total_seconds() / 3600 if fetched else None
             ev = o * p - 1.0
             if min_ev <= ev < max_ev:
                 rows.append({"home": m.get("home"), "away": m.get("away"), "league": m.get("league"),
