@@ -52,6 +52,11 @@ def arsiv_satirlari(path: Path, once: str | None = None) -> list[tuple[str, str,
     return ec._drop_cross_source_duplicates(rows)
 
 
+def _adaslar() -> dict[str, dict[str, str]]:
+    """Aynı adlı kulüplerin ülke ayrımı; güncel arşivden, ``build_local_elo_from_archive`` ile aynı."""
+    return ec.adas_haritasi(arsiv_satirlari(ARSIV))
+
+
 def kur(eski_arsiv: Path | None) -> None:
     kesim = json.loads((ROOT / "data" / "veri_kesimi.json").read_text(encoding="utf-8"))
     commit = kesim["kaynak_commit"]
@@ -61,10 +66,12 @@ def kur(eski_arsiv: Path | None) -> None:
             eski_arsiv.write_bytes(subprocess.run(["git", "-C", str(ROOT), "show", f"{commit}:data/arsiv/maclar.csv.gz"],
                                                   check=True, capture_output=True).stdout)
         eski = arsiv_satirlari(eski_arsiv, once=KESIM)
+    adas = _adaslar()
+    eski = ec._adaslari_ayir(eski, adas)
     elo: dict[str, float] = {}
     for _, comp, hk, ak, hg, ag in eski:
         ec._elo_step(elo, comp, hk, ak, hg, ag)
-    guncel = {k for r in arsiv_satirlari(ARSIV) for k in (r[2], r[3])}
+    guncel = {k for r in ec._adaslari_ayir(arsiv_satirlari(ARSIV), adas) for k in (r[2], r[3])}
     puan = {k: round(v, 1) for k, v in sorted(elo.items(), key=lambda kv: kv[1], reverse=True) if k in guncel}
     BASLANGIC.write_text(json.dumps({
         "aciklama": "Yerel kulüp Elo'sunun 2020-01-01 başlangıç puanları; maç satırı değil, yalnız puan.",
@@ -78,7 +85,7 @@ def kur(eski_arsiv: Path | None) -> None:
 
 
 def olc() -> None:
-    rows = arsiv_satirlari(ARSIV)
+    rows = ec._adaslari_ayir(arsiv_satirlari(ARSIV), _adaslar())
     tohum = ec.load_elo_start_ratings(BASLANGIC)
     sonuc: dict[str, list[float]] = {"1500": [], "baslangic": []}
     tarihler = [r[0] for r in rows]

@@ -875,8 +875,8 @@ def forecast_from_league_data(
     for idx, fx in enumerate(upcoming, start=1):
         hp = profiles.get(fx.home)
         ap = profiles.get(fx.away)
-        h_elo = resolve_clubelo_rating(fx.home, elo_map) if elo_map else None
-        a_elo = resolve_clubelo_rating(fx.away, elo_map) if elo_map else None
+        h_elo = resolve_clubelo_rating(fx.home, elo_map, league_code) if elo_map else None
+        a_elo = resolve_clubelo_rating(fx.away, elo_map, league_code) if elo_map else None
         if h_elo is not None and a_elo is not None:
             elo_matched += 1
 
@@ -894,10 +894,6 @@ def forecast_from_league_data(
             # O/U fiyatı tek başına da gol yoğunluğunu çeker (1X2 fiyatı olmayan maçta da).
             sharp_ou25_odds=_ou25_pair(fx.over25_odds),
             market_weight=market_weight if (fx.sharp_1x2_odds or fx.over25_odds) else 0.0,
-            home_rest_days=h_rest,
-            away_rest_days=a_rest,
-            home_european_midweek=bool(h_rest is not None and h_rest <= 3.5 and h_14d >= 3),
-            away_european_midweek=bool(a_rest is not None and a_rest <= 3.5 and a_14d >= 3),
             temperature=float(calibration["temperature"]),
             match_date=_fixture_day(fx.date),
             home_promoted=fx.home in promoted_set,

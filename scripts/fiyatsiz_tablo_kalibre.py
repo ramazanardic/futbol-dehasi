@@ -1,11 +1,13 @@
 """Fiyatsız maç skor tablosu: üretim İlk Motor'unu ay ay yeniden oynat, düzeltmeyi ileri yürüyerek ölç ve öğren.
 
 Yeniden oynatma: her lig ve ay için ``forecast_from_league_data`` (fiyatsız, Elo'suz, Kapanış kapalı) yalnız aynı
-sezonun o aydan önceki maçlarıyla eğitilir; üretimdeki gibi sezon içi gözlem kullanılır. Her maçın son skor tablosu
-düzeltilmeden alınır (``fiyatsiz_tablo.ETKIN = False``).
+sezonun o aydan önceki maçlarıyla eğitilir; üretimdeki gibi sezon içi gözlem, şuttan kestirilen xG ve oynanmış
+maçların 1X2 fiyatı kullanılır (test maçının fiyatı kullanılmaz). Her maçın son skor tablosu düzeltilmeden alınır
+(``fiyatsiz_tablo.ETKIN = False``).
 
 Ölçüm: her test sezonu için parametreler yalnız önceki sezonların tablolarından öğrenilir; yarı pazarları için Yarı
-Motoru parametreleri de yalnız önceki sezonlardan kurulur. Kadın futbolu arşivden çıkarılır.
+Motoru parametreleri de yalnız önceki sezonlardan kurulur. Kadın futbolu arşivden çıkarılır. Düzeltme maç sonu
+skoru olan bütün maçlardan öğrenilir; ilk yarı skoru yalnız yarı pazarlarının ölçümünde aranır.
 
     python scripts/fiyatsiz_tablo_kalibre.py                  # ölçüm -> reports/research/fiyatsiz_tablo.{json,md}
     python scripts/fiyatsiz_tablo_kalibre.py --fit            # ayrıca tüm sezonlarla data/calibration/fiyatsiz_tablo.json
@@ -30,6 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import yari_motoru_backtest as bt  # noqa: E402
 from quantfoot import predictor as P  # noqa: E402
+from quantfoot.data.archive_quality import valid_half_score_rows  # noqa: E402
 from quantfoot.data.fixture_scope import is_women_match  # noqa: E402
 from quantfoot.models import fiyatsiz_tablo as ft  # noqa: E402
 from quantfoot.models import yari_motoru as ym  # noqa: E402
@@ -45,7 +48,8 @@ def _capture(mat, league=""):
 
 
 def _league_job(arg: tuple[str, pd.DataFrame]) -> dict[int, np.ndarray]:
-    from quantfoot.data.open_matchday import OpenMatchdayFixture, forecast_from_league_data
+    from quantfoot.data.open_matchday import (OpenMatchdayFixture, attach_played_match_prices,
+                                              estimate_shot_proxy_xg, forecast_from_league_data)
     from quantfoot.models.xg_dixon_coles import MatchObservation
 
     logging.disable(logging.WARNING)
@@ -53,6 +57,10 @@ def _league_job(arg: tuple[str, pd.DataFrame]) -> dict[int, np.ndarray]:
     P._half_markets_from_grid = _capture
     div, d = arg
     out: dict[int, np.ndarray] = {}
+
+    def sayi(v):
+        return None if pd.isna(v) else int(v)
+
     for s, sd in d.groupby("season"):
         if s < ILK_SEZON:
             continue
@@ -62,8 +70,14 @@ def _league_job(arg: tuple[str, pd.DataFrame]) -> dict[int, np.ndarray]:
             tr, te = sd[sd.MatchDate < b0], sd[(sd.MatchDate >= b0) & (sd.MatchDate < b1)]
             if len(tr) < 30 or te.empty:
                 continue
-            obs = [MatchObservation(r.HomeTeam, r.AwayTeam, r.FTHome, r.FTAway, r.MatchDate.date())
+            obs = [MatchObservation(r.HomeTeam, r.AwayTeam, r.FTHome, r.FTAway, r.MatchDate.date(),
+                                    home_xg=estimate_shot_proxy_xg(sayi(r.HomeShots), sayi(r.HomeTarget)),
+                                    away_xg=estimate_shot_proxy_xg(sayi(r.AwayShots), sayi(r.AwayTarget)))
                    for r in tr.itertuples()]
+            fiyat = {(str(r.MatchDate.date()), r.HomeTeam, r.AwayTeam):
+                     {"sharp_1x2_odds": (r.OddHome, r.OddDraw, r.OddAway)}
+                     for r in tr.itertuples() if pd.notna(r.OddHome) and pd.notna(r.OddDraw) and pd.notna(r.OddAway)}
+            obs = attach_played_match_prices(obs, fiyat, float((tr.FTHome + tr.FTAway).mean()))
             known = {o.home for o in obs} | {o.away for o in obs}
             te = te[te.HomeTeam.isin(known) & te.AwayTeam.isin(known)]
             for i in range(0, len(te), 40):
@@ -85,6 +99,22 @@ def _league_job(arg: tuple[str, pd.DataFrame]) -> dict[int, np.ndarray]:
                     if k in key:
                         out[int(key[k])] = g
     return out
+
+
+def yukle() -> pd.DataFrame:
+    """Maç sonu skoru olan bütün maçlar; ilk yarı skoru yoksa boş kalır (``iy_var``)."""
+    ft_, ht = ["FTHome", "FTAway"], ["HTHome", "HTAway"]
+    df = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False, usecols=[
+        "Division", "MatchDate", "HomeTeam", "AwayTeam", *ft_, *ht, "HomeShots", "AwayShots", "HomeTarget", "AwayTarget",
+        "OddHome", "OddDraw", "OddAway"])
+    df["MatchDate"] = pd.to_datetime(df["MatchDate"], errors="coerce")
+    df[ft_ + ht] = df[ft_ + ht].apply(pd.to_numeric, errors="coerce")
+    df["iy_var"] = valid_half_score_rows(df[ft_], df[ht])
+    df = df[df.MatchDate.notna() & (df[ft_].notna() & (df[ft_] >= 0) & (df[ft_] % 1 == 0)).all(axis=1)].copy()
+    df[ht] = df[ht].where(df.iy_var, 0)
+    df[ft_ + ht] = df[ft_ + ht].astype(int)
+    df["season"] = df.MatchDate.dt.year - (df.MatchDate.dt.month < 7)
+    return df.sort_values("MatchDate").reset_index(drop=True)
 
 
 def replay(df: pd.DataFrame, workers: int = 4) -> dict[int, np.ndarray]:
@@ -116,6 +146,7 @@ PAZARLAR = {"iyms": "İY/MS", "iy_skor": "İY skoru", "2y_skor": "2. yarı skoru
             "iy_1x2": "İY 1X2", "2y_1x2": "2Y 1X2", "ust1.5": "1,5 Üst", "ust2.5": "2,5 Üst", "ust3.5": "3,5 Üst",
             "ust4.5": "4,5 Üst", "ust5.5": "5,5 Üst", "kg": "KG Var", "ev15": "Ev 1,5 Üst", "dep15": "Dep 1,5 Üst",
             "iy05": "İY 0,5 Üst", "iy15": "İY 1,5 Üst", "2y15": "2Y 1,5 Üst", "ikikg": "İki yarıda KG"}
+YARI_PAZARI = {"iyms", "iy_skor", "2y_skor", "iy_1x2", "2y_1x2", "iy05", "iy15", "2y15", "ikikg"}
 
 
 def outcomes(t: pd.DataFrame) -> dict[str, np.ndarray]:
@@ -167,9 +198,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--isci", type=int, default=4)
     args = ap.parse_args(argv)
 
-    df = bt.load()
-    women = np.array([is_women_match(d, h, a) for d, h, a in zip(df.Division, df.HomeTeam, df.AwayTeam)])
-    df = df[~women]
+    def erkek(d):
+        return d[~np.array([is_women_match(*r) for r in zip(d.Division, d.HomeTeam, d.AwayTeam)])]
+
+    df, yarili = erkek(yukle()), erkek(bt.load())
     if args.onbellek and args.onbellek.exists():
         grids = pickle.loads(args.onbellek.read_bytes())
     else:
@@ -192,16 +224,19 @@ def main(argv: list[str] | None = None) -> int:
         params_by_season[int(s)] = prm.to_json()
         g1[te] = ft.correct_batch(g0[te], prm)
 
-    priced, pgrids = bt.priced_grids(df)
-    yari = {int(s): bt.fit_upto(df, priced, pgrids, int(s)) for s in np.unique(seasons[test])}
+    priced, pgrids = bt.priced_grids(yarili)
+    yari = {int(s): bt.fit_upto(yarili, priced, pgrids, int(s)) for s in np.unique(seasons[test])}
     tt = t[test].reset_index(drop=True)
     y = outcomes(tt)
     p0, p1 = probabilities(g0[test], tt, yari), probabilities(g1[test], tt, yari)
     rows = []
+    iy_var = tt.iy_var.to_numpy()
     for key, name in PAZARLAR.items():
+        q = iy_var if key in YARI_PAZARI else np.ones(len(tt), bool)
+        p0[key], p1[key], y[key] = p0[key][q], p1[key][q], y[key][q]
         l0, l1 = bt.losses(p0[key], y[key]), bt.losses(p1[key], y[key])
         m, lo, hi = bt.bootstrap_diff(l1, l0)
-        row = {"pazar": name, "anahtar": key, "once": round(float(l0.mean()), 5), "sonra": round(float(l1.mean()), 5),
+        row = {"pazar": name, "anahtar": key, "mac": int(q.sum()), "once": round(float(l0.mean()), 5), "sonra": round(float(l1.mean()), 5),
                "fark": round(m, 5), "ci95": [round(lo, 5), round(hi, 5)]}
         if p0[key].ndim == 1:
             row["sapma_puan_once"] = round(100 * float(p0[key].mean() - y[key].mean()), 2)
