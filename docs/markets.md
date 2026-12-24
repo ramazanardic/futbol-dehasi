@@ -26,7 +26,7 @@ Bütün gol pazarları tek bir 4 boyutlu dağılımdan türetilir:
 
 1. Maç sonu skor matrisi (15×15, kuyruk-gol rejimi ya da verilen tablo) Yarı Motoru'nun
    koşullu tablosuyla P(İY skoru | MS skoru) çarpılarak J kurulur (`yari_motoru.half_joint`;
-   ~190 bin İY'li maçtan sayım, binom bölüşüme büzülmüş, son sezon ve lig İY payına taşınmış).
+   2020 sonrası ~71 bin İY'li maçtan sayım, binom bölüşüme büzülmüş, son sezon ve lig İY payına taşınmış).
 2. J'nin maç sonu marjı verilen tablonun kendisidir; İY/MS, yarı skorları ve yarı KG panelde,
    günlük raporda ve Kapanış köprüsünde gösterilenle aynıdır (Aralık 2026 öncesindeki elle konmuş
    oyun durumu çarpanları kaldırıldı).
@@ -54,7 +54,7 @@ Bu, kombine fiyatlarının tek bir tutarlı dağılımın marjinalleri olması i
 | 9 | Asya Handikabı | `goal_markets.asian_handicap` | Tam / yarım / çeyrek çizgi; kazan, yarım kazan, iade, yarım kayıp | Test: adil oranda EV = 0 |
 | 10 | Doğru Skor | `goal_markets` | 0-0…6-6 + "Diğer" | Kuyruk 15×15 matristen |
 | 11 | İlk Yarı | `goal_markets` | İY sonucu, İY Alt/Üst, İY skoru | İlk yarı gol payı ~%44 (184.276 maç, repo verisi) |
-| 12 | İkinci Yarı | `goal_markets` | 2Y sonucu, 2Y Alt/Üst | Oyun durumu çarpanları: 1 gol geride +%10 (Maia ve ark. 2023, arXiv:2312.04338 ile uyumlu); 2 gol geride çarpan literatürle çelişiyor, bkz. `literature_review_2026_11.md` §7 |
+| 12 | İkinci Yarı | `goal_markets` | 2Y sonucu, 2Y Alt/Üst | Yarı Motoru'nun koşullu tablosundan (sabit oyun durumu çarpanı yok) |
 | 13 | İY/MS | `goal_markets` | 9 sonuç | Satır/sütun marjinalleri tam tutarlı |
 | 14 | Takım Golleri | `goal_markets` | Takım Alt/Üst, gol atar, gol yemez, gol yemeden kazanır, iki yarıda gol, her iki yarıyı kazanır | — |
 | 15 | Gol Zamanı | `goal_timing` | Parçalı sabit yoğunluklu Poisson süreci (6 × 15 dk) | Aşağıya bakın |
@@ -162,5 +162,5 @@ doi:10.1371/journal.pone.0294507) → hakem bilgisi gelirse `yellow_factor_*` il
 2. Gol zamanı profili literatür önselidir (dakika verisi yok).
 3. İlk yarı korner payı, ilk korner ve hakem etkisi veriyle doğrulanmadı.
 4. Gol beklentileri (`mu`) modelden geliyorsa, modelin piyasaya karşı bilgi katıp katmadığı
-   ayrıca sınanmalıdır (bkz. `literature_review_2026_11.md` §0). Kadın futbolu gibi kalibre
-   edilmemiş yarışmalarda bu pazarlar kullanılmamalıdır.
+   ayrıca sınanmalıdır (bkz. `literature_review_2026_11.md` §0). Kadın futbolu hiç
+   kullanılmaz (`AGENTS.md`, tek kural).

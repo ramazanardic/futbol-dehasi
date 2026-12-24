@@ -29,14 +29,14 @@ seçim, getiri +%4,2 (±7,9), CLV +%2,7 (±0,6).
 - Seçimlerin getirisi hiçbir satırda sıfırdan istatistiksel olarak ayrılmıyor (örneklem küçük, aralık geniş).
   Kapanışa karşı kazanç (CLV) ise eşik %2 ve üstünde pozitif: seçilen oranlar kapanışta ortalama daha kötü fiyata
   iniyor. Uzun vadede tek güvenilir ölçü budur; tek tek seçimler garanti değildir.
-- Bu nedenle varsayılan eşik %2, üst sınır %50 (üstü çoğunlukla yanlış eşleşme veya eski fiyat).
+- Bu ölçümde varsayılan eşik %2 idi; bugünkü eşik %4 (`markets/selection_policy.py`), üst sınır %50 (üstü çoğunlukla yanlış eşleşme veya eski fiyat).
 
 ## Canlı kullanım ve sınırlar
 
 - Nesine bülteni `bulten.nesine.com/api/bulten/getprebultenfull` adresinden, giriş olmadan okunur. Bu ölçümün
   yapıldığı bulut makinesinden adrese erişim engelli olduğu için canlı uç nokta burada denenemedi; ayrıştırıcı kayıtlı
-  biçimle (repodaki `live_scan.parse_nesine_prematch` ile aynı alanlar) test edildi. Erişim yoksa komut nedeni yazar.
+  biçimle test edildi. Erişim yoksa komut nedeni yazar.
 - Keskin fiyat `data/global_odds/latest/references.json` dosyasından gelir. 2026/27 football-data dosyalarında
   Pinnacle sütunu yok; Pinnacle yalnız `THE_ODDS_API_KEY` tanımlıysa gelir, yoksa borsa orta fiyatı kullanılır.
-- 12 saatten eski keskin fiyat, 3 saatten fazla saat farkı olan veya ad benzerliği düşük eşleşmeler atlanır.
+- 2 saatten eski keskin fiyat (ölçüm sırasında 12 saatti), 3 saatten fazla saat farkı olan veya ad benzerliği düşük eşleşmeler atlanır.
 - Şimdilik yalnız MS ve 2,5 Alt/Üst (iki tarafta da keskin fiyatı olan pazarlar).

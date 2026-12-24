@@ -23,7 +23,7 @@ def audit(root: Path, files: set[str]) -> tuple[list[str], list[str]]:
         if not path.is_file():
             errors.append(f"{name} diskte yok")
             continue
-        if re.fullmatch(r"(?:degerlendirme|docs/research/2026-11-degerlendirme)/\d{4}-\d{2}-\d{2}\.(json|md)", name):
+        if re.fullmatch(r"degerlendirme/\d{4}-\d{2}-\d{2}\.(json|md)", name):
             other = path.with_suffix(".md" if path.suffix == ".json" else ".json")
             if other.relative_to(root).as_posix() not in files:
                 errors.append(f"{name} eş dosyası eksik")
