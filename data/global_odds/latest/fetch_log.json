@@ -1,51 +1,53 @@
 {
- "started_utc": "2026-12-24T00:46:59+00:00",
+ "started_utc": "2026-12-24T01:16:59+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 3,
-  "smarkets_markets": 193,
-  "smarkets_contracts": 266,
-  "smarkets_markets_illiquid": 56,
-  "smarkets_references": 3,
-  "smarkets_references_ah": 1,
-  "matchbook_events": 107,
+  "smarkets_events": 2,
+  "smarkets_markets": 176,
+  "smarkets_contracts": 226,
+  "smarkets_markets_illiquid": 48,
+  "smarkets_references": 2,
+  "smarkets_references_ah": 2,
+  "matchbook_events": 108,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
-  "polymarket_events": 9,
-  "polymarket_references": 2,
+  "polymarket_events": 17,
+  "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 302,
-  "usable_refreshed": 7
+  "usable_refreshed": 5
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-22T17:31:12.568047Z",
+   "created": "2026-12-22T20:43:08.812806Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/club-friendlies/2026/12/24/01-00/venados-fc-vs-club-america",
+   "full_slug": "/sport/football/costa-rica-primera-division/2026/12/24/02-00/alajuelense-vs-c-s-cartagines",
    "hidden": false,
-   "id": "45516173",
-   "inplay_enabled": true,
-   "modified": "2026-12-24T00:11:56.325123Z",
-   "name": "Venados FC vs Club América",
-   "parent_id": "28921289",
+   "id": "45516268",
+   "inplay_enabled": false,
+   "modified": "2026-12-24T01:16:34.748401Z",
+   "name": "Alajuelense vs C.S. Cartaginés",
+   "parent_id": "41674440",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "VEN vs. CLU",
-   "slug": "venados-fc-vs-club-america",
+   "short_name": "ALA vs. CSC",
+   "slug": "alajuelense-vs-c-s-cartagines",
    "special_rules": "",
    "start_date": "2026-12-24",
-   "start_datetime": "2026-12-24T01:00:00Z",
+   "start_datetime": "2026-12-24T02:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 21050,
-    "city": "World",
-    "name": "Estadio Carlos Iturralde",
+    "capacity": 17895,
+    "city": "Costa Rica",
+    "country_code": "CRI",
+    "country_name": "Costa Rica",
+    "name": "Estadio Alejandro Morera Soto",
     "neutral": false
    }
   },
@@ -81,32 +83,32 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 3,
-   "CORRECT_SCORE | Correct score": 3,
-   "BTTS | Both teams to score": 3,
-   "OVER_UNDER | Over/under 0.5": 3,
-   "OVER_UNDER | Over/under 1.5": 3,
-   "OVER_UNDER | Over/under 2.5": 3,
-   "OVER_UNDER | Over/under 3.5": 3,
-   "OVER_UNDER | Over/under 4.5": 3,
-   "OVER_UNDER | Over/under 5.5": 3,
-   "OVER_UNDER | Over/under 6.5": 3,
-   "WINNER_AND_BTTS | Winner and both teams to score": 3,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 3,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
-   "DOUBLE_CHANCE | Double chance": 3,
-   "WINNER_DNB | Draw No Bet": 3,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 3,
+   "WINNER_3_WAY | Full-time result": 2,
+   "CORRECT_SCORE | Correct score": 2,
+   "BTTS | Both teams to score": 2,
+   "OVER_UNDER | Over/under 0.5": 2,
+   "OVER_UNDER | Over/under 1.5": 2,
+   "OVER_UNDER | Over/under 2.5": 2,
+   "OVER_UNDER | Over/under 3.5": 2,
+   "OVER_UNDER | Over/under 4.5": 2,
+   "OVER_UNDER | Over/under 5.5": 2,
+   "OVER_UNDER | Over/under 6.5": 2,
+   "WINNER_AND_BTTS | Winner and both teams to score": 2,
    "WINNER_AND_OVER | Winner and over/under 1.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 2,
    "WINNER_AND_OVER | Winner and over/under 3.5": 2,
    "WINNER_AND_OVER | Winner and over/under 4.5": 2,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 2,
+   "DOUBLE_CHANCE | Double chance": 2,
    "HALF_FULL | Half-time/full-time": 2,
    "SCORE_RANGE | Goal range": 2,
+   "WINNER_DNB | Draw No Bet": 2,
    "HIGHEST_SCORING_HALF | Highest scoring half": 2,
    "EXACT_GOALS | Exact goals": 2,
    "ODD_EVEN | Odd or even score": 2,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
    "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
@@ -179,8 +181,8 @@
       "quantity": 841181
      },
      {
-      "price": 5917,
-      "quantity": 1690046
+      "price": 5882,
+      "quantity": 1700102
      }
     ],
     "offers": [
@@ -189,16 +191,12 @@
       "quantity": 3349673
      },
      {
-      "price": 6289,
-      "quantity": 2694691
-     },
-     {
       "price": 6410,
       "quantity": 152433
      },
      {
       "price": 6452,
-      "quantity": 805200
+      "quantity": 8106489
      }
     ]
    }
@@ -809,32 +807,32 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 101.6539,
-   "lay-overround": 98.30915,
+   "back-overround": 101.92308,
+   "lay-overround": 98.44377,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 19.12487,
+       "available-amount": 91.69677,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.34,
-       "decimal-odds": 1.34,
+       "odds": 1.3,
+       "decimal-odds": 1.3,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.54998,
+       "available-amount": 81.62162,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.37,
-       "decimal-odds": 1.37,
+       "odds": 1.33,
+       "decimal-odds": 1.33,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-24T00:39:33.017Z",
+     "last-price-update-time": "2026-12-24T01:16:58.034Z",
      "event-id": 35201531766700002,
      "id": 35201532710800002,
      "market-id": 35201532710000002,
@@ -847,25 +845,25 @@
     {
      "prices": [
       {
-       "available-amount": 21.67485,
+       "available-amount": 54.0233,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.65,
-       "decimal-odds": 3.65,
+       "odds": 4.0,
+       "decimal-odds": 4.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 24.35234,
+       "available-amount": 3.82601,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.95,
-       "decimal-odds": 3.95,
+       "odds": 4.3,
+       "decimal-odds": 4.3,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-24T00:39:33.017Z",
+     "last-price-update-time": "2026-12-24T01:16:58.034Z",
      "event-id": 35201531766700002,
      "id": 35201532711101002,
      "market-id": 35201532710000002,
@@ -893,7 +891,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-24T00:47:26+00:00",
+  "last_seen_utc": "2026-12-24T01:17:25+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -914,6 +912,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-24T00:47:26+00:00",
+ "finished_utc": "2026-12-24T01:17:25+00:00",
  "refresh_status": "published"
 }
