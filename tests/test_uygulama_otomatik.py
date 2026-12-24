@@ -113,6 +113,59 @@ def test_yerel_degisiklikte_pull_yapilmaz(depolar, monkeypatch):
     assert api.yenile()["tamam"] is False
 
 
+def _fiyat_it(bot: Path, uretim: str) -> None:
+    p = bot / "data" / "global_odds" / "latest" / "references.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"generated_utc": uretim, "references": []}), encoding="utf-8")
+    _git(bot, "add", "-A")
+    _git(bot, "commit", "-q", "-m", "data(oran-tazele)")
+    _git(bot, "push", "-q", "origin", "HEAD:main")
+
+
+@pytest.mark.parametrize("yerel", ["commit", "degisiklik"])
+def test_gonderilmemis_is_varken_fiyat_ayrica_okunur_dala_dokunulmaz(depolar, monkeypatch, yerel):
+    _, bot, uyg = depolar
+    api, hesaplanan, _ = _api_hesapsiz(monkeypatch)
+    _fiyat_it(bot, "2026-12-19T08:00:00+00:00")
+    assert api._guncelleme_turu("acilis")["durum"] == "guncel"
+    (uyg / "veri.txt").write_text("elle\n", encoding="utf-8")
+    if yerel == "commit":
+        _git(uyg, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-am", "henüz gönderilmedi")
+    once = _git(uyg, "rev-parse", "HEAD")
+    _fiyat_it(bot, "2026-12-19T08:30:00+00:00")
+    hesaplanan.clear()
+
+    r = api._guncelleme_turu("periyodik")
+    assert r["durum"] == ("ayrisma" if yerel == "commit" else "yerel") and r["yeni"] and r["fiyat_ayri"]
+    assert _git(uyg, "rev-parse", "HEAD") == once and (uyg / "veri.txt").read_text(encoding="utf-8") == "elle\n"
+    assert motor.referanslar()["generated_utc"] == "2026-12-19T08:30:00+00:00" and hesaplanan
+    assert motor.yeni_ctx(NOW.date(), NOW).args.referans == str(motor.referans_yolu())
+    assert api._guncelleme_turu("periyodik")["yeni"] is False  # aynı fiyat yeniden hesaplatmaz
+
+    # İş gönderilince (ya da geri alınınca) dal yeniden ilerler, ayrı kopya silinir.
+    _git(uyg, "reset", "-q", "--hard", "origin/main")
+    _fiyat_it(bot, "2026-12-19T09:00:00+00:00")
+    assert api._guncelleme_turu("periyodik")["durum"] == "guncel"
+    assert not yollar.uzak_veri_klasoru().exists()
+
+
+def test_durum_gunu_tasir_gun_donunce_degisir():
+    an = {"t": dt.datetime(2026, 12, 23, 20, 59, tzinfo=dt.timezone.utc)}
+    api = kopru.Api(simdi=lambda: an["t"], ag=False)
+    assert api.otomatik_durum()["bugun"] == "2026-12-23"
+    an["t"] += dt.timedelta(minutes=1)
+    assert (api.otomatik_durum()["bugun"], api.otomatik_durum()["yarin"]) == ("2026-12-24", "2026-12-25")
+
+
+@pytest.mark.parametrize("metin, kesin", [("Açıklanan ilk 11 (ESPN, 10:00 UTC kontrol): A | B", True),
+                                          ("Galatasaray'ın muhtemel ilk 11'i: Uğurcan; ...", False), ("", False)])
+def test_haberdeki_muhtemel_11_kesin_sayilmaz(metin, kesin):
+    satir = {"anahtar": "x", "baslama_utc": (NOW + dt.timedelta(minutes=60)).isoformat()}
+    sonuc = {"arastirma": {"basliklar": [{"anahtar": "muhtemel_11", "metin": metin}]}}
+    kayit = otomatik.hazir_yaz(satir, sonuc, NOW - dt.timedelta(minutes=20), False)
+    assert kayit["ilk11"] is kesin and otomatik.hazir_gecerli(kayit, satir, NOW, False) is kesin
+
+
 def test_ag_hatasinda_cevrimdisi_ve_yerel_veriyle_devam(depolar, monkeypatch, tmp_path):
     _, _, uyg = depolar
     _git(uyg, "remote", "set-url", "origin", str(tmp_path / "yok.git"))

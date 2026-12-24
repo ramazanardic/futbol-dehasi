@@ -80,6 +80,7 @@ class Api:
         meta = motor.referanslar().get("generated_utc")
         return {"bugun": bugun.isoformat(), "yarin": (bugun + dt.timedelta(days=1)).isoformat(),
                 "simdi_utc": now.isoformat(timespec="seconds"), "fiyat_dosyasi_utc": meta,
+                "en_az_oran": float(otomatik.ayar("en_az_oran")),
                 "marka_klasoru": ayar.get("marka_klasoru"),
                 "marka_var": (yollar.Path(ayar.get("marka_klasoru") or "") / "logolar").is_dir(),
                 "karne": motor.karne_notlari().get("_ozet"), "emin": motor.emin_dilimleri(),
@@ -386,11 +387,12 @@ class Api:
     def yenile(self) -> dict[str, Any]:
         """Elle güncelleme: ``git fetch`` + ileri sarma; yerel değişiklik varsa çekmez ve söyler."""
         r = self._guncelleme_turu("elle", hesapla=False)
-        return {"tamam": r["durum"] == "guncel", "degisti": bool(r.get("yeni")), "mesaj": r["mesaj"],
+        return {"tamam": r["durum"] == "guncel" or bool(r.get("fiyat_ayri")), "degisti": bool(r.get("yeni")), "mesaj": r["mesaj"],
                 "fiyat_dosyasi_utc": motor.referanslar().get("generated_utc"), "durum": self.otomatik_durum()}
 
     def otomatik_durum(self) -> dict[str, Any]:
-        return {**self._durum, "oto_arastirma": bool(otomatik.ayar("oto_arastirma")),
+        bugun, yarin = self._gunler()
+        return {**self._durum, "bugun": bugun, "yarin": yarin, "oto_arastirma": bool(otomatik.ayar("oto_arastirma")),
                 "guncelleme_dk": int(otomatik.ayar("guncelleme_dk"))}
 
     def _guncelleme_turu(self, neden: str, *, hesapla: bool = True) -> dict[str, Any]:
@@ -401,8 +403,9 @@ class Api:
         self._durum["calisiyor"] = False
         if r["durum"] == "mesgul":
             return r
-        self._durum.update(durum=r["durum"], mesaj=r["mesaj"], neden=neden, veri_utc=git.son_veri_utc())
-        if r["durum"] == "guncel":
+        self._durum.update(durum=r["durum"], mesaj=r["mesaj"], neden=neden, veri_utc=git.son_veri_utc(),
+                           fiyat_ayri=bool(r.get("fiyat_ayri")), fiyat_utc=motor.referanslar().get("generated_utc"))
+        if r["durum"] == "guncel" or r.get("fiyat_ayri"):
             self._durum["kontrol_utc"] = self._simdi().isoformat(timespec="seconds")
             self._kod_bekliyor = self._kod_sha is not None and git.kod_degisti(self._kod_sha)
             if self._kod_bekliyor:
@@ -639,6 +642,7 @@ class Api:
         a = yollar.ayarlar()
         return {"guncelleme_dk": int(otomatik.ayar("guncelleme_dk")), "aralik_secenekleri": list(otomatik.ARALIKLAR),
                 "oto_arastirma": bool(otomatik.ayar("oto_arastirma")), "windows_baslat": otomatik.baslangicta_acik(),
+                "en_az_oran": float(otomatik.ayar("en_az_oran")), "oran_secenekleri": list(otomatik.ORAN_TABANLARI),
                 "yapay_zeka": bool(otomatik.ayar("yapay_zeka")), "yapay_zeka_anahtar": bool(yapay_zeka.anahtar()),
                 "marka_klasoru": a.get("marka_klasoru"),
                 "marka_var": (yollar.Path(a.get("marka_klasoru") or "") / "logolar").is_dir(),
@@ -654,6 +658,10 @@ class Api:
                 yollar.ayar_kaydet(oto_arastirma=bool(deger))
                 if deger:
                     self._hazirla_uyandir.set()
+            elif ad == "en_az_oran":
+                if float(deger) not in otomatik.ORAN_TABANLARI:
+                    raise ValueError(f"oran {otomatik.ORAN_TABANLARI} içinden olmalı")
+                yollar.ayar_kaydet(en_az_oran=float(deger))
             elif ad == "yapay_zeka":
                 yollar.ayar_kaydet(yapay_zeka=bool(deger))
             elif ad == "windows_baslat":

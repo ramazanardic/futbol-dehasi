@@ -135,7 +135,10 @@ _KILIT = threading.Lock()
 
 
 def referans_yolu() -> Path:
-    return _gm().REFS
+    """Depodaki fiyat dosyası; dal ilerletilemiyorsa ``otomatik.Git``in ayrıca okuduğu daha yeni kopya."""
+    from quantfoot.uygulama import yollar
+
+    return yollar.veri_dosyasi("data/global_odds/latest/references.json", _gm().REFS)
 
 
 def referans_imzasi(path: Path | None = None) -> str:
@@ -301,9 +304,7 @@ def espn_eslestir(ev_adi: str, dep_adi: str, kickoff_utc: str | None, olaylar: l
 # ---------------------------------------------------------------------------------------------------- günün listesi
 def yeni_ctx(day: dt.date, now: dt.datetime, referans: Path | None = None):
     gm = _gm()
-    argv = ["--git-yok", "--tarih", day.isoformat()]
-    if referans:
-        argv += ["--referans", str(referans)]
+    argv = ["--git-yok", "--tarih", day.isoformat(), "--referans", str(referans or referans_yolu())]
     return gm.Ctx(args=gm.build_parser().parse_args(argv), now=now, day=day)
 
 
@@ -324,7 +325,34 @@ def adimlari_calistir(ctx, adlar: list[str], ilerleme: Ilerleme | None = None) -
     return out
 
 
-def _liste_satiri(m: Any, now: dt.datetime, lig: str | None, espn: dict | None) -> dict[str, Any]:
+NESINE_EN_ESKI_SA = 3.0  # saatlik yazılır; bundan eski oran ekranda gösterilmez
+
+
+def nesine_oranlari(now: dt.datetime) -> tuple[list[dict[str, Any]], str | None]:
+    """Saatlik işin yazdığı güncel Nesine oranları, bülten satırı biçiminde; dosya yok ya da eskiyse boş."""
+    from quantfoot.uygulama import otomatik, yollar
+
+    veri = yollar.json_oku(yollar.veri_dosyasi(otomatik.NESINE_ORANLARI), {})
+    try:
+        utc = str(veri["kayit_utc"])
+        if not 0 <= (now - _gm()._utc(utc)).total_seconds() <= NESINE_EN_ESKI_SA * 3600:
+            return [], None
+        return [{"code": r["kod"], "home": r["ev"], "away": r["dep"], "kickoff_utc": r["kickoff_utc"],
+                 "league": r.get("lig"), "odds": r.get("oranlar") or {}} for r in veri["maclar"]], utc
+    except (KeyError, TypeError, ValueError):
+        return [], None
+
+
+def _nesine_ms(m: Any, bulten: list[dict[str, Any]]) -> list[float | None] | None:
+    from ileri_kayit import _pair_bulten
+
+    hit = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc, "x12": m.x12}, bulten) if bulten else None
+    oran = [((hit or {}).get("odds") or {}).get(k) for k in ("MS 1", "MS X", "MS 2")]
+    return oran if any(oran) else None
+
+
+def _liste_satiri(m: Any, now: dt.datetime, lig: str | None, espn: dict | None,
+                  bulten: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     age = m.price_age_h(now)
     ko = m.ko.astimezone(TSI)
     return {
@@ -336,7 +364,8 @@ def _liste_satiri(m: Any, now: dt.datetime, lig: str | None, espn: dict | None) 
         "logo_dep": ((espn or {}).get("away") or {}).get("logo"),
         "ms": [yuzde(m.kapanis.get(k)) for k in ("MS 1", "MS X", "MS 2")],
         "ust25": yuzde(m.kapanis.get("2.5 Üst")), "kg": yuzde(m.kapanis.get("KG Var")),
-        "gol_fiyati": m.ou25 is not None, "kaynak": m.source,
+        "gol_fiyati": m.ou25 is not None, "eski_gol_fiyati": m.ou25 is not None and not m.gol_taze(now),
+        "nesine_ms": _nesine_ms(m, bulten or []), "kaynak": m.source,
         "fiyat_yasi_sa": None if age is None else round(age, 2),
         "eski_fiyat": age is None or not 0 <= age <= _gm().TAZE_FIYAT_SA,
     }
@@ -359,18 +388,19 @@ def gun_listesi(day: dt.date, now: dt.datetime | None = None, *, referans: Path 
     refs = (referanslar(referans).get("references") or []) if ctx.matches else []
     olaylar = espn_gunu(day) if espn and ctx.matches else []
     satirlar, elenen = [], 0
+    bulten, nesine_utc = nesine_oranlari(now)
     for m in ctx.matches:
         hit = espn_eslestir(m.home, m.away, m.kickoff_utc, olaylar) if olaylar else None
         lig = _ham_lig(m, refs)
         if (hit and hit["kadin"]) or kapsam_nedeni(m.home, m.away, lig, asdict(m)):
             elenen += 1
             continue
-        satirlar.append(_liste_satiri(m, now, lig, hit))
+        satirlar.append(_liste_satiri(m, now, lig, hit, bulten))
     satirlar.sort(key=lambda r: (r["baslama_utc"], r["lig"], r["ev"]))
     _cakisma_isaretle(satirlar)
     return {"gun": day.isoformat(), "hazirlanma_utc": now.isoformat(timespec="seconds"),
             "fiyat_dosyasi": ctx.refs_meta, "referans_imzasi": referans_imzasi(referans),
-            "baslamis": ctx.skipped_started, "kapsam_disi": elenen, "maclar": satirlar, "adimlar": adimlar}
+            "nesine_utc": nesine_utc, "baslamis": ctx.skipped_started, "kapsam_disi": elenen, "maclar": satirlar, "adimlar": adimlar}
 
 
 def emin_dilimleri() -> dict[str, Any] | None:
@@ -616,6 +646,11 @@ def fiyatli_analiz(day: dt.date, anahtar: str, now: dt.datetime | None = None, *
     eksikler = []
     if sadece_sonuc:
         eksikler.append("Keskin 2.5 fiyatı yok: gol, KG, skor, handikap, korner/kart aileleri gösterilmiyor.")
+    elif not m.gol_taze(now):
+        gol_yas = m.gol_yasi_h(now)
+        eksikler.append(f"2.5 Alt/Üst fiyatı {f'{gol_yas:.1f} saatlik' if gol_yas is not None else 'zaman damgasız'} "
+                        f"(sınır {gm.TAZE_FIYAT_SA:g} saat): gol, KG ve skor olasılıkları eski fiyata dayanıyor, "
+                        "seçim için kullanılmaz.")
     if age is None or not 0 <= age <= gm.TAZE_FIYAT_SA:
         eksikler.append(f"Fiyat {gm.TAZE_FIYAT_SA:g} saatten eski: olasılıklar eski fiyata dayanıyor.")
     if not m.korner_kart and not sadece_sonuc:
@@ -634,7 +669,8 @@ def fiyatli_analiz(day: dt.date, anahtar: str, now: dt.datetime | None = None, *
         "mac": _mac_bilgisi(m, lig),
         "fiyat": {"kaynak": m.source, "x12": m.x12, "ou25": m.ou25, "ou25_kaynak": m.ou25_source,
                   "kaynaklar": m.sources, "yas_sa": None if age is None else round(age, 2),
-                  "alindi_utc": m.fetched_utc},
+                  "alindi_utc": m.fetched_utc, "ou25_alindi_utc": m.ou25_fetched_utc,
+                  "ou25_eski": m.ou25 is not None and not m.gol_taze(now)},
         "ana": {k: yuzde(duz.get(k)) for k in ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var")},
         "aileler": aileler, "skor_tablosu": None if sadece_sonuc else skor_tablosu(duz),
         "en_olasi_skorlar": m.skorlar, "iyms": iyms_tablosu(duz),
