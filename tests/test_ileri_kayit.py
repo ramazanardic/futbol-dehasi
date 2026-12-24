@@ -1104,6 +1104,47 @@ def test_nesine_feed_error_conflict_or_unfinished_leaves_match_open(tmp_path):
     assert _akisla_sonuc(led, lambda day: _nesine_akisi((2, 1), st="ERT"), now)["sonuc"] == 0
 
 
+def test_changed_nesine_format_is_reported_not_counted_as_empty_day(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    now = T0 + dt.timedelta(hours=12)
+    stats = _akisla_sonuc(led, lambda day: {"data": []}, now)
+    assert stats["sonuc"] == 0 and stats["nesine_hata"] == ["2026-12-12"]
+
+
+def test_football_data_file_settles_fixture_missing_elsewhere(tmp_path):
+    from quantfoot.data.verified_results import football_data_sonuclari
+
+    led = IK.Ledger(tmp_path / "d")
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    [t] = led.read("tahminler")
+    ko = IK.utc(t["kickoff_utc"])
+    (tmp_path / "fd" / "season_2627").mkdir(parents=True)
+    satir = f"T1,{ko:%d/%m/%Y},{ko:%H:%M},Galatasaray,Fenerbahce"  # aralıkta Londra = UTC
+    dosya = tmp_path / "fd" / "season_2627" / "T1.csv"
+    dosya.write_text("Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,HTHG,HTAG\n" + satir + ",2,1,1,0\n" + satir + ",,,,\n")
+    now = T0 + dt.timedelta(hours=12)
+    kwargs = {"day_events": lambda day: [], "fetch_event": lambda eid: None, "nesine_kanit": {},
+              "clock": lambda: now + dt.timedelta(minutes=1)}
+    stats = S.sonuc(led, now, fd_sonuclari=football_data_sonuclari(tmp_path / "fd"), **kwargs)
+    assert stats["sonuc"] == stats["football_data_sonuc"] == 1
+    [row] = led.read_canonical("sonuclar")[0]
+    assert (row["ft"], row["ht"], row["kaynak"]) == ([2, 1], [1, 0], "football-data")
+    # Aynı dakikada iki uygun satır varsa karar verilmez.
+    dosya.write_text(dosya.read_text() + satir + ",0,0,0,0\n")
+    led2 = IK.Ledger(tmp_path / "d2")
+    S.kaydet(led2, _refs(_ref()), T0, _bulten())
+    assert S.sonuc(led2, now, fd_sonuclari=football_data_sonuclari(tmp_path / "fd"), **kwargs)["sonuc"] == 0
+
+
+def test_hourly_job_pushes_predictions_before_reports():
+    """Rapor ya da sonuç adımı hata verse de o saatin tahmini gönderilmiş olmalı."""
+    ik = (ROOT / ".github" / "workflows" / "ileri-kayit.yml").read_text(encoding="utf-8")
+    kaydet, gonder = ik.index("--adim kaydet"), ik.index("- name: Tahminleri gönder")
+    assert kaydet < gonder < ik.index("--adim sonuc ozet") < ik.index("- name: Sonuç ve raporları gönder")
+    assert ik.count("python scripts/defter_ekleme_denetimi.py") == ik.count("git commit -q") == 2
+
+
 def test_conflicting_espn_and_nesine_scores_block_the_match(tmp_path):
     rows = [{"id": "m", "kickoff_utc": KO, "kayit_utc": "2026-12-12T19:00:00+00:00", "ft": [2, 1], "durum": "FT",
              "kaynak": "Nesine", "nesine_event": "101"},

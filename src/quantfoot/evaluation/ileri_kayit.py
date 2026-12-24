@@ -355,7 +355,7 @@ class Ledger:
             first = min(members)[1]
             duplicates.update({mid: first for mid in ids if mid != first})
         # Aynı dakika, farklı yazım ("SS Monopoli" / "S.S. Monopoli 1966"): ad + fiyat kanıtı; kaynaklar çelişirse birleşmez.
-        from quantfoot.data.fixture_identity import same_fixture_names
+        from quantfoot.data.fixture_identity import ayni_an_ayni_fiyat, same_fixture_names
 
         slots = defaultdict(list)
         for mid, row in predictions.items():
@@ -376,8 +376,8 @@ class Ledger:
                 a = predictions[base]
                 for _, mid in members[i + 1:]:
                     b = predictions[mid]
-                    if mid in duplicates or not same_fixture_names(
-                            a["home"], a["away"], b["home"], b["away"], a["x12"], b["x12"]):
+                    names = a["home"], a["away"], b["home"], b["away"], a["x12"], b["x12"]
+                    if mid in duplicates or not (same_fixture_names(*names) or ayni_an_ayni_fiyat(*names)):
                         continue
                     ids = {base, mid} | members_of[base] | members_of[mid]
                     codes = set().union(*(by_id[x] for x in ids))
@@ -387,8 +387,37 @@ class Ledger:
                         continue
                     duplicates.update({x: base for x in ids - {base}})
                     members_of[base] = ids - {base}
+        duplicates = {mid: duplicates.get(base, base) for mid, base in duplicates.items()}
+        # Başlama saati değişen maç yeni kimlikle yeniden kaydedilir. İki takım (aynı ev sahibiyle) iki gün içinde iki
+        # kez oynamaz: sonucu olan, yoksa son kaydedilen saat geçerlidir; öbürü listelerde ve sayımda kalmaz.
+        resulted = {row["id"] for row in self.read("sonuclar")}
+        ayni_cift = defaultdict(list)
+        for mid, row in predictions.items():
+            if mid in duplicates or excluded(row) or not (pair := fixture_key(row)):
+                continue
+            try:
+                ayni_cift[PAIRS.get(pair, pair)].append((utc(row["kickoff_utc"]), utc(row["kayit_utc"]), mid))
+            except (KeyError, TypeError, ValueError):
+                continue
+        moved: dict[str, str] = {}
+        for rows in ayni_cift.values():
+            rows.sort()
+            for (ko, recorded, mid), (ko2, recorded2, other) in zip(rows, rows[1:]):
+                if ko2 == ko or ko2 - ko > dt.timedelta(hours=48) or (mid in resulted and other in resulted):
+                    continue  # ikisinin de sonucu varsa karar verilemez
+                eski, yeni = ((mid, other) if other in resulted or (mid not in resulted and recorded2 >= recorded)
+                              else (other, mid))
+                moved[eski] = yeni
+        for mid in moved:
+            target, gorulen = mid, set()
+            while target in moved and target not in gorulen:
+                gorulen.add(target)
+                target = moved[target]
+            if target != mid and target not in moved:
+                duplicates[mid] = target
+        duplicates = {mid: duplicates.get(base, base) for mid, base in duplicates.items()}
         canonical = {code: duplicates.get(mid, mid) for code, mid in canonical.items()}
-        return canonical, {mid: duplicates.get(base, base) for mid, base in duplicates.items()}
+        return canonical, duplicates
 
     def read_canonical(self, *kinds: str) -> list[list[dict[str, Any]]]:
         """Raporlar aynı karşılaşmayı iki kere ölçmez; ham satırlar denetim için kalır."""
@@ -1119,6 +1148,9 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
     nesine = sum(j.sonuc.get("kaynak") == "Nesine" for j in rows)
     if nesine:
         lines.append(f"Nesine sonuç akışından (maç koduyla) doğrulanan sonuç: {nesine}.")
+    fd = sum(j.sonuc.get("kaynak") == "football-data" for j in rows)
+    if fd:
+        lines.append(f"Depodaki football-data lig dosyalarından doğrulanan sonuç: {fd}.")
     manual = sum(j.sonuc.get("kaynak") == "Çift kaynak" for j in rows)
     if manual:
         lines.append(f"İki kaynak bağlantısıyla elle doğrulanan sonuç: {manual}.")
@@ -1129,7 +1161,8 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
     if calisma:
         nes_fail = sum(1 for c in calisma if str(c.get("nesine") or "").startswith("hata"))
         espn_fail = sum(1 for c in calisma if c.get("espn_hata"))
-        lines.append(f"Çalışma: {len(calisma)}; Nesine erişilemeyen: {nes_fail}; ESPN günü okunamayan: {espn_fail}.")
+        turlar = [c for c in calisma if "kaydet" in (c.get("adim") or ["kaydet"])]  # saatlik iş iki satır yazar
+        lines.append(f"Çalışma: {len(turlar)}; Nesine erişilemeyen: {nes_fail}; ESPN günü okunamayan: {espn_fail}.")
         scans = [c for c in calisma if "sonuc_eslesmedi" in c]
         if scans:
             last = max(scans, key=lambda c: c.get("kayit_utc", ""))

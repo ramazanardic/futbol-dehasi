@@ -214,7 +214,9 @@ bağlanmaz. 12-19 Aralık'ın 66 fiyat anında Nesine'ye bağlanan maç grubu 2.
 bilinen 66.123 aynı saatli çiftte de yanlış kabul çıkmadı.
 
 23 Aralık 2026 ölçümü: sağlayıcı adı bilinen 1.136 sonuçta 1.110 doğru, 0 yanlış; doğru maç havuzdan çıkarılınca da
-0 yanlış. Defterdeki 32 mükerrer maç birleşti. Adla bulunan sonuçlar defterde `eslesme: ad_benzerligi` taşır.
+0 yanlış. Defterdeki 32 mükerrer maç birleşti. Defterde ayrıca aynı dakikada bir takımı kesin aynı ve 1X2 olasılıkları
+0,015 içinde tutan kayıtlar (öbür ad hiç benzemese de, "FC Masr" / "ZED FC") ve başlama saati değişip 48 saat içinde
+yeniden kaydedilen maçlar tek sayılır: sonucu olan, yoksa son kaydedilen saat kalır. Adla bulunan sonuçlar defterde `eslesme: ad_benzerligi` taşır.
 Bu örnek, adı zaten çözülebilmiş maçlardan oluştuğu için iyimserdi: ilk canlı turda bulunan 132 sonucun biri yanlıştı
 ("Farnham Town – Dagenham & Redbridge" yerine "Fakenham Town – Redbridge"). O satır `result_conflict` ile geçersiz
 sayıldı ve hiçbir tarafı kesin olmayan eşleşmede ad eşiği 0,80'den 0,86'ya çıktı. Belirsiz maç sonuçsuz bırakılır.

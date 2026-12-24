@@ -161,6 +161,30 @@ def _git(cwd, *a):
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="git yok")
+def test_git_pull_reports_autostash_conflict(tmp_path, monkeypatch):
+    """git, geri konan yerel değişiklik çakışsa da 0 döner; döngü çakışma işaretli dosyayla sürmemeli."""
+    mod = _mod()
+    origin, work, other = tmp_path / "origin.git", tmp_path / "work", tmp_path / "other"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(origin)], check=True)
+    for d in (work, other):
+        subprocess.run(["git", "clone", "-q", str(origin), str(d)], check=True, capture_output=True)
+        _git(d, "config", "user.email", "t@example.com")
+        _git(d, "config", "user.name", "t")
+        _git(d, "checkout", "-q", "-B", "main")
+    (work / "a.txt").write_text("bir\n")
+    _git(work, "add", "a.txt")
+    _git(work, "commit", "-q", "-m", "ilk")
+    _git(work, "push", "-q", "origin", "main")
+    _git(other, "pull", "-q", "origin", "main")
+    (other / "a.txt").write_text("uzak\n")
+    _git(other, "commit", "-q", "-am", "uzak")
+    _git(other, "push", "-q", "origin", "main")
+    monkeypatch.setattr(mod, "ROOT", work)
+    (work / "a.txt").write_text("yerel\n")
+    assert "a.txt" in mod.git_pull(push=True)
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="git yok")
 def test_git_push_commits_only_record_and_survives_race(tmp_path, monkeypatch):
     mod = _mod()
     origin = tmp_path / "origin.git"
@@ -206,6 +230,16 @@ def test_git_push_commits_only_record_and_survives_race(tmp_path, monkeypatch):
     assert mod.git_gonder(NOW) == "gönderildi"
     assert _git(origin, "show", "--name-only", "--format=", "main") == \
         "data/ev_toplama/nesine_sonuc/2026-12/2026-12-12.jsonl"
+
+    # Elle yapılmış, gönderilmemiş başka commit varsa hiçbir şey gönderilmez.
+    onceki = _git(origin, "rev-parse", "main")
+    (work / "kod.py").write_text("print(1)\n")
+    _git(work, "add", "kod.py")
+    _git(work, "commit", "-q", "-m", "elle")
+    a.ekle([_row(NOW + dt.timedelta(minutes=20), ms1=2.3)])
+    sonuc = mod.git_gonder(NOW)
+    assert sonuc.startswith("gönderilmedi") and "kod.py" in sonuc
+    assert _git(origin, "rev-parse", "main") == onceki
 
     # Başka dalda: göndermez.
     _git(work, "checkout", "-q", "-b", "deneme")
@@ -327,7 +361,9 @@ def test_kod_imzasi_reads_git_tree():
     mod = _mod()
     imza = mod.kod_imzasi()
     if imza is not None:  # git'siz ortamda (paket kurulumu) None
-        assert len(imza.split()) == 2
+        assert len(imza.split()) == len(mod.KOD_YOLLARI)
+    # Döngünün içe aktardığı betikler de imzada: değişirlerse döngü yeni kodla başlar.
+    assert {"scripts/gunun_maclari.py", "scripts/ileri_kayit.py"} <= set(mod.KOD_YOLLARI)
 
 
 def test_karne_uses_dense_record_for_nesine_closing(tmp_path):

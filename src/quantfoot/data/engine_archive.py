@@ -185,18 +185,25 @@ LEAGUES = {
 }
 ALIASES = {
     "DEN": {"Nordsjælland": "Nordsjaelland"},
-    "E0": {"Hull City": "Hull"},
+    "E0": {"Hull City": "Hull", "Nottingham Forest": "Nott'm Forest", "Nottingham Forest FC": "Nott'm Forest"},
+    "D1": {"Hamburger SV": "Hamburg"},
+    "F2": {"Saint-Étienne": "St Etienne", "Saint-Etienne": "St Etienne"},
+    "N1": {"Fortuna Sittard": "For Sittard"},
+    "B1": {"OH Leuven": "Oud-Heverlee Leuven"},
+    "T1": {"Amed Sportif Faaliyetler": "Amedspor", "Amed SF": "Amedspor"},
     # SPFL first-team fixture names; do not relax matching for other leagues.
-    "SC1": {"G. Morton": "Morton"},
+    "SC1": {"G. Morton": "Morton", "Inverness Caledonian Thistle": "Inverness C"},
     "SC3": {"Spartans Edinburgh": "Spartans"},
     # The PSL / club publish the senior side as Durban City.
     "espn/rsa.1": {"Durban City 2024": "Durban City"},
-    "SP1": {"Espanyol": "Espanol", "Celta Vigo": "Celta"},
+    "SP1": {"Espanyol": "Espanol", "Celta Vigo": "Celta", "Racing Santander": "Santander",
+            "RCD Espanyol de Barcelona": "Espanol"},
     "SP2": {"C. Dep. Eldense": "Eldense"},
     "P1": {"Braga": "Sp Braga"},
     "POL": {"Zaglebie Lubin": "Zaglebie"},
     "ROM": {"Otelul Galati": "Otelul", "Petrolul Ploiesti": "Petrolul"},
-    "G1": {"AE Kifisia": "Kifisia", "Ofi Crete": "OFI Crete"},
+    "G1": {"AE Kifisia": "Kifisia", "Ofi Crete": "OFI Crete", "Volos NPS": "Volos NFC",
+           "APO Levadiakos FC": "Levadeiakos"},
     "verified/eng.pdl.u21": {
         "Huddersfield T. U21": "Huddersfield Town U21", "Colchester Utd U21": "Colchester United U21",
         "Peterborough Utd U21": "Peterborough United U21", "Queens Park R. U21": "Queens Park Rangers U21",

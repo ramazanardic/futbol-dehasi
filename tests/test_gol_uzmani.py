@@ -1,3 +1,4 @@
+from collections import Counter
 import datetime as dt
 
 import numpy as np
@@ -46,14 +47,34 @@ def test_history_and_forecast_guardrails(monkeypatch):
     assert g.form(index, *args, now.date()) == g.form(g.history(matches(range(2, 7))), *args, now.date())
     params = dict(weights=np.zeros((15, 3)).tolist(), through="2026-12-18", leagues=["E0"])
     monkeypatch.setattr(g, "resources", lambda: (params, index))
+    monkeypatch.setattr(g, "arsiv_adi", lambda league, name: name if name in ("Alpha", "Beta") else None)
     book = dict(zip(g.LABELS, [0.55, 0.6, 0.42]))
     full = {**book, "MS 1": 0.4, "MS 2": 0.3}
     assert g.forecast(*args, now, ko, full) == pytest.approx(book)
-    assert g.forecast(*args, now, ko, book) == {}
+    neden = Counter()
+    assert g.forecast(*args, now, ko, book, neden) == {}
+    assert g.forecast("E0", "Alpha", "Gamma", now, ko, full, neden) == {}
+    assert g.forecast("XX", "Alpha", "Beta", now, ko, full, neden) == {}  # kapsam dışı lig sayılmaz
+    assert neden == {"olasilik_yok": 1, "takim_bulunamadi": 1}
     assert g.forecast(*args, ko, ko, full) == {}
     assert g.forecast("E0", "Alpha (W)", "Beta", now, ko, full) == {}
     params["through"] = "2026-12-19"
     assert g.forecast(*args, now, ko, full) == {}
+
+
+def test_live_names_resolve_to_archive_names():
+    """Defterdeki borsa/ESPN adları football-data arşiv adına bağlanır; başka kulübe asla."""
+    from quantfoot.evaluation.ileri_kayit import Ledger
+
+    adlar = {("SP1", "Athletic Bilbao"): "Ath Bilbao", ("P1", "Sporting CP"): "Sp Lisbon",
+             ("E0", "Manchester City FC"): "Man City", ("SP1", "RCD Espanyol de Barcelona"): "Espanol",
+             ("D1", "Hamburger SV"): "Hamburg", ("SP2", "Celta Fortuna"): "Celta B"}
+    assert {k: g.arsiv_adi(*k) for k in adlar} == adlar
+    leagues = g.resources()[0]["leagues"]
+    names = {(r["lig"], n) for r in Ledger(g.ROOT / "data/ileri_kayit").read("tahminler") if r.get("lig") in leagues
+             for n in (r["home"], r["away"])}
+    eksik = sorted(k for k in names if not g.arsiv_adi(*k))
+    assert len(eksik) <= 0.05 * len(names), eksik
 
 
 def test_shot_form_uses_only_available_recent_history():

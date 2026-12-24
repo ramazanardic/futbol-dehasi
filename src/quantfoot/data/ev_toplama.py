@@ -200,9 +200,22 @@ def fetch_results(day: str, timeout: float = 20.0) -> dict:
     return r.json()
 
 
+def yanit_dogrula(payload: Any, day: str, bugun: dt.date) -> dict:
+    """Akışın yanıtı beklenen biçimde mi: ``{"d": [maçlar]}``. Değilse ya da geçmiş bir gün boşsa ``ValueError``.
+
+    Biçim değişince ``sonuc_satirlari`` boş liste döndürürdü; tur "başarılı" sayılır, gün bir daha sorulmazdı."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("d"), list):
+        alanlar = ", ".join(map(str, list(payload)[:8])) if isinstance(payload, dict) else type(payload).__name__
+        raise ValueError(f"beklenmeyen yanıt biçimi (alanlar: {alanlar or 'yok'})")
+    if not payload["d"] and dt.date.fromisoformat(day) < bugun:
+        raise ValueError(f"geçmiş gün boş geldi (alanlar: {', '.join(map(str, list(payload)[:8]))})")
+    return payload
+
+
 def sonuc_gunleri(now: dt.datetime, durum: Mapping[str, Any]) -> list[str]:
     """Bu tur sorulacak günler: ilk çalıştırmada son ``GERIYE_GUN`` gün; sonra 30 dakikada bir bugün ve dün,
-    6 saatte bir 2-3 gün önce (geç gelen düzeltmeler)."""
+    6 saatte bir 2-3 gün önce (geç gelen düzeltmeler). Bilgisayar kapalı kaldıysa ya da bir gün okunamadıysa
+    aradaki günler de (en çok ``GERIYE_GUN``) sorulur."""
     bugun = now.astimezone(TSI).date()
     if not durum.get("dolduruldu"):
         return [(bugun - dt.timedelta(days=i)).isoformat() for i in range(GERIYE_GUN, -1, -1)]
@@ -218,6 +231,20 @@ def sonuc_gunleri(now: dt.datetime, durum: Mapping[str, Any]) -> list[str]:
         out += [(bugun - dt.timedelta(days=1)).isoformat(), bugun.isoformat()]
     if yas_dk("son_geriye") >= 359:
         out = [(bugun - dt.timedelta(days=3)).isoformat(), (bugun - dt.timedelta(days=2)).isoformat(), *out]
+    if out:
+        en_eski = (bugun - dt.timedelta(days=GERIYE_GUN)).isoformat()
+        eksik = {d for d in durum.get("eksik_gunler") or [] if en_eski <= str(d) < bugun.isoformat()}
+        try:
+            d = _utc(durum["son_sonuc"]).astimezone(TSI).date()
+        except (KeyError, TypeError, ValueError):
+            d = bugun
+        while d < bugun:
+            if d.isoformat() >= en_eski:
+                eksik.add(d.isoformat())
+            d += dt.timedelta(days=1)
+        # Bugün ve dün önce: süre sınırı dolarsa eski günler sonraki tura kalır.
+        yakin = [x for x in out if x >= (bugun - dt.timedelta(days=1)).isoformat()]
+        out = [*yakin, *sorted((eksik | set(out)) - set(yakin), reverse=True)] if eksik - set(out) else out
     return out
 
 
@@ -312,6 +339,8 @@ def tur(kok: Path | str, nesine_kayit_kok: Path | str, yerel: dict, now: dt.date
     if gunler:
         onceki = {int(r["kod"]): _sonuc_imza(r) for r in satirlar(kok, SONUC) if r.get("kod") is not None}
         basarili = 0
+        okunan: set[str] = set()
+        bugun = now.astimezone(TSI).date()
         for i, d in enumerate(gunler):
             if saat() - basla > sure_sn:
                 out["ertelenen"] = len(gunler) - i
@@ -319,11 +348,12 @@ def tur(kok: Path | str, nesine_kayit_kok: Path | str, yerel: dict, now: dt.date
             if i and bekle:
                 bekle(2.0)  # Nesine'ye yük olmasın
             try:
-                payload = fetch(d)
+                payload = yanit_dogrula(fetch(d), d, bugun)
             except Exception as exc:  # noqa: BLE001 - ağ hatası turu durdurmaz
                 hatalar.append(f"{d}: {type(exc).__name__}: {str(exc)[:120]}".rstrip(": "))
                 continue
             basarili += 1
+            okunan.add(d)
             dolan.add(d)
             yazilan += sonuc_yaz(kok, sonuc_satirlari(payload, d), now, onceki)
         if basarili:
@@ -335,9 +365,15 @@ def tur(kok: Path | str, nesine_kayit_kok: Path | str, yerel: dict, now: dt.date
                     yerel.pop("dolan_gunler", None)
                 else:
                     yerel["dolan_gunler"] = sorted(dolan)
-            elif len(gunler) > 2:
+            elif (bugun - dt.timedelta(days=3)).isoformat() in okunan:
                 yerel["son_geriye"] = stamp
             yerel["son_sonuc"] = stamp
+            # Okunamayan ya da süreye yetişmeyen geçmiş günler unutulmaz; okunana dek sonraki turlarda sorulur.
+            eksik = [d for d in gunler if d not in okunan and d < bugun.isoformat()] if yerel.get("dolduruldu") else []
+            if eksik:
+                yerel["eksik_gunler"] = sorted(eksik)
+            else:
+                yerel.pop("eksik_gunler", None)
     out.update(sonuc=yazilan, sonuc_gun=len(gunler))
     if hatalar:
         out["hata"] = hatalar
