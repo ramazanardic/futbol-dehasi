@@ -59,6 +59,11 @@ _kayit_kilidi = threading.Lock()
 _BASLIK = {"User-Agent": "Mozilla/5.0"}
 
 
+_BILGI_YOK = re.compile(r"\b(bilgi|haber|detay|ayrinti)\w* (yok(tur)?|mevcut degil\w*|bulunma(?!kta)\w*|bulunmu\w*|"
+                        r"bulunama\w*|verilme(?!kte)\w*|(paylasil|aciklan|belirtil)m[ae](di|mis)\w*)\b"
+                        r"|\bilk 11( \w{1,3})? (henuz )?aciklan?ma(di|mis)\w*")
+
+
 def _sade(s: str) -> str:
     s = unicodedata.normalize("NFKD", s.casefold().replace("ı", "i"))
     return " ".join(re.sub(r"[^\w]+", " ", "".join(c for c in s if not unicodedata.combining(c))).split())
@@ -197,17 +202,14 @@ def _sor(metin: str, key: str) -> str:
     return r.json()["choices"][0]["message"].get("content") or ""
 
 
-# "Hakem hakkında bilgi yok" bir bulgu değildir (23-24 Aralık kayıtlarında 142 bilginin 26'sı böyleydi).
-_BOS_BILGI = re.compile(r"\b(bilgi|haber|detay|ayrıntı)\w*\s+(yok|bulunma|bulunmu|verilme|paylaşılma|açıklanma|belirtilme)"
-                        r"|\bilk 11\S*\s+(henüz\s+)?açıkla(n)?ma", re.I)
 # Büyük harfle başlasa da kişi adı olmayan sözcükler (haberin dilinde başka yazılır)
 _AD_DEGIL = {"lig", "ligi", "ligin", "liginin", "kupa", "kupasi", "kupasinin", "premier", "super", "sampiyonlar",
              "avrupa", "konferans", "dunya", "milli", "takim", "fc", "sc", "united", "city", "stadi", "stadyumu"}
 
 
-def bos_ayikla(metin: str) -> str:
-    """Cümleden "bilgi yok" diyen bölümleri (noktalı virgülle ayrılmış) atar; geriye bir şey kalmazsa boş döner."""
-    return "; ".join(p for p in (x.strip() for x in metin.split(";")) if p and not _BOS_BILGI.search(p))
+def _bos_ifadesiz(metin: str) -> str:
+    """"... hakkında bilgi yok" bir bulgu değildir: o cümle atılır, yanındaki gerçek bilgi kalır."""
+    return " ".join(c for c in re.split(r"(?<=[;.]) ", metin) if not _BILGI_YOK.search(_sade(c))).rstrip(" ;")
 
 
 def _dayaniyor(metin: str, haber: str) -> bool:
@@ -235,7 +237,7 @@ def ayikla(yanit: str, haberler: list[dict]) -> list[dict[str, Any]]:
     for b in ham if isinstance(ham, list) else []:
         if not isinstance(b, dict) or b.get("baslik") not in BASLIKLAR or type(b.get("haber")) is not int:
             continue
-        metin, alinti = bos_ayikla(" ".join(str(b.get("metin") or "").split())), _sade(str(b.get("alinti") or ""))
+        metin, alinti = _bos_ifadesiz(" ".join(str(b.get("metin") or "").split())), _sade(str(b.get("alinti") or ""))
         if not 1 <= b["haber"] <= len(haberler) or not metin or len(alinti) < 15:
             continue
         h = haberler[b["haber"] - 1]
@@ -257,8 +259,12 @@ def oku(mac_anahtari: str) -> dict[str, Any] | None:
     adaylar = [yollar.json_oku(_yol(mac_anahtari), None)]
     for p in sorted(SUNUCU.glob("*.jsonl"))[-3:]:
         adaylar += [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if mac_anahtari in x]
-    return max((v for v in adaylar if isinstance(v, dict) and v.get("anahtar") == mac_anahtari),
-               key=lambda v: v["zaman"], default=None)
+    kayit = max((v for v in adaylar if isinstance(v, dict) and v.get("anahtar") == mac_anahtari),
+                key=lambda v: v["zaman"], default=None)
+    if kayit:
+        temiz = [{**b, "metin": _bos_ifadesiz(b["metin"])} for b in kayit.get("bilgiler") or []]
+        kayit["bilgiler"] = [b for b in temiz if b["metin"]]
+    return kayit
 
 
 def _gerekli(kayit: dict[str, Any] | None, ko: dt.datetime, now: dt.datetime) -> bool:
@@ -301,9 +307,6 @@ def basliklar(mac_anahtari: str) -> tuple[dict[str, str], dict[str, list[str]]]:
     metin: dict[str, list[str]] = {}
     kaynak: dict[str, list[str]] = {}
     for b in (oku(mac_anahtari) or {}).get("bilgiler") or []:
-        b = {**b, "metin": bos_ayikla(b["metin"])}  # süzgeçten önce yazılmış kayıtlar
-        if not b["metin"]:
-            continue
         gun = dt.datetime.fromisoformat(b["tarih"])
         metin.setdefault(b["baslik"], []).append(f"{b['metin'].rstrip('.')} ({urlparse(b['url']).netloc.removeprefix('www.')}, {gun:%d.%m})")
         kaynak.setdefault(b["baslik"], []).append(f"{b['url']} - {gun:%Y-%m-%d %H:%M} UTC (yapay zekâ özeti)")

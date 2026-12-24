@@ -93,6 +93,16 @@ def test_liste_kadin_macini_atlar_ve_olasiliklar_gunun_maclari_ile_ayni(referans
         assert r["ust25"] == motor.yuzde(m.kapanis["2.5 Üst"])
 
 
+def test_ayni_saatte_iki_macta_gorunen_takim_isaretlenir():
+    def satir(ev, dep, saat):
+        return {"ev": ev, "dep": dep, "baslama_utc": f"2026-12-24T{saat}:00+00:00"}
+
+    satirlar = [satir("Baku Sporting", "Cabrayil", "11:00"), satir("Baku Sporting", "Ganjabasar", "11:00"),
+                satir("Cabrayil", "Zira", "15:00")]
+    motor._cakisma_isaretle(satirlar)
+    assert [r["cakisma"] for r in satirlar] == ["Baku Sporting - Ganjabasar", "Baku Sporting - Cabrayil", None]
+
+
 def test_fiyatli_analiz_gunun_maclari_ile_ayni(referans):
     tam = _gm_tam(referans)
     anahtar = next(k for k, m in tam.items() if m.home == "Konyaspor")

@@ -42,6 +42,9 @@ class Api:
         self._dur = threading.Event()
         self._hazirla_uyandir = threading.Event()
         self._kullanici_isi = 0  # çalışan kullanıcı analizi sayısı; varken hazırlayıcı bekler
+        self._kod_sha: str | None = None  # çalışan kodun commit'i
+        self._kod_bekliyor = False  # yeni kod indi, uygulama hâlâ eskisiyle çalışıyor
+        self._yeniden_ac = False  # pencere kapanınca pencere.main uygulamayı yeniden başlatır
         self._durum: dict[str, Any] = {"durum": "bekliyor", "kontrol_utc": None, "veri_utc": None, "mesaj": "",
                                        "calisiyor": False, "hazirlanan": None, "logo": None}
         self._otomasyon: tuple[float, list] | None = None
@@ -80,7 +83,8 @@ class Api:
                 "en_az_oran": float(otomatik.ayar("en_az_oran")),
                 "marka_klasoru": ayar.get("marka_klasoru"),
                 "marka_var": (yollar.Path(ayar.get("marka_klasoru") or "") / "logolar").is_dir(),
-                "karne": motor.karne_notlari().get("_ozet"), "durum": self.otomatik_durum()}
+                "karne": motor.karne_notlari().get("_ozet"), "emin": motor.emin_dilimleri(),
+                "durum": self.otomatik_durum()}
 
     # ------------------------------------------------------------------------------------------ günün listesi
     def _liste_yolu(self, gun: str):
@@ -403,11 +407,33 @@ class Api:
                            fiyat_ayri=bool(r.get("fiyat_ayri")), fiyat_utc=motor.referanslar().get("generated_utc"))
         if r["durum"] == "guncel" or r.get("fiyat_ayri"):
             self._durum["kontrol_utc"] = self._simdi().isoformat(timespec="seconds")
+            self._kod_bekliyor = self._kod_sha is not None and git.kod_degisti(self._kod_sha)
+            if self._kod_bekliyor:
+                self._durum["mesaj"] += " Yeni sürüm indi; bilgisayar boşta kalınca uygulama kendini yeniden açacak."
         if r.get("yeni"):
+            if self._acilma_vakti(neden) and self._yeniden_acil():  # listeyi yeni kod hesaplar
+                return r
             self._yeni_veri(hesapla=hesapla)
         self._it("durum", self.otomatik_durum())
         self._hazirla_uyandir.set()
         return r
+
+    def _acilma_vakti(self, neden: str | None) -> bool:
+        """Yeni kod bekliyorsa: açılışta hemen, sonrasında yalnız bilgisayar boştayken; analiz sürerken hiçbir zaman."""
+        return (self._kod_bekliyor and self._kullanici_isi == 0
+                and (neden == "acilis" or otomatik.bosta_sn() >= otomatik.BOSTA_SN))
+
+    def _yeniden_acil(self) -> bool:
+        if not otomatik.kod_calisir():
+            self._kod_sha, self._kod_bekliyor = self._git_al().bas(), False  # sonraki kod değişikliğinde yeniden denenir
+            self._durum["mesaj"] = "Yeni sürüm indi ama açılamıyor; uygulama eski sürümle çalışmayı sürdürüyor."
+            self._it("durum", self.otomatik_durum())
+            return False
+        if self._kullanici_isi:  # denetim sürerken analiz başladı
+            return False
+        self._yeniden_ac = True
+        self._pencere.destroy()
+        return True
 
     def _gunler(self) -> list[str]:
         bugun = motor.tsi_gunu(self._simdi())
@@ -449,17 +475,22 @@ class Api:
     def _zamanlayici(self) -> None:
         son_kontrol: float | None = None
         son_tik = time.time()
+        self._kod_sha = self._git_al().bas()
         while not self._dur.is_set():
             simdi = time.time()
             neden = otomatik.kontrol_zamani(son_kontrol, son_tik, simdi, 60 * int(otomatik.ayar("guncelleme_dk")))
             if neden:
                 try:
                     self._guncelleme_turu(neden)
+                    if self._yeniden_ac:
+                        break
                     if neden == "acilis":
                         self._logolari_hazirla()
                 except Exception as exc:  # noqa: BLE001 - güncelleme düşerse uygulama yerel veriyle sürer
                     yollar.gunluge_yaz("Otomatik güncelleme", exc)
                 son_kontrol = time.time()
+            elif self._acilma_vakti(None) and self._yeniden_acil():
+                break
             son_tik = time.time()
             if self._dur.wait(30):
                 break

@@ -2,7 +2,7 @@
 "use strict";
 
 const durum = {
-  ekran: "liste", gun: null, bugun: null, yarin: null, listeler: {}, filtre: "", sadeceGol: false,
+  ekran: "liste", gun: null, bugun: null, yarin: null, listeler: {}, filtre: "", sadeceGol: false, sirala: "lig",
   aktifIs: null, sorgu: null, detayGeri: "liste", sonuc: null, baslangic: null, hazirlar: {}, oto: null, karne: null, karneGun: null, dilimPazar: "MS (1X2)",
 };
 const logoOnbellek = new Map();
@@ -222,11 +222,14 @@ function listeBasligi(veri) {
   const gol = h("label", { class: "secim" },
     h("input", { type: "checkbox", checked: durum.sadeceGol, onchange: (e) => { durum.sadeceGol = e.target.checked; listeGovdesiCiz(); } }),
     "Yalnız gol fiyatı olanlar");
+  const siralama = (s, ad) => h("button", { type: "button", "aria-pressed": String(durum.sirala === s),
+    onclick: () => { durum.sirala = s; listeCiz(); } }, ad);
   return [
     h("p", { class: "kategori" }, `GÜNÜN TAHMİNLERİ · ${trUpper(tarihYazi(durum.gun))}`),
     h("div", { class: "ust-satir" },
       h("h1", { class: "baslik", id: "liste-baslik" }, baslik),
-      h("div", { class: "sag" }, ara, gol, h("div", { class: "hap-grup", role: "group", "aria-label": "Gün" },
+      h("div", { class: "sag" }, ara, gol, h("div", { class: "hap-grup", role: "group", "aria-label": "Sıralama" },
+        siralama("lig", "Lige göre"), siralama("emin", "En emin")), h("div", { class: "hap-grup", role: "group", "aria-label": "Gün" },
         gunlerde(durum.bugun), gunlerde(durum.yarin)))),
   ];
 }
@@ -286,6 +289,7 @@ function listeGovdesiCiz() {
       h("button", { class: "dugme", type: "button", onclick: () => goster("analiz") }, "Maç analizine geç")));
     return;
   }
+  if (durum.sirala === "emin") { govde.replaceChildren(...eminParcalari(maclar)); return; }
   const parcalar = [];
   // Kahraman: modelin en net gördüğü sonuç; ayardaki en az orandan düşükler öne çıkarılmaz (yalnız ekran süzgeci).
   const enIyi = enNetSonuc(maclar, durum.enAzOran);
@@ -317,7 +321,7 @@ function listeGovdesiCiz() {
       h("div", { class: "lig-baslik" },
         lig === "Diğer ligler" ? null : logoEl(lig, ligLogo ? ligLogo.lig_logo : null, "lig-logo", "lig"),
         h("h2", {}, lig), h("span", { class: "etiket" }, `${liste.length} MAÇ`)),
-      liste.map(satirEl)));
+      liste.map((m) => satirEl(m))));
   }
   govde.replaceChildren(...parcalar);
 }
@@ -335,17 +339,58 @@ function enNetSonuc(maclar, enAzOran) {
   return enIyi;
 }
 
-function satirEl(m) {
+/* Maçın en emin tek tahmini: MS, 2,5 Alt/Üst ve KG içinden en yüksek olasılık. Gol fiyatı yoksa ya da eskiyse yalnız MS.
+   Geçmiş isabeti scripts/emin_dilimleri.py (en_emin) aynı kuralla ölçer. */
+function enEmin(m) {
+  const s = [["MS 1", m.ms[0]], ["MS X", m.ms[1]], ["MS 2", m.ms[2]]];
+  if (m.gol_fiyati && !m.eski_gol_fiyati) s.push(["2,5 Üst", m.ust25], ["2,5 Alt", 1 - m.ust25], ["KG Var", m.kg], ["KG Yok", 1 - m.kg]);
+  const [ad, p] = s.reduce((a, b) => (b[1] > a[1] ? b : a));
+  return { ad, p };
+}
+
+function eminParcalari(maclar) {
+  const olcum = (durum.baslangic && durum.baslangic.emin) || { dilimler: [] };
+  const sirali = maclar.map((m) => ({ m, e: enEmin(m) })).sort((a, b) => b.e.p - a.e.p);
+  const ilk5 = olcum.gunun_ilk5;
+  const parcalar = [h("p", { class: "emin-not" },
+    "Her maçın tek tahmini: modelin en yüksek olasılık verdiği sonuç. Yüksek olasılık garanti değildir",
+    ilk5 ? `: geçmişte günün en emin 5 tahmininden ortalama ${sayi(ilk5.ortalama_dogru)} tanesi tuttu, beşi birden günlerin yalnız ${yuzde(ilk5.besi_birden)} kadarında tuttu.` : ".",
+    olcum.lig ? ` Geçmiş isabet ${olcum.donem[0].slice(0, 4)} sonrası ${olcum.lig} Avrupa liginden ölçüldü; kupalar ve diğer ligler bu ölçümde yok.` : "")];
+  const bantlar = [...olcum.dilimler].sort((a, b) => b.alt - a.alt);
+  const altSinir = bantlar.length ? bantlar[bantlar.length - 1].alt : 0;
+  const ekle = (baslik, not, liste) => {
+    if (liste.length) parcalar.push(h("section", { class: "lig", "aria-label": baslik },
+      h("div", { class: "lig-baslik" }, h("h2", {}, baslik), h("span", { class: "emin-gecmis" }, not),
+        h("span", { class: "etiket" }, `${liste.length} MAÇ`)),
+      liste.map(({ m, e }) => satirEl(m, e))));
+  };
+  for (const b of bantlar) {
+    ekle(b.ust >= 1 ? `${yuzde(b.alt)} ve üstü` : `${yuzde(b.alt)} – ${yuzde(b.ust)}`,
+      `Geçmişte ${yuzde(b.gercek)} tuttu (${b.n.toLocaleString("tr-TR")} maç)`,
+      sirali.filter(({ e }) => e.p >= b.alt && (e.p < b.ust || b.ust >= 1)));
+  }
+  ekle(bantlar.length ? `${yuzde(altSinir)} altı` : "Tüm maçlar", bantlar.length ? "Net bir tahmin yok" : "",
+    sirali.filter(({ e }) => !bantlar.length || e.p < altSinir));
+  return parcalar;
+}
+
+function satirEl(m, emin) {
   const eski = m.eski_fiyat || (m.gol_fiyati && m.eski_gol_fiyati);
   const net = m.ms.indexOf(Math.max(...m.ms));
+  const uyari = m.cakisma ? `Aynı takım aynı saatte bir maçta daha görünüyor: ${m.cakisma}. Kayıtlardan en az biri yanlış.` : null;
   const hazirMi = durum.hazirlar[m.gun] && durum.hazirlar[m.gun].has(m.anahtar);
   return h("button", { type: "button", class: "satir", "data-anahtar": m.anahtar, onclick: () => macAc(m),
-    "aria-label": `${m.saat} ${m.ev} - ${m.dep}: ev ${yuzde(m.ms[0])}, beraberlik ${yuzde(m.ms[1])}, deplasman ${yuzde(m.ms[2])}${m.nesine_ms ? `; Nesine ${["1", "X", "2"][net]} oranı ${oranYazi(m.nesine_ms[net])}` : ""}` },
-    h("span", { class: "saat" }, m.saat, hazirMi ? hazirNokta() : null),
+    "aria-label": `${m.saat} ${m.ev} - ${m.dep}: ev ${yuzde(m.ms[0])}, beraberlik ${yuzde(m.ms[1])}, deplasman ${yuzde(m.ms[2])}${m.nesine_ms ? `; Nesine ${["1", "X", "2"][net]} oranı ${oranYazi(m.nesine_ms[net])}` : ""}${uyari ? `. ${uyari}` : ""}` },
+    h("span", { class: "saat", title: uyari }, m.saat, uyari ? h("span", { class: "uyari-isaret" }, " !") : null,
+      hazirMi ? hazirNokta() : null),
     h("span", { class: "takim ev" }, h("span", { class: "ad" }, m.ev), logoEl(m.ev, m.logo_ev)),
     kiyasEl(m.ms, true),
     h("span", { class: "takim" }, logoEl(m.dep, m.logo_dep), h("span", { class: "ad" }, m.dep)),
-    h("span", { class: "ek" },
+    emin ? h("span", { class: "ek emin" },
+      h("span", { class: "deger" }, emin.ad), h("span", { class: "deger sayi" }, yuzde(emin.p)),
+      h("span", { class: "etiket lig-adi", title: m.lig || "" }, m.lig || ""),
+      eski ? h("span", { class: "etiket" }, "ESKİ FİYAT") : null, eski ? h("span", { class: "deger uyari-isaret" }, "!") : null)
+    : h("span", { class: "ek" },
       h("span", { class: "etiket", title: "En olası maç sonucunun güncel Nesine oranı" }, `NESİNE ${["1", "X", "2"][net]}`),
       h("span", { class: "deger sayi" }, oranYazi(m.nesine_ms && m.nesine_ms[net])),
       h("span", { class: "etiket" }, "2,5 ÜST"), h("span", { class: "deger sayi" }, m.gol_fiyati ? yuzde(m.ust25) : "—"),

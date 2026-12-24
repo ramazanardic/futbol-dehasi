@@ -371,6 +371,14 @@ def _liste_satiri(m: Any, now: dt.datetime, lig: str | None, espn: dict | None,
     }
 
 
+def _cakisma_isaretle(satirlar: list[dict[str, Any]]) -> None:
+    """Bir takım aynı saatte iki maçta görünüyorsa kaynaktaki kayıtlardan en az biri yanlıştır; ikisi de işaretlenir."""
+    for r in satirlar:
+        takim = {_sade(r["ev"]), _sade(r["dep"])}
+        r["cakisma"] = next((f"{o['ev']} - {o['dep']}" for o in satirlar if o is not r
+                             and o["baslama_utc"] == r["baslama_utc"] and takim & {_sade(o["ev"]), _sade(o["dep"])}), None)
+
+
 def gun_listesi(day: dt.date, now: dt.datetime | None = None, *, referans: Path | None = None,
                 espn: bool = True) -> dict[str, Any]:
     """Bir TSİ gününün başlamamış, keskin fiyatlı maçları (gunun_maclari ile aynı süzgeç) ve MS olasılıkları."""
@@ -389,9 +397,18 @@ def gun_listesi(day: dt.date, now: dt.datetime | None = None, *, referans: Path 
             continue
         satirlar.append(_liste_satiri(m, now, lig, hit, bulten))
     satirlar.sort(key=lambda r: (r["baslama_utc"], r["lig"], r["ev"]))
+    _cakisma_isaretle(satirlar)
     return {"gun": day.isoformat(), "hazirlanma_utc": now.isoformat(timespec="seconds"),
             "fiyat_dosyasi": ctx.refs_meta, "referans_imzasi": referans_imzasi(referans),
             "nesine_utc": nesine_utc, "baslamis": ctx.skipped_started, "kapsam_disi": elenen, "maclar": satirlar, "adimlar": adimlar}
+
+
+def emin_dilimleri() -> dict[str, Any] | None:
+    """"En emin" sıralamasında gösterilen geçmiş isabet (``scripts/emin_dilimleri.py`` üretir)."""
+    try:
+        return json.loads((ROOT / "data" / "calibration" / "emin_dilimleri.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
 
 
 # ---------------------------------------------------------------------------------------------------- karne

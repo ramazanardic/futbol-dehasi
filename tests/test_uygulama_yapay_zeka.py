@@ -61,7 +61,7 @@ def test_bos_cumle_ve_haberde_gecmeyen_ad_sayi_atilir(metin):
 def test_bos_bolum_atilir_bilgi_kalir():
     [b] = yapay_zeka.ayikla(_yanit(metin="Danny Devine cezalı; hakem hakkında bilgi yok."), [_haber()])
     assert b["metin"] == "Danny Devine cezalı"
-    assert yapay_zeka.bos_ayikla("Forfar için yeni bir sakatlık bildirilmemiştir.")  # gerçek bilgi: kalır
+    assert yapay_zeka._bos_ifadesiz("Forfar için yeni bir sakatlık bildirilmemiştir.")  # gerçek bilgi: kalır
 
 
 def test_bozuk_yanit_hata_verir_kayit_yazilmaz():
@@ -165,3 +165,31 @@ def test_koprude_ayar_kapaliysa_calismaz_hata_gunluge_yazilir(monkeypatch):
     api.ayar_degistir("yapay_zeka", True)
     api._yapay_zeka(_mac())
     assert len(cagri) == 1
+
+
+@pytest.mark.parametrize("metin, kalan", [
+    ("La Viena hakkında bilgi yok.", ""),
+    ("Al-Nasr Dubai oyuncu bilgisi bulunmamaktadır.", ""),
+    ("Alajuelense için mali sorun haberi yok.", ""),
+    ("Sakatlıklarla ilgili herhangi bir bilgi verilmediği için durum belirsizdir.", ""),
+    ("Maç Arab Contractors Stadium'da oynanacak; hava ve zemin hakkında bilgi yok.",
+     "Maç Arab Contractors Stadium'da oynanacak"),
+    ("Gaziantep için Trivante Stewart sakat; Balıkesirspor için vaka yok", "Gaziantep için Trivante Stewart sakat; Balıkesirspor için vaka yok"),
+    ("Hakem detayı paylaşılmamıştır.", ""),
+    ("Arbroath ilk 11'ini henüz açıklamadı.", ""),
+    ("Arbroath ilk 11'i açıklandı.", "Arbroath ilk 11'i açıklandı."),
+    ("Kaptan kadroda yok; bu maçta oynamayacak.", "Kaptan kadroda yok; bu maçta oynamayacak."),
+    ("Kulüp sitesinde kadro bilgisi bulunmaktadır.", "Kulüp sitesinde kadro bilgisi bulunmaktadır."),
+])
+def test_bilgi_yok_cumlesi_bulgu_sayilmaz_gercek_bilgi_kalir(metin, kalan):
+    haber = _haber(f"{_haber()['metin']} {metin}")  # adlar haberde geçsin: burada yalnız boş cümle süzgeci sınanır
+    assert [b["metin"] for b in yapay_zeka.ayikla(_yanit(metin=metin), [haber])] == ([kalan] if kalan else [])
+
+
+def test_eski_kayittaki_bilgi_yok_cumlesi_de_gosterilmez():
+    assert yapay_zeka.arastir(_mac(), NOW, topla=lambda *a: [_haber()], sor=lambda m, k: _yanit())
+    yol = yapay_zeka._yol("m1")
+    kayit = json.loads(yol.read_text(encoding="utf-8"))
+    kayit["bilgiler"].append({**kayit["bilgiler"][0], "baslik": "hava_zemin", "metin": "Hava durumu hakkında bilgi yok."})
+    yol.write_text(json.dumps(kayit), encoding="utf-8")
+    assert list(yapay_zeka.basliklar("m1")[0]) == ["sakat_cezali"]
