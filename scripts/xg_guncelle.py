@@ -22,7 +22,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.data.xg_arsiv import FIRST_SEASON, LEAGUES, XG_FILE, current_season, update  # noqa: E402
+from quantfoot.data.xg_arsiv import FIRST_SEASON, LEAGUES, XG_FILE, current_season, read_xg, update  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -43,7 +43,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Başarılı lig-sezon: {ok}/{len(res['durum'])}")
     if not basarili(res["durum"]):
         if args.bakimda_uyar and bakimda_mi(res["durum"]) and XG_FILE.exists() and XG_FILE.stat().st_size > 0:
-            print("::warning title=xg-guncelle::Understat bakımda; mevcut xG arşivi korundu")
+            son = max((r["tarih"] for r in read_xg()), default="yok")
+            print(f"::warning title=xg-guncelle::Understat bakımda; mevcut arşiv korundu, son maçı {son}. "
+                  "Güncel gerçek xG football-data dosyasından okunur (arsiv-guncelle)")
             return 0
         print("::error title=xg-guncelle::Understat'tan hiçbir lig-sezon okunamadı; xG verisi güncellenmedi "
               "(eski satırlar korundu)")

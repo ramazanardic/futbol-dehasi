@@ -23,7 +23,7 @@ concurrency:
 jobs:
   arsiv:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -40,6 +40,11 @@ jobs:
           else
             echo "::warning title=arsiv-guncelle::Kaynak okunamadı; arşiv bu turda değişmedi"
           fi
+      - name: ESPN eski kupa satırları
+        # Uzatmaya gitmiş maçların 90 dakika skoru: her gün en yeni 600 satır, bitince iş kendiliğinden boşalır.
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python scripts/espn_istatistik.py --gun 1 --onar 600
       - name: ESPN istatistik arşivi
         id: espn
         run: |
@@ -55,6 +60,7 @@ jobs:
       - name: Commit data
         if: steps.guncelle.outputs.ok == '1' || steps.espn.outputs.ok == '1'
         run: |
+          git add data/xg/fd_xg_maclar.csv.gz
           git config user.name "arsiv-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/matches.csv data/arsiv/espn_istatistik.csv.gz data/calibration/ilk_motor_seviye.json
