@@ -75,6 +75,10 @@ _FIXTURE_NAME_ALIASES = {
     "sp lisbon": "sporting cp", "gyori eto": "wkw eto gyor", "ofi crete": "ofi", "willem ii tilburg": "willem ii",
     "racing santander": "real racing",
     "cologne": "koln", "fc cologne": "koln",  # ESPN adı
+    "masr": "zed",  # Mısır: ZED FC'nin 2021'e kadarki adı FC Masr (El Masry başka kulüp)
+    "real union de irun": "real union", "rc celta fortuna": "celta vigo reserve",
+    "inter milano u23": "internazionale u23", "anderlecht futures": "anderlecht b",
+    "rsc anderlecht futures": "anderlecht b",
 }
 
 
@@ -112,6 +116,17 @@ def same_fixture_names(home_a, away_a, home_b, away_b, x12_a=None, x12_b=None) -
         return False
     low, high = sorted((fixture_similarity(home_a, home_b), fixture_similarity(away_a, away_b)))
     return low >= 0.86 or (low >= 0.40 and (high >= 0.95 or (high >= 0.75 and gap is not None and gap <= 0.03)))
+
+
+def ayni_an_ayni_fiyat(home_a, away_a, home_b, away_b, x12_a, x12_b) -> bool:
+    """Defterde aynı dakikadaki iki kayıt, bir takım kesin aynı ve fiyat neredeyse aynıysa tek maçtır.
+
+    Öbür takımın adı hiç benzemese de ("FC Masr" / "ZED FC", "Hatta - Dubai United" / "Hatta - United FC"): bir takım
+    aynı anda iki maç oynamaz. Yalnız defter tekilleştirmesi kullanır; Nesine bağı ve sonuç eşleşmesi ad ister."""
+    fair_a, fair_b = _fair(x12_a), _fair(x12_b)
+    if not fair_a or not fair_b or max(abs(p - q) for p, q in zip(fair_a, fair_b)) > 0.015:
+        return False
+    return max(fixture_similarity(home_a, home_b), fixture_similarity(away_a, away_b)) >= 0.95
 
 
 def nesine_x12(row):

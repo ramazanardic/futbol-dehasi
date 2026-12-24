@@ -80,6 +80,40 @@ def test_ledger_counts_respelled_fixture_once(tmp_path):
     assert len({r["id"] for r in led.read_canonical("tahminler")[0]}) == 1
 
 
+def test_ledger_merges_unknown_spelling_with_same_minute_team_and_price(tmp_path):
+    names = [("Hatta SC", "Dubai United FC"), ("Hatta", "United FC")]
+    assert _ledger(tmp_path / "a", *names).nesine_identities()[1] == {"1": "0"}
+    led = _ledger(tmp_path / "b", names[0])
+    led.append("tahminler", [{"id": "1", "home": "Hatta", "away": "United FC", "kickoff_utc": IK.iso(KO),
+                              "x12": [X[2], X[1], X[0]], "kayit_utc": IK.iso(KO - dt.timedelta(hours=4))}])
+    assert led.nesine_identities()[1] == {}  # fiyat tutmuyor
+
+
+def _saati_degisen(tmp_path, *sonuclar):
+    led = IK.Ledger(tmp_path)
+    led.append("tahminler", [
+        {"id": mid, "home": "Durban City", "away": "Al Ahly Tripoli", "kickoff_utc": IK.iso(ko), "x12": X,
+         "kayit_utc": IK.iso(KO - dt.timedelta(hours=h))}
+        for mid, ko, h in (("eski", KO, 9), ("yeni", KO + dt.timedelta(hours=3), 5))])
+    led.append("sonuclar", [{"id": mid, "kickoff_utc": IK.iso(KO), "ft": [1, 0]} for mid in sonuclar])
+    return led
+
+
+def test_moved_kickoff_keeps_one_fixture(tmp_path):
+    led = _saati_degisen(tmp_path / "a")
+    assert led.nesine_identities()[1] == {"eski": "yeni"}  # son kaydedilen saat
+    assert [r["id"] for r in led.read_canonical("tahminler")[0]] == ["yeni"]
+    assert _saati_degisen(tmp_path / "b", "eski").nesine_identities()[1] == {"yeni": "eski"}  # sonucu olan
+    assert _saati_degisen(tmp_path / "c", "eski", "yeni").nesine_identities()[1] == {}
+
+
+def test_masr_is_zed_not_el_masry():
+    from quantfoot.data.fixture_identity import fixture_similarity
+
+    assert fixture_similarity("FC Masr", "ZED FC") >= 0.95
+    assert fixture_similarity("El Masry", "ZED FC") < 0.8
+
+
 def test_different_provider_events_are_never_merged(tmp_path):
     led = _ledger(tmp_path, *NAMES, events=[("0", "espn_event", "7"), ("1", "espn_event", "8")])
     assert led.nesine_identities()[1] == {}

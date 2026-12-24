@@ -108,31 +108,63 @@ def fit(base, x, y):
 
 
 @lru_cache(maxsize=1)
-def resources():
-    model = json.loads(PARAMS.read_text(encoding="utf-8"))
-    df = pd.read_csv(
+def _matches():
+    return pd.read_csv(
         ROOT / "data/matches.csv", usecols=["MatchDate", "Division", "HomeTeam", "AwayTeam", "FTHome", "FTAway"]
     )
-    return model, history(df)
 
 
-def forecast(league, home, away, observed, kickoff, book):
-    """No fallback probability when the training horizon, price or team is unknown."""
-    if not all((home, away, league)) or observed >= kickoff or excluded(dict(league=league, home=home, away=away)):
+@lru_cache(maxsize=1)
+def resources():
+    model = json.loads(PARAMS.read_text(encoding="utf-8"))
+    return model, history(_matches())
+
+
+@lru_cache(maxsize=None)
+def _havuz(league):
+    """Ligin arşivdeki son bir yıllık takım adları."""
+    df = _matches()
+    df = df[df.Division == league]
+    gun = pd.to_datetime(df.MatchDate, errors="coerce")
+    df = df[gun > gun.max() - pd.Timedelta(days=365)]
+    return tuple(sorted({*df.HomeTeam.dropna(), *df.AwayTeam.dropna()}))
+
+
+@lru_cache(maxsize=4096)
+def arsiv_adi(league, name):
+    """Canlı kayıttaki borsa/ESPN adı -> matches.csv adı ("Athletic Bilbao" -> "Ath Bilbao"); yoksa ``None``."""
+    from quantfoot.data.engine_archive import identify
+
+    return identify(name, _havuz(league), league)
+
+
+def forecast(league, home, away, observed, kickoff, book, neden=None):
+    """No fallback probability when the training horizon, price or team is unknown.
+
+    ``neden`` (Counter) verilirse atlanan maçın nedeni sayılır; ligi kapsam dışı olan maç sayılmaz."""
+    def atla(why):
+        if neden is not None:
+            neden[why] += 1
         return {}
-    if any(k not in book for k in (*LABELS, "MS 1", "MS 2")):
+
+    if not all((home, away, league)) or observed >= kickoff or excluded(dict(league=league, home=home, away=away)):
         return {}
     model, index = resources()
     if observed.date() <= date.fromisoformat(model["through"]) or league not in model["leagues"]:
         return {}
-    features = form(index, league, home, away, observed.date())
+    if any(k not in book for k in (*LABELS, "MS 1", "MS 2")):
+        return atla("olasilik_yok")
+    names = arsiv_adi(league, home), arsiv_adi(league, away)
+    if not all(names) or names[0] == names[1]:
+        return atla("takim_bulunamadi")
+    features = form(index, league, *names, observed.date())
     if features is None:
-        return {}
+        return atla("gecmis_yetersiz")
     base = np.array([[book[k] for k in LABELS]])
     x = design(base, [book["MS 1"] - book["MS 2"]], [features])
     p = predict(base, x, np.asarray(model["weights"]))[0]
     if not np.isfinite(p).all():
-        return {}
+        return atla("sayisal")
     return dict(zip(LABELS, p.tolist()))
 
 

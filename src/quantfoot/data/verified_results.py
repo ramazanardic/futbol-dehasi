@@ -1,6 +1,11 @@
 """Secondary FT evidence for fixtures absent from the ESPN scoreboard."""
 from collections import defaultdict
+from collections.abc import Mapping
+import csv
 import datetime as dt
+import io
+from pathlib import Path
+from typing import Any
 
 from quantfoot.data.fixture_identity import fixture_key, fixture_similarity, same_fixture_names
 from quantfoot.data.fixture_scope import excluded
@@ -109,3 +114,50 @@ def secondary_targets(predictions):
         keys[mid] = (ko, pair, alias)
     return {mid: (ko, alias) for mid, (ko, pair, alias) in keys.items()
             if all(len(owners[ko, team]) == 1 for team in pair + alias)}
+
+
+# football-data dosyaları (haftada iki kez depoya iner). Meksika gibi finali uzatmaya giden ligler yok: dosya 90 dakikayı
+# değil son skoru yazabiliyor (13 Ara 2026 Guadalajara - Cruz Azul: 90 dk 1-0, dosyada 2-1).
+FD_KOK = Path(__file__).resolve().parents[3] / "data" / "global_odds" / "latest"
+FD_EK_LIGLER = ("AUT", "DNK", "POL", "ROU", "SWZ")
+
+
+def football_data_sonuclari(kok: Path | None = None) -> dict[dt.datetime, list[dict]]:
+    """Başlama saati (UTC) -> depodaki football-data lig dosyalarının bitmiş maçları."""
+    from quantfoot.data.fixture_time import football_data_kickoff
+
+    kok = kok or FD_KOK
+    out: dict[dt.datetime, list[dict]] = {}
+    for path in [*sorted((kok / "season_2627").glob("*.csv")), *(kok / "new_leagues" / f"{c}.csv" for c in FD_EK_LIGLER)]:
+        try:
+            text = path.read_text(encoding="utf-8-sig", errors="replace")
+        except OSError:
+            continue
+        for r in csv.DictReader(io.StringIO(text)):
+            ko = football_data_kickoff(r.get("Date") or "", r.get("Time") or "")
+            home, away = r.get("HomeTeam") or r.get("Home"), r.get("AwayTeam") or r.get("Away")
+            try:
+                ft = [int(r.get("FTHG") or r.get("HG") or ""), int(r.get("FTAG") or r.get("AG") or "")]
+            except ValueError:
+                continue
+            if ko is None or not home or not away:
+                continue
+            try:
+                ht = [int(r.get("HTHG") or ""), int(r.get("HTAG") or "")]
+            except ValueError:
+                ht = None
+            out.setdefault(ko, []).append({"home": home, "away": away, "ft": ft, "ht": ht, "lig": path.stem})
+    return out
+
+
+def football_data_sonucu(fixture: Mapping[str, Any], kickoff: dt.datetime,
+                         index: Mapping[dt.datetime, list[dict]]) -> dict | None:
+    """Aynı dakikada başlayan, iki adı da tutan tek maçın sonucu; belirsizse ``None``."""
+    uyan = [r for r in index.get(kickoff, []) if min(fixture_similarity(fixture["home"], r["home"]),
+                                                      fixture_similarity(fixture["away"], r["away"])) >= 0.8]
+    if len(uyan) != 1:
+        return None
+    r = uyan[0]
+    return {"ft": r["ft"], "ht": r["ht"], "durum": "FT", "kaynak": "football-data",
+            "kaynak_takimlar": {"home": r["home"], "away": r["away"]}, "kaynak_lig": r["lig"]}
+
