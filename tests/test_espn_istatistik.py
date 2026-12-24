@@ -223,3 +223,25 @@ def test_macin_yarismasi_ve_kitasi():
     assert "tur" in mac_kitasi("UEFA Avrupa Ligi") and mac_kitasi("Türkiye Süper Ligi") is mac_kitasi("Hazırlık") is None
     for ad, kod in {**_adlar(), **_KUPA}.items():  # yarışma, adındaki ülkeyle çelişmez
         assert None in (lig_ulkesi(ad), yarisma_ulkesi(kod)) or lig_ulkesi(ad) == yarisma_ulkesi(kod), ad
+
+
+def test_ligi_bilinmeyen_macta_benzer_ad_rakiple_dogrulanir(dunya):
+    assert dunya.mac_takimlari("El-Ittihad", "FC Masr") == (None, None)
+    assert E.arastirma_basliklari(dunya, "El-Ittihad", "FC Masr", GUN) == {}
+    assert dunya.mac_takimlari("El-Ittihad", "Rakip 0", "Suudi Arabistan Pro Lig")[0] == "Al Ittihad"
+    assert dunya.mac_takimlari("Besiktas", "Eskisehirspor") == ("Besiktas", None)  # ad birebir
+    a = E.Arsiv(_maclar("Rijeka", "uefa.europa") + _maclar("Hajduk Split", "uefa.europa.conf_qual"))
+    assert a.mac_takimlari("HNK Rijeka", "HNK Hajduk Split") == ("Rijeka", "Hajduk Split")
+    assert a.mac_takimlari("HNK Rijeka", "Bilinmeyen") == (None, None)
+
+
+def test_bas_harfi_tutmayan_ve_iki_tarafa_birden_uyan_takim_baglanmaz():
+    a, lig = E.Arsiv(_maclar("SK Tirana", "uefa.europa.conf_qual")), "Arnavutluk Süper Ligi"
+    assert a.takim_bul("D. Tirana", lig) is None  # Dinamo
+    assert a.mac_takimlari("D. Tirana", "KF Tirana", lig) == (None, "SK Tirana")
+    assert a.mac_takimlari("KF Tirana", "FK Tirana", lig) == (None, None)
+
+
+def test_eski_ortalama_guncel_diye_yazilmaz(dunya):
+    assert "Goztepe son" in E.arastirma_basliklari(dunya, "Göztepe", "Bilinmeyen", GUN, "T1")["korner_kart_faul"]
+    assert E.arastirma_basliklari(dunya, "Göztepe", "Bilinmeyen", GUN + dt.timedelta(days=21), "T1") == {}

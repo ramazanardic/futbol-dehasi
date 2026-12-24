@@ -263,6 +263,8 @@ def onar(*, yol: Path = DOSYA, get: Callable[[str, dict], dict | None] | None = 
 _PARANTEZ = re.compile(r"\([^)]*\)\s*$")
 _MILLI = re.compile(r"^fifa\.(?:world|friendly)|^uefa\.(?:nations|euro(?:\.|_|$))|\.(?:nations|gold|asian|america|championship)|^global\.gulf")
 _GENEL = frozenset({"deportivo", "sport", "sporting", "racing", "rangers", "olimpia", "nacional", "independiente", "municipal"})
+_BAS_HARF = re.compile(r"^([A-Za-zÇĞİÖŞÜçğıöşü])\.\s*\S")
+GUNCEL_GUN = 30  # son arşiv maçı bundan eskiyse takım güncel sayılmaz (ligi arşivde yok ya da ara vermiş)
 _KITA_KULUP = re.compile(r"sampiyonlar ligi|avrupa ligi|konferans ligi|libertadores|sudamericana|konfederasyon kupasi")
 
 
@@ -354,6 +356,10 @@ class Arsiv:
             sonuc = sec(t for t in adaylar if t and uygun(t))
             if sonuc and ascii_katla(sonuc) in _GENEL and ascii_katla(yalin) != ascii_katla(sonuc):
                 sonuc = None  # "Deportivo Maritimo", "Deportivo" (La Coruña) değildir
+            # "D. Tirana" (Dinamo), "SK Tirana" değildir: baş harf bulunan adda yoksa aynı şehrin başka takımı olabilir.
+            if sonuc and (h := _BAS_HARF.match(yalin)) and fixture_similarity(yalin, sonuc) < .99 and not any(
+                    k.startswith(ascii_katla(h[1])) for k in ascii_katla(sonuc).split()):
+                sonuc = None
             # Ülkesi arşivden bilinmeyen aday (yalnız hazırlık/kıta maçı): ad ya da bir kelimesi harfi harfine tutmalı ("AL Rayan"
             # Suudi, "Al-Rayyan SC" Katar) ve ad bütün kulüpler içinde de tek olmalı.
             if ulke and sonuc and not self.ulkeler[sonuc] and (
@@ -362,6 +368,25 @@ class Arsiv:
                 sonuc = None
             self._bul_onbellek[anahtar] = sonuc
         return self._bul_onbellek[anahtar]
+
+    def mac_takimlari(self, ev: str, dep: str, lig: str | None = None) -> tuple[str | None, str | None]:
+        """Maçın iki takımı birlikte: ikisi aynı takıma bağlanıyorsa hiçbiri. Maçın ligi hiç bilinmiyorken yalnız benzeyen
+        ad ("El-Ittihad" ~ "Al Ittihad") ancak rakibi aynı ülkeden (ikisinin de ülkesi bilinmiyorsa aynı kıtadan)
+        bulunursa kabul edilir."""
+        from quantfoot.data.fixture_identity import fixture_similarity
+
+        bulunan = [self.takim_bul(ad, lig) for ad in (ev, dep)]
+        if bulunan[0] and bulunan[0] == bulunan[1]:
+            return None, None
+
+        def yer(t: str | None) -> set[Any]:
+            return set() if not t else self.ulkeler[t] or {k for r, _ in self.takimlar[t] if (k := kita(r["lig_kodu"]))}
+
+        if not lig and not yer(bulunan[0]) & yer(bulunan[1]):
+            for i, ad in enumerate((ev, dep)):
+                if bulunan[i] and not parantez_ulkesi(ad) and fixture_similarity(ad, bulunan[i]) < .99:
+                    bulunan[i] = None
+        return bulunan[0], bulunan[1]
 
     def takim_ortalamalari(self, ad: str, once: dt.date, *, son: int = 10, lig: str | None = None) -> dict[str, Any] | None:
         """Son ``son`` istatistikli maçta takımın yaptığı/rakibin yaptığı şut, korner, kart adedi, faul ortalaması."""
@@ -417,9 +442,9 @@ def arastirma_basliklari(arsiv: Arsiv, ev: str, dep: str, gun: dt.date, lig: str
     """
     out: dict[str, str] = {}
     parcalar, lig_kodu = [], mac_ligi(lig)
-    for ad in (ev, dep):
-        o = arsiv.takim_ortalamalari(ad, gun, lig=lig)
-        if not o:
+    for ad, takim in zip((ev, dep), arsiv.mac_takimlari(ev, dep, lig)):
+        o = arsiv.takim_ortalamalari(ad, gun, lig=lig) if takim else None
+        if not o or o["son_tarih"] < (gun - dt.timedelta(days=GUNCEL_GUN)).isoformat():
             continue
         parcalar.append(f"{o['takim']} son {o['n']} maç (son {o['son_tarih']}), yaptığı/rakibin yaptığı ortalama: "
                         f"şut {_f(o['sut_yap'])}/{_f(o['sut_yen'])}, isabetli {_f(o['isabet_yap'])}/{_f(o['isabet_yen'])}, "

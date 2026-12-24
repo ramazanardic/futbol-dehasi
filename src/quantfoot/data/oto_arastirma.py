@@ -271,6 +271,13 @@ def _team_games(df: pd.DataFrame, team: str) -> pd.DataFrame:
     return m.sort_values("MatchDate", kind="stable")
 
 
+def _guncel_games(g: pd.DataFrame, day: dt.date) -> pd.DataFrame:
+    """Takımın maçları; son maçı ``GUNCEL_GUN``den eskiyse boş (24 Ara 2026: 166 takımın 38'inde form 2-20 ay eskiydi)."""
+    from quantfoot.data.espn_istatistik import GUNCEL_GUN
+
+    return g if g.empty or (day - g["MatchDate"].iloc[-1].date()).days <= GUNCEL_GUN else g.iloc[:0]
+
+
 def _format_form(team_label: str, g: pd.DataFrame, n: int = 5) -> str:
     if g.empty:
         return ""
@@ -518,8 +525,19 @@ def build_auto_research(
                 history_df = engine_groups[div].reindex(columns=_EMPTY_COLS)
                 supplemental = True
         season_dt = lig_sezon_baslangici(div, day)
-        hg = _team_games(history_df, h_arc) if h_arc else pd.DataFrame()
-        ag = _team_games(history_df, a_arc) if a_arc else pd.DataFrame()
+        hg = _guncel_games(_team_games(history_df, h_arc), day) if h_arc else pd.DataFrame()
+        ag = _guncel_games(_team_games(history_df, a_arc), day) if a_arc else pd.DataFrame()
+
+        # Aralarındaki: geçmiş karşılaşmalar tam tarihle yazılır, eski olması yanıltmaz
+        if h_arc and a_arc:
+            h2h = history_df[((history_df["HomeTeam"] == h_arc) & (history_df["AwayTeam"] == a_arc))
+                             | ((history_df["HomeTeam"] == a_arc) & (history_df["AwayTeam"] == h_arc))].sort_values("MatchDate")
+            if not h2h.empty:
+                h2h_txt = "; ".join(
+                    f"{r.MatchDate:%d.%m.%Y} {r.HomeTeam} {int(r.FTHome)}-{int(r.FTAway)} {r.AwayTeam}"
+                    for r in h2h.tail(5).iloc[::-1].itertuples(index=False)
+                )
+                heads["aralarindaki"] = f"Son {min(5, len(h2h))} maç: {h2h_txt}"
 
         if not hg.empty or not ag.empty:
             f_parts = [p for p in (_format_form(m.home, hg), _format_form(m.away, ag)) if p]
@@ -531,17 +549,6 @@ def build_auto_research(
             ) if p]
             if v_parts:
                 heads["ic_dis"] = ("Arşivdeki sonuç örneği: " if supplemental else "") + "; ".join(v_parts)
-
-            # Aralarındaki
-            if h_arc and a_arc:
-                h2h = history_df[((history_df["HomeTeam"] == h_arc) & (history_df["AwayTeam"] == a_arc))
-                         | ((history_df["HomeTeam"] == a_arc) & (history_df["AwayTeam"] == h_arc))].sort_values("MatchDate")
-                if not h2h.empty:
-                    h2h_txt = "; ".join(
-                        f"{r.MatchDate:%d.%m.%Y} {r.HomeTeam} {int(r.FTHome)}-{int(r.FTAway)} {r.AwayTeam}"
-                        for r in h2h.tail(5).iloc[::-1].itertuples(index=False)
-                    )
-                    heads["aralarindaki"] = f"Son {min(5, len(h2h))} maç: {h2h_txt}"
 
             # Fikstür yoğunluğu / dinlenme
             fik_parts = []

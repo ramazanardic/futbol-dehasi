@@ -46,8 +46,8 @@ def _make_archive(tmp_path: Path) -> Path:
 
 def test_build_auto_research_fills_verified_fields_without_future_leakage(tmp_path):
     data_dir = _make_archive(tmp_path)
-    day = dt.date(2026, 12, 12)
-    now = dt.datetime(2026, 12, 12, 10, 0, tzinfo=dt.timezone.utc)
+    day = dt.date(2026, 11, 20)
+    now = dt.datetime(2026, 11, 20, 10, 0, tzinfo=dt.timezone.utc)
     m = SimpleNamespace(
         key="1800-arsenal-chelsea", home="Arsenal", away="Chelsea", league="E0",
         korner_kart={"Beklenen korner": 10.2},
@@ -66,6 +66,25 @@ def test_build_auto_research_fills_verified_fields_without_future_leakage(tmp_pa
     assert "hakem" not in ar  # uydurma yok
     assert rec["kaynaklar"]
     assert "rest_days" in kadro[m.key]["teams"]["home"]
+
+
+def test_eski_arsiv_guncel_form_diye_yazilmaz(tmp_path):
+    """24 Ara 2026: Dodoma'nın "güncel formu" hazirandan, Teuta'nınki eylülden kalmaydı."""
+    data_dir = _make_archive(tmp_path)  # son maçlar: Arsenal 10 Kasım, Chelsea 29 Ekim
+    m = SimpleNamespace(key="k", home="Arsenal", away="Chelsea", league="E0", korner_kart=None, eksikler=None)
+
+    def arastir(gun):
+        now = dt.datetime.combine(gun, dt.time(10), tzinfo=dt.timezone.utc)
+        auto, kadro = OA.build_auto_research([m], gun, now, data_root=data_dir, allow_network=False)
+        return auto["k"]["arastirma"], kadro["k"]["teams"]
+
+    basliklar = {"form", "ic_dis", "fikstur", "gol_beklentisi"}
+    ar, takim = arastir(dt.date(2026, 12, 10))  # Arsenal tam 30 gün, Chelsea 42 gün
+    assert all("Arsenal" in ar[b] for b in basliklar) and "Chelsea son" not in ar["form"]
+    assert all("Chelsea" not in ar[b] for b in basliklar - {"form"}) and set(takim) == {"home"}
+    ar, takim = arastir(dt.date(2026, 12, 11))
+    assert not basliklar & set(ar) and not takim
+    assert "2026 Arsenal 2-1 Chelsea" in ar["aralarindaki"]  # tam tarihli geçmiş kalır
 
 
 def test_st_oto_arastirma_preserves_existing_values(tmp_path, monkeypatch):
@@ -128,7 +147,7 @@ def test_espn_archive_headings_are_checked_against_match_league(tmp_path):
     from quantfoot.data import espn_istatistik as E
 
     def rows(team, code, n=20):
-        return [{"olay": f"{team}{code}{i}", "tarih": f"2026-11-{i + 1:02d}", "saat_utc": "18:00", "lig_kodu": code,
+        return [{"olay": f"{team}{code}{i}", "tarih": f"2026-12-{i + 1:02d}", "saat_utc": "18:00", "lig_kodu": code,
                  "lig": code, "ev": team, "dep": f"Rakip {i}", "ev_gol": 1, "dep_gol": 0, "ev_sut": 9, "dep_sut": 5,
                  "ev_korner": 5, "dep_korner": 4} for i in range(n)]
 
