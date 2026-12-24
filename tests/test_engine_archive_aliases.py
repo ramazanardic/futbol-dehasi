@@ -109,3 +109,46 @@ def test_identify_accepts_a_clear_whole_token_short_name_only():
 
     assert ea.identify("Crewe Alexandra", {"Crewe", "Crawley Town", "Salford"}, "E3") == "Crewe"
     assert ea.identify("Manchester", {"Manchester City", "Manchester United"}, "E0") is None
+
+
+@pytest.mark.parametrize("ad,havuz,lig,beklenen", [
+    ("Yokohama M.", {"Yokohama FC", "Yokohama F. Marinos"}, "JAP", "Yokohama F. Marinos"),
+    ("Yokohama M.", {"Yokohama FC", "Vissel Kobe"}, "fc/japan2", "Yokohama FC"),
+    ("Seoul E Land", {"Seoul", "Ulsan HD"}, "fc/korea1", None),
+    ("Tochigi City", {"Tochigi SC", "Toyama"}, "fc/japan2", None),
+    ("Hong Kong Rangers", {"Hong Kong", "Kitchee"}, "odc/hong-kong", None),
+    ("Clyde Bank", {"Clyde", "Elgin"}, "SC3", None),
+    ("A. Aachen", {"Alemannia Aachen", "Verl"}, "fc/germany3", "Alemannia Aachen"),
+    ("S. Trnava", {"Spartak Trnava", "Slovan Bratislava"}, "wiki/slovakya", "Spartak Trnava"),
+    ("R. Sociedad", {"Real Sociedad C", "Real Oviedo"}, "x", None),
+    ("Rangers", {"FC Rànger's", "FC Ordino"}, "odc/andorra", "FC Rànger's"),
+])
+def test_identify_baska_kulube_baglamaz(ad, havuz, lig, beklenen):
+    from quantfoot.data import engine_archive as ea
+
+    assert ea.identify(ad, havuz, lig) == beklenen
+
+
+def test_lig_kodlari_dogru_kademeye_bagli():
+    from quantfoot.data import engine_archive as ea
+
+    assert "wiki/ispanya3" in ea.LEAGUES["İspanya Primera RFEF"]
+    assert "wiki/ispanya4" in ea.LEAGUES["İspanya Segunda RFEF"]
+    assert "İspanya 3. Federasyon" not in ea.LEAGUES and "İngiltere FA Trophy Kupası" not in ea.LEAGUES
+
+
+def test_espn_sonuclari_yalniz_yeni_ve_90_dakikalik(tmp_path):
+    from quantfoot.data import engine_archive as ea
+
+    (tmp_path / "arsiv").mkdir()
+    pd.DataFrame([
+        ("2026-12-19", "ned.2", "Roda", "Jong Ajax", 2, 1, None),       # ana arşivde yok -> gelir
+        ("2026-12-10", "ned.2", "MVV", "Roda", 0, 0, None),              # ana arşivde bir gün farkla var
+        ("2026-12-17", "esp.copa_del_rey", "Cadiz", "Gijon", 2, 4, None),  # uzatma olabilir, durumu bilinmiyor
+        ("2026-12-17", "esp.copa_del_rey", "Eibar", "Getafe", 0, 1, "FT"),
+        ("2026-12-17", "esp.copa_del_rey", "Elche", "Betis", 1, 2, "AET"),
+    ], columns=["tarih", "lig_kodu", "ev", "dep", "ev_gol", "dep_gol", "bitis"]).to_csv(
+        tmp_path / "arsiv" / "espn_istatistik.csv.gz", index=False)
+    var = pd.DataFrame([("2026-12-11", "espn/ned.2", "MVV", "Roda", 0, 0)], columns=ea.FIELDS)
+    q = ea._espn_sonuclari(tmp_path, {"espn/ned.2", "espn/esp.copa_del_rey"}, "2023-01-01", var)
+    assert sorted(q.HomeTeam) == ["Eibar", "Roda"]

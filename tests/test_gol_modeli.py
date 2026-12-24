@@ -77,3 +77,41 @@ def test_gecmis_fiyatlar(tmp_path):
                  ).to_csv(tmp_path / "matches.csv", index=False)
     f = ea._gecmis_fiyatlar(tmp_path)
     assert len(f) == 1 and f.PiyasaEv[0] > f.PiyasaDep[0]
+
+
+def _tablo(ev=1.6, dep=1.2):
+    from quantfoot.models.kapanis_motoru import DEFAULT_RHO, _grid
+
+    return _grid(np.array([ev, 0.4]), np.array([dep, 2.9]), DEFAULT_RHO)
+
+
+def test_kg_duzeltmesi_ms_ve_alt_ustu_degistirmez():
+    from quantfoot.models.kapanis_motoru import market_probabilities
+
+    m = _tablo()
+    once, sonra = market_probabilities(m), market_probabilities(gol.kg_duzelt(m, (0.1, 0.9)))
+    for k in ("MS 1", "MS X", "MS 2", "1.5 Üst", "2.5 Üst"):
+        np.testing.assert_allclose(once[k], sonra[k], atol=1e-9)
+    p = once["KG Var"]
+    np.testing.assert_allclose(sonra["KG Var"], 1 / (1 + np.exp(-(0.1 + 0.9 * np.log(p / (1 - p))))), atol=1e-6)
+    np.testing.assert_allclose(gol.kg_duzelt(m, (0.0, 1.0)), m, atol=1e-9)
+
+
+def test_guncel_seviye_yalniz_taze_dosyada_uygulanir(monkeypatch):
+    monkeypatch.setattr(gol, "_duzeltme_katsayilari", lambda: ((0.0, 1.0), (0.0, 1.0)))
+    monkeypatch.setattr(gol, "_seviye_dosyasi", lambda: {"gun": DAY.isoformat(), "gercek": 5400, "beklenen": 5000})
+    assert 1.05 < gol.seviye_carpani(DAY) < 1.08
+    assert gol.seviye_carpani(DAY + dt.timedelta(days=11)) == gol.seviye_carpani(DAY - dt.timedelta(days=1)) == 1.0
+    monkeypatch.setattr(gol, "_seviye_dosyasi", dict)
+    assert gol.seviye_carpani(DAY) == 1.0
+
+
+def test_seviye_serisi_yalniz_onceki_gunleri_kullanir():
+    gun = pd.Series(pd.to_datetime(["2026-10-01", "2026-10-02", "2026-10-02", "2026-12-14"]))
+    s = ilk_motor_gol.seviye_serisi(gun, np.array([300.0, 0, 0, 0]), np.array([200.0, 1, 1, 1]))
+    assert s[0] == 0 and s[1] == s[2] == pytest.approx(math.log(500 / 400)) and s[3] == 0
+
+
+def test_kayitli_katsayilarda_son_duzeltme_var():
+    (_, e), (_, k) = gol._duzeltme_katsayilari()
+    assert 0 <= e <= 1.5 and 0.5 <= k <= 1.2

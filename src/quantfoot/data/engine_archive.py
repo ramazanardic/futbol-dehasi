@@ -5,6 +5,7 @@ import csv
 import datetime as dt
 from functools import lru_cache
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 import pandas as pd
@@ -31,9 +32,9 @@ LEAGUES = {
     "İtalya Campionato Primavera 1": "fc/italy19",
     "İspanya La Liga": "SP1",
     "İspanya 2. Lig": "SP2",
-    "İspanya Primera RFEF": ("fc/primera1", "fc/primera2"),
-    "İspanya 3. Federasyon": "wiki/ispanya3",
-    "İspanya Segunda RFEF": ("fc/segunda1", "fc/segunda2", "fc/segunda3", "fc/segunda4", "fc/segunda5"),
+    "İspanya Primera RFEF": ("fc/primera1", "fc/primera2", "wiki/ispanya3"),
+    "İspanya Segunda RFEF": ("fc/segunda1", "fc/segunda2", "fc/segunda3", "fc/segunda4", "fc/segunda5",
+                             "wiki/ispanya4"),
     "Fransa Ligue 1": "F1",
     "Fransa Ligue 2": "F2",
     "Fransa Ulusal Lig": "fc/france3",
@@ -49,14 +50,14 @@ LEAGUES = {
     "Tunus 2. Lig": "verified/tn.l2.b",
     "İngiltere Güney Ligi, Merkez": "verified/eng.slpc",
     "Portekiz U23 Next Gen Ligi": "verified/pt.u23",
-    "Portekiz 2. Lig": ("fc/portugal2", "europe/portugal/pt2"),
+    "Portekiz 2. Lig": ("fc/portugal2", "europe/portugal/pt2", "wiki/portekiz2"),
     "Portekiz 3. Lig A Grubu": "wiki/portekiz3",
     "Portekiz 3. Lig B Grubu": "wiki/portekiz3",
     "Belçika Pro Lig": "B1",
     "Avusturya Bundesliga": "AUT",
-    "Avusturya 2. Lig": ("fc/austria2", "austria/2-liga2"),
+    "Avusturya 2. Lig": ("fc/austria2", "austria/2-liga2", "wiki/avusturya2"),
     "İsviçre Süper Lig": "SUI",
-    "İsviçre Challenge Ligi": ("fc/swiss2", "europe/switzerland/ch2"),
+    "İsviçre Challenge Ligi": ("fc/swiss2", "europe/switzerland/ch2", "wiki/isvicre2"),
     "İskoçya Premiership": "SC0",
     "İskoçya Championship": "SC1",
     "İskoçya 1. Lig": "SC2",
@@ -160,7 +161,6 @@ LEAGUES = {
     "Zambiya Süper Lig, Grup A": ("world/africa/zambia/zm1", "odc/zambia"),
     "Zambiya Süper Lig, Grup B": ("world/africa/zambia/zm1", "odc/zambia"),
     "İngiltere Lig Kupası": ("england/eflcup", "espn/eng.league_cup"),
-    "İngiltere FA Trophy Kupası": "espn/eng.trophy",
     "İspanya Kral Kupası": ("espn/esp.copa_del_rey", "espana/cup"),
     "İtalya Kupası": ("espn/ita.coppa_italia", "italy/cup"),
     "Bulgaristan Kupası": "europe/bulgaria/bgcup",
@@ -385,6 +385,34 @@ def _gecmis_fiyatlar(root):
     return q[FIELDS[:4] + FIYAT].dropna().drop_duplicates(FIELDS[:4])
 
 
+# Eleme maçları uzatmaya gidebilir; skoru yalnız maçın 90 dakikada bittiği yazılıysa (``bitis`` = FT) okunur.
+_UZATMALI = re.compile(r"cup|copa|coppa|trophy|friendly|champions|europa|confed|playoff|relegation|promotion|taca|pokal")
+
+
+def _espn_sonuclari(root, wanted, ilk_gun, var_olan):
+    """Her gün güncellenen ESPN istatistik arşivinden, ana arşivde (``maclar``) henüz olmayan sonuçlar.
+
+    İki dosya ESPN'in aynı lig kodunu, takım adını ve gününü kullanır; maç bu üçüyle eşlenir (±2 gün) ve ana
+    arşivdeki satır her zaman önceliklidir.
+    """
+    path = Path(root) / "arsiv" / "espn_istatistik.csv.gz"
+    if not path.exists():
+        return pd.DataFrame(columns=FIELDS)
+    sutun = ["tarih", "lig_kodu", "ev", "dep", "ev_gol", "dep_gol", "bitis"]
+    q = pd.read_csv(path, usecols=lambda c: c in sutun, low_memory=False)
+    q["lig_kodu"] = "espn/" + q.lig_kodu.astype(str)
+    bitis = q["bitis"].fillna("") if "bitis" in q else pd.Series("", index=q.index)
+    q = q[(bitis == "FT") | ((bitis == "") & ~q.lig_kodu.str.contains(_UZATMALI))]
+    q = q[q.lig_kodu.isin(wanted) & (q.tarih >= ilk_gun)][sutun[:6]]
+    q.columns = FIELDS
+    if var_olan.empty or q.empty:
+        return q
+    anahtar = ["Division", "HomeTeam", "AwayTeam"]
+    e = q.reset_index().merge(var_olan[["MatchDate", *anahtar]], on=anahtar, suffixes=("", "_a"))
+    fark = (pd.to_datetime(e.MatchDate) - pd.to_datetime(e.MatchDate_a)).dt.days.abs()
+    return q.drop(index=e.loc[fark <= 2, "index"].unique())
+
+
 def history(root, day, observed_at=None, ilk_yil=2023):
     root = Path(root)
     ilk_gun = f"{ilk_yil}-01-01"
@@ -403,6 +431,8 @@ def history(root, day, observed_at=None, ilk_yil=2023):
             if len(q):
                 q.columns = FIELDS
                 frames.append(q)
+    arsiv = pd.concat(frames[1:], ignore_index=True) if len(frames) > 1 else pd.DataFrame(columns=FIELDS)
+    frames.append(_espn_sonuclari(root, wanted, ilk_gun, arsiv))
     for file, div in (("POL", "POL"), ("ROU", "ROM"), ("DNK", "DEN")):
         path = root / "global_odds" / "latest" / "new_leagues" / (file + ".csv")
         if not path.exists():
@@ -527,19 +557,62 @@ def blocked(team):
 
 
 IDENTIFY_MIN = 0.88
+# Kısa arşiv adı sorgunun içinde geçse de fazladan bu kelime başka kulüp demektir ("Hong Kong Rangers" / "Hong Kong").
+_AYIRT_EDEN = frozenset({"rangers", "land"})
+# Kelimesi yetmeyen adaşlar: arşivdeki ad bilinen başka bir kulüptür.
+BASKA_KULUP = {("Tochigi City", "Tochigi SC"), ("Clyde Bank", "Clyde"), ("Clydebank", "Clyde")}
+
+
+def _kisaltma_adaylari(name, pool):
+    """Noktalı kısaltması ("Yokohama M.", "A. Aachen") kelime kelime açılan arşiv adları.
+
+    Noktalı parça arşiv kelimesinin başı, öbür kelimeler birebir aynı olmalıdır; arşivde fazladan yalnız kulüp türü
+    kısaltması (en çok üç harf) ya da sayı kalabilir. Altyapı/rezerv etiketi değişemez.
+    """
+    from quantfoot.data.match_dossier import _SQUAD, _norm
+
+    ham = [t for t in re.split(r"[\s\-]+", str(name).strip()) if t]
+    kisa = [_norm(t.rstrip(".")) for t in ham if t.endswith(".")]
+    tam = set(_norm(" ".join(t for t in ham if not t.endswith("."))).split())
+    if not kisa or not tam or not all(kisa):
+        return []
+    out = []
+    for aday in pool:
+        n = _norm(aday)
+        kalan = [k for k in n.split() if k not in tam]
+        if not tam <= set(n.split()) or set(_SQUAD.findall(_norm(name))) != set(_SQUAD.findall(n)):
+            continue
+        for k in kisa:
+            uyan = [w for w in kalan if w.startswith(k) and len(w) > len(k)]
+            if not uyan:
+                break
+            kalan.remove(uyan[0])
+        else:
+            if all((len(w) <= 3 and w not in ("b", "c", "ii", "iii")) or w.isdigit() for w in kalan):
+                out.append(aday)
+    return out
 
 
 def identify(name, pool, div):
+    from quantfoot.data.match_dossier import _norm
+
     if name in pool:
         return name
     query = _alias_map(div).get(name, name)
     if query in pool:
         return query
+    acik = _kisaltma_adaylari(query, pool)
+    if len({_norm(t) for t in acik}) == 1:
+        return min(acik)
     scores = sorted(((fixture_similarity(query, t), t) for t in pool), reverse=True)
     # 0.88 is name_similarity's whole-token short name ("Crewe" in "Crewe Alexandra"): accepted only as the
     # clear leader of this competition's pool, so "Manchester" never picks between City and United.
     if scores and scores[0][0] >= IDENTIFY_MIN and (len(scores) == 1 or scores[0][0] - scores[1][0] >= 0.05):
-        return scores[0][1]
+        aday = scores[0][1]
+        fark = set(_norm(query).split()) ^ set(_norm(aday).split())
+        if (query, aday) in BASKA_KULUP or (scores[0][0] <= IDENTIFY_MIN and _AYIRT_EDEN & fark):
+            return None
+        return aday
     return None
 
 
@@ -665,8 +738,9 @@ def _estimate_grid(group, home, away, day):
     girdi = durum.girdi(home, away, day)
     if girdi is None:
         return None
-    means = gol_modeli.beklenti(girdi)
-    return _grid(np.array([means[0]]), np.array([means[1]]), DEFAULT_RHO)[0]
+    c = gol_modeli.seviye_carpani(day)
+    ev, dep = (min(m * c, GOL_UST) for m in gol_modeli.beklenti(girdi))
+    return gol_modeli.kg_duzelt(_grid(np.array([ev]), np.array([dep]), DEFAULT_RHO))[0]
 
 
 def estimate(group, home, away, day):

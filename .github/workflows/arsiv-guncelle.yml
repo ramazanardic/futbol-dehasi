@@ -48,12 +48,16 @@ jobs:
           else
             echo "::warning title=espn-istatistik::ESPN okunamadı; istatistik arşivi bu turda değişmedi"
           fi
+      # Fiyatsız motorun (İlk Motor) son 30 günlük gol seviyesi; yazılamazsa eski dosya 10 gün sonra kendiliğinden devre dışı kalır.
+      - name: Güncel gol seviyesi
+        if: steps.guncelle.outputs.ok == '1' || steps.espn.outputs.ok == '1'
+        run: python scripts/ilk_motor_gol.py --seviye || echo "::warning title=gol-seviyesi::Güncel gol seviyesi yazılamadı"
       - name: Commit data
         if: steps.guncelle.outputs.ok == '1' || steps.espn.outputs.ok == '1'
         run: |
           git config user.name "arsiv-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/matches.csv data/arsiv/espn_istatistik.csv.gz
+          git add data/matches.csv data/arsiv/espn_istatistik.csv.gz data/calibration/ilk_motor_seviye.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "data(arsiv): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
