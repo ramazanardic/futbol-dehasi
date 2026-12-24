@@ -1,14 +1,14 @@
 {
  "motorlar": {
   "Kapanış · MS": {
-   "mac": 1390,
+   "mac": 1391,
    "yanlis": 641,
    "gercek_x": 348,
    "kacan_x": 346,
-   "beklenen_x": 330.41,
+   "beklenen_x": 330.52,
    "karisim_matrisi": [
     [
-     502,
+     503,
      218,
      187
     ],
@@ -25,14 +25,14 @@
    ]
   },
   "Yarı · İY": {
-   "mac": 1371,
+   "mac": 1372,
    "yanlis": 733,
    "gercek_x": 518,
    "kacan_x": 203,
-   "beklenen_x": 530.53,
+   "beklenen_x": 530.79,
    "karisim_matrisi": [
     [
-     231,
+     232,
      142,
      65
     ],
@@ -73,14 +73,14 @@
    ]
   },
   "Yarı · 2Y": {
-   "mac": 1159,
+   "mac": 1160,
    "yanlis": 616,
    "gercek_x": 368,
    "kacan_x": 270,
-   "beklenen_x": 381.59,
+   "beklenen_x": 381.8,
    "karisim_matrisi": [
     [
-     288,
+     289,
      170,
      113
     ],
@@ -98,16 +98,16 @@
   }
  },
  "toplam": {
-  "secim": 6,
-  "sonuclanan": 6,
-  "tutan": 2,
-  "kar": -0.11,
-  "roi": -0.018333333333333333,
-  "beklenen_tutan": 1.68,
-  "z": 0.31,
-  "clv": -0.22853342867591736,
-  "clv_n": 4,
-  "clv_ust": -0.17560371233137317
+  "secim": 5,
+  "sonuclanan": 5,
+  "tutan": 1,
+  "kar": -2.95,
+  "roi": -0.5900000000000001,
+  "beklenen_tutan": 1.47,
+  "z": -0.49,
+  "clv": -0.2493699631919716,
+  "clv_n": 3,
+  "clv_ust": -0.20175313173106485
  },
  "kayip_sayisi": 4,
  "neden_dagilimi": {
@@ -119,33 +119,67 @@
  "tek_nedenli": {
   "borsa_fiyati": 1
  },
- "son_gun": "2026-12-21",
- "son_gun_kayiplar": [],
+ "son_gun": "2026-12-17",
+ "son_gun_kayiplar": [
+  {
+   "id": "202612172000-inter-club-d-escaldes-agf-aarhus",
+   "tur": "deger",
+   "secim": "MS 1",
+   "oran": 7.13,
+   "adil_p": 0.1471,
+   "ev": 0.0487,
+   "kapanis_adil": 0.10643906390234914,
+   "clv": -0.2410894743762506,
+   "lig": "UEFA Konferans Ligi",
+   "fiyat_yasi_saat": 0.016205154722222222,
+   "nedenler": [
+    "kapanis_aleyhte",
+    "uzun_oran"
+   ]
+  },
+  {
+   "id": "202612172000-inter-club-d-escaldes-agf-aarhus",
+   "tur": "yari_deger",
+   "secim": "İY 1",
+   "oran": 6.55,
+   "adil_p": 0.1662,
+   "ev": 0.0885,
+   "kapanis_adil": 0.120298198940536,
+   "clv": -0.21204679693948913,
+   "lig": "UEFA Konferans Ligi",
+   "fiyat_yasi_saat": 0.016205154722222222,
+   "nedenler": [
+    "kapanis_aleyhte",
+    "uzun_oran"
+   ]
+  }
+ ],
  "son_gun_ozet": {
-  "secim": 1,
-  "sonuclanan": 1,
-  "tutan": 1,
-  "kar": 2.84,
-  "roi": 2.84,
-  "beklenen_tutan": 0.22,
-  "z": 1.9,
-  "clv": -0.1660238251277546,
-  "clv_n": 1
+  "secim": 2,
+  "sonuclanan": 2,
+  "tutan": 0,
+  "kar": -2.0,
+  "roi": -1.0,
+  "beklenen_tutan": 0.23,
+  "z": -0.51,
+  "clv": -0.22656813565786987,
+  "clv_n": 2,
+  "clv_ust": -0.19810631176984364
  },
  "kaliplar": [
   {
    "boyut": "pazar",
    "deger": "MS",
-   "secim": 5,
-   "sonuclanan": 5,
-   "tutan": 2,
-   "kar": 0.89,
-   "roi": 0.178,
-   "beklenen_tutan": 1.56,
-   "z": 0.44,
-   "clv": -0.2340289725880601,
-   "clv_n": 3,
-   "clv_ust": -0.16074139247231917,
+   "secim": 4,
+   "sonuclanan": 4,
+   "tutan": 1,
+   "kar": -1.95,
+   "roi": -0.4875,
+   "beklenen_tutan": 1.34,
+   "z": -0.38,
+   "clv": -0.26803154631821285,
+   "clv_n": 2,
+   "clv_ust": -0.21522508531196685,
    "durum": "izleniyor",
    "isaret": []
   },
@@ -167,16 +201,16 @@
   {
    "boyut": "tur",
    "deger": "deger",
-   "secim": 5,
-   "sonuclanan": 5,
-   "tutan": 2,
-   "kar": 0.89,
-   "roi": 0.178,
-   "beklenen_tutan": 1.56,
-   "z": 0.44,
-   "clv": -0.2340289725880601,
-   "clv_n": 3,
-   "clv_ust": -0.16074139247231917,
+   "secim": 4,
+   "sonuclanan": 4,
+   "tutan": 1,
+   "kar": -1.95,
+   "roi": -0.4875,
+   "beklenen_tutan": 1.34,
+   "z": -0.38,
+   "clv": -0.26803154631821285,
+   "clv_n": 2,
+   "clv_ust": -0.21522508531196685,
    "durum": "izleniyor",
    "isaret": []
   },
@@ -243,21 +277,6 @@
    "isaret": []
   },
   {
-   "boyut": "lig",
-   "deger": "Vietnam V-Ligi",
-   "secim": 1,
-   "sonuclanan": 1,
-   "tutan": 1,
-   "kar": 2.84,
-   "roi": 2.84,
-   "beklenen_tutan": 0.22,
-   "z": 1.9,
-   "clv": -0.1660238251277546,
-   "clv_n": 1,
-   "durum": "izleniyor",
-   "isaret": []
-  },
-  {
    "boyut": "oran_bandi",
    "deger": "2.00–3.00",
    "secim": 3,
@@ -289,21 +308,6 @@
    "isaret": []
   },
   {
-   "boyut": "oran_bandi",
-   "deger": "3.00–5.00",
-   "secim": 1,
-   "sonuclanan": 1,
-   "tutan": 1,
-   "kar": 2.84,
-   "roi": 2.84,
-   "beklenen_tutan": 0.22,
-   "z": 1.9,
-   "clv": -0.1660238251277546,
-   "clv_n": 1,
-   "durum": "izleniyor",
-   "isaret": []
-  },
-  {
    "boyut": "fiyat_yasi",
    "deger": "> 2 sa",
    "secim": 2,
@@ -321,16 +325,16 @@
   {
    "boyut": "fiyat_yasi",
    "deger": "≤ 2 sa",
-   "secim": 4,
-   "sonuclanan": 4,
-   "tutan": 1,
-   "kar": -0.16,
-   "roi": -0.04,
-   "beklenen_tutan": 0.95,
-   "z": 0.06,
-   "clv": -0.20638669881449812,
-   "clv_n": 3,
-   "clv_ust": -0.16355362848713884,
+   "secim": 3,
+   "sonuclanan": 3,
+   "tutan": 0,
+   "kar": -3.0,
+   "roi": -1.0,
+   "beklenen_tutan": 0.73,
+   "z": -1.09,
+   "clv": -0.22656813565786987,
+   "clv_n": 2,
+   "clv_ust": -0.19810631176984364,
    "durum": "izleniyor",
    "isaret": []
   },
@@ -352,15 +356,13 @@
   {
    "boyut": "keskin",
    "deger": "Smarkets (borsa)",
-   "secim": 2,
-   "sonuclanan": 2,
-   "tutan": 1,
-   "kar": 1.84,
-   "roi": 0.92,
-   "beklenen_tutan": 0.72,
-   "z": 0.43,
-   "clv": -0.1660238251277546,
-   "clv_n": 1,
+   "secim": 1,
+   "sonuclanan": 1,
+   "tutan": 0,
+   "kar": -1.0,
+   "roi": -1.0,
+   "beklenen_tutan": 0.51,
+   "z": -1.01,
    "durum": "izleniyor",
    "isaret": []
   },
@@ -383,16 +385,16 @@
   {
    "boyut": "ev_bandi",
    "deger": "EV ≥ %5",
-   "secim": 5,
-   "sonuclanan": 5,
-   "tutan": 2,
-   "kar": 0.89,
-   "roi": 0.178,
-   "beklenen_tutan": 1.58,
-   "z": 0.43,
-   "clv": -0.22434808010913962,
-   "clv_n": 3,
-   "clv_ust": -0.15039862416517663,
+   "secim": 4,
+   "sonuclanan": 4,
+   "tutan": 1,
+   "kar": -1.95,
+   "roi": -0.4875,
+   "beklenen_tutan": 1.36,
+   "z": -0.4,
+   "clv": -0.2535102075998321,
+   "clv_n": 2,
+   "clv_ust": -0.17224192270555988,
    "durum": "izleniyor",
    "isaret": []
   },
@@ -415,16 +417,16 @@
  "oneriler": [],
  "min_n": 30,
  "pas": {
-  "secim": 1356,
+  "secim": 1359,
   "sonuclanan": 1322,
   "tutan": 704,
   "kar": -266.56,
   "roi": -0.2016338880484115,
   "beklenen_tutan": 724.5,
   "z": -1.17,
-  "clv": -0.17762382350997735,
-  "clv_n": 1243,
-  "clv_ust": -0.17438814479738562,
+  "clv": -0.1774265753673174,
+  "clv_n": 1245,
+  "clv_ust": -0.1741838291095924,
   "kayip": 618
  }
 }

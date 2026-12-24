@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-24T10:59:58+00:00.
-Maç öncesi tahmin 1506, doğrulanmış sonuç 1390.
+Son kayıt turu (UTC) 2026-12-24T11:51:09+00:00.
+Maç öncesi tahmin 1508, doğrulanmış sonuç 1391.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0304 / +0.0297, 177 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1225; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1227; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + 3.5 Üst | 10.95 | 15.65 | +42.92% |
+| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + KG Yok | 7.70 | 10.80 | +40.26% |
+| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + 2.5 Üst | 5.51 | 7.55 | +37.02% |
+| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + 2.5 Alt | 9.09 | 12.30 | +35.31% |
+| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 | 3.57 | 4.83 | +35.29% |
+| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | MS 2 | 2.47 | 3.34 | +35.22% |
+| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + 3.5 Alt | 5.02 | 6.74 | +34.26% |
+| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + KG Var | 6.21 | 8.33 | +34.14% |
+| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | Hnd(-1) 1 | 4.01 | 2.87 | -28.43% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Üst | 1.63 | 2.06 | +26.38% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | KG Var | 1.47 | 1.75 | +19.05% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Üst | 1.81 | 2.15 | +18.78% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Alt | 1.58 | 1.31 | -17.09% |
-| 2026-12-24 | Pattani FC – Chonburi FC | MS 1 | 2.95 | 3.45 | +16.95% |
-| 2026-12-24 | Khaitan – Al Tadamon | MS 2 + 3.5 Üst | 4.32 | 5.03 | +16.44% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | KG Yok | 1.75 | 1.47 | -16.00% |
-| 2026-12-24 | Pattani FC – Chonburi FC | İY 1 | 3.31 | 3.83 | +15.71% |
-| 2026-12-24 | Pattani FC – Chonburi FC | Hnd(+1) 2 | 2.88 | 2.44 | -15.28% |
-| 2026-12-24 | El-Ittihad – FC Masr | MS 2 + 3.5 Üst | 9.86 | 11.30 | +14.60% |

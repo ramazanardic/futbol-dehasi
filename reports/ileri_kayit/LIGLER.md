@@ -8,7 +8,6 @@ Dışlanan lig: yok.
 
 | Lig | Seçim | Kapanışlı | Ort. CLV (±%95) | Sonuçlanan | Tutan | Kâr (birim) | ROI | Durum |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Vietnam V-Ligi | 1 | 1 | −%16.60 | 1 | 1 | +2.84 | +%284.0 | örnek az (1/50) |
 | UEFA Konferans Ligi | 1 | 1 | −%24.11 | 1 | 0 | -1.00 | −%100.0 | örnek az (1/50) |
 | bilinmiyor | 3 | 1 | −%29.50 | 3 | 1 | -0.95 | −%31.7 | örnek az (1/50) |
 | Uganda Premier Ligi | 1 | 0 | - | 1 | 0 | -1.00 | −%100.0 | örnek az (0/50) |

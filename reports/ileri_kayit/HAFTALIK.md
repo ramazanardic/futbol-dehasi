@@ -1,6 +1,6 @@
 # Haftalık karne
 
-Üretildi: 2026-12-24 11:35 TSİ
+Üretildi: 2026-12-24 14:51 TSİ
 Kapsam: 14 Aralık 2026 pazartesi – 20 Aralık 2026 pazar (maç başlama saati, TSİ)
 Kaynak: data/ileri_kayit (maç öncesi kaydedilen tahmin ve seçimler). Üreten: scripts/haftalik_karne.py.
 
@@ -36,7 +36,7 @@ Kaynak: data/ileri_kayit (maç öncesi kaydedilen tahmin ve seçimler). Üreten:
 
 ## Lig karnesi (başlangıçtan bugüne, değer listesi + uyarılar)
 
-- En iyi: Vietnam V-Ligi (CLV −%16,60, 1 seçim); UEFA Konferans Ligi (CLV −%24,11, 1 seçim).
+- En iyi: UEFA Konferans Ligi (CLV −%24,11, 1 seçim).
 - Ligi bilinmeyen seçim: 3 (lig adı eski satırlarda yok).
 - Dışlanan lig: yok (kural: kapanışlı en az 50 seçim ve CLV'nin %95 üst sınırı sıfırın altında).
 
@@ -57,11 +57,11 @@ Yalnız seçimden sonra, maçtan önceki son 20 dakikada gözlenen açık oranla
 
 ## Başlangıçtan bugüne: değerli seçimler
 
-- Seçim: 7; sonuçlanan 7: 2 kazanan, 5 kaybeden; sonuç bekleyen 0.
-- Birim bahis (her seçime 1 birim): kâr −1,11 birim, getiri −%15,9.
-- Çeyrek Kelly: 6 bahis, sonuçlanan 6; yatırılan kasanın %5,50, kâr kasanın +%0,39, getiri +%7,1.
-- Kapanışa göre kazanç (CLV): ortalama −%22,85 ±%5,29 (n 4); CLV'si pozitif seçim oranı %0.
+- Seçim: 6; sonuçlanan 6: 1 kazanan, 5 kaybeden; sonuç bekleyen 0.
+- Birim bahis (her seçime 1 birim): kâr −3,95 birim, getiri −%65,8.
+- Çeyrek Kelly: 5 bahis, sonuçlanan 5; yatırılan kasanın %4,50, kâr kasanın −%2,45, getiri −%54,4.
+- Kapanışa göre kazanç (CLV): ortalama −%24,94 ±%4,76 (n 3); CLV'si pozitif seçim oranı %0.
 
 ## Yorum
 
-Henüz karar için erken: başlangıçtan bu yana kapanışı bilinen 4 değerli seçim var, güvenilir bir yargı için en az 200 gerekiyor. Bu haftanın kâr ya da zararı şansla açıklanabilir.
+Henüz karar için erken: başlangıçtan bu yana kapanışı bilinen 3 değerli seçim var, güvenilir bir yargı için en az 200 gerekiyor. Bu haftanın kâr ya da zararı şansla açıklanabilir.

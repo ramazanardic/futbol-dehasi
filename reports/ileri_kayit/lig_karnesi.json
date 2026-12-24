@@ -3,18 +3,6 @@
  "kural": "kapanışlı değer seçimi ≥ 50 ve ortalama CLV'nin %95 üst sınırı < 0 ise lig dışlanır",
  "ligler": [
   {
-   "clv": -0.16602,
-   "clv_ci": null,
-   "clv_n": 1,
-   "dislandi": false,
-   "kar": 2.84,
-   "lig": "Vietnam V-Ligi",
-   "roi": 2.84,
-   "secim": 1,
-   "sonuclanan": 1,
-   "tutan": 1
-  },
-  {
    "clv": -0.24109,
    "clv_ci": null,
    "clv_n": 1,
