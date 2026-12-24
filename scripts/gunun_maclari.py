@@ -1782,6 +1782,8 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             lig = f" · {row['league']}" if row.get("league") else ""
             if row.get("eski_arsiv"):
                 lig += f" • eski arşiv ({row['son_veri']}), uzlaşma dışı"
+            elif (ctx.day - dt.date.fromisoformat(row["son_veri"])).days > 30:
+                lig += f" • arşivdeki son maç {row['son_veri']}"
             probs = _market_row(row.get("olasiliklar") or {}, ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var"))
             nes = " · ".join(f"{k} {v:.2f}" for k, v in (row.get("nesine") or {}).items())
             lines.append(f"- {row['baslama_tsi']} {row['home']} - {row['away']}{lig}: {probs} | Nesine: {nes}")

@@ -2,15 +2,13 @@
 
 import json
 import argparse
-from collections import defaultdict, deque
 from pathlib import Path
 import numpy as np
 import pandas as pd
 import yari_motoru_backtest as bt
 from beraberlik_devre_testi import exchange_2627
-from quantfoot.data.engine_archive import rates
 from quantfoot.data.fixture_scope import is_women_match
-from quantfoot.models.kapanis_motoru import _grid, DEFAULT_RHO
+from ilk_motor_gol import canli_yol_tablolari
 
 ORAN_TABANI = 1.01  # gerçek ondalık oranın en küçüğü; sabit alt oran kuralı yok
 
@@ -33,25 +31,11 @@ def replay():
     df = pd.concat([df[(df.season >= 2023) & (df.season < 2026)], exchange_2627()[df.columns]], ignore_index=True)
     df = _replay_matches(df[(df.HTHome >= 0) & (df.HTAway >= 0)])
     df = df[~np.array([is_women_match(d, h, a) for d, h, a in zip(df.Division, df.HomeTeam, df.AwayTeam)])]
-    rows = []
-    for div, part in df.groupby("Division"):
-        league = deque(maxlen=400)
-        teams = defaultdict(lambda: deque(maxlen=25))
-        for day, games in part.sort_values("MatchDate").groupby("MatchDate"):
-            for x in games.itertuples():
-                if x.season < 2024:
-                    continue
-                mu = rates(teams[x.HomeTeam], teams[x.AwayTeam], league, day)
-                if mu:
-                    rows.append((x.Index, *mu))
-            for x in games.itertuples():
-                league.append((day, x.FTHome, x.FTAway))
-                teams[x.HomeTeam].append((day, x.FTHome, x.FTAway))
-                teams[x.AwayTeam].append((day, x.FTAway, x.FTHome))
-    indexed = df.loc[[r[0] for r in rows]].copy()
-    indexed["lh"], indexed["la"] = np.array([r[1:] for r in rows]).T
-    d, grids = bt.priced_grids(indexed)
-    first = _grid(d.lh.to_numpy(), d.la.to_numpy(), DEFAULT_RHO)
+    # İlk Motor: canlı motorun yolu (gol_modeli + son düzeltme), her altı ay yalnız önceki maçlardan öğrenilmiş.
+    ilk = canli_yol_tablolari()
+    anahtar = pd.Series(list(zip(df.Division, df.MatchDate, df.HomeTeam, df.AwayTeam)), index=df.index)
+    d, grids = bt.priced_grids(df[anahtar.isin(ilk.keys())])
+    first = np.stack([ilk[k] for k in zip(d.Division, d.MatchDate, d.HomeTeam, d.AwayTeam)]).astype(float)
     h, a = np.indices(grids.shape[1:])
     result = []
     for name, col, mask, y in [

@@ -8,16 +8,22 @@ fiyatları da güç puanına çevrilir: bugünkü maçın fiyatı olmasa da önc
 from __future__ import annotations
 
 from collections import defaultdict
+import datetime as dt
 from functools import lru_cache
+import json
 import math
 from pathlib import Path
 
 import numpy as np
 
 from quantfoot.data import engine_archive as ea
-from quantfoot.models.kapanis_motoru import devig_power_batch, implied_over25
+from quantfoot.models.kapanis_motoru import _AWAY, _BTTS, _DRAW, _HOME, _A, _H, devig_power_batch, implied_over25
 
 MODEL = Path(__file__).resolve().parents[3] / "data" / "calibration" / "ilk_motor_duzeltme.txt"
+SEVIYE = Path(__file__).resolve().parents[3] / "data" / "calibration" / "ilk_motor_seviye.json"
+SEVIYE_GUN = 30  # güncel gol seviyesi: son bu kadar günde bütün liglerde atılan / beklenen gol
+SEVIYE_ON = 200.0  # az maçta oranı 1'e çeken ön gol
+SEVIYE_TAZE = 10  # bundan eski seviye dosyası kullanılmaz
 HIZ = (0.02, 0.06)  # sonuçtan öğrenen iki güç puanının adımı
 EN_AZ_FIYAT = 4
 _TAKIM = ("n", "dinlen", "g5", "y5", "p5", "g12", "y12", "p12", "g50", "y50", "p50", "gy", "yy", "py", "elo", "rakip")
@@ -165,3 +171,69 @@ def beklenti(girdi) -> tuple[float, float]:
 
 def duzelt(taban, ham) -> np.ndarray:
     return np.clip(taban * np.exp(ham), ea.GOL_ALT, ea.GOL_UST)
+
+
+def seviye_orani(gercek, beklenen):
+    """log(atılan / beklenen gol); az maçta 0'a çekilir."""
+    return np.log((np.asarray(gercek, dtype=float) + SEVIYE_ON) / (np.asarray(beklenen, dtype=float) + SEVIYE_ON))
+
+
+@lru_cache(maxsize=1)
+def _duzeltme_katsayilari() -> tuple[tuple[float, float], tuple[float, float]] | None:
+    d = json.loads(ea.GOL_KATSAYI.read_text(encoding="utf-8"))
+    return (tuple(d["seviye"]), tuple(d["kg"])) if "seviye" in d and "kg" in d else None
+
+
+@lru_cache(maxsize=1)
+def _seviye_dosyasi() -> dict:
+    try:
+        return json.loads(SEVIYE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def seviye_carpani(gun: dt.date) -> float:
+    """Maç gününün gol beklentisi çarpanı; güncel seviye bilinmiyorsa 1 (geçmişe dönük ölçümde de 1)."""
+    d, k = _seviye_dosyasi(), _duzeltme_katsayilari()
+    try:
+        yas = (gun - dt.date.fromisoformat(d["gun"])).days
+        x = float(seviye_orani(d["gercek"], d["beklenen"]))
+    except (KeyError, TypeError, ValueError):
+        return 1.0
+    if k is None or not 0 <= yas <= SEVIYE_TAZE:
+        return 1.0
+    return float(np.clip(math.exp(k[0][0] + k[0][1] * x), 0.85, 1.15))
+
+
+def kg_duzelt(tablo: np.ndarray, katsayi=None) -> np.ndarray:
+    """Skor tablolarında KG Var olasılığını ölçülen düzeye getirir (``logit p' = a + b·logit p``).
+
+    Kütle yalnız aynı MS sonucu ve aynı 1,5/2,5 Alt/Üst tarafındaki skorlar arasında taşınır; bu pazarlar değişmez.
+    """
+    k = katsayi or (_duzeltme_katsayilari() or (None, None))[1]
+    m = np.asarray(tablo, dtype=float)
+    if k is None:
+        return m
+    gol = _H + _A
+    sinif = [s & u for s in (_HOME, _DRAW, _AWAY) for u in (gol < 2, gol == 2, gol > 2)]
+    var = np.stack([(m * (c & _BTTS)).sum(axis=(1, 2)) for c in sinif], 1)
+    yok = np.stack([(m * (c & ~_BTTS)).sum(axis=(1, 2)) for c in sinif], 1)
+    p = np.clip(var.sum(1), 1e-6, 1 - 1e-6)
+    hedef = 1 / (1 + np.exp(-(k[0] + k[1] * np.log(p / (1 - p)))))
+    top = var + yok
+
+    def yeni_var(t):  # sınıf içinde KG Var kütlesinin bahis oranı e^t ile çarpılır
+        a = var * np.exp(t)[:, None]
+        return top * a / np.maximum(a + yok, 1e-300)
+
+    alt, us = np.full(len(m), -3.0), np.full(len(m), 3.0)
+    for _ in range(40):
+        orta = (alt + us) / 2
+        az = yeni_var(orta).sum(1) < hedef
+        alt, us = np.where(az, orta, alt), np.where(az, us, orta)
+    v = yeni_var((alt + us) / 2)
+    out = np.zeros_like(m)
+    for i, c in enumerate(sinif):
+        for maske, eski, yeni in ((c & _BTTS, var[:, i], v[:, i]), (c & ~_BTTS, yok[:, i], top[:, i] - v[:, i])):
+            out += m * maske * (yeni / np.maximum(eski, 1e-300))[:, None, None]
+    return out

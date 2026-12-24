@@ -782,6 +782,8 @@ def ilk_motor_analiz(ev: str, dep: str, day: dt.date, now: dt.datetime | None = 
                 "fiyatlı maçlara göre güven düşük."]
     if (day - son).days > 90:
         eksikler.append(f"Arşivdeki son maç {son}: 90 günden eski, form bilgisi bayat.")
+    elif (day - son).days > 30:
+        eksikler.append(f"Arşivdeki son maç {son}: son 30 günün maçları eksik olabilir (ya da lig arada).")
     eksikler.append("Korner ve kart lig tabanından (takıma özel model keskin fiyat ister).")
     if not_:
         eksikler.insert(0, not_)
