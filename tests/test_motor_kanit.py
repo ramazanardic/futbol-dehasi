@@ -173,3 +173,26 @@ def test_live_evidence_uses_verified_results_and_market_specific_closing_time(tm
     assert np.isfinite(rows[2.0]["clv"])
     assert np.isnan(rows[2.1]["clv"])
     assert np.isnan(rows[2.2]["clv"])
+
+
+def test_nesine_kiyasi_sikistirilmis_gunleri_de_okur(tmp_path, monkeypatch):
+    import gzip
+    import json
+
+    okunan = {}
+
+    def forward(nesine, sonuclar, errors=None):
+        okunan["n"] = [r["id"] for r in nesine]
+        return pd.DataFrame(columns=["pazar"])
+
+    kok = tmp_path / "data" / "ileri_kayit" / "2026-12"
+    kok.mkdir(parents=True)
+    satir = {"kayit_utc": "2026-12-10T10:00:00Z", "kickoff_utc": "2026-12-10T18:00:00Z", "home": "A", "away": "B"}
+    (kok / "tahminler.jsonl").write_text("".join(json.dumps({**satir, "id": i}) + "\n" for i in ("eski", "yeni")))
+    with gzip.open(kok / "nesine.jsonl.gz", "wt", encoding="utf-8") as fh:
+        fh.write(json.dumps({**satir, "id": "eski"}) + "\n")
+    (kok / "nesine.jsonl").write_text(json.dumps({**satir, "id": "yeni"}) + "\n")
+    monkeypatch.setattr(mk.bt, "ROOT", tmp_path)
+    monkeypatch.setattr(mk, "forward", forward)
+    mk.nesine_check(tmp_path)
+    assert sorted(okunan["n"]) == ["eski", "yeni"] and (tmp_path / "nesine_tum.csv").exists()

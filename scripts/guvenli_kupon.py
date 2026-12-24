@@ -338,7 +338,7 @@ def _satir(et: str, r: dict) -> str:
               f"motorun beklediği {_pct(r['kupon_beklenen'])})")
         if np.isfinite(r.get("kupon_oran_medyan", np.nan)):
             s += (f"; kupon oranı medyan {_sayi(r['kupon_oran_medyan'])}, kupon getirisi "
-                  f"{_yuzde_isaretli(r['kupon_getiri'])} ± {100 * r['kupon_getiri_sh']:.0f}")
+                  f"{_yuzde_isaretli(r['kupon_getiri'])} ± {196 * r['kupon_getiri_sh']:.0f}")
     return s
 
 
@@ -385,7 +385,7 @@ def write_md(egri: dict, arsiv: dict, hata: dict, ileri: dict) -> str:
           "model motor olasılığına ek özellikler ekliyor; log-loss farkı eksi ise özellik isabeti daha iyi açıklıyor. "
           "Hata payı gün gruplu.", ""]
     for ad, r in hata["testler"].items():
-        L.append(f"- {ad}: log-loss farkı {_sayi(r['log_loss_farki'], 5)} ± {_sayi(r['sh'], 5)}; günlük ilk 5 isabeti "
+        L.append(f"- {ad}: log-loss farkı {_sayi(r['log_loss_farki'], 5)} ± {_sayi(1.96 * r['sh'], 5)}; günlük ilk 5 isabeti "
                  f"{_pct(r['ilk5_tek_motor'])} -> {_pct(r['ilk5_tek_yeni'])}, 5'i birden {_pct(r['kupon_motor'])} -> "
                  f"{_pct(r['kupon_yeni'])}")
     L += ["", "Pazar dağılımı, tutmayanlar: " + ", ".join(f"{k} {_pct(v)}" for k, v in hata["tutmayan_pazarlar"].items()),

@@ -670,20 +670,11 @@ def forward(snapshots, results, errors=None):
 def nesine_check(path):
     import json
 
+    from quantfoot.evaluation.ileri_kayit import Ledger
+
+    # Defterin okuyucusu: sıkıştırılmış günler (.jsonl.gz) ve doğrulanmış sonuçlar dahil.
     errors = []
-
-    def read(name):
-        for file in sorted((bt.ROOT / "data/ileri_kayit").glob("*/" + name + ".jsonl")):
-            with file.open(encoding="utf-8") as stream:
-                for line in stream:
-                    if not line.strip():
-                        continue
-                    try:
-                        yield json.loads(line)
-                    except ValueError:
-                        errors.append({"kaynak": name, "dosya": file.name, "neden": "bozuk_json"})
-
-    df = forward(read("nesine"), read("sonuclar"), errors=errors)
+    df = forward(*Ledger(bt.ROOT / "data" / "ileri_kayit").read_canonical("nesine", "sonuclar"), errors=errors)
     df.to_csv(path / "nesine_tum.csv", index=False)
     (path / "nesine_hatalar.json").write_text(
         json.dumps({"bozuk_kayit_sayisi": len(errors), "kayitlar": errors[:200]}, ensure_ascii=False, indent=2),

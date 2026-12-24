@@ -28,16 +28,17 @@ Haftalık güncelleme komutu `python scripts/motor_kor_test.py --kanit`. [Günce
 
 ## Nesine'de gerçek oranlı teklifler
 
-Sabit alt oran kuralı yoktur; günlük seçimleri beklenen değer filtresi belirler. Aşağıdaki tablo 14 Aralık 2026 tarihli eski [1,25 ölçümünü](../reports/research/motor_kor_test/nesine_125.csv) özetler; yeni çalıştırmalar `nesine_tum.csv` dosyasına bütün oranları yazar. [Eski 1,30 ölçümü](../reports/research/motor_kor_test/nesine_130.csv) karşılaştırma için saklanır.
+Sabit alt oran kuralı yoktur; günlük seçimleri beklenen değer filtresi belirler. Aşağıdaki tablo 24 Aralık 2026 ölçümüdür; güncel hali her pazartesi [`nesine_tum.csv`](../reports/research/motor_kor_test/nesine_tum.csv) dosyasına yazılır (defterin sıkıştırılmış günleri dahil).
 
 Yalnız maç öncesi kaydedilmiş, girdi saatleri doğrulanmış tam pazarların ilk satırı kullanılır. Model referansı en fazla iki saat, bülten en fazla beş dakika eski olabilir. MS dışındaki karşılaştırmalarda gol fiyatı da gerekir. Her maç ve pazarda gerçek oranı olan en yüksek model olasılığı, aynı tekliflerden en düşük oranı seçme kuralıyla karşılaştırılır. Birer birimlik varsayımsal net getiri ölçülür. Gerçek bahis veya başlangıçta onaylanmış kupon kaydı değildir. Bir maç birkaç pazarda yer alabilir.
 
 | Pazar | Motor isabeti | En düşük oran isabeti | Modelin net getirisi |
 |---|---:|---:|---:|
-| MS | 118/257 | 119/257 | −%17,1 |
-| 2,5 gol | 115/232 | 118/232 | −%25,0 |
-| İlk yarı | 61/153 | 60/153 | −%23,5 |
-| İkinci yarı | 1/3 | 1/3 | −%31,3 |
-| İlk yarı/maç sonucu | 48/153 | 48/153 | −%24,6 |
+| MS | 437/868 | 438/868 | −%20,3 |
+| 2,5 gol | 464/799 | 461/799 | −%18,2 |
+| Karşılıklı gol | 321/555 | 316/555 | −%17,6 |
+| İlk yarı | 174/402 | 174/402 | −%18,2 |
+| İkinci yarı | 246/531 | 247/531 | −%15,2 |
+| İlk yarı/maç sonucu | 121/402 | 123/402 | −%27,5 |
 
-Pazara göre yalnızca 1–3 UTC günü gözlendi. Bu örneklem kalıcı bir getiri tahmini için yetersizdir. Ölçüm otomatik seçim veya model ağırlığı değişikliği yapmaz.
+Pazara göre 11–13 gün gözlendi. Motorun seçimi ile en düşük oranı seçmek arasında fark yok; ikisi de Nesine payı kadar kaybediyor. Ölçüm otomatik seçim veya model ağırlığı değişikliği yapmaz.

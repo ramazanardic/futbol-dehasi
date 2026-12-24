@@ -288,6 +288,7 @@ def test_main_runs_all_steps_offline(tmp_path):
     [run] = IK.Ledger(tmp_path / "d").read("calisma")
     assert run["yeni_tahmin"] == 1 and run["nesine"].startswith("atlandı")
     assert (tmp_path / "r" / "GENEL.md").exists()
+    assert (tmp_path / "r" / "HAFTALIK.md").exists()  # biten haftanın karnesi saatlik çalışmada tazelenir
 
 
 def test_closing_rows_follow_the_freshest_source(tmp_path):

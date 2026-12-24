@@ -1000,9 +1000,13 @@ def main(argv: list[str] | None = None) -> int:
     if "kaydet" in args.adim or "sonuc" in args.adim:
         ledger.append("calisma", [run], month_of=lambda r: IK.month_key(r["kayit_utc"]))
     if "ozet" in args.adim:
+        from quantfoot.evaluation import haftalik_karne as HK
         from quantfoot.evaluation import lig_karnesi as LK
 
         written = IK.write_reports(ledger, args.rapor) + LK.yaz(ledger, args.rapor)
+        # Biten haftanın karnesi: sonuçların bir kısmı günler sonra gelir, hafta boyunca tazelenir.
+        if HK.yaz(ledger, args.rapor / "HAFTALIK.md", now):
+            written.append(args.rapor / "HAFTALIK.md")
         try:
             from quantfoot.evaluation import pro_xg_shadow
 
