@@ -703,14 +703,15 @@ def _final_scores(rec: dict) -> tuple[list[int], list[int] | None, str] | None:
 
 def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = None,
           fetch_event: Callable | None = None, clock: Callable | None = None,
-          nesine_kanit: dict[str, dict] | None = None) -> dict[str, Any]:
+          nesine_kanit: dict[str, dict] | None = None, nesine_akis: Callable | None = None) -> dict[str, Any]:
     from quantfoot.data import espn_eslestir as SI
+    from quantfoot.data import ev_toplama as ET
 
     use_secondary = day_events is None and fetch_event is None
     if nesine_kanit is None:
-        from quantfoot.data import ev_toplama as ET
-
         nesine_kanit = ET.sonuc_kanitlari() if use_secondary else {}
+    if nesine_akis is None and use_secondary:
+        nesine_akis = ET.fetch_results
     clock = clock or ((lambda: dt.datetime.now(dt.timezone.utc)) if use_secondary else (lambda: now))
     if day_events is None:
         day_events = SI.espn_day_events
@@ -725,7 +726,7 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
     used = {str(r["livescore_event"]) for r in raw_results if r.get("livescore_event")}
     used_espn = {str(r["espn_event"]) for r in raw_results if r.get("espn_event")}
     used_nesine = {str(r["nesine_event"]) for r in raw_results if r.get("nesine_event")}
-    code_of = {mid: code for code, mid in ledger.nesine_identities()[0].items()} if nesine_kanit else {}
+    code_of = {mid: code for code, mid in ledger.nesine_identities()[0].items()} if nesine_kanit or nesine_akis else {}
     secondary = {}
     seen: set[str] = set()
     todo = []
@@ -762,17 +763,33 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
     rows = []
     fetched: dict[str, tuple[dict | None, dt.datetime]] = {}
 
+    nesine_gunleri: dict[str, dict[str, dict]] = {}
+
+    def nesine_gunu(day: str) -> dict[str, dict]:
+        """Bir günün Nesine sonuç akışından kanıtlar; gün tur başına bir kez istenir."""
+        if day not in nesine_gunleri:
+            try:
+                satirlar = ET.sonuc_satirlari(nesine_akis(day), day)
+            except Exception:  # noqa: BLE001 - akış okunamazsa öbür kaynaklar sürer
+                stats.setdefault("nesine_hata", []).append(day)
+                satirlar = []
+            stamp = IK.iso(clock())
+            nesine_gunleri[day] = ET.kanitlar({"t": stamp, **r} for r in satirlar)
+        return nesine_gunleri[day]
+
     def recover_nesine(fixture, kickoff) -> bool:
-        """Ev bilgisayarının okuduğu Nesine sonucu; kimlik maçın kendi Nesine koduyla, isimle değil."""
+        """Kayıtlı ya da akıştan okunan Nesine sonucu; kimlik maçın kendi Nesine koduyla, isimle değil."""
         code = code_of.get(fixture["id"])
         proof = nesine_kanit.get(code) if code else None
+        if code and proof is None and nesine_akis:
+            proof = nesine_gunu(kickoff.astimezone(IK.TSI).date().isoformat()).get(code)
         if not proof or code in used_nesine:
             return False
         try:
             seen = IK.utc(proof["ilk_gorulme"])
         except (KeyError, TypeError, ValueError):
             return False
-        if proof["gun"] != kickoff.astimezone(IK.TSI).date().isoformat() or seen <= kickoff or seen > now:
+        if proof["gun"] != kickoff.astimezone(IK.TSI).date().isoformat() or seen <= kickoff or seen > clock():
             stats["nesine_teyitsiz"] = stats.get("nesine_teyitsiz", 0) + 1
             return False
         row = {"id": fixture["id"], "kickoff_utc": fixture["kickoff_utc"], "kayit_utc": IK.iso(seen),
@@ -784,7 +801,7 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
                 ht_seen = IK.utc(proof["ht_gorulme"])
             except (KeyError, TypeError, ValueError):
                 ht_seen = None
-            if ht_seen is None or ht_seen > now:
+            if ht_seen is None or ht_seen > clock():
                 row["ht"] = None
             else:
                 row["ht_verified_utc"] = IK.iso(ht_seen)
