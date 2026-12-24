@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
+from functools import lru_cache
 import json
 from multiprocessing import Pool
 from pathlib import Path
@@ -50,7 +51,7 @@ def oynat(arg: tuple[str, pd.DataFrame], baslangic: pd.Timestamp | None = None) 
         for ev, dep, hg, ag, *fiyat in satirlar if baslangic is None or gun >= baslangic else ():
             x = durum.girdi(ev, dep, g)
             if x is not None:
-                out.append((div, gun, hg, ag, *fiyat, *x[1][0], *x[1][1]))
+                out.append((div, gun, ev, dep, hg, ag, *fiyat, *x[1][0], *x[1][1]))
         for r in satirlar:
             durum.ekle(g, *r)
     return out
@@ -105,14 +106,15 @@ def seviye_serisi(gun: pd.Series, gercek: np.ndarray, beklenen: np.ndarray) -> n
 
 def son_duzeltme(seviye: np.ndarray, beklenti: np.ndarray, y: np.ndarray):
     """İleri tahminlerden (seviye katsayıları, KG katsayıları)."""
-    from sklearn.linear_model import LogisticRegression, PoissonRegressor
+    from sklearn.linear_model import PoissonRegressor
+
+    from quantfoot.models.fiyatsiz_tablo import fit_logit
 
     top = beklenti.sum(1)
     m = PoissonRegressor(alpha=1e-6, max_iter=500).fit(seviye[:, None], y.sum(1) / top, sample_weight=top)
     sev = [round(float(m.intercept_), 5), round(float(m.coef_[0]), 5)]
     p = olasilik(*(beklenti * np.exp(sev[0] + sev[1] * seviye)[:, None]).T)["KG"][:, 1]
-    k = LogisticRegression(C=1e6).fit(np.log(p / (1 - p))[:, None], (y > 0).all(1))
-    return sev, [round(float(k.intercept_[0]), 5), round(float(k.coef_[0, 0]), 5)]
+    return sev, [round(v, 5) for v in fit_logit(p, (y > 0).all(1))]
 
 
 def seviye_yaz(gruplar, bugun: dt.date) -> None:
@@ -122,39 +124,35 @@ def seviye_yaz(gruplar, bugun: dt.date) -> None:
     with Pool() as p:
         satir = [r for parca in p.map(partial(oynat, baslangic=bas), gruplar, chunksize=1) for r in parca]
     df = pd.DataFrame(satir)
-    x = df[list(range(6, df.shape[1]))].to_numpy(float).reshape(len(df), 2, -1)
+    x = df[list(range(8, df.shape[1]))].to_numpy(float).reshape(len(df), 2, -1)
     import lightgbm as lgb
 
     model = ea._gol_katsayilari(), lgb.Booster(model_file=str(gol.MODEL))
     d = {"gun": bugun.isoformat(), "gun_sayisi": gol.SEVIYE_GUN, "mac": len(df),
-         "gercek": int(df[2].sum() + df[3].sum()), "beklenen": round(float(tahmin(model, x)[1].sum()), 1)}
+         "gercek": int(df[4].sum() + df[5].sum()), "beklenen": round(float(tahmin(model, x)[1].sum()), 1)}
     gol.SEVIYE.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(d, ensure_ascii=False))
 
 
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--fit", action="store_true")
-    ap.add_argument("--seviye", action="store_true", help="yalnız güncel gol seviyesini yaz")
-    args = ap.parse_args(argv)
-    now = dt.datetime.now(dt.timezone.utc)
+def arsiv_gruplari(now: dt.datetime, yil: int):
+    return sorted(ea.history(ROOT / "data", now.date(), now, ilk_yil=yil).items(), key=lambda kv: -len(kv[1]))
 
-    def gruplar(yil):
-        return sorted(ea.history(ROOT / "data", now.date(), now, ilk_yil=yil).items(), key=lambda kv: -len(kv[1]))
 
-    if args.seviye:
-        seviye_yaz(gruplar(2023), now.date())
-        return 0
-    arsiv = gruplar(2020)
+def ileri_tahminler(now: dt.datetime, fit: bool = False):
+    """Bütün arşivi 2020'den oynatır ve 2023-07'den beri her altı aylık bloğu yalnız önceki maçlarla tahmin eder.
+
+    (tablo, [doğrusal, ağaçlı, son] beklentiler, bloklar, [blok KG katsayısı], seviye, ``fit`` ise bütün maçlarla model).
+    ``son`` canlı motorun yoludur; ilk iki blokta (son düzeltmenin öğrenme dönemi) boştur.
+    """
     with Pool(5) as p:
-        satir = [r for parca in p.map(oynat, arsiv, chunksize=1) for r in parca]
-    df = pd.DataFrame(satir).rename(columns=dict(enumerate(["div", "gun", "hg", "ag"])))
+        satir = [r for parca in p.map(oynat, arsiv_gruplari(now, 2020), chunksize=1) for r in parca]
+    df = pd.DataFrame(satir).rename(columns=dict(enumerate(["div", "gun", "ev", "dep", "hg", "ag"])))
     df = df.sort_values("gun", kind="stable").reset_index(drop=True)
-    y, fiyat = df[["hg", "ag"]].to_numpy(float), df[[4, 5]].to_numpy(float)
-    x = df[list(range(6, df.shape[1]))].to_numpy(float).reshape(len(df), 2, -1)
+    y, fiyat = df[["hg", "ag"]].to_numpy(float), df[[6, 7]].to_numpy(float)
+    x = df[list(range(8, df.shape[1]))].to_numpy(float).reshape(len(df), 2, -1)
+    df = df[["div", "gun", "ev", "dep", "hg", "ag"]]
 
-    # İlk iki blok yalnız son düzeltmenin öğrenmesi içindir; rapor üçüncü bloktan başlar.
-    dogrusal, agacli = np.full((2, len(df), 2), np.nan)
+    dogrusal, agacli, son = np.full((3, len(df), 2), np.nan)
     sinir = [*pd.date_range("2023-07-01", df.gun.max(), freq="6MS"), df.gun.max() + pd.Timedelta(days=1)]
     bloklar = [df.gun.between(a, b, inclusive="left").to_numpy() for a, b in zip(sinir[:-1], sinir[1:], strict=True)]
 
@@ -164,17 +162,48 @@ def main(argv: list[str] | None = None) -> int:
 
     with ThreadPoolExecutor(3) as havuz:
         list(havuz.map(blok, bloklar))
-        son = havuz.submit(egit, x, y, fiyat, df.gun) if args.fit else None
+        model = havuz.submit(egit, x, y, fiyat, df.gun) if fit else None
     ileri = np.isfinite(agacli[:, 0])
     seviye = np.zeros(len(df))
     seviye[ileri] = seviye_serisi(df.gun[ileri], y[ileri].sum(1), agacli[ileri].sum(1))
-    p_dog, p_agac, p_son = ({k: np.full((len(df), len(v)), np.nan) for k, v in PAZARLAR.items()} for _ in range(3))
+    kg = [(0.0, 1.0)] * 2
     for i, test in enumerate(bloklar[2:], 2):
         once = np.logical_or.reduce(bloklar[:i])
-        sev, kg = son_duzeltme(seviye[once], agacli[once], y[once])
-        yeni = np.clip(agacli[test] * np.exp(sev[0] + sev[1] * seviye[test])[:, None], ea.GOL_ALT, ea.GOL_UST)
+        sev, k = son_duzeltme(seviye[once], agacli[once], y[once])
+        son[test] = np.clip(agacli[test] * np.exp(sev[0] + sev[1] * seviye[test])[:, None], ea.GOL_ALT, ea.GOL_UST)
+        kg.append(tuple(k))
+    return df, (dogrusal, agacli, son), bloklar, kg, seviye, model.result() if fit else None
+
+
+@lru_cache(maxsize=1)
+def canli_yol_tablolari() -> dict[tuple, np.ndarray]:
+    """2024-07'den beri her maçın, o altı aydan önce öğrenilmiş canlı motorla skor tablosu: (lig, gün, ev, dep) -> tablo."""
+    df, (_, _, son), bloklar, kg, _, _ = ileri_tahminler(dt.datetime.now(dt.timezone.utc))
+    out = {}
+    for test, k in zip(bloklar[2:], kg[2:], strict=True):
+        t = df[test]
+        tablo = np.concatenate([gol.kg_duzelt(_grid(*son[test][i:i + 4000].T, DEFAULT_RHO), k)
+                                for i in range(0, len(t), 4000)]).astype(np.float32)
+        out.update(zip(zip(t["div"], t.gun, t.ev, t.dep), tablo))
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--fit", action="store_true")
+    ap.add_argument("--seviye", action="store_true", help="yalnız güncel gol seviyesini yaz")
+    args = ap.parse_args(argv)
+    now = dt.datetime.now(dt.timezone.utc)
+    if args.seviye:
+        seviye_yaz(arsiv_gruplari(now, 2023), now.date())
+        return 0
+    df, (dogrusal, agacli, yeni), bloklar, kgler, seviye, son = ileri_tahminler(now, fit=args.fit)
+    y = df[["hg", "ag"]].to_numpy(float)
+    # İlk iki blok yalnız son düzeltmenin öğrenmesi içindir; rapor üçüncü bloktan başlar.
+    p_dog, p_agac, p_son = ({k: np.full((len(df), len(v)), np.nan) for k, v in PAZARLAR.items()} for _ in range(3))
+    for test, kg in zip(bloklar[2:], kgler[2:], strict=True):
         for hedef, p in ((p_dog, olasilik(*dogrusal[test].T)), (p_agac, olasilik(*agacli[test].T)),
-                         (p_son, olasilik(*yeni.T, kg))):
+                         (p_son, olasilik(*yeni[test].T, kg))):
             for k in PAZARLAR:
                 hedef[k][test] = p[k]
     m = np.isfinite(p_son["MS"][:, 0])
@@ -217,14 +246,15 @@ def main(argv: list[str] | None = None) -> int:
     RAPOR.write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
     if args.fit:
-        katsayi, agac = son.result()
+        katsayi, agac = son
+        ileri = np.isfinite(agacli[:, 0])
         sev, kg = son_duzeltme(seviye[ileri], agacli[ileri], y[ileri])
         ea.GOL_KATSAYI.write_text(json.dumps(
             {"girdiler": ["sabit", *ea.GOL_GIRDI], "ev": katsayi[0], "dep": katsayi[1], "seviye": sev, "kg": kg,
              "mac": len(df), "son_tarih": str(df.gun.max().date())}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         gol.MODEL.write_text(agac.model_to_string(), encoding="utf-8", newline="\n")
         ea._gol_katsayilari.cache_clear()
-        seviye_yaz(gruplar(2023), now.date())
+        seviye_yaz(arsiv_gruplari(now, 2023), now.date())
     return 0
 
 

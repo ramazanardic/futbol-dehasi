@@ -46,7 +46,8 @@ def test_egitim_ve_canli_ayni_girdiyi_uretir():
     for t, _, *r in g.iloc[:-1].itertuples(index=False, name=None):
         durum.ekle(t.date(), *r)
     a, b = durum.girdi(ev, dep, gun)[1]
-    np.testing.assert_allclose(son[6:], [*a, *b])
+    assert son[:4] == ("X1", g.MatchDate.iloc[-1], ev, dep)
+    np.testing.assert_allclose(son[8:], [*a, *b])
     assert len(a) == len(b) == len(gol.GIRDILER)
 
 
