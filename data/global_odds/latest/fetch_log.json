@@ -1,53 +1,50 @@
 {
- "started_utc": "2026-12-24T09:48:35+00:00",
+ "started_utc": "2026-12-24T10:18:31+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 31,
-  "smarkets_markets": 2234,
+  "smarkets_markets": 2240,
   "smarkets_contracts": 2958,
-  "smarkets_markets_illiquid": 705,
+  "smarkets_markets_illiquid": 696,
   "smarkets_references": 19,
-  "smarkets_references_ah": 3,
+  "smarkets_references_ah": 5,
   "matchbook_events": 125,
-  "matchbook_references": 21,
-  "matchbook_references_ah": 21,
+  "matchbook_references": 19,
+  "matchbook_references_ah": 17,
   "polymarket_events": 44,
-  "polymarket_references": 7,
+  "polymarket_references": 8,
   "the_odds_api_references": 0,
-  "references_total": 340,
-  "usable_refreshed": 47
+  "references_total": 342,
+  "usable_refreshed": 46
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-22T11:00:47.023674Z",
+   "created": "2026-12-21T10:55:38.233796Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/azerbaijan-first-division/2026/12/24/10-00/fk-karvan-vs-sabail-fc",
+   "full_slug": "/sport/football/thailand-league-1/2026/12/24/11-00/pattani-fc-vs-chonburi",
    "hidden": false,
-   "id": "45515684",
-   "inplay_enabled": true,
-   "modified": "2026-12-24T09:34:08.630002Z",
-   "name": "FK Karvan vs Sabail FC",
-   "parent_id": "45493699",
+   "id": "45514147",
+   "inplay_enabled": false,
+   "modified": "2026-12-24T09:55:53.050020Z",
+   "name": "Pattani FC vs Chonburi",
+   "parent_id": "41995437",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "FKK vs. SAB",
-   "slug": "fk-karvan-vs-sabail-fc",
+   "short_name": "PAT vs. CHO",
+   "slug": "pattani-fc-vs-chonburi",
    "special_rules": "",
    "start_date": "2026-12-24",
-   "start_datetime": "2026-12-24T10:00:00Z",
+   "start_datetime": "2026-12-24T11:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 5000,
-    "city": "World",
-    "country_code": "AZE",
-    "country_name": "Azerbaijan",
-    "name": "Yevlakh Stadium",
+    "country_code": "THA",
+    "country_name": "Thailand",
     "neutral": false
    }
   },
@@ -125,8 +122,8 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 20,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 20,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 20,
-   "TO_QUALIFY | To qualify": 10,
-   "METHOD_OF_QUALIFICATION | Method of qualification": 10,
+   "TO_QUALIFY | To qualify": 9,
+   "METHOD_OF_QUALIFICATION | Method of qualification": 9,
    "ASIAN_HANDICAP | Asian Handicap Al-Nasr (UAE) -2.5 / Khor Fakkan +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Al-Nasr (UAE) -2.0 / Khor Fakkan +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Al-Nasr (UAE) -1.5 / Khor Fakkan +1.5": 1,
@@ -165,30 +162,34 @@
    "512408642": {
     "bids": [
      {
-      "price": 6024,
-      "quantity": 2614895
-     },
-     {
       "price": 5988,
-      "quantity": 9960404
+      "quantity": 3883377
      },
      {
       "price": 5952,
-      "quantity": 312096
+      "quantity": 395769
      },
      {
-      "price": 5917,
-      "quantity": 2432300
+      "price": 5882,
+      "quantity": 2473700
      }
     ],
     "offers": [
      {
       "price": 6173,
-      "quantity": 1731663
+      "quantity": 356463
+     },
+     {
+      "price": 6250,
+      "quantity": 4792400
      },
      {
       "price": 6289,
-      "quantity": 812050
+      "quantity": 854909
+     },
+     {
+      "price": 6329,
+      "quantity": 83663
      },
      {
       "price": 6369,
@@ -791,105 +792,105 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35197673095000002,
-   "id": 35198181484900002,
+   "event-id": 35189366719300002,
+   "id": 35189367331600002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-24T10:00:00.000Z",
+   "start": "2026-12-24T11:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": 2.5,
+   "handicap": 1,
    "in-running-flag": false,
-   "allow-live-betting": true,
+   "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 104.54641,
-   "lay-overround": 95.71997,
+   "back-overround": 105.58548,
+   "lay-overround": 94.73506,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 17.35272,
+       "available-amount": 49.04003,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.29,
-       "decimal-odds": 1.29,
+       "odds": 1.54,
+       "decimal-odds": 1.54,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.55187,
+       "available-amount": 48.23446,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.37,
-       "decimal-odds": 1.37,
+       "odds": 1.68,
+       "decimal-odds": 1.68,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-24T09:45:59.061Z",
-     "event-id": 35197673095000002,
-     "id": 35198181487401002,
-     "market-id": 35198181484900002,
-     "name": "Baku Sporting +2.5",
+     "last-price-update-time": "2026-12-24T10:18:08.684Z",
+     "event-id": 35189366719300002,
+     "id": 35189367333100002,
+     "market-id": 35189367331600002,
+     "name": "Pattani FC +1.0",
      "status": "open",
-     "handicap": 2.5,
+     "handicap": 1,
      "volume": 0.0,
-     "event-participant-id": 35197673100500002
+     "event-participant-id": 35189366721800002
     },
     {
      "prices": [
       {
-       "available-amount": 2.93465,
+       "available-amount": 32.79943,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.6,
-       "decimal-odds": 3.6,
+       "odds": 2.46,
+       "decimal-odds": 2.46,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 5.10374,
+       "available-amount": 26.65219,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.4,
-       "decimal-odds": 4.4,
+       "odds": 2.84,
+       "decimal-odds": 2.84,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-24T09:45:59.061Z",
-     "event-id": 35197673095000002,
-     "id": 35198181487700002,
-     "market-id": 35198181484900002,
-     "name": "Ganjabasar FK -2.5",
+     "last-price-update-time": "2026-12-24T10:18:08.684Z",
+     "event-id": 35189366719300002,
+     "id": 35189367333301002,
+     "market-id": 35189367331600002,
+     "name": "Chonburi -1.0",
      "status": "open",
-     "handicap": -2.5,
+     "handicap": -1,
      "volume": 0.0,
-     "event-participant-id": 35197673101101002
+     "event-participant-id": 35189366722200002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 422,
-   "total | Total": 209,
-   "total | 1st Half Total": 79,
+   "handicap | Handicap": 427,
+   "total | Total": 212,
+   "total | 1st Half Total": 80,
    "one_x_two | Match Odds": 27,
    "both_to_score | Both Teams To Score": 27,
    "correct_score | Correct Score": 27,
-   "other | Draw No Bet": 27,
    "other | Double Chance": 27,
+   "other | Draw No Bet": 27,
    "other | Half-time Result": 18,
    "other | Half Time Result": 9,
    "to_qualify | To Qualify": 8,
-   "half_time_full_time | Half Time/Full Time": 7
+   "half_time_full_time | Half Time/Full Time": 6
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-24T09:49:20+00:00",
+  "last_seen_utc": "2026-12-24T10:19:18+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -910,6 +911,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-24T09:49:24+00:00",
+ "finished_utc": "2026-12-24T10:19:19+00:00",
  "refresh_status": "published"
 }
