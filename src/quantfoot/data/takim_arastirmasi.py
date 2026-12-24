@@ -118,16 +118,14 @@ def yerel_basliklar(a: E.Arsiv, ev: str, dep: str, gun: dt.date, lig: str | None
         if v:
             parca.setdefault(k, []).append(v)
 
-    bulunan, lig_kodu = {}, None
-    for ad, yer in ((ev, "ev"), (dep, "dep")):
-        t = a.takim_bul(ad, lig)
+    bulunan, lig_kodu = {}, a.mac_ligi(ev, dep, gun, lig)
+    for ad, yer, t in zip((ev, dep), ("ev", "dep"), a.mac_takimlari(ev, dep, lig)):
         m = _maclar(a, t, gun, ad, lig) if t else []
         if not m:
             continue
         bulunan[yer] = (t, m)
         if not _guncel(m, gun):
             continue
-        lig_kodu = lig_kodu or next((i["lig_kodu"] for i in m if re.fullmatch(LIG_KODU, i["lig_kodu"])), None)
         ekle("form", f"{ad}: " + ", ".join(
             f"{_harf(i)} {i['at']}-{i['ye']} {i['rakip']} ({'ev' if i['yer'] == 'ev' else 'dep'})" for i in m[:5]))
         ekle("ic_dis", _yer(ad, m, yer))
@@ -205,8 +203,7 @@ def ag_basliklari(a: E.Arsiv, ev: str, dep: str, gun: dt.date, lig: str | None =
             MR.team_profile.cache_clear()
             _AG_GUNU = gun
     parca: dict[str, list[str]] = {}
-    for ad in (ev, dep):
-        t = a.takim_bul(ad, lig)
+    for ad, t in zip((ev, dep), a.mac_takimlari(ev, dep, lig)):
         m = _maclar(a, t, gun, ad, lig) if t else []
         if not m or not _guncel(m, gun):
             continue

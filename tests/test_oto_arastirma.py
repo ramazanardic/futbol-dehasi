@@ -104,6 +104,16 @@ def test_st_oto_arastirma_preserves_existing_values(tmp_path, monkeypatch):
     assert saved["maclar"][0]["arastirma"]["form"] == "Kullanıcı özel formu"
     assert saved["maclar"][0]["arastirma"]["fikstur"] == "3 gün önce maç"
 
+    # Bilerek "bulunamadı" yazılan başlık ezilmez; gün içinde açıklanan hakem/kadro sonradan gelebilir.
+    saved["maclar"][0]["arastirma"].update(form="bulunamadı", fikstur="", hakem="bulunamadı")
+    (out_dir / "arastirma.json").write_text(json.dumps(saved, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr("quantfoot.data.oto_arastirma.build_auto_research", lambda *a, **k: (
+        {ctx.matches[0].key: {"arastirma": {"form": "OTOMATİK FORM", "fikstur": "3 gün", "hakem": "A. Taylor"},
+                              "kaynaklar": []}}, {}))
+    assert "2 başlık otomatik dolduruldu" in G.st_oto_arastirma(ctx)
+    ar = json.loads((out_dir / "arastirma.json").read_text(encoding="utf-8"))["maclar"][0]["arastirma"]
+    assert (ar["form"], ar["fikstur"], ar["hakem"]) == ("bulunamadı", "3 gün", "A. Taylor")
+
 
 def test_resolve_teams_blocks_cross_country_false_matches():
     rows = [

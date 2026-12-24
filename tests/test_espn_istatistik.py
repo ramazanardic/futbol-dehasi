@@ -1,5 +1,7 @@
 import datetime as dt
 
+import pytest
+
 from quantfoot.data import espn_istatistik as E
 
 
@@ -77,6 +79,8 @@ def test_arsiv_basliklari_yalniz_onceki_maclar(tmp_path):
     assert arsiv.takim_ortalamalari("Al Hilal", dt.date(2026, 11, 3)) is None  # 3 maçtan az
     h = E.arastirma_basliklari(arsiv, "Al Hilal", "Bilinmeyen FC", dt.date(2026, 12, 1))
     assert "Al Hilal son 10 maç" in h["korner_kart_faul"] and "kart adedi" in h["korner_kart_faul"]
+    assert "lig_istatistik" not in h  # rakibin ligi bilinmiyor: maçın ligi doğrulanamaz
+    h = E.arastirma_basliklari(arsiv, "Al Hilal", "Takim 7", dt.date(2026, 12, 1))
     assert h["lig_istatistik"].startswith("Saudi Pro League (20 maç") and "korner 11.0" in h["lig_istatistik"]
     assert E.arastirma_basliklari(arsiv, "Yok FC", "Hiç FC", dt.date(2026, 12, 1)) == {}
 
@@ -147,3 +151,50 @@ def test_takim_macin_ulkesinde_aranir():
     assert a.takim_bul("Santos") is None  # iki ülkede geçiyor, lig verilmedi
     assert [r["olay"] for r, _ in a.maclari("Santos", "Santos", "Brezilya Serie A")] == ["7", "5"]
     assert [r["olay"] for r, _ in a.maclari("Santos", "Santos", "Meksika P. Ligi")] == ["6"]
+
+
+def _mac(i, lig, ev, dep, ad=None):
+    gun = (dt.date(2026, 12, 20) - dt.timedelta(days=i % 40)).isoformat()
+    return {**E.ozet_satiri(_olay(str(i), gun, ev, dep), _ozet()), "lig_kodu": lig, "lig": ad or lig}
+
+
+@pytest.fixture
+def benzer_adlar():
+    """24 Ara 2026 bülteninde yanlış takıma bağlanan adlar."""
+    ciftler = [("ksa.1", "Al Ittihad", "Al Hilal"), ("bra.2", "Sport", "Goiás"), ("fifa.worldq.caf", "Egypt", "Burkina Faso"),
+               ("afc.cup", "Al-Rayyan SC", "Sepahan"), ("uefa.europa.conf_qual", "SK Tirana", "Rijeka"),
+               ("tur.1", "Goztepe", "Besiktas"), ("tur.1", "Kocaelispor", "Çorum FK"),
+               ("afc.cup", "Ratchaburi FC", "Selangor FC"), ("caf.champions", "Al Ahly", "Young Africans")]
+    return E.Arsiv([_mac(20 * n + i, *c) for n, c in enumerate(ciftler) for i in range(20)])
+
+
+def test_benzer_adli_baska_ulke_takimi_baglanmaz(benzer_adlar):
+    a = benzer_adlar
+    assert a.takim_bul("El Ittihad SC El Iskandary", "Mısır Premier Lig") is None
+    assert a.takim_bul("Modern Sport FC", "Mısır Premier Lig") is None
+    assert a.takim_bul("Telecom Egypt", "Mısır 2. Lig") is None
+    assert a.takim_bul("AL Rayan", "Suudi Arabistan 2. Lig, 1. Grup") is None  # Suudi ligi arşivde, bu kulüp orada yok
+    assert a.takim_bul("AL Rayan", "Katar Yıldızlar Ligi") == "Al-Rayyan SC"
+    assert a.takim_bul("D. Tirana", "Arnavutluk Süper Ligi") is None  # Dinamo
+    assert a.takim_bul("KF Tirana", "Arnavutluk Süper Ligi") == "SK Tirana"
+    for ad, takim in (("Göztepe", "Goztepe"), ("Beşiktaş", "Besiktas"), ("Kocaelispor", "Kocaelispor")):
+        assert a.takim_bul(ad, "Türkiye Kupası") == takim
+
+
+def test_ligi_bilinmeyen_macta_benzer_ad_rakiple_dogrulanir(benzer_adlar):
+    a, gun = benzer_adlar, dt.date(2026, 12, 24)
+    assert a.mac_takimlari("El-Ittihad", "FC Masr") == (None, None)
+    assert E.arastirma_basliklari(a, "El-Ittihad", "FC Masr", gun) == {}
+    assert a.mac_takimlari("El-Ittihad", "Al-Hilal") == ("Al Ittihad", "Al Hilal")
+    assert a.mac_takimlari("Besiktas", "Eskisehirspor") == ("Besiktas", None)  # ad birebir
+    assert a.mac_takimlari("KF Tirana", "FK Tirana", "Arnavutluk Süper Ligi") == (None, None)  # iki takım aynı olamaz
+
+
+def test_lig_istatistigi_yalniz_macin_kendi_ligi(benzer_adlar):
+    a, gun = benzer_adlar, dt.date(2026, 12, 24)
+    assert a.mac_ligi("Göztepe", "Çorum FK", gun, "Türkiye Süper Lig") == a.mac_ligi("Göztepe", "Yok", gun, "T1") == "tur.1"
+    assert a.mac_ligi("Göztepe", "Çorum FK", gun, "Türkiye Kupası") is None
+    assert a.mac_ligi("Göztepe", "Çorum FK", gun + dt.timedelta(days=200), "Türkiye Süper Lig") is None  # eski lig
+    assert a.mac_ligi("Al Ahly", "Young Africans", gun, "Afrika (CAF) Şampiyonlar Ligi") == "caf.champions"
+    h = E.arastirma_basliklari(a, "Lamphun Warriors", "Ratchaburi FC", gun, "Tayland 1.Lig")
+    assert "Ratchaburi FC son 10" in h["korner_kart_faul"] and "lig_istatistik" not in h  # Asya kupası ortalaması değil
