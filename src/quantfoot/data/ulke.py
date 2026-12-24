@@ -91,6 +91,33 @@ def nesine_ulkesi(lig: str) -> str | None:
     return None
 
 
+_FD = {"E0": "eng", "E1": "eng", "E2": "eng", "E3": "eng", "EC": "eng", "SC0": "sco", "SC1": "sco", "SC2": "sco", "SC3": "sco",
+       "D1": "ger", "D2": "ger", "I1": "ita", "I2": "ita", "SP1": "esp", "SP2": "esp", "F1": "fra", "F2": "fra", "N1": "ned",
+       "B1": "bel", "P1": "por", "T1": "tur", "G1": "gre", "JAP": "jpn", "ROM": "rou"}
+
+
+def lig_ulkesi(lig: str) -> str | None:
+    """football-data kodu ("E0", "ROM"), ESPN kodu ya da Nesine lig adı -> ülke kodu."""
+    lig = str(lig or "").strip()
+    if lig in _FD:
+        return _FD[lig]
+    if re.fullmatch(r"[A-Z]{3}", lig):
+        return _KOD.get(lig.lower())
+    return nesine_ulkesi(lig) or (yarisma_ulkesi(lig) if "/" in lig or re.match(r"[a-z]{3}\.", lig) else None)
+
+
+@lru_cache(maxsize=4096)
+def parantez_ulkesi(ad: str) -> str | None:
+    """Nesine'nin takım adına eklediği ülke kısaltması: "Barcelona (Ekv)" -> ecu, "AL Hilal (Sdn)" -> sdn."""
+    m = re.search(r"\(([A-Za-zÇĞİÖŞÜçğıöşü]{3,4})\.?\)\s*$", str(ad or ""))
+    if not m:
+        return None
+    k = ascii_katla(m.group(1))
+    if k in _KOD:
+        return _KOD[k]
+    uyan = {kod for a, kod in _KOD.items() if a.startswith(k)}
+    return uyan.pop() if len(uyan) == 1 else None
+
 def kita(kod: str) -> frozenset[str] | None:
     """Kıta kupası kodunun ülkeleri; ülke ligi, hazırlık ya da tanınmayan kodda ``None``."""
     k = str(kod or "").lower()
