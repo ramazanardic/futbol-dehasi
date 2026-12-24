@@ -1,44 +1,44 @@
 {
- "started_utc": "2026-12-24T10:48:31+00:00",
+ "started_utc": "2026-12-24T11:18:30+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 31,
-  "smarkets_markets": 2161,
-  "smarkets_contracts": 2885,
-  "smarkets_markets_illiquid": 668,
-  "smarkets_references": 24,
-  "smarkets_references_ah": 4,
+  "smarkets_events": 30,
+  "smarkets_markets": 2148,
+  "smarkets_contracts": 2845,
+  "smarkets_markets_illiquid": 656,
+  "smarkets_references": 20,
+  "smarkets_references_ah": 3,
   "matchbook_events": 124,
   "matchbook_references": 21,
-  "matchbook_references_ah": 20,
-  "polymarket_events": 44,
-  "polymarket_references": 8,
+  "matchbook_references_ah": 19,
+  "polymarket_events": 40,
+  "polymarket_references": 7,
   "the_odds_api_references": 0,
-  "references_total": 343,
-  "usable_refreshed": 53
+  "references_total": 344,
+  "usable_refreshed": 48
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-21T10:55:38.233796Z",
+   "created": "2026-12-21T09:57:28.317029Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/thailand-league-1/2026/12/24/11-00/pattani-fc-vs-chonburi",
+   "full_slug": "/sport/football/thailand-league-1/2026/12/24/12-00/lamphun-warrior-vs-ratchaburi",
    "hidden": false,
-   "id": "45514147",
+   "id": "45513978",
    "inplay_enabled": false,
-   "modified": "2026-12-24T10:46:14.304256Z",
-   "name": "Pattani FC vs Chonburi",
+   "modified": "2026-12-24T10:36:51.053126Z",
+   "name": "Lamphun Warrior vs Ratchaburi",
    "parent_id": "41995437",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "PAT vs. CHO",
-   "slug": "pattani-fc-vs-chonburi",
+   "short_name": "LAM vs. RAT",
+   "slug": "lamphun-warrior-vs-ratchaburi",
    "special_rules": "",
    "start_date": "2026-12-24",
-   "start_datetime": "2026-12-24T11:00:00Z",
+   "start_datetime": "2026-12-24T12:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
@@ -80,28 +80,28 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 31,
-   "CORRECT_SCORE | Correct score": 31,
-   "BTTS | Both teams to score": 31,
-   "OVER_UNDER | Over/under 0.5": 31,
-   "OVER_UNDER | Over/under 1.5": 31,
-   "OVER_UNDER | Over/under 2.5": 31,
-   "OVER_UNDER | Over/under 3.5": 31,
-   "OVER_UNDER | Over/under 4.5": 31,
-   "OVER_UNDER | Over/under 5.5": 31,
-   "OVER_UNDER | Over/under 6.5": 31,
-   "WINNER_AND_BTTS | Winner and both teams to score": 31,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 31,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 31,
-   "DOUBLE_CHANCE | Double chance": 31,
-   "WINNER_DNB | Draw No Bet": 31,
+   "WINNER_3_WAY | Full-time result": 30,
+   "CORRECT_SCORE | Correct score": 30,
+   "BTTS | Both teams to score": 30,
+   "OVER_UNDER | Over/under 0.5": 30,
+   "OVER_UNDER | Over/under 1.5": 30,
+   "OVER_UNDER | Over/under 2.5": 30,
+   "OVER_UNDER | Over/under 3.5": 30,
+   "OVER_UNDER | Over/under 4.5": 30,
+   "OVER_UNDER | Over/under 5.5": 30,
+   "OVER_UNDER | Over/under 6.5": 30,
+   "WINNER_AND_BTTS | Winner and both teams to score": 30,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 30,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 30,
+   "DOUBLE_CHANCE | Double chance": 30,
    "SCORE_RANGE | Goal range": 30,
+   "WINNER_DNB | Draw No Bet": 30,
    "EXACT_GOALS | Exact goals": 30,
    "ODD_EVEN | Odd or even score": 30,
    "WINNER_AND_OVER | Winner and over/under 1.5": 28,
    "WINNER_AND_OVER | Winner and over/under 3.5": 28,
    "WINNER_AND_OVER | Winner and over/under 4.5": 28,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 22,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 24,
    "HALF_FULL | Half-time/full-time": 20,
    "HIGHEST_SCORING_HALF | Highest scoring half": 20,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 20,
@@ -163,11 +163,15 @@
     "bids": [
      {
       "price": 5988,
-      "quantity": 602646
+      "quantity": 411299
      },
      {
       "price": 5952,
-      "quantity": 1725731
+      "quantity": 387100
+     },
+     {
+      "price": 5917,
+      "quantity": 287307
      },
      {
       "price": 5848,
@@ -181,23 +185,19 @@
     "offers": [
      {
       "price": 6098,
-      "quantity": 411685
+      "quantity": 5108485
      },
      {
-      "price": 6173,
-      "quantity": 11571900
+      "price": 6135,
+      "quantity": 659226
      },
      {
       "price": 6211,
-      "quantity": 504684
+      "quantity": 83624
      },
      {
       "price": 6250,
       "quantity": 2496700
-     },
-     {
-      "price": 6329,
-      "quantity": 83663
      }
     ]
    }
@@ -796,105 +796,105 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35189366719300002,
-   "id": 35189367331600002,
+   "event-id": 35189316313100002,
+   "id": 35189317029700002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-24T11:00:00.000Z",
+   "start": "2026-12-24T12:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": 1,
+   "asian-handicap": "-0.0/0.5",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 104.83185,
-   "lay-overround": 94.98611,
+   "back-overround": 105.49988,
+   "lay-overround": 94.1478,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 70.23816,
+       "available-amount": 9.63414,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.62,
-       "decimal-odds": 1.62,
+       "odds": 1.99,
+       "decimal-odds": 1.99,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 129.3695,
+       "available-amount": 16.63721,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.76,
-       "decimal-odds": 1.76,
+       "odds": 2.24,
+       "decimal-odds": 2.24,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-24T10:48:22.227Z",
-     "event-id": 35189366719300002,
-     "id": 35189367333100002,
-     "market-id": 35189367331600002,
-     "name": "Pattani FC +1.0",
+     "last-price-update-time": "2026-12-24T11:18:34.932Z",
+     "event-id": 35189316313100002,
+     "id": 35189317032000002,
+     "market-id": 35189317029700002,
+     "name": "Al-Jazeera Amman (-0.0/0.5)",
      "status": "open",
-     "handicap": 1,
+     "asian-handicap": "-0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35189366721800002
+     "event-participant-id": 35189316317400002
     },
     {
      "prices": [
       {
-       "available-amount": 48.89853,
+       "available-amount": 9.98659,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.32,
-       "decimal-odds": 2.32,
+       "odds": 1.81,
+       "decimal-odds": 1.81,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 43.54766,
+       "available-amount": 19.01862,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.62,
-       "decimal-odds": 2.62,
+       "odds": 2.02,
+       "decimal-odds": 2.02,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-24T10:48:22.227Z",
-     "event-id": 35189366719300002,
-     "id": 35189367333301002,
-     "market-id": 35189367331600002,
-     "name": "Chonburi -1.0",
+     "last-price-update-time": "2026-12-24T11:18:34.932Z",
+     "event-id": 35189316313100002,
+     "id": 35189317032200002,
+     "market-id": 35189317029700002,
+     "name": "Al-Arabi Irbid (+0.0/0.5)",
      "status": "open",
-     "handicap": -1,
+     "asian-handicap": "+0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35189366722200002
+     "event-participant-id": 35189316317700002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 428,
-   "total | Total": 212,
-   "total | 1st Half Total": 80,
-   "one_x_two | Match Odds": 27,
-   "both_to_score | Both Teams To Score": 27,
-   "correct_score | Correct Score": 27,
-   "other | Double Chance": 27,
-   "other | Draw No Bet": 27,
-   "other | Half-time Result": 18,
+   "handicap | Handicap": 414,
+   "total | Total": 204,
+   "total | 1st Half Total": 77,
+   "one_x_two | Match Odds": 26,
+   "both_to_score | Both Teams To Score": 26,
+   "correct_score | Correct Score": 26,
+   "other | Double Chance": 26,
+   "other | Draw No Bet": 26,
+   "other | Half-time Result": 17,
    "other | Half Time Result": 9,
    "to_qualify | To Qualify": 8,
-   "half_time_full_time | Half Time/Full Time": 6
+   "half_time_full_time | Half Time/Full Time": 5
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-24T10:49:18+00:00",
+  "last_seen_utc": "2026-12-24T11:19:18+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -915,6 +915,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-24T10:49:19+00:00",
+ "finished_utc": "2026-12-24T11:19:18+00:00",
  "refresh_status": "published"
 }
