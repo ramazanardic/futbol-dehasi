@@ -219,7 +219,7 @@ class Ledger:
                             continue
                         if kind == "nesine" and isinstance(row.get("oranlar"), dict):
                             # 17 Ara 2026 öncesi MS + KG oranları yanlış sonuç adıyla yazıldı; dosya değişmez, okurken düzelir
-                            from quantfoot.markets.nesine_deger import ms_kg_duzelt
+                            from quantfoot.markets.nesine_deger import PRE_IY, ms_kg_duzelt
 
                             duz = ms_kg_duzelt(row["oranlar"], row.get("kayit_utc"))
                             # ``ev`` kayıt anında yanlış adlı orandan hesaplandı; motor_p doğru adla yazıldığı için
@@ -230,6 +230,13 @@ class Ledger:
                                     if o != row["oranlar"].get(k) and k in ev and isinstance(mp.get(k), (int, float)):
                                         ev[k] = round(float(o) * float(mp[k]) - 1.0, 4)
                             row["oranlar"] = duz
+                            # 24 Ara 2026 öncesi 30 satırda başka bir üçlü pazar (586, 3) İY sanıldı: o oranlar okunmaz
+                            kimlik = row.get("pazar_kimlik")
+                            if isinstance(kimlik, dict) and kimlik.get("iy") not in (None, PRE_IY):
+                                for alan in ("oranlar", "ev"):
+                                    if isinstance(row.get(alan), dict):
+                                        row[alan] = {k: v for k, v in row[alan].items()
+                                                     if k not in ("İY 1", "İY X", "İY 2")}
                         out.append(row)
             except (OSError, EOFError):
                 self.bad_lines[kind] += 1  # okunamayan dosya (bozuk gzip): sessizce kaybolmasın
