@@ -3,21 +3,28 @@ import datetime as dt
 from quantfoot.data import espn_istatistik as E
 
 
-def _olay(oid, tarih, ev="Al Hilal", dep="Al Nassr", eg=2, dg=1, bitti=True):
-    return {"id": oid, "date": f"{tarih}T18:00Z", "status": {"type": {"completed": bitti}},
-            "competitions": [{"date": f"{tarih}T18:00Z", "status": {"type": {"completed": bitti}}, "competitors": [
+def _durum(bitti=True, ad="STATUS_FULL_TIME"):
+    return {"type": {"completed": bitti, "name": ad if bitti else "STATUS_SCHEDULED"}}
+
+
+def _olay(oid, tarih, ev="Al Hilal", dep="Al Nassr", eg=2, dg=1, bitti=True, ad="STATUS_FULL_TIME"):
+    return {"id": oid, "date": f"{tarih}T18:00Z", "status": _durum(bitti, ad),
+            "competitions": [{"date": f"{tarih}T18:00Z", "status": _durum(bitti, ad), "competitors": [
                 {"homeAway": "home", "score": str(eg), "team": {"id": "1", "displayName": ev}},
                 {"homeAway": "away", "score": str(dg), "team": {"id": "2", "displayName": dep}}]}]}
 
 
-def _ozet(slug="ksa.1", ad="Saudi Pro League", sut=(14, 9), isabet=(6, 3), korner=(7, 4), sari=(2, 3)):
+def _ozet(slug="ksa.1", ad="Saudi Pro League", sut=(14, 9), isabet=(6, 3), korner=(7, 4), sari=(2, 3), faul=12,
+          skor=("2", "1"), ev=(1, 1), dep=(0, 1), durum="STATUS_FULL_TIME"):
     def stats(i):
         return [{"name": "totalShots", "displayValue": str(sut[i])}, {"name": "shotsOnTarget", "displayValue": str(isabet[i])},
                 {"name": "wonCorners", "displayValue": str(korner[i])}, {"name": "yellowCards", "displayValue": str(sari[i])},
-                {"name": "redCards", "displayValue": "0"}, {"name": "foulsCommitted", "displayValue": "12"}]
-    return {"header": {"league": {"slug": slug, "name": ad}, "competitions": [{"competitors": [
-        {"team": {"id": "1"}, "linescores": [{"displayValue": "1"}, {"displayValue": "1"}]},
-        {"team": {"id": "2"}, "linescores": [{"displayValue": "0"}, {"displayValue": "1"}]}]}]},
+                {"name": "redCards", "displayValue": "0"}, {"name": "foulsCommitted", "displayValue": str(faul)}]
+    return {"header": {"league": {"slug": slug, "name": ad}, "competitions": [{"status": _durum(ad=durum), "competitors": [
+        {"homeAway": "home", "score": skor[0], "team": {"id": "1"},
+         "linescores": [{"displayValue": str(x)} for x in ev]},
+        {"homeAway": "away", "score": skor[1], "team": {"id": "2"},
+         "linescores": [{"displayValue": str(x)} for x in dep]}]}]},
         "boxscore": {"teams": [{"team": {"id": "1"}, "statistics": stats(0)}, {"team": {"id": "2"}, "statistics": stats(1)}]}}
 
 
@@ -81,3 +88,62 @@ def test_belirsiz_ad_yanlis_takima_baglanmaz():
     assert a.takim_bul("Spurs") is None  # yalnız alt küme benzerliği, kısa ad
     assert a.takim_bul("Tottenham") == "Tottenham Hotspur"
     assert a.takim_bul("Man Utd") == "Manchester United" and a.takim_bul("Al-Hilal") == "Al Hilal"
+
+
+def test_butun_sayilari_sifir_gelen_mac_istatistiksiz_sayilir(tmp_path):
+    r = E.ozet_satiri(_olay("1", "2026-12-12"), _ozet(sut=(0, 0), isabet=(0, 0), korner=(0, 0), sari=(0, 0), faul=0))
+    assert (r["ev_gol"], r["dep_gol"], r["bitis"]) == (2, 1, "FT") and r["ev_sut"] == r["dep_korner"] == ""
+    # 24 Aralık öncesi yazılmış satır okunurken de temizlenir; kanıtsız ilk yarı bilinmiyor sayılır.
+    yol = tmp_path / "e.csv.gz"
+    eski = E.ozet_satiri(_olay("1", "2026-12-12"), _ozet())
+    E.yaz([{**eski, "bitis": "", **{k: 0.0 for k in E._STAT_SUTUN}, "iy_ev": 0, "iy_dep": 0}], yol)
+    [r] = E.oku(yol)
+    assert r["ev_sut"] == r["iy_ev"] == r["iy_dep"] == "" and r["ev_gol"] == "2"
+
+
+def test_uzatmada_90_dakika_skoru_ve_bitis_yazilir():
+    uzatma = _ozet("esp.copa_del_rey", "Copa del Rey", skor=("2", "4"), ev=(1, 0, 1, 0), dep=(0, 1, 1, 2), durum="STATUS_FINAL_AET")
+    r = E.ozet_satiri(_olay("5", "2026-12-16", eg=2, dg=4, ad="STATUS_FINAL_AET"), uzatma)
+    assert (r["ev_gol"], r["dep_gol"], r["bitis"]) == (1, 1, "AET")
+    assert E.ozet_satiri(_olay("5", "2026-12-16", eg=2, dg=4, ad="STATUS_FINAL_AET"), None) is None
+
+
+def test_onar_yalniz_uzatmaya_gidebilen_eski_satirlari_yeniden_okur(tmp_path):
+    yol = tmp_path / "e.csv.gz"
+    eski = {**E.ozet_satiri(_olay("5", "2026-12-16", eg=2, dg=4), None), "bitis": ""}
+    E.yaz([{**eski, "lig_kodu": "esp.copa_del_rey"}, {**eski, "olay": "6", "lig_kodu": "esp.1"},
+           {**eski, "olay": "7", "lig_kodu": "eng.fa"}], yol)
+    uzatma = _ozet("esp.copa_del_rey", skor=("2", "4"), ev=(1, 0, 1, 0), dep=(0, 1, 1, 2), durum="STATUS_FINAL_AET")
+    istenen = []
+
+    def get(url, params):
+        istenen.append(params["event"])
+        return uzatma if params["event"] == "5" else {"header": {}}
+
+    s = E.onar(yol=yol, get=get, bekle=0)
+    assert sorted(istenen) == ["5", "7"] and s["skoru_degisen"] == s["onarilan"] == s["kanitsiz"] == 1 and s["kalan"] == 0
+    r = {x["olay"]: x for x in E.oku(yol)}
+    assert (r["5"]["ev_gol"], r["5"]["dep_gol"], r["5"]["bitis"]) == ("1", "1", "AET")
+    assert r["6"]["bitis"] == "" and r["7"]["bitis"] == "?"
+    assert E.onar(yol=yol, get=get, bekle=0)["sorulan"] == 0
+
+
+def test_takim_macin_ulkesinde_aranir():
+    """Bülten denetimi (24 Ara 2026): ad bütün dünyada aranınca Ekvador'un Barcelona'sına İspanya'nınki yazılıyordu."""
+    def mac(i, lig, ev, dep="Rakip"):
+        return {**E.ozet_satiri(_olay(str(i), f"2026-11-{i % 28 + 1:02d}", ev, dep), _ozet()), "lig_kodu": lig}
+
+    a = E.Arsiv([mac(1, "esp.1", "Barcelona"), mac(2, "sco.1", "Rangers"), mac(3, "ksa.1", "Al Hilal"),
+                 mac(4, "fifa.friendly", "Chile"), mac(5, "bra.1", "Santos"), mac(6, "mex.1", "Santos", "Toluca"),
+                 mac(7, "conmebol.libertadores", "Santos", "Boca"), mac(8, "club.friendly", "Auckland City"),
+                 mac(9, "ned.1", "NEC Nijmegen"), mac(11, "esp.2", "Deportivo"), mac(10, "caf.champions", "Al Hilal Omdurman")])
+    assert a.takim_bul("Barcelona", "SP1") == a.takim_bul("Barcelona", "İspanya La Liga") == "Barcelona"
+    assert a.takim_bul("Barcelona (Ekv)", "Libertadores Kupası") is None
+    assert a.takim_bul("Carrick Rangers", "Kuzey İrlanda Premiership") is None
+    assert a.takim_bul("U. Chile", "Şili Kupası") is None and a.takim_bul("NEC", "Uganda Premier Ligi") is None
+    assert a.takim_bul("AL Hilal (Sdn)", "Afrika (CAF) Şampiyonlar Ligi") != "Al Hilal"  # Suudi kulüp
+    assert a.takim_bul("Auckland City", "Yeni Zelanda Premiership") == "Auckland City"  # ülkesi bilinmiyor, ad tek
+    assert a.takim_bul("Deportivo Maritimo", "İspanya 3. Federasyon") is None
+    assert a.takim_bul("Santos") is None  # iki ülkede geçiyor, lig verilmedi
+    assert [r["olay"] for r, _ in a.maclari("Santos", "Santos", "Brezilya Serie A")] == ["7", "5"]
+    assert [r["olay"] for r, _ in a.maclari("Santos", "Santos", "Meksika P. Ligi")] == ["6"]

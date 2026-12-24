@@ -25,7 +25,7 @@ import pandas as pd
 from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity
 from quantfoot.data.fixture_time import fixture_time
 from quantfoot.data.match_dossier import select_named_fixture
-from quantfoot.data.sezon import season_code, season_start
+from quantfoot.data.sezon import lig_sezon_baslangici, season_code
 from quantfoot.paths import REPO_ROOT
 
 log = logging.getLogger(__name__)
@@ -146,25 +146,24 @@ def load_understat_xg(data_root: Path | str = REPO_ROOT / "data", before_day: dt
     return df.sort_values("_dt", kind="stable").reset_index(drop=True)
 
 
-def load_elo_map(data_root: Path | str = REPO_ROOT / "data") -> dict[str, float]:
-    path = Path(data_root) / "clubelo_fallback.json"
-    if not path.is_file():
-        return {}
-    try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
-    except Exception:  # noqa: BLE001
-        return {}
-    if isinstance(raw, dict):
-        if isinstance(raw.get("ratings"), dict):
-            return {str(k): float(v) for k, v in raw["ratings"].items() if isinstance(v, (int, float))}
-        out: dict[str, float] = {}
-        for k, v in raw.items():
-            if isinstance(v, (int, float)):
-                out[str(k)] = float(v)
-            elif isinstance(v, dict) and isinstance(v.get("elo"), (int, float)):
-                out[str(k)] = float(v["elo"])
-        return out
-    return {}
+def load_real_xg(data_root: Path | str = REPO_ROOT / "data", before_day: dt.date | None = None) -> pd.DataFrame:
+    """Son ``UNDERSTAT_LOOKBACK_DAYS`` günün gerçek xG'si: Understat, yoksa football-data (``HxG/AxG``)."""
+    from quantfoot.data.xg_arsiv import FD_XG_FILE, read_fd_xg
+
+    us = load_understat_xg(data_root, before_day)
+    fd = pd.DataFrame(read_fd_xg(Path(data_root) / "xg" / FD_XG_FILE.name))
+    if not fd.empty:
+        fd = pd.DataFrame({"_dt": pd.to_datetime(fd["tarih"], errors="coerce", utc=True).dt.normalize(), "div": fd["div"],
+                           "home": fd["ev"], "away": fd["dep"], "home_xg": fd["ev_xg"], "away_xg": fd["dep_xg"]}).dropna()
+        if before_day is not None:
+            start = before_day - dt.timedelta(days=UNDERSTAT_LOOKBACK_DAYS)
+            fd = fd[(fd["_dt"].dt.date >= start) & (fd["_dt"].dt.date < before_day)]
+    parts = [x for x in (us, fd) if not x.empty]
+    if not parts:
+        return pd.DataFrame()
+    both = pd.concat([p[["_dt", "div", "home", "away", "home_xg", "away_xg"]] for p in parts], ignore_index=True)
+    return (both.drop_duplicates(["_dt", "div", "home", "away"], keep="first")
+            .sort_values("_dt", kind="stable").reset_index(drop=True))
 
 
 def match_archive_team(name: str, pool: Sequence[str] | set[str], min_sim: float = 0.82) -> str | None:
@@ -473,8 +472,7 @@ def build_auto_research(
     rfef_index = rfef_fixture_evidence.load(root, day, now) if verified_bulletin else {}
     archive_day = legacy_archive_day(day, now)
     df = load_archive_history(root, before_day=archive_day)
-    xg_df = load_understat_xg(root, before_day=archive_day)
-    season_dt = season_start(day)
+    xg_df = load_real_xg(root, before_day=archive_day)
     today_iso = day.isoformat()
 
     espn_events: list[dict[str, Any]] = []
@@ -516,6 +514,7 @@ def build_auto_research(
                 div, h_arc, a_arc = linked
                 history_df = engine_groups[div].reindex(columns=_EMPTY_COLS)
                 supplemental = True
+        season_dt = lig_sezon_baslangici(div, day)
         hg = _team_games(history_df, h_arc) if h_arc else pd.DataFrame()
         ag = _team_games(history_df, a_arc) if a_arc else pd.DataFrame()
 
@@ -588,7 +587,7 @@ def build_auto_research(
                         f"{m.away} {ar['sira']}. ({ar['o']}M {ar['p']}P, {ar['av']:+d}); lider {tbl[0]['team']} {tbl[0]['p']}P"
                     )
 
-        # Gol beklentisi (Understat xG yoksa şut/isabet vekili + piyasa beklentisi)
+        # Gol beklentisi (gerçek xG yoksa şut/isabet vekili + piyasa beklentisi)
         xg_parts = []
         if not is_dhj and div and h_arc and a_arc and not xg_df.empty:
             linked_xg = xg_df[xg_df["div"] == div]
@@ -597,9 +596,9 @@ def build_auto_research(
                 if len(subx) >= 3:
                     xgf = np.where(subx["home"] == tm_x, subx["home_xg"], subx["away_xg"]).mean()
                     xga = np.where(subx["home"] == tm_x, subx["away_xg"], subx["home_xg"]).mean()
-                    xg_parts.append(f"{lbl} son {len(subx)} Understat xG {xgf:.2f} / xGA {xga:.2f}")
+                    xg_parts.append(f"{lbl} son {len(subx)} gerçek xG {xgf:.2f} / xGA {xga:.2f}")
             if xg_parts:
-                sources.append(f"Understat xG arşivi - data/xg/understat_maclar.csv.gz - son {UNDERSTAT_LOOKBACK_DAYS} gün")
+                sources.append(f"Gerçek xG arşivi (Understat, football-data) - data/xg/ - son {UNDERSTAT_LOOKBACK_DAYS} gün")
         if not xg_parts:
             sh_parts = []
             for lbl, g_side in ((m.home, hg), (m.away, ag)):
@@ -664,7 +663,8 @@ def build_auto_research(
 
         # matches.csv dışındaki ligler (ve korner/kart/faul) için ESPN maç özeti arşivi; yalnız maç gününden önceki maçlar
         if espn_arsiv is not None and ("korner_kart_faul" not in heads or "lig_istatistik" not in heads):
-            ek = espn_istatistik.arastirma_basliklari(espn_arsiv, m.home, m.away, archive_day)
+            ek = espn_istatistik.arastirma_basliklari(
+                espn_arsiv, m.home, m.away, archive_day, getattr(m, "nesine_lig", None) or m.league)
             for k, v in ek.items():
                 heads.setdefault(k, v)
             if ek:
@@ -678,61 +678,3 @@ def build_auto_research(
         kadro_out[m.key] = {"tm_absences": tm_absences, "teams": team_meta}
 
     return auto_out, kadro_out
-
-
-def unpriced_first_engine_probs(
-    home: str,
-    away: str,
-    league: str | None,
-    day: dt.date,
-    df: pd.DataFrame,
-    elo_map: Mapping[str, float],
-) -> dict[str, float] | None:
-    """Keskin fiyatı olmayan bülten maçı için İlk Motor (takım gol ortalamaları + varsa Elo) olasılıkları.
-
-    Yalnız her iki takım da arşivde bulunduğunda ve en az 4 maçı olduğunda ``MS 1/X/2``, ``2.5 Üst``, ``KG Var``
-    olasılıklarını döndürür; sonuçlar ``Model tahmini`` olarak etiketlenir.
-    """
-    from quantfoot.models.kapanis_motoru import DEFAULT_RHO, _grid, market_probabilities
-
-    h_arc, a_arc, div = _resolve_teams(df, home, away, league)
-    if not h_arc or not a_arc:
-        return None
-    hg = _team_games(df, h_arc)
-    ag = _team_games(df, a_arc)
-    if len(hg) < 4 or len(ag) < 4:
-        return None
-    sub_lg = df[df["Division"] == div] if div else pd.DataFrame()
-    base_df = sub_lg.tail(400) if len(sub_lg) >= 30 else df.tail(3000)
-    lg_h = float(base_df["FTHome"].mean()) if not base_df.empty else 1.45
-    lg_a = float(base_df["FTAway"].mean()) if not base_df.empty else 1.15
-    lg_avg = max(0.7, 0.5 * (lg_h + lg_a))
-
-    def _decay_rates(g: pd.DataFrame) -> tuple[float, float]:
-        tail = g.tail(25)
-        days_ago = np.array([max(0, (day - d.date()).days) for d in tail["MatchDate"]], dtype=float)
-        w = np.exp(-days_ago / 180.0)
-        gf = float((w * tail["gf"].to_numpy(float)).sum() / w.sum())
-        ga = float((w * tail["ga"].to_numpy(float)).sum() / w.sum())
-        # Küçük örneklemde lig ortalamasına yumuşak büzülme (k=6 maç)
-        n = float(len(tail))
-        gf_s = (n * gf + 6.0 * lg_avg) / (n + 6.0)
-        ga_s = (n * ga + 6.0 * lg_avg) / (n + 6.0)
-        return gf_s, ga_s
-
-    h_att, h_def = _decay_rates(hg)
-    a_att, a_def = _decay_rates(ag)
-    lh = max(0.20, min(4.2, lg_h * (h_att / lg_avg) * (a_def / lg_avg)))
-    la = max(0.20, min(4.2, lg_a * (a_att / lg_avg) * (h_def / lg_avg)))
-
-    eh = elo_map.get(h_arc) or elo_map.get(home)
-    ea = elo_map.get(a_arc) or elo_map.get(away)
-    if eh is not None and ea is not None:
-        diff = float(eh) - float(ea)
-        tilt = math.exp(max(-0.35, min(0.35, diff / 800.0)))
-        lh *= tilt
-        la /= tilt
-
-    grid = _grid(np.array([lh]), np.array([la]), DEFAULT_RHO)
-    probs = market_probabilities(grid)
-    return {k: float(probs[k][0]) for k in ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var")}

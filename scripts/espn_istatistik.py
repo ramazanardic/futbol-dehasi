@@ -28,6 +28,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bitis", type=dt.date.fromisoformat)
     ap.add_argument("--dosya", type=Path, default=E.DOSYA)
     ap.add_argument("--en-fazla", type=int, default=None, help="en fazla kaç yeni maç")
+    ap.add_argument("--onar", type=int, default=0, metavar="N",
+                    help="90 dakika skoru bilinmeyen eski kupa/eleme maçlarından en çok N tanesini yeniden oku")
     a = ap.parse_args(argv)
     bugun = dt.datetime.now(dt.timezone.utc).date()
     bitis = a.bitis or bugun
@@ -37,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"ESPN istatistik arşivi {baslangic}…{bitis}: {once} → {sayac['toplam']} maç; {sayac}")
     if sayac["gun"] and sayac["gun_okunamadi"] == sayac["gun"]:
         print("::warning::ESPN skor tablosu hiçbir gün okunamadı; arşiv değişmedi.")
+    if a.onar:
+        print(f"Eski kupa ve eleme satırları: {E.onar(yol=a.dosya, en_fazla=a.onar)}")
     return 0
 
 

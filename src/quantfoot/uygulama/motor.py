@@ -513,7 +513,8 @@ def arastirma_paketi(mac: Any, day: dt.date, now: dt.datetime, *, ag: bool = Tru
     hit = auto.get(mac.key) or {}
     bas = dict(hit.get("arastirma") or {})
     kaynaklar = list(hit.get("kaynaklar") or [])
-    ek = {k: v for k, v in takim_arastirmasi.basliklar(mac.home, mac.away, day, ag=ag).items()
+    ek = {k: v for k, v in takim_arastirmasi.basliklar(
+              mac.home, mac.away, day, ag=ag, lig=getattr(mac, "nesine_lig", None) or mac.league).items()
           if not gm._research_found(str(bas.get(k) or "").strip())}
     if ek:
         bas.update(ek)
