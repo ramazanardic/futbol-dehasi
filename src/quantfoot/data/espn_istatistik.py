@@ -30,6 +30,7 @@ from typing import Any, Callable, Iterable, Mapping
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.paths import REPO_ROOT
 from quantfoot.data.ad_anahtari import ascii_katla
+from quantfoot.data.espn_lig import mac_kitasi, mac_ligi
 from quantfoot.data.ulke import kita, lig_ulkesi, parantez_ulkesi, yarisma_ulkesi
 
 DOSYA = REPO_ROOT / "data" / "arsiv" / "espn_istatistik.csv.gz"
@@ -275,6 +276,10 @@ def _kelimeler(ad: str) -> set[str]:
     return {k[:3] for k in re.findall(r"[a-z0-9]+", duz) if len(k) >= 3 and k not in {"club", "the", "united", "city"}}
 
 
+def _tam_kelime(ad: str) -> set[str]:
+    return {k for k in re.findall(r"[a-z0-9]+", ascii_katla(ad)) if len(k) >= 4 and k not in {"club", "united", "city", "town"}}
+
+
 class Arsiv:
     """Arşivi bir kez okuyup takım adı dizini kurar; sorgular ``once`` gününden önceki maçlarla sınırlıdır (sızıntı yok)."""
 
@@ -284,7 +289,7 @@ class Arsiv:
         for r in self.satirlar:
             for yon in ("ev", "dep"):
                 self.takimlar.setdefault(r.get(yon, ""), []).append((r, yon))
-        self._bul_onbellek: dict[tuple[str, str | None, bool], str | None] = {}
+        self._bul_onbellek: dict[tuple[str, str | None, bool, frozenset[str] | None], str | None] = {}
         self.milli = {t for t, rows in self.takimlar.items() if any(_MILLI.search(r.get("lig_kodu", "")) for r, _ in rows)}
         # takım adı -> ulusal lig ya da kupalarda oynadığı ülkeler; yalnız kıta kupası ya da hazırlık maçı olanda boş
         self.ulkeler = {t: {u for r, _ in rows if (u := yarisma_ulkesi(r.get("lig_kodu", "")))} for t, rows in self.takimlar.items()}
@@ -311,12 +316,13 @@ class Arsiv:
 
         ``lig`` maçın ligidir (Nesine adı ya da football-data kodu): ülkesi biliniyorsa yalnız o ülkede oynayan kulüpler
         adaydır ("Barcelona (Ekv)" İspanya'nın Barcelona'sı, "U. Chile" Şili milli takımı değildir). Ülke bilinmiyorsa
-        (kıta kupası, hazırlık) birden çok ülkede geçen ad belirsizdir.
+        (kıta kupası, hazırlık) birden çok ülkede geçen ad belirsizdir; kıta kupasında başka kıtanın kulübü aday olmaz.
 
         Tam/takma ad eşleşmesi (1,0) tek ise kabul edilir. Benzerlik 0,9 ve üstü kabul edilir; yalnız alt küme eşleşmesi (0,88: "Tottenham" ~ "Tottenham Hotspur") en az
         6 harfli adda kabul edilir. Bu iki durumda ikinci en iyi aday 0,85'e ulaşıyorsa ad belirsiz sayılır.
         """
         ulke = mac_ulkesi(ad, lig)
+        kupa_kitasi = None if ulke else mac_kitasi(lig)
         kulup = ulke is not None or bool(_KITA_KULUP.search(ascii_katla(lig or "")))
 
         def uygun(t: str) -> bool:
@@ -324,12 +330,13 @@ class Arsiv:
             if kulup and not u and t in self.milli:
                 return False
             if not ulke:
-                return len(u) < 2
+                return len(u) < 2 and (kupa_kitasi is None or (u <= kupa_kitasi if u else all(
+                    kupa_kitasi & (kita(r["lig_kodu"]) or kupa_kitasi) for r, _ in self.takimlar[t])))
             return ulke in u if u else all(ulke in (kita(r["lig_kodu"]) or {ulke}) for r, _ in self.takimlar[t])
 
         if ad in self.takimlar and uygun(ad):
             return ad
-        anahtar = (ad, ulke, kulup)
+        anahtar = (ad, ulke, kulup, kupa_kitasi)
         if anahtar not in self._bul_onbellek:
             from quantfoot.data.fixture_identity import fixture_similarity
 
@@ -347,8 +354,11 @@ class Arsiv:
             sonuc = sec(t for t in adaylar if t and uygun(t))
             if sonuc and ascii_katla(sonuc) in _GENEL and ascii_katla(yalin) != ascii_katla(sonuc):
                 sonuc = None  # "Deportivo Maritimo", "Deportivo" (La Coruña) değildir
-            # Ülkesi arşivden bilinmeyen aday (yalnız hazırlık/kıta maçı): bütün kulüpler içinde de tek olmalı.
-            if ulke and sonuc and not self.ulkeler[sonuc] and sec(t for t in adaylar if t and t not in self.milli) != sonuc:
+            # Ülkesi arşivden bilinmeyen aday (yalnız hazırlık/kıta maçı): ad ya da bir kelimesi harfi harfine tutmalı ("AL Rayan"
+            # Suudi, "Al-Rayyan SC" Katar) ve ad bütün kulüpler içinde de tek olmalı.
+            if ulke and sonuc and not self.ulkeler[sonuc] and (
+                    (fixture_similarity(yalin, sonuc) < .99 and not _tam_kelime(yalin) & _tam_kelime(sonuc))
+                    or sec(t for t in adaylar if t and t not in self.milli) != sonuc):
                 sonuc = None
             self._bul_onbellek[anahtar] = sonuc
         return self._bul_onbellek[anahtar]
@@ -401,14 +411,16 @@ def _f(x: float | None) -> str:
 
 
 def arastirma_basliklari(arsiv: Arsiv, ev: str, dep: str, gun: dt.date, lig: str | None = None) -> dict[str, str]:
-    """``korner_kart_faul`` ve ``lig_istatistik`` başlıkları için ESPN arşivi metni; veri yoksa boş sözlük."""
+    """``korner_kart_faul`` ve ``lig_istatistik`` başlıkları için ESPN arşivi metni; veri yoksa boş sözlük.
+
+    Lig istatistiği yalnız maçın kendi yarışmasındandır (``lig``); takımın son oynadığı kupadan alınmaz.
+    """
     out: dict[str, str] = {}
-    parcalar, lig_kodu = [], None
+    parcalar, lig_kodu = [], mac_ligi(lig)
     for ad in (ev, dep):
         o = arsiv.takim_ortalamalari(ad, gun, lig=lig)
         if not o:
             continue
-        lig_kodu = lig_kodu or o["lig_kodu"]
         parcalar.append(f"{o['takim']} son {o['n']} maç (son {o['son_tarih']}), yaptığı/rakibin yaptığı ortalama: "
                         f"şut {_f(o['sut_yap'])}/{_f(o['sut_yen'])}, isabetli {_f(o['isabet_yap'])}/{_f(o['isabet_yen'])}, "
                         f"korner {_f(o['korner_yap'])}/{_f(o['korner_yen'])}, kart adedi {_f(o['kart_yap'])}/{_f(o['kart_yen'])}, "

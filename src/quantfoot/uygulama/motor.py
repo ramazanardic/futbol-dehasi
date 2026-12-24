@@ -529,22 +529,24 @@ ARASTIRMA_SIRASI = ("form", "ic_dis", "lig_durumu", "aralarindaki", "sakat_cezal
                     "taktik_eslesme", "oran_hareketi")
 
 
-def arastirma_paketi(mac: Any, day: dt.date, now: dt.datetime, *, ag: bool = True) -> dict[str, Any]:
+def arastirma_paketi(mac: Any, day: dt.date, now: dt.datetime, *, ag: bool = True,
+                     lig: str | None = None) -> dict[str, Any]:
     """``oto_arastirma.build_auto_research``: yerel arşivden form, iç/dış, lig durumu, aralarındaki maçlar;
     FPL'den Premier Lig sakatları; ESPN'den hakem, stat, açıklandıysa ilk 11 ve haberler. Boş kalan başlıkları
     ``takim_arastirmasi`` (devreler, oyuncular, muhtemel eksikler, hedef, seri) doldurur; varsa ``yapay_zeka``
-    kaydındaki haberler dolu başlığın da sonuna eklenir (gerçek ceza haberi, tahmini eksik listesinin altında kalmasın)."""
+    kaydındaki haberler dolu başlığın da sonuna eklenir (gerçek ceza haberi, tahmini eksik listesinin altında kalmasın).
+    ``lig``: maç kaydında lig yoksa ESPN arşivindeki takım ve lig için kullanılacak lig adı ya da arşiv kodu."""
     from quantfoot.data import takim_arastirmasi
     from quantfoot.data.oto_arastirma import build_auto_research
     from quantfoot.uygulama import yapay_zeka
 
     gm = _gm()
-    auto, _ = build_auto_research([mac], day, now, allow_network=ag)
+    auto, _ = build_auto_research([mac], day, now, allow_network=ag, lig_adlari={mac.key: lig} if lig else None)
     hit = auto.get(mac.key) or {}
     bas = dict(hit.get("arastirma") or {})
     kaynaklar = list(hit.get("kaynaklar") or [])
     ek = {k: v for k, v in takim_arastirmasi.basliklar(
-              mac.home, mac.away, day, ag=ag, lig=getattr(mac, "nesine_lig", None) or mac.league).items()
+              mac.home, mac.away, day, ag=ag, lig=getattr(mac, "nesine_lig", None) or mac.league or lig).items()
           if not gm._research_found(str(bas.get(k) or "").strip())}
     if ek:
         bas.update(ek)
@@ -636,7 +638,7 @@ def fiyatli_analiz(day: dt.date, anahtar: str, now: dt.datetime | None = None, *
 
     _bildir(ilerleme, "arastirma", "basladi")
     try:
-        arastirma = arastirma_paketi(m, day, now, ag=ag)
+        arastirma = arastirma_paketi(m, day, now, ag=ag, lig=lig)
         _bildir(ilerleme, "arastirma", "tamam")
     except Exception as exc:  # noqa: BLE001 - araştırma düşerse olasılıklar yine gösterilir
         arastirma = {"basliklar": [], "kaynaklar": [], "bulunan": 0, "toplam": 0,
@@ -773,7 +775,7 @@ def ilk_motor_analiz(ev: str, dep: str, day: dt.date, now: dt.datetime | None = 
                    source="İlk Motor", x12=[], ou25=None)
     _bildir(ilerleme, "arastirma", "basladi")
     try:
-        arastirma = arastirma_paketi(mac, day, now, ag=ag)
+        arastirma = arastirma_paketi(mac, day, now, ag=ag, lig=lig or div)
         _bildir(ilerleme, "arastirma", "tamam")
     except Exception as exc:  # noqa: BLE001
         arastirma = {"basliklar": [], "kaynaklar": [], "bulunan": 0, "toplam": 0,

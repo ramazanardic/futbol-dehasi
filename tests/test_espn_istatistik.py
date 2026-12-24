@@ -1,6 +1,10 @@
 import datetime as dt
 
+import pytest
+
 from quantfoot.data import espn_istatistik as E
+from quantfoot.data.espn_lig import _KUPA, _adlar, mac_kitasi, mac_ligi
+from quantfoot.data.ulke import lig_ulkesi, yarisma_ulkesi
 
 
 def _durum(bitti=True, ad="STATUS_FULL_TIME"):
@@ -75,7 +79,7 @@ def test_arsiv_basliklari_yalniz_onceki_maclar(tmp_path):
     once = arsiv.takim_ortalamalari("Al Hilal", dt.date(2026, 11, 5))
     assert once["n"] == 4 and once["son_tarih"] == "2026-11-04"  # 5 Kasım ve sonrası kullanılmaz
     assert arsiv.takim_ortalamalari("Al Hilal", dt.date(2026, 11, 3)) is None  # 3 maçtan az
-    h = E.arastirma_basliklari(arsiv, "Al Hilal", "Bilinmeyen FC", dt.date(2026, 12, 1))
+    h = E.arastirma_basliklari(arsiv, "Al Hilal", "Bilinmeyen FC", dt.date(2026, 12, 1), "Suudi Arabistan Pro Lig")
     assert "Al Hilal son 10 maç" in h["korner_kart_faul"] and "kart adedi" in h["korner_kart_faul"]
     assert h["lig_istatistik"].startswith("Saudi Pro League (20 maç") and "korner 11.0" in h["lig_istatistik"]
     assert E.arastirma_basliklari(arsiv, "Yok FC", "Hiç FC", dt.date(2026, 12, 1)) == {}
@@ -147,3 +151,75 @@ def test_takim_macin_ulkesinde_aranir():
     assert a.takim_bul("Santos") is None  # iki ülkede geçiyor, lig verilmedi
     assert [r["olay"] for r, _ in a.maclari("Santos", "Santos", "Brezilya Serie A")] == ["7", "5"]
     assert [r["olay"] for r, _ in a.maclari("Santos", "Santos", "Meksika P. Ligi")] == ["6"]
+
+
+GUN = dt.date(2026, 12, 24)
+
+
+def _maclar(ev, lig, n=4, *, gun_once=10, korner=(7, 4)):
+    """``ev`` takımının ``lig`` yarışmasında ``n`` istatistikli maçı; en yenisi ``gun_once`` gün önce."""
+    return [E.ozet_satiri(_olay(f"{ev}-{lig}-{i}", (GUN - dt.timedelta(days=gun_once + i)).isoformat(), ev, f"Rakip {i}"),
+                          _ozet(lig, lig, korner=korner)) for i in range(n)]
+
+
+@pytest.fixture(scope="module")
+def dunya():
+    """Gerçek arşivde yanlış eşleşen adların oynadığı yarışmalarla küçük arşiv."""
+    return E.Arsiv(sum((_maclar(t, lig) for t, lig in (
+        ("Al Ittihad", "ksa.1"), ("Al Ittihad", "afc.champions"), ("Sport", "bra.2"), ("Egypt", "caf.nations"),
+        ("Al-Rayyan SC", "afc.cup"), ("Al Ain", "afc.champions"), ("Al Ahly", "caf.champions"), ("Rijeka", "uefa.europa"),
+        ("Goztepe", "tur.1"), ("Besiktas", "tur.1"), ("Besiktas", "uefa.europa"), ("Kocaelispor", "tur.1"),
+    )), []))
+
+
+@pytest.mark.parametrize("ad, yanlis, ligler", [
+    ("El-Ittihad", "Al Ittihad", ("Mısır Premier Lig", "Afrika (CAF) Konfederasyon Kupası")),
+    ("Modern Sport FC", "Sport", ("Mısır Premier Lig", "Afrika (CAF) Konfederasyon Kupası")),
+    ("Telecom Egypt", "Egypt", ("Mısır 2. Lig",)),
+    ("AL Rayan", "Al-Rayyan SC", ("Suudi Arabistan 2. Lig, 1. Grup",)),
+])
+def test_baska_ulkenin_takimina_baglanmaz(dunya, ad, yanlis, ligler):
+    assert yanlis in dunya.takimlar
+    for lig in ligler:
+        assert dunya.takim_bul(ad, lig) is None and dunya.takim_ortalamalari(ad, GUN, lig=lig) is None
+        assert "korner_kart_faul" not in E.arastirma_basliklari(dunya, ad, "Bilinmeyen", GUN, lig)
+
+
+@pytest.mark.parametrize("ad, takim", [("Göztepe", "Goztepe"), ("Beşiktaş", "Besiktas"), ("Kocaelispor", "Kocaelispor")])
+def test_dogru_eslesme_surer(dunya, ad, takim):
+    for lig in ("Türkiye Süper Ligi", "T1", "Türkiye Kupası"):
+        assert dunya.takim_bul(ad, lig) == takim
+        assert f"{takim} son" in E.arastirma_basliklari(dunya, ad, "Bilinmeyen", GUN, lig)["korner_kart_faul"]
+
+
+def test_yalniz_kita_kupasindan_bilinen_dogru_takim_surer(dunya):
+    assert dunya.takim_bul("HNK Rijeka", "Hırvatistan 1. HNL") == "Rijeka"
+    assert dunya.takim_bul("Al Ain FC", "BAE - Arap Körfez Ligi") == "Al Ain"
+    assert dunya.takim_bul("Beşiktaş", "UEFA Avrupa Ligi") == "Besiktas"
+    assert dunya.takim_bul("Al Ahly", "Afrika (CAF) Şampiyonlar Ligi") == "Al Ahly"
+
+
+def test_lig_istatistigi_kupadan_degil_macin_liginden():
+    a = E.Arsiv(_maclar("Besiktas", "tur.1", 20, gun_once=30, korner=(6, 4))
+                + _maclar("Besiktas", "uefa.europa", 20, gun_once=1, korner=(1, 1))
+                + _maclar("Ratchaburi FC", "afc.cup", 20, gun_once=1))
+    assert a.takim_ortalamalari("Besiktas", GUN)["lig_kodu"] == "uefa.europa"  # son maçı kupada
+
+    def lig(ev, etiket):
+        return E.arastirma_basliklari(a, ev, "Bilinmeyen", GUN, etiket).get("lig_istatistik")
+
+    assert lig("Beşiktaş", "Türkiye Süper Ligi").startswith("tur.1 (20 maç") and "korner 10.0" in lig("Beşiktaş", "T1")
+    assert lig("Beşiktaş", "UEFA Avrupa Ligi").startswith("uefa.europa (20 maç")
+    assert lig("Beşiktaş", "Türkiye Kupası") is None and lig("Beşiktaş", None) is None
+    assert "Ratchaburi FC son" in E.arastirma_basliklari(a, "Ratchaburi", "Bilinmeyen", GUN, "Tayland 1. Lig")["korner_kart_faul"]
+    assert lig("Ratchaburi", "Tayland 1. Lig") is None
+
+
+def test_macin_yarismasi_ve_kitasi():
+    assert mac_ligi("E0") == "eng.1" and mac_ligi("espn/nca.1") == "nca.1"
+    assert mac_ligi("İskoçya Lig Kupası") == "sco.cis"  # LEAGUES bunu SC0'a bağlar
+    assert mac_ligi("Danimarka Kupası") is mac_ligi("Tayland 1. Lig") is mac_ligi("") is mac_ligi(None) is None
+    assert "egy" in mac_kitasi("Afrika (CAF) Şampiyonlar Ligi") and "ksa" in mac_kitasi("AFC Şampiyonlar Ligi 2")
+    assert "tur" in mac_kitasi("UEFA Avrupa Ligi") and mac_kitasi("Türkiye Süper Ligi") is mac_kitasi("Hazırlık") is None
+    for ad, kod in {**_adlar(), **_KUPA}.items():  # yarışma, adındaki ülkeyle çelişmez
+        assert None in (lig_ulkesi(ad), yarisma_ulkesi(kod)) or lig_ulkesi(ad) == yarisma_ulkesi(kod), ad

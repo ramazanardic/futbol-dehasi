@@ -458,11 +458,13 @@ def build_auto_research(
     allow_network: bool = True,
     engine_groups: dict | None = None,
     verified_bulletin: dict | None = None,
+    lig_adlari: Mapping[str, str] | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     """Maç listesi için otomatik ön araştırma (``arastirma_girdileri``) ve ``kadro_kontrol`` payload'ları üretir.
 
     Dönen ilk sözlük ``{match.key: {"arastirma": {...}, "kaynaklar": [...]}}``,
-    ikincisi ``{match.key: kadro_research_dict}`` biçimindedir.
+    ikincisi ``{match.key: kadro_research_dict}`` biçimindedir. ``lig_adlari`` (maç anahtarı -> lig), maç kaydında lig
+    yoksa ESPN arşivi başlıklarında kullanılır.
     """
     matches = [m for m in matches if not is_women_match(m.league, m.home, m.away)]
     if not matches:
@@ -665,7 +667,8 @@ def build_auto_research(
         # matches.csv dışındaki ligler (ve korner/kart/faul) için ESPN maç özeti arşivi; yalnız maç gününden önceki maçlar
         if espn_arsiv is not None and ("korner_kart_faul" not in heads or "lig_istatistik" not in heads):
             ek = espn_istatistik.arastirma_basliklari(
-                espn_arsiv, m.home, m.away, archive_day, getattr(m, "nesine_lig", None) or m.league)
+                espn_arsiv, m.home, m.away, archive_day,
+                getattr(m, "nesine_lig", None) or m.league or (lig_adlari or {}).get(m.key))
             for k, v in ek.items():
                 heads.setdefault(k, v)
             if ek:
