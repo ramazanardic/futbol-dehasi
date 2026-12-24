@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-24T05:34:18+00:00.
-Maç öncesi tahmin 1503, doğrulanmış sonuç 1341.
+Son kayıt turu (UTC) 2026-12-24T06:35:09+00:00.
+Maç öncesi tahmin 1504, doğrulanmış sonuç 1341.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0075, gün kümeli bootstrap 95% aralığı -0.0312 / +0.0296, 176 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1222; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1223; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -47,8 +47,8 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Üst | 1.81 | 2.15 | +18.78% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Alt | 1.58 | 1.31 | -17.09% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | KG Yok | 1.75 | 1.47 | -16.00% |
+| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | MS 2 | 2.47 | 2.83 | +14.57% |
+| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | Hnd(-1) 1 | 4.01 | 3.47 | -13.47% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Alt | 1.44 | 1.28 | -11.11% |
+| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | 2Y 2 | 2.75 | 3.04 | +10.55% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | Hnd(-1) 1 | 3.42 | 3.76 | +9.94% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | 2Y X | 2.20 | 1.99 | -9.55% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | 2Y 2 | 2.96 | 3.23 | +9.12% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | MS X | 2.80 | 2.56 | -8.57% |
