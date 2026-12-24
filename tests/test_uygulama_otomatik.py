@@ -325,3 +325,80 @@ def test_ham_python_hatasi_gosterilmez_gunluge_yazilir(tmp_path, monkeypatch):
     assert "Liste hazırlanamadı" in gunluk and "KeyError" in gunluk
     msg = yollar.anlasilir_hata(LookupError("Maç güncel fiyat listesinde yok."), "Analiz")
     assert msg == "Maç güncel fiyat listesinde yok."
+
+
+# ------------------------------------------------------------------------------------------------ yeni kodla yeniden açılma
+def _kod_iter(bot: Path) -> None:
+    (bot / "src").mkdir(exist_ok=True)
+    (bot / "src" / "kod.py").write_text("yeni = 1\n", encoding="utf-8")
+    _git(bot, "add", "src")
+    _git(bot, "commit", "-q", "-m", "feat")
+    _git(bot, "push", "-q", "origin", "HEAD:main")
+
+
+@pytest.fixture
+def acilabilir(depolar, monkeypatch):
+    _, bot, _ = depolar
+    api, hesaplanan, pencere = _api_hesapsiz(monkeypatch)
+    pencere.kapandi = 0
+    pencere.destroy = lambda: setattr(pencere, "kapandi", pencere.kapandi + 1)
+    monkeypatch.setattr(otomatik, "kod_calisir", lambda: True)
+    monkeypatch.setattr(otomatik, "bosta_sn", lambda: 0.0)
+    api._kod_sha = api._git_al().bas()
+    return bot, api, hesaplanan, pencere
+
+
+def test_yalniz_veri_gelince_uygulama_yeniden_acilmaz(acilabilir):
+    bot, api, hesaplanan, pencere = acilabilir
+    _bot_iter(bot, "2\n")
+    api._guncelleme_turu("acilis")
+    assert not api._kod_bekliyor and not api._yeniden_ac and pencere.kapandi == 0 and len(hesaplanan) == 2
+
+
+def test_acilista_yeni_kod_gelince_liste_hesaplanmadan_yeniden_acilir(acilabilir):
+    bot, api, hesaplanan, pencere = acilabilir
+    _kod_iter(bot)
+    api._guncelleme_turu("acilis")
+    assert api._yeniden_ac and pencere.kapandi == 1 and hesaplanan == []
+
+
+def test_acik_uygulama_bilgisayar_bosta_ve_analiz_yokken_yeniden_acilir(acilabilir, monkeypatch):
+    bot, api, hesaplanan, pencere = acilabilir
+    _kod_iter(bot)
+    api._guncelleme_turu("aralik")
+    assert "Yeni sürüm indi" in api.otomatik_durum()["mesaj"] and len(hesaplanan) == 2
+    _bot_iter(bot, "3\n")  # ardından gelen veri commit'i bekleyen kodu unutturmaz
+    api._guncelleme_turu("aralik")
+    assert api._kod_bekliyor and not api._acilma_vakti(None) and pencere.kapandi == 0
+    monkeypatch.setattr(otomatik, "bosta_sn", lambda: otomatik.BOSTA_SN + 1.0)
+    api._kullanici_isi = 1
+    assert not api._acilma_vakti(None) and not api._acilma_vakti("acilis")
+    api._kullanici_isi = 0
+    assert api._acilma_vakti(None)
+
+
+def test_bozuk_surum_acik_uygulamayi_kapatmaz(acilabilir, monkeypatch):
+    bot, api, hesaplanan, pencere = acilabilir
+    monkeypatch.setattr(otomatik, "kod_calisir", lambda: False)
+    _kod_iter(bot)
+    api._guncelleme_turu("acilis")
+    assert pencere.kapandi == 0 and not api._yeniden_ac and not api._kod_bekliyor and len(hesaplanan) == 2
+    assert "eski sürümle" in api.otomatik_durum()["mesaj"]
+
+
+def test_yeniden_baslatmada_once_tek_ornek_kilidi_birakilir(monkeypatch):
+    from types import SimpleNamespace
+
+    from quantfoot.uygulama import pencere as pencere_mod
+
+    olaylar = []
+    k32 = SimpleNamespace(CloseHandle=lambda t: olaylar.append(("kapat", t)))
+    monkeypatch.setattr(pencere_mod, "ctypes", SimpleNamespace(windll=SimpleNamespace(kernel32=k32)))
+    monkeypatch.setattr(pencere_mod.subprocess, "Popen", lambda a, **k: olaylar.append(("ac", Path(a[1]).name)))
+    monkeypatch.setattr(pencere_mod, "_tutamak", 7)
+    pencere_mod.yeniden_baslat()
+    assert olaylar == [("kapat", 7), ("ac", "uygulama_baslat.pyw")] and pencere_mod._tutamak is None
+
+
+def test_bosta_suresi_okunur():
+    assert otomatik.bosta_sn() >= 0

@@ -1,0 +1,61 @@
+{
+ "aciklama": "Fiyatlı maçlarda maç başına en emin tek tahminin geçmiş isabeti (scripts/emin_dilimleri.py). Uygulama gösterim için okur; olasılığı değiştirmez.",
+ "uretim": "2026-12-24",
+ "lig": 22,
+ "mac": 50373,
+ "donem": [
+  "2020-07-01",
+  "2026-12-21"
+ ],
+ "dilimler": [
+  {
+   "alt": 0.5,
+   "ust": 0.6,
+   "n": 30707,
+   "tahmin": 0.5617,
+   "gercek": 0.5654,
+   "aralik": [
+    0.5599,
+    0.5709
+   ]
+  },
+  {
+   "alt": 0.6,
+   "ust": 0.7,
+   "n": 14980,
+   "tahmin": 0.6363,
+   "gercek": 0.642,
+   "aralik": [
+    0.6343,
+    0.6496
+   ]
+  },
+  {
+   "alt": 0.7,
+   "ust": 0.8,
+   "n": 3267,
+   "tahmin": 0.7411,
+   "gercek": 0.7505,
+   "aralik": [
+    0.7354,
+    0.7651
+   ]
+  },
+  {
+   "alt": 0.8,
+   "ust": 1.0,
+   "n": 1419,
+   "tahmin": 0.8465,
+   "gercek": 0.8478,
+   "aralik": [
+    0.8282,
+    0.8655
+   ]
+  }
+ ],
+ "gunun_ilk5": {
+  "gun": 569,
+  "ortalama_dogru": 3.93,
+  "besi_birden": 0.3181
+ }
+}

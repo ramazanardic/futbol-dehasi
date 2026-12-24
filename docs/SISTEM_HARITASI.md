@@ -149,8 +149,9 @@ Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz.
    ve motorun değerli seçimi alınan oranla yazılır; okunamazsa nedeni `calisma.jsonl`'a düşer. Eşleşen maçın Nesine
    oranları (MS, 2,5, İY, İY/MS) motorun aynı andaki olasılığı, adil oranı ve EV'siyle, oran ya da taze
    keskin fiyatla motor olasılığı değiştikçe `nesine.jsonl`'a eklenir; İY ve İY/MS'te Yarı Motoru'nun ≥ %5 avantaj gördüğü seçimler `yari_deger` türüyle seçimlere
-   girer. İY ve İY/MS pazarları bülten kimliğiyle değil oranlarla tanınır (İY/MS'in maç sonu toplamı Nesine MS'ini,
-   İY'nin olasılıkları İY/MS'in ilk yarı toplamını tutmalı); seçilen kimlik satıra, bültendeki 3 ve 9 seçenekli
+   girer. İY ve İY/MS pazarları resmî bülten kimliğiyle (7 ve 5) okunur; oranlar yalnız sağlamadır (İY/MS'in maç sonu
+   toplamı Nesine MS'ini, İY de MS'yi ve varsa İY/MS'in ilk yarı toplamını tutmalı, tutmayan pazar yazılmaz). İY/MS
+   kapalıyken İY yine okunur; kimlik satıra, bültendeki 3 ve 9 seçenekli
    pazarlar `calisma.jsonl`'a yazılır. Her çalışmada `reports/ileri_kayit/son_oranlar.json` baştan yazılır: 24 saat
    içinde başlayacak her maçın güncel açık oranları ve pazarların açık/kapalı durumu.
 2. **sonuc:** başlamasının üstünden en az 90 dakika geçen maçlar bitmiş ESPN maçlarıyla ad + başlama saatiyle eşlenir; doğrulanmış 90 dakika
@@ -184,7 +185,9 @@ okur, yalnız değişeni aynı defter biçiminde `tahminler/oran_kaydi/` altına
 `data/nesine_kayit/` altına GitHub'a da gönderir (haftalık karne kullanır). Kurulum: `docs/ORAN_KAYDI.md`.
 Bilgisayardaki zamanlanmış görev Aralık 2026'dan beri kapalı; kayıt yalnız elle çalıştırılınca büyür.
 Her turda `scripts/ev_toplama.py` de çalışır: Nesine'nin kendi sonuç akışından maç sonu ve ilk yarı skorları ile
-kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` altına yazılıp aynı commit'le gönderilir.
+kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` altına yazılıp aynı commit'le gönderilir. Bu görev kapalıyken
+de sonuçlar eksik kalmaz: `scripts/ileri_kayit.py`, ESPN'de bulunmayan ve Nesine kodu olan maçın skorunu aynı akıştan
+okur; akış okunamazsa `GENEL.md` günü yazar.
 
 [14 Aralık 2026 sonuç denetimi ve araştırma dalları](SONUC_DENETIMI_2026_12_14.md)
 

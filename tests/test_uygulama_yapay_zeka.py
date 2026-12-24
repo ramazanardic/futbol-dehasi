@@ -152,3 +152,27 @@ def test_koprude_ayar_kapaliysa_calismaz_hata_gunluge_yazilir(monkeypatch):
     api.ayar_degistir("yapay_zeka", True)
     api._yapay_zeka(_mac())
     assert len(cagri) == 1
+
+
+@pytest.mark.parametrize("metin, kalan", [
+    ("La Viena hakkında bilgi yok.", ""),
+    ("Al-Nasr Dubai oyuncu bilgisi bulunmamaktadır.", ""),
+    ("Alajuelense için mali sorun haberi yok.", ""),
+    ("Sakatlıklarla ilgili herhangi bir bilgi verilmediği için durum belirsizdir.", ""),
+    ("Maç Arab Contractors Stadium'da oynanacak; hava ve zemin hakkında bilgi yok.",
+     "Maç Arab Contractors Stadium'da oynanacak"),
+    ("Gaziantep için Trivante Stewart sakat; Balıkesirspor için vaka yok", "Gaziantep için Trivante Stewart sakat; Balıkesirspor için vaka yok"),
+    ("Kaptan kadroda yok; bu maçta oynamayacak.", "Kaptan kadroda yok; bu maçta oynamayacak."),
+    ("Kulüp sitesinde kadro bilgisi bulunmaktadır.", "Kulüp sitesinde kadro bilgisi bulunmaktadır."),
+])
+def test_bilgi_yok_cumlesi_bulgu_sayilmaz_gercek_bilgi_kalir(metin, kalan):
+    assert [b["metin"] for b in yapay_zeka.ayikla(_yanit(metin=metin), [_haber()])] == ([kalan] if kalan else [])
+
+
+def test_eski_kayittaki_bilgi_yok_cumlesi_de_gosterilmez():
+    assert yapay_zeka.arastir(_mac(), NOW, topla=lambda *a: [_haber()], sor=lambda m, k: _yanit())
+    yol = yapay_zeka._yol("m1")
+    kayit = json.loads(yol.read_text(encoding="utf-8"))
+    kayit["bilgiler"].append({**kayit["bilgiler"][0], "baslik": "hava_zemin", "metin": "Hava durumu hakkında bilgi yok."})
+    yol.write_text(json.dumps(kayit), encoding="utf-8")
+    assert list(yapay_zeka.basliklar("m1")[0]) == ["sakat_cezali"]
