@@ -46,13 +46,19 @@ MAX_KICKOFF_GAP_H = MAX_GAP_MINUTES / 60
 
 PRE_MS, PRE_OU25 = 1, 12  # Nesine bülten pazar kimlikleri (MS, 2,5 Alt/Üst)
 
-# İY ve İY/MS pazarları kimlikle değil oranların kendisiyle tanınır: kimlikleri bu repoda hiç doğrulanmadı ve
-# yanlış kimlik sessizce yanlış oran yazdırır. İY/MS: N 1..9 olan, sırası 1/1 1/X 1/2 X/1 X/X X/2 2/1 2/X 2/2
-# kabul edildiğinde maç sonu toplamları Nesine MS'iyle örtüşen pazar. İY: N 1..3 olan, olasılıkları İY/MS'in ilk yarı
-# toplamlarıyla örtüşen pazar. Birden çok aday varsa en iyi örtüşen seçilir; seçilen kimlik satıra yazılır.
+# İY ve İY/MS pazarları resmî kimlikleriyle okunur (``data/nesine_pazarlar.json``: 7 = 1. Yarı Sonucu, 5 = İlk
+# Yarı/Maç Sonucu). Oranlar yalnız sağlamadır: kimlik ya da seçenek sırası değişirse pazar hiç yazılmaz. Eskiden İY
+# "oranı en çok benzeyen üçlü pazar" diye seçiliyordu ve dengeli maçlarda 586 (ev sahibi hangi yarıda daha çok gol
+# atar) İY sanılabiliyordu; İY/MS yoksa İY de atılıyordu.
+PRE_IYMS, PRE_IY = 5, 7
 HTFT_ORDER = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 IYMS_TOL = 0.07   # MS toplamı farkı; yanlış sıra X'te ~0,12+ fark verir
 IY_TOL = 0.05     # İY olasılıkları ile İY/MS ilk yarı toplamı farkı
+# İY ile MS arasındaki kaba tutarlılık (12-19 Aralık 2026 ham kaydı, 1.312 maçta 12.020 İY oranı): ev payının
+# (1/(1+2)) farkı −0,10…+0,06, beraberliğin MS'ye göre fazlası +0,09…+0,22 arasında. Sınırlar bunların dışında kalır.
+IY_PAY_TOL = 0.15
+IY_X_FAZLA = (0.04, 0.30)
+IY_TOPLAM = (1.0, 1.35)  # Σ(1/oran); kayıtta 1,07–1,25 (çifte şans ~2,5)
 
 
 MS_KG_SIRASI = ("MS 1 + KG Var", "MS 1 + KG Yok", "MS X + KG Var", "MS X + KG Yok", "MS 2 + KG Var", "MS 2 + KG Yok")
@@ -445,47 +451,43 @@ def _both(odds: list[float]) -> list[list[float]]:
     return [devig_power(odds) or prop, prop]
 
 
+def _iy_tutarli(o3: list[float], ms_odds: list[float]) -> bool:
+    """Üçlü oran bu maçın ilk yarı sonucu olabilir mi: ev payı MS'ye yakın, beraberlik MS'dekinden belirgin yüksek."""
+    if not IY_TOPLAM[0] <= sum(1.0 / o for o in o3) <= IY_TOPLAM[1]:
+        return False
+    h, m = ([v / sum(inv) for v in inv] for inv in ([1.0 / o for o in o3], [1.0 / o for o in ms_odds]))
+    return (abs(h[0] / (h[0] + h[2]) - m[0] / (m[0] + m[2])) <= IY_PAY_TOL
+            and IY_X_FAZLA[0] <= h[1] - m[1] <= IY_X_FAZLA[1])
+
+
 def half_markets(markets: Iterable[tuple[Any, Mapping[Any, float | None]]],
                  ms_odds: Mapping[str, float]) -> tuple[dict[str, float], dict[str, Any]]:
-    """Maçın açık pazarlarından İY ve İY/MS oranları ({"İY 1": .., "İY/MS 2/1": ..}) ve seçilen pazar kimlikleri.
+    """Maçın açık pazarlarından İY ve İY/MS oranları ({"İY 1": .., "İY/MS 2/1": ..}) ve pazar kimlikleri.
 
-    Tanıma oranlarla yapılır (yukarıdaki not). MS yoksa ya da örtüşen pazar yoksa boş döner.
+    Pazar resmî kimliğiyle bulunur; İY/MS'nin MS toplamı ve İY'nin İY/MS'ye (varsa) ve MS'ye uyumu sağlamadır, tutmayan
+    pazar yazılmaz. İY/MS kapalı ya da yoksa İY yine okunur. MS yoksa boş döner.
     """
     trio = [ms_odds.get(k) for k in ("MS 1", "MS X", "MS 2")]
     if not all(trio):
         return {}, {}
-    ms_ps = _both([float(o) for o in trio])  # type: ignore[arg-type]
-    markets = list(markets)
-    best9 = None
-    for mtid, oc in markets:
-        o9 = _full(oc, 9)
-        if not o9:
-            continue
-        for p9, ms_p in zip(_both(o9), ms_ps):
-            ft = [sum(p9[i] for i in range(9) if i % 3 == j) for j in range(3)]  # j: 1, X, 2
-            gap = max(abs(a - b) for a, b in zip(ft, ms_p))
-            if gap <= IYMS_TOL and (best9 is None or gap < best9[0]):
-                best9 = (gap, mtid, o9)
-    if best9 is None:
-        return {}, {}
-    _g, mtid9, o9 = best9
-    hts = [[sum(p9[3 * j: 3 * j + 3]) for j in range(3)] for p9 in _both(o9)]
-    out = {f"İY/MS {k}": round(o, 2) for k, o in zip(HTFT_ORDER, o9)}
-    ids: dict[str, Any] = {"iyms": mtid9}
-    best3 = None
-    for mtid, oc in markets:
-        if mtid in (PRE_MS, mtid9, 3, 8, 9, 10, 48):
-            continue
-        o3 = _full(oc, 3)
-        if not o3:
-            continue
-        for p3, ht in zip(_both(o3), hts):
-            gap = max(abs(a - b) for a, b in zip(p3, ht))
-            if gap <= IY_TOL and (best3 is None or gap < best3[0]):
-                best3 = (gap, mtid, o3)
-    if best3 is not None:
-        out.update({"İY 1": round(best3[2][0], 2), "İY X": round(best3[2][1], 2), "İY 2": round(best3[2][2], 2)})
-        ids["iy"] = best3[1]
+    ms = [float(o) for o in trio]  # type: ignore[arg-type]
+    by_id = dict(markets)
+    out: dict[str, float] = {}
+    ids: dict[str, Any] = {}
+    o9 = _full(by_id.get(PRE_IYMS) or {}, 9)
+    if o9:
+        gap = min(max(abs(sum(p9[j::3]) - ms_p[j]) for j in range(3)) for p9, ms_p in zip(_both(o9), _both(ms)))
+        if gap > IYMS_TOL:
+            o9 = None
+    if o9:
+        out.update({f"İY/MS {k}": round(o, 2) for k, o in zip(HTFT_ORDER, o9)})
+        ids["iyms"] = PRE_IYMS
+    o3 = _full(by_id.get(PRE_IY) or {}, 3)
+    if o3 and _iy_tutarli(o3, ms):
+        if not o9 or min(max(abs(sum(p9[3 * j: 3 * j + 3]) - p3[j]) for j in range(3))
+                         for p9, p3 in zip(_both(o9), _both(o3))) <= IY_TOL:
+            out.update({"İY 1": round(o3[0], 2), "İY X": round(o3[1], 2), "İY 2": round(o3[2], 2)})
+            ids["iy"] = PRE_IY
     return out, ids
 
 

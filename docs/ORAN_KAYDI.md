@@ -2,6 +2,8 @@
 
 > **Not (Aralık 2026):** Bilgisayardaki "Nesine oran kaydi" zamanlanmış görevi kapatıldı; `data/nesine_kayit/`
 > artık büyümüyor. Script ve `scripts/ev_toplama.py` duruyor, gerekirse aşağıdaki komutlarla elle çalıştırılabilir.
+> Maç sonuçları bu göreve bağlı değil: ESPN'de bulunmayan maçın sonucunu saatlik `ileri-kayit` işi Nesine'nin sonuç
+> akışından kendisi okur.
 
 `scripts/oran_kaydi.py`, Nesine bülteninin MS, 2,5 Alt/Üst, İY ve İY/MS oranlarını birkaç dakikada bir okur ve yalnız
 **değişen** oranları yazar. GitHub işleri saatte bir çalışır ve gecikebilir; Nesine oranı gün içinde değişir. Bu

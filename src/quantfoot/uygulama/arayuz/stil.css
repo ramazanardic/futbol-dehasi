@@ -103,6 +103,11 @@ h2.bolum { font-weight: 800; font-size: 22px; margin: 0 0 14px; letter-spacing: 
 .ok { color: var(--yer); font-weight: 800; }
 .satir:hover .ok { color: var(--kobalt); }
 .uyari-isaret { color: var(--fusya); }
+.emin-not { margin: 18px 0 0; max-width: 90ch; color: var(--gri); }
+.emin-gecmis { font-size: 15px; color: var(--kobalt); font-weight: 700; }
+.ek.emin { grid-template-columns: 1fr auto; }
+.ek.emin .deger { font-size: 17px; }
+.ek .lig-adi { grid-column: 1 / -1; max-width: 150px; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* iki yönlü karşılaştırma: sol kobalt, orta iz, sağ fuşya */
 .kiyas { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 12px; }
@@ -363,6 +368,7 @@ h2.bolum { font-weight: 800; font-size: 22px; margin: 0 0 14px; letter-spacing: 
   .kunye-sag { gap: 12px; }
   #tarih-etiketi { display: none; }  /* tarih sayfa başlığının üstündeki kategori satırında da yazıyor */
   .satir { grid-template-columns: 54px minmax(150px, 1fr) minmax(250px, 1.1fr) minmax(150px, 1fr) 120px 16px; gap: 16px; }
+  .ek .lig-adi { max-width: 120px; }
   .izgara { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 36px 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
