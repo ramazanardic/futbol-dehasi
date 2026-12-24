@@ -74,6 +74,7 @@ _FIXTURE_NAME_ALIASES = {
     "inter milano": "internazionale", "sporting": "sporting cp", "sporting lisbon": "sporting cp",
     "sp lisbon": "sporting cp", "gyori eto": "wkw eto gyor", "ofi crete": "ofi", "willem ii tilburg": "willem ii",
     "racing santander": "real racing",
+    "cologne": "koln", "fc cologne": "koln",  # ESPN adı
 }
 
 

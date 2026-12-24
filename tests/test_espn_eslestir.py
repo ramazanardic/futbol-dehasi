@@ -39,3 +39,12 @@ def test_parse_day_events_keeps_only_finished():
 
 
 
+
+
+def test_match_event_knows_espn_name_of_koln():
+    ko = "2026-12-19T14:30:00+00:00"
+    events = [_ev("1", "Mainz", "FC Cologne", "2026-12-19T14:30Z")]
+    assert si.match_event(_fixture("Mainz", "Köln", ko), events)["id"] == "1"
+    assert si.match_event(_fixture("Mainz", "1. FC Köln", ko), events)["id"] == "1"
+    for other in ("Fortuna Köln", "Viktoria Köln"):
+        assert si.match_event(_fixture("Mainz", other, ko), events) is None

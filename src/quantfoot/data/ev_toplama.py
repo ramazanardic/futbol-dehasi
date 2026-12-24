@@ -350,14 +350,19 @@ DURUM = {"MS": "FT", "FT": "FT", "UZT": "AET", "AET": "AET", "PEN": "PEN"}
 
 
 def sonuc_kanitlari(kok: Path | str = DEFAULT_KOK) -> dict[str, dict[str, Any]]:
+    """Kayıtlı Nesine sonuç satırlarının kanıtları (``kanitlar``)."""
+    return kanitlar(satirlar(kok, SONUC))
+
+
+def kanitlar(rows: Iterable[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
     """Nesine kodu -> çelişkisiz bitmiş maç skoru (90 dk ve varsa ilk yarı).
 
-    Aynı kod için farklı skor görülürse kod tamamen dışarıda kalır. ``ilk_gorulme`` skorun bilgisayarda ilk
+    Aynı kod için farklı skor görülürse kod tamamen dışarıda kalır. ``ilk_gorulme`` skorun ilk
     okunduğu andır; değerlendirme bu andan önce sonucu bilinmiş saymaz.
     """
     kanit: dict[str, dict[str, Any]] = {}
     celiski: set[str] = set()
-    for r in satirlar(kok, SONUC):
+    for r in rows:
         ms, durum = r.get("ms"), DURUM.get(str(r.get("st") or "").strip())
         if durum is None or not isinstance(ms, list) or excluded(r) or excluded(
                 {"home": r.get("home"), "away": r.get("away"), "league": r.get("lig")}):
