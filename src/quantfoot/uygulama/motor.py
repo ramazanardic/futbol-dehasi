@@ -364,6 +364,14 @@ def gun_listesi(day: dt.date, now: dt.datetime | None = None, *, referans: Path 
             "baslamis": ctx.skipped_started, "kapsam_disi": elenen, "maclar": satirlar, "adimlar": adimlar}
 
 
+def emin_dilimleri() -> dict[str, Any] | None:
+    """"En emin" sıralamasında gösterilen geçmiş isabet (``scripts/emin_dilimleri.py`` üretir)."""
+    try:
+        return json.loads((ROOT / "data" / "calibration" / "emin_dilimleri.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 # ---------------------------------------------------------------------------------------------------- karne
 def karne_notlari() -> dict[str, dict[str, Any]]:
     """``scripts/pazar_karnesi.py`` arşiv ölçümünden pazar başına kalibrasyon özeti (varsa)."""

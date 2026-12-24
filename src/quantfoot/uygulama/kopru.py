@@ -79,7 +79,8 @@ class Api:
                 "simdi_utc": now.isoformat(timespec="seconds"), "fiyat_dosyasi_utc": meta,
                 "marka_klasoru": ayar.get("marka_klasoru"),
                 "marka_var": (yollar.Path(ayar.get("marka_klasoru") or "") / "logolar").is_dir(),
-                "karne": motor.karne_notlari().get("_ozet"), "durum": self.otomatik_durum()}
+                "karne": motor.karne_notlari().get("_ozet"), "emin": motor.emin_dilimleri(),
+                "durum": self.otomatik_durum()}
 
     # ------------------------------------------------------------------------------------------ günün listesi
     def _liste_yolu(self, gun: str):
