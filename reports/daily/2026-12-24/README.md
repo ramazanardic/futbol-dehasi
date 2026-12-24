@@ -9,7 +9,7 @@
 | [arastirma.json](arastirma.json) | Araştırma notları, makinenin okuyacağı biçimde. 46 kayıt var; 5'i aynı maçın ikinci adıdır. |
 | [kapsam.json](kapsam.json) | Hangi başlığın kaç kayıtta bulunamadığı. |
 
-Verilerin alındığı saatler (TSİ): Nesine oranları 09:40, global fiyatlar 05:18–09:32, web araştırması 09:30–09:52.
+Verilerin alındığı saatler (TSİ): Nesine oranları 09:40 (rapor.md 09:55), global fiyatlar 05:18–09:32, web araştırması 09:30–09:52.
 
 ## Değerli seçimler
 
