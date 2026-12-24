@@ -1,4 +1,4 @@
-"""Nesine İY ve İY/MS oranları: oranlarla tanınır, ileri kayda motor olasılığı ve adil oranla girer (ağsız)."""
+"""Nesine İY ve İY/MS oranları: resmî pazar kimliğiyle okunur, oranlarla sağlanır, ileri kayda motor olasılığı ve adil oranla girer (ağsız)."""
 
 from __future__ import annotations
 
@@ -48,15 +48,36 @@ def _payload(ms=MS, iyms=None, iy=None, mtid9=5, mtid3=7, extra=()):
 
 
 # ------------------------------------------------------------------------------------------------ bülten
-def test_half_markets_found_by_odds_not_by_id():
+def test_half_markets_are_read_by_official_id():
+    adlar = json.loads((ROOT / "src/quantfoot/data/nesine_pazarlar.json").read_text(encoding="utf-8"))
+    assert adlar[str(nd.PRE_IY)]["title"] == "1. Yarı Sonucu"
+    assert list(adlar[str(nd.PRE_IYMS)]["outcomes"].values()) == [k.replace("0", "X") for k in nd.HTFT_ORDER]
     o9, o3 = _half_odds()
-    # Çifte şans (3 seçenek) tuzak; kimlikler bilerek alışılmadık.
-    trap = {"MTID": 3, "MS": 1, "OCA": _oca([1.35, 1.30, 1.55])}
-    [m] = nd.parse_prebulten(_payload(mtid9=91, mtid3=93, extra=(trap,)))
+    # 586 (ev sahibi hangi yarıda daha çok gol atar) İY/MS'nin ilk yarı toplamına gerçek İY'den daha yakın: tuzak.
+    inv = [1 / o for o in o9]
+    yakin = [round(1.10 ** -1 / (sum(inv[3 * j: 3 * j + 3]) / sum(inv)), 2) for j in range(3)]
+    trap = {"MTID": 586, "MS": 1, "OCA": _oca(yakin)}
+    [m] = nd.parse_prebulten(_payload(extra=(trap,)))
     assert m["odds"] == {"MS 1": 2.30, "MS X": 3.40, "MS 2": 2.90, "2,5 Alt": 1.80, "2,5 Üst": 1.95}
-    assert m["yari_mtid"] == {"iyms": 91, "iy": 93}
+    assert m["yari_mtid"] == {"iyms": 5, "iy": 7}
     assert m["yari_odds"]["İY/MS 2/1"] == o9[6] and m["yari_odds"]["İY/MS 1/0"] == o9[1]
     assert [m["yari_odds"][k] for k in ("İY 1", "İY X", "İY 2")] == o3
+    # Gerçek İY pazarı askıdaysa 586 onun yerine geçmez.
+    payload = _payload(extra=(trap,))
+    payload["sg"]["EA"][0]["MA"][3]["MS"] = 0
+    [m] = nd.parse_prebulten(payload)
+    assert not any(k in m["yari_odds"] for k in ("İY 1", "İY X", "İY 2")) and m["durum"]["İY"] == "kapalı"
+
+
+@pytest.mark.parametrize("ms", [(1.25, 6.5, 11.0), (2.30, 3.40, 2.90), (4.5, 3.9, 1.75)])
+def test_first_half_result_is_kept_when_htft_market_is_missing(ms):
+    _, o3 = _half_odds(ms)
+    ms_odds = dict(zip(("MS 1", "MS X", "MS 2"), ms))
+    yari, ids = nd.half_markets([(7, dict(enumerate(o3, 1)))], ms_odds)
+    assert ids == {"iy": 7} and list(yari.values()) == o3
+    # Kimlik başka bir pazara geçerse (çifte şans, MS'nin kendisi) sağlama pazarı düşürür.
+    for bozuk in ([1.35, 1.30, 1.55], list(ms)):
+        assert nd.half_markets([(7, dict(enumerate(bozuk, 1)))], ms_odds) == ({}, {})
 
 
 @pytest.mark.parametrize("ms", [(1.25, 6.5, 11.0), (2.30, 3.40, 2.90), (4.5, 3.9, 1.75), (1.08, 12.0, 26.0)])
@@ -123,6 +144,18 @@ def test_nesine_odds_rows_carry_motor_fair_odds_and_only_grow_on_change(tmp_path
     assert S.kaydet(led, _refs(), T0 + dt.timedelta(hours=2),
                     nd.parse_prebulten(_payload(iyms=o9)))["nesine_oran"] == 1
     assert next(tmp_path.glob("*/nesine.jsonl")).read_text(encoding="utf-8").startswith(first)
+
+
+def test_old_rows_with_another_market_as_first_half_are_not_read(tmp_path):
+    oranlar = {"MS 1": 2.3, "İY 1": 3.59, "İY X": 1.84, "İY 2": 2.65, "2Y 1": 3.0}
+    satir = {"id": "a", "kickoff_utc": KO, "kayit_utc": "2026-12-18T10:00:00+00:00", "oranlar": oranlar,
+             "ev": {"MS 1": -0.1, "İY X": 0.01}, "motor_p": {"MS 1": 0.4}}
+    led = IK.Ledger(tmp_path)
+    led.append("nesine", [{**satir, "pazar_kimlik": {"iyms": 5, "iy": 586}},
+                          {**satir, "id": "b", "pazar_kimlik": {"iyms": 5, "iy": 7}}, {**satir, "id": "c"}])
+    a, b, c = led.read("nesine")
+    assert set(a["oranlar"]) == {"MS 1", "2Y 1"} and set(a["ev"]) == {"MS 1"}
+    assert b["oranlar"] == c["oranlar"] == oranlar
 
 
 def _events(day):
