@@ -142,7 +142,8 @@ Bu tablo dışında zamanlanmış iş yoktur (`tests/test_is_takvimi.py` denetle
 
 ## 8. İleriye dönük kayıt (motorun gerçek başarısı)
 
-Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz. `scripts/ileri_kayit.py`
+Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz. Hatalı olduğu anlaşılan seçim silinmez:
+`evaluation/ileri_kayit.py` içindeki `GECERSIZ_SECIMLER` listesine nedeniyle yazılır ve karnelere girmez. `scripts/ileri_kayit.py`
 (`ileri-kayit` iş akışı, saatte bir) üç adım çalıştırır:
 
 1. **kaydet:** `references.json`'da başlamasına 12 saatten az kalan ve kaydı olmayan her maç için o anki keskin fiyat
