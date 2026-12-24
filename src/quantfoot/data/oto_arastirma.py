@@ -377,6 +377,7 @@ def _fetch_espn_summary(event_id: Any) -> dict[str, Any] | None:
 
 ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary"
 HABER_GUN = 7
+ILK11_KESIN = "Açıklanan ilk 11"  # yalnız ESPN'in yayımladığı kadronun başlığı böyle başlar
 HABER_EN_FAZLA = 4
 
 
@@ -407,7 +408,7 @@ def espn_ozet_basliklari(summary: Mapping[str, Any] | None, now: dt.datetime) ->
             dizilis = f" ({r['formation']})" if r.get("formation") else ""
             satirlar.append(f"{ad}{dizilis}: {', '.join(isimler[:11])}")
     if len(satirlar) == 2:
-        out["muhtemel_11"] = f"Açıklanan ilk 11 (ESPN, {now:%Y-%m-%d %H:%M} UTC kontrol): " + " | ".join(satirlar)
+        out["muhtemel_11"] = f"{ILK11_KESIN} (ESPN, {now:%Y-%m-%d %H:%M} UTC kontrol): " + " | ".join(satirlar)
     if not takimlar:
         for c in (((summary.get("header") or {}).get("competitions") or [{}])[0].get("competitors") or []):
             ad = str(((c or {}).get("team") or {}).get("displayName") or "").strip()

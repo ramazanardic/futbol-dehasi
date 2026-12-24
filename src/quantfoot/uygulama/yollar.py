@@ -106,5 +106,16 @@ def ayar_kaydet(**degisen: Any) -> dict[str, Any]:
     return veri
 
 
+def uzak_veri_klasoru() -> Path:
+    """Dal ilerletilemeyince uzaktan okunan veri dosyalarının klasörü (``data/uzak_veri.al``)."""
+    return durum_klasoru() / "uzak_veri"
+
+
+def veri_dosyasi(goreli: str, yerel: Path | None = None) -> Path:
+    """Uzaktan okunmuş kopya varsa o, yoksa depodaki dosya. Kopya, dal yeniden ilerleyince silinir."""
+    kopya = uzak_veri_klasoru() / goreli
+    return kopya if kopya.is_file() else (yerel or REPO_ROOT / goreli)
+
+
 def depo_koku() -> Path:
     return REPO_ROOT
