@@ -486,12 +486,12 @@ def piyasa(r: Mapping[str, Any]) -> dict[str, float]:
 
 
 def adil(r: Mapping[str, Any]) -> dict[str, float]:
-    """Nesine marjı power devig ile atılmış olasılıklar (grup grup)."""
+    """Nesine marjı orantılı yöntemle atılmış olasılıklar (grup grup)."""
     m = piyasa(r)
     out: dict[str, float] = {}
     for prefix in (("MS ",), ("2.5 ",), ("İY 1", "İY X", "İY 2"), ("İY/MS ",)):
         keys = [k for k in m if k.startswith(prefix)]
-        if keys and (p := IK.devig_power([m[k] for k in keys])):
+        if keys and (p := IK.nesine_adil([m[k] for k in keys])):
             out.update(dict(zip(keys, p)))
     return out
 

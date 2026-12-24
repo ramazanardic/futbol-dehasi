@@ -85,6 +85,7 @@ def test_closing_is_last_row_before_kickoff_and_fair_by_group():
     f = NK.adil(by_kod[101])
     assert abs(sum(v for k, v in f.items() if k.startswith("İY/MS")) - 1) < 1e-6
     assert abs(f["2.5 Üst"] + f["2.5 Alt"] - 1) < 1e-6
+    assert abs(f["MS 1"] - (1 / 2.0) / (1 / 2.0 + 1 / m["MS X"] + 1 / m["MS 2"])) < 1e-9  # orantılı, Power değil
 
 
 def test_hourly_rows_convert():

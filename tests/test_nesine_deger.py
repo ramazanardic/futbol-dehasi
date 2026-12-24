@@ -61,6 +61,15 @@ def test_devig_power_sums_to_one_and_keeps_longshot():
     assert abs(sum(p) - 1) < 1e-9 and p[2] > 0.005
 
 
+def test_nesine_margin_is_removed_proportionally():
+    odds = [1.16, 4.18, 6.82]  # Nesine'nin gerçek MS üçlüsü, payı ~%25
+    p = nd.nesine_adil(odds)
+    assert abs(sum(p) - 1) < 1e-12
+    assert all(abs(p[i] / p[0] - odds[0] / odds[i]) < 1e-12 for i in (1, 2))
+    assert p[0] < nd.devig_power(odds)[0]  # Power favoriyi şişirir
+    assert nd.nesine_adil([1.0, 2.0]) is None and nd.nesine_adil([float("nan"), 2.0]) is None
+
+
 def test_value_bets_lists_only_edges_above_threshold():
     rows = nd.value_bets(nd.parse_prebulten(_payload()), [_ref()], now=NOW)
     sels = {r["selection"]: r for r in rows}

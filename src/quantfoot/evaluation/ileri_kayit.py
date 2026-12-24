@@ -480,6 +480,13 @@ def devig_power(odds: Sequence[float]) -> list[float] | None:
     return _dp(odds)
 
 
+def nesine_adil(odds: Sequence[float]) -> list[float] | None:
+    """Nesine oranının marjsız olasılıkları (orantılı; gerekçe ``nesine_deger.nesine_adil``)."""
+    from quantfoot.markets.nesine_deger import nesine_adil as _na
+
+    return _na(odds)
+
+
 def norm_market(name: str) -> str:
     """Nesine yazımı "2,5 Üst" -> "2.5 Üst"."""
     return str(name).replace(",", ".").strip()

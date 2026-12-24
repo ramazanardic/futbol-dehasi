@@ -14,7 +14,8 @@ sabahı okunmak üzere ``haftalik-karne`` iş akışı üretir.
 - Hafta: maçın başlama saatine göre (TSİ). Uyarıların haftası da maç saatine göredir.
 - Nesine kapanış yaklaşımı: maç saatinden önceki son doğrulanabilen bülten gözlemi. Yalnız seçimden sonra
   ve başlamaya en çok 20 dakika kala görülmüş açık pazar ölçülür. Daha eski gözlem kapanış sayılmaz.
-  Oran farkı = alınan oran / gözlenen Nesine oranı − 1; Nesine CLV = alınan oran × marjsız olasılık − 1.
+  Oran farkı = alınan oran / gözlenen Nesine oranı − 1; Nesine CLV = alınan oran × marjsız olasılık − 1
+  (Nesine payı orantılı yöntemle çıkarılır: ``nesine_deger.nesine_adil``).
 """
 
 from __future__ import annotations
@@ -187,7 +188,7 @@ def nesine_kapanis_ekle(picks: Sequence[Mapping[str, Any]], sik: Iterable[Mappin
             continue
         keys = next(keys for _, keys in PAZAR_GRUPLARI if sel.startswith(keys))
         family = [k for k in odds if k.startswith(keys)]
-        fair = IK.devig_power([odds[k] for k in family])
+        fair = IK.nesine_adil([odds[k] for k in family])
         taken = float(p["oran"])
         q.update(nesine_kapanis=oran, nesine_fark=taken / oran - 1.0,
                  nesine_clv=taken * fair[family.index(sel)] - 1.0 if fair else None)

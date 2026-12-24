@@ -155,6 +155,19 @@ def devig_power(odds: Iterable[float]) -> list[float] | None:
         return None
 
 
+def nesine_adil(odds: Iterable[float]) -> list[float] | None:
+    """Nesine oranlarının marjsız olasılıkları: orantılı yöntem, (1/o) / Σ(1/o).
+
+    Nesine payı ~%23; Power bu kadar büyük payda favoriyi şişirip uzun oranı eziyor. 11-23 Aralık 2026 defterinde
+    983 maçta Power'lı Nesine olasılığı orantılıdan 0,0107 log-loss kötüydü ve motor Nesine'yi geçiyor görünüyordu;
+    orantılıda fark 0,0003 (sıfırdan ayrılmıyor). Dar marjlı keskin fiyatlarda (Pinnacle, borsa) ``devig_power`` kalır.
+    """
+    if devig_power(items := list(odds)) is None:  # aynı geçerlilik denetimi
+        return None
+    inv = [1.0 / float(o) for o in items]
+    return [v / sum(inv) for v in inv]
+
+
 def _parse_time(value: Any) -> dt.datetime | None:
     if value in (None, ""):
         return None
