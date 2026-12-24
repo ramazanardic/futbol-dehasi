@@ -47,6 +47,13 @@ def test_en_net_sonuc_oran_tabanina_uyar():
     assert sonuc == [["favori", 0], ["orta", 2], None]
 
 
+def test_en_emin_eski_gol_fiyatini_kullanmaz():
+    sonuc = _calistir("""
+      const m = (eski_gol_fiyati) => ({ ms: [0.5, 0.3, 0.2], gol_fiyati: true, eski_gol_fiyati, ust25: 0.7, kg: 0.6 });
+      return [enEmin(m(false)).ad, enEmin(m(true)).ad];""")
+    assert sonuc == ["2,5 Üst", "MS 1"]
+
+
 def test_fiyat_yasi_acildigi_andan_hesaplanir():
     taze, gecmis, yok = _calistir("""
       const once = new Date(Date.now() - 4 * 3600000).toISOString(), ileri = new Date(Date.now() + 3600000).toISOString();

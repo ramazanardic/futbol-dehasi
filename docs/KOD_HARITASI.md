@@ -61,6 +61,7 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 | [`quantfoot.data.takim_arastirmasi`](../src/quantfoot/data/takim_arastirmasi.py) | Takımların ESPN arşivindeki son maçlarından form, devre, oyuncu, eksik ve hedef bilgisi. |
 | [`quantfoot.data.takim_karantina`](../src/quantfoot/data/takim_karantina.py) | Eşleşmeyen takım adları için hafif karantina kuyruğu. |
 | [`quantfoot.data.understat`](../src/quantfoot/data/understat.py) | Understat gerçek xG — sayfadaki gömülü ``JSON.parse('...')`` bloklarını çözer (resmî API yok). |
+| [`quantfoot.data.uzak_veri`](../src/quantfoot/data/uzak_veri.py) | Uzak daldaki veri dosyalarını çalışma ağacına ve dallara dokunmadan okur. |
 | [`quantfoot.data.veri_kesimi`](../src/quantfoot/data/veri_kesimi.py) | Ortak veri başlangıcından eski maç ve sezonları eler. |
 | [`quantfoot.data.verified_fixture_pairs`](../src/quantfoot/data/verified_fixture_pairs.py) | Source-checked exceptions for exact provider pairs, never global aliases. |
 | [`quantfoot.data.verified_results`](../src/quantfoot/data/verified_results.py) | Secondary FT evidence for fixtures absent from the ESPN scoreboard. |
