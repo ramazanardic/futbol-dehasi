@@ -22,7 +22,7 @@ from typing import Any, Iterable, Mapping
 
 import numpy as np
 
-from quantfoot.data.fixture_identity import MAX_GAP_MINUTES
+from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, same_nesine_fixture
 from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
 from quantfoot.models.probability_fusion import devig_power as _canonical_devig_power
 
@@ -578,7 +578,7 @@ def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
             continue
         sh = name_similarity(str(match.get("home") or ""), str(r.get("home") or ""))
         sa = name_similarity(str(match.get("away") or ""), str(r.get("away") or ""))
-        if min(sh, sa) < min_score:
+        if min(sh, sa) < min_score and not same_nesine_fixture(match, r):
             continue
         rko = _parse_time(r.get("kickoff_utc"))
         if not ko or not rko or abs((ko - rko).total_seconds()) / 3600 > MAX_KICKOFF_GAP_H:

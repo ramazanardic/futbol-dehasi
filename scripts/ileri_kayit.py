@@ -217,12 +217,16 @@ def _find_record(group: list[dict], candidates: list[dict]) -> dict | None:
 
 
 def _pair_bulten(rec: dict, bulten: list[dict], *, max_minutes: int = G.MAX_GAP_MINUTES) -> dict | None:
-    from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
+    """Kaydın Nesine maçı. Ad benzerliği yetmeyen kısaltmalarda (aynı saat, aynı fiyat) ``same_nesine_fixture`` bakar.
+
+    ``rec["x12"]`` o anki keskin fiyat olmalı; yoksa ikinci yol yalnız bir tarafı kesin aynı olan maçı kabul eder."""
+    from quantfoot.data.fixture_identity import fixture_similarity as name_similarity, same_nesine_fixture
     from quantfoot.data.verified_fixture_pairs import evidence_for
     from quantfoot.markets import nesine_deger as nd
 
     ko = IK.utc(rec["kickoff_utc"])
     candidates: dict[str, tuple[tuple[float, float], dict]] = {}
+    kisaltma: dict[str, dict] = {}
     for b in bulten:
         if excluded(b) or b.get("code") is None:
             continue
@@ -240,13 +244,17 @@ def _pair_bulten(rec: dict, bulten: list[dict], *, max_minutes: int = G.MAX_GAP_
             home = "Clyde"
         score = (1.0 if evidence_for(rec, b) else
                  min(name_similarity(rec["home"], home), name_similarity(rec["away"], away)))
-        if score < nd.MIN_NAME_SCORE:
-            continue
         key = str(b["code"])
+        if score < nd.MIN_NAME_SCORE:
+            if same_nesine_fixture(b, rec):
+                kisaltma[key] = b
+            continue
         rank = (score, -gap)
         if key not in candidates or rank > candidates[key][0]:
             candidates[key] = (rank, b)
     ranked = sorted(candidates.values(), key=lambda v: v[0], reverse=True)
+    if not ranked and len(kisaltma) == 1:
+        return next(iter(kisaltma.values()))
     if not ranked or (len(ranked) > 1 and ranked[0][0] == ranked[1][0]):
         return None
     return ranked[0][1]
@@ -422,7 +430,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         owner = by_id.get(owners.get(code))
         rec = _find_record(group, live)
         if (owner and abs(IK.utc(owner["kickoff_utc"]) - ko) <= dt.timedelta(minutes=5)
-                and b is not None and _pair_bulten(owner, [b]) is not None):
+                and b is not None and _pair_bulten({**owner, "x12": head.get("x12")}, [b]) is not None):
             rec = owner
         prices = _prices(head, group, now)
         league = next((G._fd_league(r.get("league")) for r in group if G._fd_league(r.get("league"))), None)
@@ -505,7 +513,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             new_p.append(obs)
             last_price[rec["id"]] = obs
 
-        if b is None or _pair_bulten(rec, [b]) is None:
+        if b is None or _pair_bulten({**rec, "x12": head.get("x12")}, [b]) is None:
             continue
         if owner and owner["id"] != rec["id"]:
             continue  # aynı kodu ikinci tahmine bağlama (saat değişmiş olsa bile)

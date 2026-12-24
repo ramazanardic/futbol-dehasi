@@ -113,6 +113,28 @@ def same_fixture_names(home_a, away_a, home_b, away_b, x12_a=None, x12_b=None) -
     return low >= 0.86 or (low >= 0.40 and (high >= 0.95 or (high >= 0.75 and gap is not None and gap <= 0.03)))
 
 
+def nesine_x12(row):
+    """Nesine satırının MS üçlüsü ([1, X, 2]); eksikse None."""
+    odds = row.get("odds") or {}
+    trio = [odds.get(k) for k in ("MS 1", "MS X", "MS 2")]
+    return trio if all(trio) else row.get("nesine_x12")
+
+
+def same_nesine_fixture(nesine, ref) -> bool:
+    """Kısaltılmış Nesine adı ("B. Leverkusen") ile keskin fiyat satırı aynı maç mı?
+
+    Ad benzerliği eşiği (``MIN_NAME_SCORE``) tutmadığında ikinci yoldur: başlama saati birebir aynı olmalı ve
+    ``same_fixture_names`` (bir taraf kesin ya da iki taraf benzer + aynı 1X2 olasılığı) kabul etmelidir.
+    """
+    from quantfoot.data.fixture_time import fixture_time
+
+    ko = fixture_time(nesine.get("kickoff_utc"))
+    if ko is None or ko != fixture_time(ref.get("kickoff_utc")):
+        return False
+    names = [str(row.get(side) or "") for row in (nesine, ref) for side in ("home", "away")]
+    return all(names) and same_fixture_names(*names, nesine_x12(nesine), ref.get("x12"))
+
+
 def fixture_key(row):
     """Exact normalized pair. Matching also requires the same kickoff and compatible IDs."""
     from quantfoot.data.match_dossier import _norm
