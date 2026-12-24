@@ -7,6 +7,7 @@ ağ portu yoktur. Pencere kapanınca süreç biter (simge durumuna küçülüp a
 from __future__ import annotations
 
 import ctypes
+import subprocess
 import sys
 import threading
 from pathlib import Path
@@ -37,6 +38,16 @@ def zaten_acik() -> bool:
         u32.ShowWindow(hwnd, 9)  # SW_RESTORE
         u32.SetForegroundWindow(hwnd)
     return True
+
+
+def yeniden_baslat() -> None:
+    """Tek örnek kilidini bırakıp uygulamayı inen yeni kodla açar."""
+    global _tutamak
+    if _tutamak:
+        ctypes.windll.kernel32.CloseHandle(_tutamak)
+        _tutamak = None
+    kok = yollar.depo_koku()
+    subprocess.Popen([sys.executable, str(kok / "scripts" / "uygulama_baslat.pyw")], cwd=kok)
 
 
 def gorev_cubugu_kimligi() -> None:
@@ -177,6 +188,8 @@ def main() -> int:
     simge = yollar.SIMGE if Path(yollar.SIMGE).is_file() else None
     webview.start(gui="edgechromium" if _windows() else None, icon=str(simge) if simge else None,
                   private_mode=True, storage_path=str(yollar.alt_klasor("webview")))
+    if api._yeniden_ac:
+        yeniden_baslat()
     return 0
 
 

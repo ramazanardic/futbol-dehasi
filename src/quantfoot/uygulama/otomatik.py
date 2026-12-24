@@ -6,6 +6,7 @@ Hiçbiri depoya yazmaz, push etmez, sır kullanmaz (haber okuyan yapay zekâ ayr
 
 from __future__ import annotations
 
+import ctypes
 import datetime as dt
 import hashlib
 import json
@@ -29,6 +30,7 @@ UZAK_YENILEME_SA = 6      # daha uzaktaki maç yalnız bu kadar eskiyince yenile
 HAZIR_EN_ESKI_SA = 3      # hazır analiz bundan eskiyse (araştırma bayatlar) yeniden yapılır
 ILK11_DK = 80             # başlamaya bu kadar kala ilk 11 yoksa ESPN'e yeniden bakılır
 ILK11_YOKLAMA_DK = 15     # ... en fazla bu sıklıkla
+BOSTA_SN = 300            # yeni sürüm için uygulama, bilgisayar bu kadar süre kullanılmayınca yeniden açılır
 UYANMA_ESIGI_SN = 120     # 30 sn'lik bekleme bundan uzun sürdüyse bilgisayar uykudan uyanmıştır
 
 
@@ -82,6 +84,22 @@ class Git:
         finally:
             self.kilit.release()
 
+    def bas(self) -> str | None:
+        """Yerel HEAD."""
+        try:
+            r = self._git("rev-parse", "HEAD")
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        return r.stdout.strip() or None if r.returncode == 0 else None
+
+    def kod_degisti(self, once: str) -> bool:
+        """``once`` commit'inden bu yana uygulama kodu değişti mi (yalnız veri commit'leri sayılmaz)."""
+        try:
+            r = self._git("diff", "--name-only", once, "HEAD", "--", "src", "scripts")
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+        return r.returncode == 0 and bool(r.stdout.strip())
+
     def son_veri_utc(self) -> str | None:
         """Yerel son commit zamanı (çevrimdışıyken "son veri" olarak gösterilir)."""
         try:
@@ -114,6 +132,32 @@ def kontrol_zamani(son_kontrol: float | None, son_tik: float, simdi: float, aral
 # ------------------------------------------------------------------------------------------------ ilk 11
 _KADRO_ONBELLEK: dict[str, tuple[tuple[int, int], list[dict]]] = {}
 _KADRO_KILIT = threading.Lock()
+
+
+def bosta_sn() -> float:
+    """Klavye ve fareye en son dokunulmasından bu yana geçen süre; okunamazsa 0 (kullanılıyor say)."""
+    if sys.platform != "win32":
+        return 0.0
+
+    class SonGiris(ctypes.Structure):
+        _fields_ = [("cbSize", ctypes.c_uint), ("dwTime", ctypes.c_uint)]
+
+    g = SonGiris(cbSize=ctypes.sizeof(SonGiris))
+    if not ctypes.windll.user32.GetLastInputInfo(ctypes.byref(g)):
+        return 0.0
+    return ((ctypes.windll.kernel32.GetTickCount() - g.dwTime) & 0xFFFFFFFF) / 1000
+
+
+def kod_calisir() -> bool:
+    """İnen kod ayrı bir süreçte yüklenebiliyor mu: bozuk sürüm için açık uygulama kapatılmaz."""
+    kok = yollar.depo_koku()
+    try:
+        r = subprocess.run([sys.executable, "-c", "import quantfoot.uygulama.pencere, quantfoot.uygulama.kopru, webview"],
+                           cwd=kok, env={**os.environ, "PYTHONPATH": str(kok / "src")}, capture_output=True,
+                           stdin=subprocess.DEVNULL, timeout=120, creationflags=_GIZLI)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return r.returncode == 0
 
 
 def _kadro_kayitlari(ay: str) -> list[dict]:
