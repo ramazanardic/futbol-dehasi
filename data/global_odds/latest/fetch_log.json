@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-24T18:04:11+00:00",
+ "started_utc": "2026-12-24T18:34:09+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 4,
   "smarkets_markets": 279,
   "smarkets_contracts": 379,
-  "smarkets_markets_illiquid": 81,
-  "smarkets_references": 2,
+  "smarkets_markets_illiquid": 77,
+  "smarkets_references": 3,
   "smarkets_references_ah": 0,
-  "matchbook_events": 118,
+  "matchbook_events": 120,
   "matchbook_references": 4,
   "matchbook_references_ah": 4,
-  "polymarket_events": 16,
+  "polymarket_events": 12,
   "polymarket_references": 0,
   "the_odds_api_references": 0,
   "references_total": 428,
-  "usable_refreshed": 6
+  "usable_refreshed": 7
  },
  "samples": {
   "smarkets_event": {
@@ -167,13 +167,13 @@
      },
      {
       "price": 3030,
-      "quantity": 7281847
+      "quantity": 7198200
      }
     ],
     "offers": [
      {
       "price": 3378,
-      "quantity": 1579688
+      "quantity": 1496038
      },
      {
       "price": 3497,
@@ -813,7 +813,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-24T18:03:21.482Z",
+     "last-price-update-time": "2026-12-24T18:19:47.370Z",
      "event-id": 35196072313600002,
      "id": 35196072908000002,
      "market-id": 35196072905200002,
@@ -826,7 +826,7 @@
     {
      "prices": [
       {
-       "available-amount": 66.53215,
+       "available-amount": 66.12687,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 2.06,
@@ -844,7 +844,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-24T18:03:21.482Z",
+     "last-price-update-time": "2026-12-24T18:19:47.370Z",
      "event-id": 35196072313600002,
      "id": 35196072908201002,
      "market-id": 35196072905200002,
@@ -872,7 +872,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-24T18:04:32+00:00",
+  "last_seen_utc": "2026-12-24T18:34:30+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -893,6 +893,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-24T18:04:32+00:00",
+ "finished_utc": "2026-12-24T18:34:31+00:00",
  "refresh_status": "published"
 }
