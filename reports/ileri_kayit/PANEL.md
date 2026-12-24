@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-24T08:35:20+00:00.
-Maç öncesi tahmin 1503, doğrulanmış sonuç 1389.
+Son kayıt turu (UTC) 2026-12-24T09:35:25+00:00.
+Maç öncesi tahmin 1504, doğrulanmış sonuç 1389.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0304 / +0.0297, 177 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1222; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1223; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -47,8 +47,8 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Üst | 1.81 | 2.15 | +18.78% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Alt | 1.58 | 1.31 | -17.09% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | KG Yok | 1.75 | 1.47 | -16.00% |
-| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | MS 2 | 2.47 | 2.83 | +14.57% |
-| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | Hnd(-1) 1 | 4.01 | 3.47 | -13.47% |
+| 2026-12-24 | Ismaily – Team FC | Hnd(-1) 1 | 4.42 | 5.04 | +14.03% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Alt | 1.44 | 1.28 | -11.11% |
-| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | 2Y 2 | 2.75 | 3.04 | +10.55% |
+| 2026-12-24 | Ismaily – Team FC | MS 1 | 2.03 | 2.24 | +10.34% |
+| 2026-12-24 | Khaitan – Al Tadamon | 6+ Gol | 8.96 | 9.86 | +10.04% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | Hnd(-1) 1 | 3.42 | 3.76 | +9.94% |
