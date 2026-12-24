@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-24T09:35:25+00:00.
+Son kayıt turu (UTC) 2026-12-24T09:51:10+00:00.
 Maç öncesi tahmin 1504, doğrulanmış sonuç 1389.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Üst | 1.63 | 2.06 | +26.38% |
+| 2026-12-24 | Ismaily – Team FC | Hnd(-1) 1 | 4.42 | 5.29 | +19.68% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | KG Var | 1.47 | 1.75 | +19.05% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Üst | 1.81 | 2.15 | +18.78% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Alt | 1.58 | 1.31 | -17.09% |
+| 2026-12-24 | Khaitan – Al Tadamon | MS 2 + 3.5 Üst | 4.32 | 5.03 | +16.44% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | KG Yok | 1.75 | 1.47 | -16.00% |
-| 2026-12-24 | Ismaily – Team FC | Hnd(-1) 1 | 4.42 | 5.04 | +14.03% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Alt | 1.44 | 1.28 | -11.11% |
-| 2026-12-24 | Ismaily – Team FC | MS 1 | 2.03 | 2.24 | +10.34% |
-| 2026-12-24 | Khaitan – Al Tadamon | 6+ Gol | 8.96 | 9.86 | +10.04% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | Hnd(-1) 1 | 3.42 | 3.76 | +9.94% |
+| 2026-12-24 | Khaitan – Al Tadamon | 6+ Gol | 8.96 | 10.25 | +14.40% |
+| 2026-12-24 | Ismaily – Team FC | MS 1 | 2.03 | 2.32 | +14.29% |
+| 2026-12-24 | Ismaily – Team FC | MS 2 | 2.86 | 2.50 | -12.59% |
