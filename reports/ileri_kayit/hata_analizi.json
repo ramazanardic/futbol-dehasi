@@ -1,11 +1,11 @@
 {
  "motorlar": {
   "Kapanış · MS": {
-   "mac": 1339,
+   "mac": 1340,
    "yanlis": 615,
    "gercek_x": 334,
    "kacan_x": 332,
-   "beklenen_x": 317.98,
+   "beklenen_x": 318.17,
    "karisim_matrisi": [
     [
      483,
@@ -20,7 +20,7 @@
     [
      100,
      125,
-     239
+     240
     ]
    ]
   },
@@ -415,7 +415,7 @@
  "oneriler": [],
  "min_n": 30,
  "pas": {
-  "secim": 1339,
+  "secim": 1340,
   "sonuclanan": 1258,
   "tutan": 673,
   "kar": -248.0,
