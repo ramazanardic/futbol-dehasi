@@ -128,7 +128,7 @@ class TestShotXGAndLineupEngine(unittest.TestCase):
         self.assertGreater(summary["xg"], summary["npxg"])
         self.assertAlmostEqual(summary["xg"] - summary["npxg"], 0.78, places=4)
 
-    def test_lineup_and_fatigue_adjustments_are_directional_and_bounded(self) -> None:
+    def test_lineup_adjustments_are_directional_and_bounded(self) -> None:
         home_out = [
             PlayerImpact("Star Striker", "ST", status="out", minutes_share=0.95, xg_xa_per90=0.85, importance=1.4),
             PlayerImpact("First GK", "GK", status="out", minutes_share=1.0, importance=1.3),
@@ -136,9 +136,6 @@ class TestShotXGAndLineupEngine(unittest.TestCase):
         adj = compute_lineup_adjustments(
             home_players=home_out,
             away_players=[],
-            home_rest_days=2.0,
-            away_rest_days=7.0,
-            home_european_midweek=True,
         )
         self.assertLess(adj["home_xg_mult"], 0.90)
         self.assertGreater(adj["away_xg_mult"], 1.08)
@@ -241,7 +238,6 @@ class TestProbabilityFusionCalibrationAndPredictor(unittest.TestCase):
             sharp_1x2_odds=(1.68, 3.95, 5.10),
             sharp_ou25_odds=(1.82, 2.02),
             home_absences=(PlayerImpact("Key CB", "CB", status="out", minutes_share=0.90),),
-            away_rest_days=2.0,
         )
         res = predict_match(inp)
         c = res["calibrated_1x2"]

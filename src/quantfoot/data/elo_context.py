@@ -24,6 +24,7 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from quantfoot.data.fixture_scope import espn_fixture_excluded
+from quantfoot.data.ulke import kita, yarisma_ulkesi
 from quantfoot.data.shot_xg_lineup import parse_clubelo_csv
 
 CLUBELO_HOST = "api.clubelo.com"
@@ -632,6 +633,58 @@ def load_local_elo_fallback(fallback_path: Path | None = None) -> dict[str, floa
     return {}
 
 
+# Yalnız UEFA kulüp kupaları: çıplak "uel" araması "venezuela"yı, "champions" CAF/AFC kupalarını da büyütüyordu.
+_UEFA_KULUP = re.compile(r"uefa[.-](?:champions|europa|cl|el|conf)|^champions-league/|^uefa_1_|^(?:ucl|uel|uecl)\b")
+ADAS_EN_AZ_MAC = 10
+
+
+def adas_haritasi(rows: list[tuple[str, str, str, str, int, int]]) -> dict[str, dict[str, str]]:
+    """Birden çok ülkede lig maçı olan kulüp anahtarları: ``{anahtar: {ülke: puan anahtarı}}``.
+
+    Yalın anahtar UEFA kupalarında oynayan kulüpte, yoksa önce Avrupa, sonra en çok lig maçı olan ülkede kalır; öbürleri
+    ``"everton (chi)"`` gibi ülkeli anahtar alır. ``ADAS_EN_AZ_MAC``'tan az maçlı ülke (arşivdeki yanlış satır)
+    ayrılmaz.
+    """
+    lig: dict[str, dict[str, int]] = {}
+    for _, comp, hk, ak, _, _ in rows:
+        if (ulke := yarisma_ulkesi(comp)) is not None:
+            for k in (hk, ak):
+                lig.setdefault(k, {})[ulke] = lig.get(k, {}).get(ulke, 0) + 1
+    adas = {k: {u: n for u, n in v.items() if n >= ADAS_EN_AZ_MAC} for k, v in lig.items()}
+    adas = {k: v for k, v in adas.items() if len(v) > 1}
+    uefa: dict[str, int] = {}
+    for _, comp, hk, ak, _, _ in rows:
+        if _UEFA_KULUP.search(comp.lower()):
+            for k in (hk, ak):
+                uefa[k] = uefa.get(k, 0) + 1
+    out = {}
+    for k, v in adas.items():
+        avrupa = kita("uefa")
+        sahip = max(v, key=lambda u: (uefa.get(k, 0) if u in avrupa else 0, u in avrupa, v[u], u))
+        out[k] = {u: k if u == sahip else f"{k} ({u})" for u in sorted(v)}
+    return out
+
+
+def ulkeli_anahtar(key: str, comp: str, adas: Mapping[str, Mapping[str, str]]) -> str | None:
+    """Adaş kulübün bu yarışmadaki puan anahtarı; hangi kulüp olduğu anlaşılmıyorsa ``None`` (maç atlanır)."""
+    ulkeler = adas.get(key)
+    if not ulkeler:
+        return key
+    if (ulke := yarisma_ulkesi(comp)) is not None:
+        return ulkeler.get(ulke)
+    uyan = [v for u, v in ulkeler.items() if u in (kita(comp) or ())]
+    return uyan[0] if len(uyan) == 1 else key if key in uyan else None
+
+
+def _adaslari_ayir(rows, adas):
+    out = []
+    for d, comp, hk, ak, hg, ag in rows:
+        h, a = ulkeli_anahtar(hk, comp, adas), ulkeli_anahtar(ak, comp, adas)
+        if h and a:
+            out.append((d, comp, h, a, hg, ag))
+    return out
+
+
 def _elo_step(elo: dict[str, float], comp: str, hk: str, ak: str, hg: int, ag: int) -> None:
     """One result's Elo update (home advantage 55, goal-margin K, x1.3 in UEFA club competitions)."""
     rh = elo.get(hk, 1500.0)
@@ -640,8 +693,7 @@ def _elo_step(elo: dict[str, float], comp: str, hk: str, ak: str, hg: int, ag: i
     obs_h = 1.0 if hg > ag else (0.5 if hg == ag else 0.0)
     gd = abs(hg - ag)
     k = 20.0 * (1.0 + 0.35 * min(3, max(0, gd - 1)))
-    comp_l = comp.lower()
-    if any(tag in comp_l for tag in ("ucl", "champions", "uel", "europa", "uecl", "conference")):
+    if _UEFA_KULUP.search(comp.lower()):
         k *= 1.30
     delta = k * (obs_h - exp_h)
     elo[hk] = rh + delta
@@ -687,9 +739,11 @@ def advance_local_elo(payload: dict, results: list[dict]) -> int:
         nh, na = normalize_team_key(str(r.get("ev") or "")), normalize_team_key(str(r.get("dep") or ""))
         if _RESERVE_RE.search(nh) or _RESERVE_RE.search(na):
             continue
-        hk, ak = _canonical_club_key(str(r.get("ev") or "")), _canonical_club_key(str(r.get("dep") or ""))
+        comp = str(r.get("yarisma") or "")
+        hk, ak = (ulkeli_anahtar(_canonical_club_key(str(r.get(t) or "")), comp, payload.get("adaslar") or {})
+                  for t in ("ev", "dep"))
         if hk and ak and hk != ak and hk in elo and ak in elo:
-            rows.append((d, str(r.get("yarisma") or ""), hk, ak, hg, ag))
+            rows.append((d, comp, hk, ak, hg, ag))
     rows.sort(key=lambda x: x[0])
     for _, comp, hk, ak, hg, ag in rows:
         _elo_step(elo, comp, hk, ak, hg, ag)
@@ -765,6 +819,8 @@ def build_local_elo_from_archive(
             rows.append((d, str(row.get("yarisma") or ""), hk, ak, hg, ag))
 
     rows = _drop_cross_source_duplicates(rows)
+    adas = adas_haritasi(rows)
+    rows = _adaslari_ayir(rows, adas)
     elo: dict[str, float] = {str(k): float(v) for k, v in (start_ratings or {}).items()}
     counts: dict[str, int] = {}
     for _, comp, hk, ak, hg, ag in rows:
@@ -782,6 +838,7 @@ def build_local_elo_from_archive(
             "matches_processed": len(rows),
             **({"start_ratings": len(start_ratings)} if start_ratings else {}),
             "clubs": len(filtered),
+            "adaslar": adas,
             "ratings": dict(sorted(filtered.items(), key=lambda kv: kv[1], reverse=True)),
         }
         output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -859,10 +916,17 @@ def fetch_clubelo_ratings(
 def resolve_clubelo_rating(
     team_name: str,
     ratings_map: Mapping[str, float],
+    league_code: str | None = None,
 ) -> float | None:
-    """Resolve a club's ClubElo rating across naming conventions."""
+    """Resolve a club's ClubElo rating across naming conventions.
+
+    ``league_code`` picks the right namesake: Everton in the Chilean league is ``"everton (chi)"``, never England's.
+    """
     if not team_name or not ratings_map:
         return None
+    if league_code and (ulke := yarisma_ulkesi(league_code)):
+        if (adas := f"{_canonical_club_key(team_name)} ({ulke})") in ratings_map:
+            return float(ratings_map[adas])
 
     raw_lower = team_name.strip().casefold()
     if raw_lower in ratings_map:

@@ -89,6 +89,52 @@ def test_different_clubs_with_shared_words_stay_apart():
     assert _canonical_club_key("Universitatea Craiova") != _canonical_club_key("FCU 1948 Craiova")
 
 
+def test_adas_kulupler_ulkeye_gore_ayrilir():
+    from quantfoot.data.elo_context import _adaslari_ayir, adas_haritasi, resolve_clubelo_rating
+
+    def lig(comp, *takim):
+        return [(f"2025-{1 + i // 28:02d}-{1 + i % 28:02d}", comp, takim[i % 2], takim[1 - i % 2], 1, 0) for i in range(30)]
+
+    rows = (lig("espn/eng.1", "liverpool", "everton") + lig("odc/uruguay", "liverpool", "nacional")
+            + lig("espn/chi.1", "everton", "colo colo") + [("2025-03-01", "espn/uefa.champions", "liverpool", "porto", 2, 0),
+            ("2025-03-02", "espn/conmebol.libertadores", "liverpool", "nacional", 0, 1),
+            ("2025-03-03", "espn/club.friendly", "liverpool", "colo colo", 0, 1)])
+    adas = adas_haritasi(rows)
+    assert adas["liverpool"] == {"eng": "liverpool", "uru": "liverpool (uru)"}
+    assert adas["everton"] == {"chi": "everton (chi)", "eng": "everton"} and "nacional" not in adas
+    son = {(c, h) for _, c, h, *_ in _adaslari_ayir(rows, adas)}
+    assert ("espn/uefa.champions", "liverpool") in son and ("espn/conmebol.libertadores", "liverpool (uru)") in son
+    assert not any(c == "espn/club.friendly" for c, _ in son)  # hangi Liverpool belli değil
+    puan = {"liverpool": 2030.0, "liverpool (uru)": 1650.0}
+    assert resolve_clubelo_rating("Liverpool", puan, "URU_1_primera") == 1650.0
+    assert resolve_clubelo_rating("Liverpool", puan, "ENG_1_premier-league") == resolve_clubelo_rating("Liverpool", puan) == 2030.0
+
+
+def test_uefa_katsayisi_yalniz_uefa_kulup_kupalarinda():
+    from quantfoot.data.elo_context import _UEFA_KULUP
+
+    assert all(_UEFA_KULUP.search(c) for c in ("espn/uefa.champions", "espn/uefa.europa.conf", "odc/uefa-cl", "champions-league/el"))
+    assert not any(_UEFA_KULUP.search(c) for c in ("wiki/venezuela", "espn/caf.champions", "espn/uefa.nations", "odc/venezuela"))
+
+
+@pytest.mark.parametrize("kod,ulke", [("espn/eng.1", "eng"), ("wiki/turkiye2", "tur"), ("world/africa/kenya/ke1", "ken"),
+                                      ("fc/italy3a", "ita"), ("odc/benin", "benin"), ("BRA_1_serie-a", "bra"),
+                                      ("espn/uefa.champions", None), ("odc/copa-lib", None), ("espn/club.friendly", None)])
+def test_yarisma_ulkesi(kod, ulke):
+    from quantfoot.data.ulke import yarisma_ulkesi
+
+    assert yarisma_ulkesi(kod) == ulke
+
+
+@pytest.mark.parametrize("lig,ulke", [("Güney Kore K-Lig 1, Düş./Yük.", "kor"), ("K. Rika Prmr Division, Apertura", "crc"),
+                                      ("BAE - Arap Körfez Ligi", "uae"), ("Uganda Premier Ligi", "uga"),
+                                      ("UEFA Konferans Ligi", None), ("Uluslararası Hazırlık Maçları", None)])
+def test_nesine_ulkesi(lig, ulke):
+    from quantfoot.data.ulke import nesine_ulkesi
+
+    assert nesine_ulkesi(lig) == ulke
+
+
 def test_same_club_aliases_point_at_final_keys():
     from quantfoot.data.elo_context import _SAME_CLUB_ALIASES, _strip_affixes
 
