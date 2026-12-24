@@ -338,10 +338,12 @@ function eminParcalari(maclar) {
 
 function satirEl(m, emin) {
   const eski = m.eski_fiyat;
+  const uyari = m.cakisma ? `Aynı takım aynı saatte bir maçta daha görünüyor: ${m.cakisma}. Kayıtlardan en az biri yanlış.` : null;
   const hazirMi = durum.hazirlar[m.gun] && durum.hazirlar[m.gun].has(m.anahtar);
   return h("button", { type: "button", class: "satir", "data-anahtar": m.anahtar, onclick: () => macAc(m),
-    "aria-label": `${m.saat} ${m.ev} - ${m.dep}: ev ${yuzde(m.ms[0])}, beraberlik ${yuzde(m.ms[1])}, deplasman ${yuzde(m.ms[2])}` },
-    h("span", { class: "saat" }, m.saat, hazirMi ? hazirNokta() : null),
+    "aria-label": `${m.saat} ${m.ev} - ${m.dep}: ev ${yuzde(m.ms[0])}, beraberlik ${yuzde(m.ms[1])}, deplasman ${yuzde(m.ms[2])}${uyari ? `. ${uyari}` : ""}` },
+    h("span", { class: "saat", title: uyari }, m.saat, uyari ? h("span", { class: "uyari-isaret" }, " !") : null,
+      hazirMi ? hazirNokta() : null),
     h("span", { class: "takim ev" }, h("span", { class: "ad" }, m.ev), logoEl(m.ev, m.logo_ev)),
     kiyasEl(m.ms, true),
     h("span", { class: "takim" }, logoEl(m.dep, m.logo_dep), h("span", { class: "ad" }, m.dep)),
