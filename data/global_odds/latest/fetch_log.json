@@ -1,50 +1,50 @@
 {
- "started_utc": "2026-12-24T16:04:10+00:00",
+ "started_utc": "2026-12-24T16:34:09+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 17,
-  "smarkets_markets": 1291,
-  "smarkets_contracts": 1695,
-  "smarkets_markets_illiquid": 365,
-  "smarkets_references": 12,
-  "smarkets_references_ah": 2,
+  "smarkets_events": 16,
+  "smarkets_markets": 1268,
+  "smarkets_contracts": 1649,
+  "smarkets_markets_illiquid": 364,
+  "smarkets_references": 13,
+  "smarkets_references_ah": 1,
   "matchbook_events": 121,
-  "matchbook_references": 9,
-  "matchbook_references_ah": 8,
+  "matchbook_references": 10,
+  "matchbook_references_ah": 10,
   "polymarket_events": 20,
   "polymarket_references": 3,
   "the_odds_api_references": 0,
-  "references_total": 365,
-  "usable_refreshed": 24
+  "references_total": 366,
+  "usable_refreshed": 26
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-23T12:41:46.681123Z",
+   "created": "2026-12-23T11:46:46.694880Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/bahrain-1st-division/2026/12/24/16-30/qalali-vs-budaiya",
+   "full_slug": "/sport/football/kuwait-emir-cup/2026/12/24/16-45/al-kuwait-vs-al-fahaheel-fc",
    "hidden": false,
-   "id": "45517553",
+   "id": "45517493",
    "inplay_enabled": true,
-   "modified": "2026-12-24T16:02:54.562853Z",
-   "name": "Qalali vs Budaiya",
-   "parent_id": "45517551",
+   "modified": "2026-12-24T16:11:54.780781Z",
+   "name": "Al-Kuwait vs Al Fahaheel FC",
+   "parent_id": "45517490",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "QAL vs. BUD",
-   "slug": "qalali-vs-budaiya",
+   "short_name": "ALK vs. ALF",
+   "slug": "al-kuwait-vs-al-fahaheel-fc",
    "special_rules": "",
    "start_date": "2026-12-24",
-   "start_datetime": "2026-12-24T16:30:00Z",
+   "start_datetime": "2026-12-24T16:45:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "BHR",
-    "country_name": "Bahrain",
+    "country_code": "KWT",
+    "country_name": "Kuwait",
     "neutral": false
    }
   },
@@ -80,31 +80,31 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 17,
-   "CORRECT_SCORE | Correct score": 17,
-   "BTTS | Both teams to score": 17,
-   "OVER_UNDER | Over/under 0.5": 17,
-   "OVER_UNDER | Over/under 1.5": 17,
-   "OVER_UNDER | Over/under 2.5": 17,
-   "OVER_UNDER | Over/under 3.5": 17,
-   "OVER_UNDER | Over/under 4.5": 17,
-   "OVER_UNDER | Over/under 5.5": 17,
-   "OVER_UNDER | Over/under 6.5": 17,
-   "WINNER_AND_BTTS | Winner and both teams to score": 17,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 17,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 17,
-   "DOUBLE_CHANCE | Double chance": 17,
-   "WINNER_DNB | Draw No Bet": 17,
-   "SCORE_RANGE | Goal range": 16,
-   "EXACT_GOALS | Exact goals": 16,
-   "ODD_EVEN | Odd or even score": 16,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 15,
+   "WINNER_3_WAY | Full-time result": 16,
+   "CORRECT_SCORE | Correct score": 16,
+   "BTTS | Both teams to score": 16,
+   "OVER_UNDER | Over/under 0.5": 16,
+   "OVER_UNDER | Over/under 1.5": 16,
+   "OVER_UNDER | Over/under 2.5": 16,
+   "OVER_UNDER | Over/under 3.5": 16,
+   "OVER_UNDER | Over/under 4.5": 16,
+   "OVER_UNDER | Over/under 5.5": 16,
+   "OVER_UNDER | Over/under 6.5": 16,
+   "WINNER_AND_BTTS | Winner and both teams to score": 16,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 16,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 16,
+   "DOUBLE_CHANCE | Double chance": 16,
+   "WINNER_DNB | Draw No Bet": 16,
+   "SCORE_RANGE | Goal range": 15,
+   "EXACT_GOALS | Exact goals": 15,
+   "ODD_EVEN | Odd or even score": 15,
    "WINNER_AND_OVER | Winner and over/under 1.5": 14,
    "WINNER_AND_OVER | Winner and over/under 3.5": 14,
    "WINNER_AND_OVER | Winner and over/under 4.5": 14,
    "HALF_FULL | Half-time/full-time": 14,
    "HIGHEST_SCORING_HALF | Highest scoring half": 14,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 14,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 14,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 14,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 14,
    "FIRST_HALF_ODD_EVEN | First half odd or even score": 14,
@@ -163,41 +163,41 @@
     "bids": [
      {
       "price": 2632,
-      "quantity": 379937
+      "quantity": 1728671
      },
      {
       "price": 2597,
-      "quantity": 2761121
+      "quantity": 2273018
+     },
+     {
+      "price": 2564,
+      "quantity": 9718356
      },
      {
       "price": 2500,
       "quantity": 83658
-     },
-     {
-      "price": 2439,
-      "quantity": 4100041
      }
     ],
     "offers": [
      {
+      "price": 2740,
+      "quantity": 340710
+     },
+     {
+      "price": 2778,
+      "quantity": 9890400
+     },
+     {
       "price": 2817,
-      "quantity": 11681928
+      "quantity": 1490188
      },
      {
       "price": 2857,
-      "quantity": 83658
-     },
-     {
-      "price": 2899,
-      "quantity": 943790
+      "quantity": 1483630
      },
      {
       "price": 3030,
       "quantity": 4325300
-     },
-     {
-      "price": 3333,
-      "quantity": 41541
      }
     ]
    }
@@ -808,32 +808,32 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 65.06749,
-   "back-overround": 101.19178,
-   "lay-overround": 98.8562,
+   "back-overround": 101.7932,
+   "lay-overround": 98.2003,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 40.98495,
+       "available-amount": 87.00426,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.42,
-       "decimal-odds": 1.42,
+       "odds": 1.39,
+       "decimal-odds": 1.39,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 35.86183,
+       "available-amount": 2.55895,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.44,
-       "decimal-odds": 1.44,
+       "odds": 1.42,
+       "decimal-odds": 1.42,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-24T16:04:14.115Z",
+     "last-price-update-time": "2026-12-24T16:33:48.033Z",
      "event-id": 35199862968100002,
      "id": 35203453498400002,
      "market-id": 35203453496400002,
@@ -846,25 +846,25 @@
     {
      "prices": [
       {
-       "available-amount": 50.07849,
+       "available-amount": 2.35423,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.25,
-       "decimal-odds": 3.25,
+       "odds": 3.35,
+       "decimal-odds": 3.35,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 17.21368,
+       "available-amount": 54.40325,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.4,
-       "decimal-odds": 3.4,
+       "odds": 3.6,
+       "decimal-odds": 3.6,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-24T16:04:14.115Z",
+     "last-price-update-time": "2026-12-24T16:33:48.033Z",
      "event-id": 35199862968100002,
      "id": 35203453498601002,
      "market-id": 35203453496400002,
@@ -894,14 +894,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-24T16:04:37+00:00",
+  "last_seen_utc": "2026-12-24T16:34:36+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 35,
+  "allowance": 36,
   "remaining": 154,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -915,6 +915,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-24T16:04:37+00:00",
+ "finished_utc": "2026-12-24T16:34:36+00:00",
  "refresh_status": "published"
 }
