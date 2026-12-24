@@ -1,0 +1,1078 @@
+# Günün maçları – 24.12.2026
+
+Hazırlanma: 24.12.2026 09:53 TSİ · fiyat dosyası: 24.12 09:33 TSİ
+Maç: 17 (başlamış ve atlanan: 0)
+
+## Adımlar
+
+- ✓ **guncelle**: git pull atlandı (--git-yok)
+- ✓ **mac_listesi**: 24 maç (46 fiyat satırı birleştirildi), başlamış 0; fiyat dosyası 0.3 sa önce üretildi; fiyatı 2 saatten eski 7 maç
+- ✓ **sakatlar**: FPL: 20 kulüp, günün maçlarında 0 takım
+- ✓ **kapanis**: 24 maç (2.5 fiyatı olmayan 8: yalnız MS; gol pazarları gösterilmez)
+- ✓ **yari**: 24 maç; skor tahmini 24 maç (2.5 fiyatı olmayan 8 maçta düşük güven)
+- – **sezon_sonu**: data/calibration/sezon_sonu.json yok (scripts/pazar_karnesi.py --sezon-sonu-kaydet üretir)
+- ✓ **deger**: Nesine canlı bülten: 36 maç, eşleşen 15, değerli 0, yarı değer 0, ek model adayı 0
+- ✓ **ilk_motor**: 16/40 Nesine maçı hesaplandı, 24 eksik eşleşme
+- – **oran_kaymasi**: Bet365 fiyatı olan maç yok (model Bet365 ile keskin fiyat farkından öğrenir)
+- ✓ **korner_kart**: 1 maç (arşivde takımı bulunmayan 23)
+- – **oto_arastirma**: --atla ile kapatıldı
+- ✓ **arastirma**: tam 0, eksik başlıklı 45, araştırılmamış 0 maç
+- ✓ **guven**: 24 maç (güven etiketi; değer onayı değildir)
+- ✓ **beraberlik**: 11 beraberlik adayı (sıralama etiketi; değer onayı değildir)
+- ✓ **eleme**: eski fiyatlı 3 maçın tercihi, araştırmayla çelişen 0 maçın seçimi elendi
+- – **tam_dosya**: --tam-dosya verilmedi
+
+## Eksik kalanlar
+
+- sezon_sonu (atlandı): data/calibration/sezon_sonu.json yok (scripts/pazar_karnesi.py --sezon-sonu-kaydet üretir)
+- oran_kaymasi (atlandı): Bet365 fiyatı olan maç yok (model Bet365 ile keskin fiyat farkından öğrenir)
+- oto_arastirma (atlandı): --atla ile kapatıldı
+- tam_dosya (atlandı): --tam-dosya verilmedi
+- Web araştırması eksik maçlar (17/17): Gazişehir Gaziantep F.K. - Balikesirspor (3 başlık), Pattani FC - Chonburi FC (5 başlık), Al-Jazeera Amman - Al-Arabi Irbid (8 başlık), Keciörengücü - Kocaelispor (3 başlık), Lamphun Warriors FC - Ratchaburi FC (5 başlık), El-Entag El-Harby - FC Masar (8 başlık), Haras El Hodood - Maleyet Kafr El Zayiat (8 başlık), Ismaily - Team FC (9 başlık), La Viena FC - Baladeyet Al-Mahalla (8 başlık), Tanta - Kahraba Ismailia (8 başlık), Al-Nasr Dubai CSC - Khor Fakkan Club (6 başlık), Göztepe - Çorum FK (3 başlık), Khaitan - Al Tadamon (10 başlık), El Ittihad SC El Iskandary - ZED FC (6 başlık), Sharjah FC - Al Ain FC (6 başlık), Besiktas - Eskisehirspor (3 başlık), Petrojet - Modern Sport FC (6 başlık). arastirma.json doldurulup komut tekrar çalıştırılmalı.
+- Fiyatı 2 saatten eski maçlar (4/17): El Ittihad SC El Iskandary - ZED FC, Sharjah FC - Al Ain FC, Besiktas - Eskisehirspor, Petrojet - Modern Sport FC. Olasılıklar eski fiyatla hesaplandı; `gh workflow run oran-tazele.yml` ile fiyatlar yenilenip birkaç dakika sonra komut tekrar çalıştırılmalı.
+
+## Nesine oranı keskin adil oranın üstünde kalan seçenekler
+
+Ölçüm bilgisidir, öneri değildir. Bu listenin canlı sonucu ileri kayıtta ölçülür (`reports/ileri_kayit/GENEL.md`); Nesine'nin marjı yüzünden beklenen getiri çoğunlukla eksidir.
+
+- Eşiği geçen seçenek yok.
+
+## En yüksek olasılıklı seçenekler (fiyat kontrolünden geçen, tüm uygun pazarlar)
+
+- Fiyat kontrolünden geçen seçenek yok.
+
+## İlk ve Kapanış ortak karşılaştırma
+
+Aynı maç ve hedef; iki olasılıktan düşük olanına göre sıralı. Yarı Motoru kullanılmaz.
+
+### Ortak onaylı maçlar (iki motorun düşük olasılığına göre sıralı)
+
+- Ortak onaylı seçenek yok.
+
+### Diğer karşılaştırma kayıtları (listeyi doldurmaz)
+
+- Aynı maç, pazar ve çizgide iki doğrulanabilir olasılık yok.
+
+## Maçlar
+
+### 13:00 Gazişehir Gaziantep F.K. - Balikesirspor
+- Keskin fiyat (Matchbook (borsa), 09:32 TSİ): MS 1.17 / 10.56 / 20.52 · 2.5 Üst/Alt 1.38 / 3.64
+- Kapanış Motoru: MS 1 %86 · MS X %9 · MS 2 %5 · 2.5 Üst %73 · 2.5 Alt %27 · 3.5 Üst %50 · KG Var %48 · KG Yok %52 · Ev 1.5 Üst %82 · Dep 1.5 Üst %15
+- Kombine: ÇŞ 12 + 1.5 Üst %81 · ÇŞ 12 + 2.5 Üst %70 · ÇŞ 12 + KG Yok %50 · ÇŞ 1X + 1.5 Üst %85 · ÇŞ X2 + 1.5 Üst %11 · MS 1 + 1.5 Üst %78 · MS 2 + 1.5 Üst %4 · MS 1 + 2.5 Üst %66 · MS 2 + 2.5 Üst %3 · MS 1 + KG Var %37 · MS 2 + KG Var %3 · MS X + KG Var %7 · 2.5 Üst + KG Var %43 · 2.5 Alt + KG Yok %23 · 3.5 Üst + KG Var %33
+- Yarı Motoru: İY 1 %65 · İY X %26 · İY 2 %8 · 2Y 1 %71 · 2Y X %21 · 2Y 2 %8 · İY 0.5 Üst %82 · İY 1.5 Üst %51 · 2Y 1.5 Üst %61 · İki Yarıda 1.5 Üst %32 · İY KG Var %20 · 2Y KG Var %25 · İki Yarıda KG Var %5
+- İY/MS: 1/1 %63 · 0/1 %19 · 0/0 %5 · 2/1 %4 · 2/2 %2 · 1/0 %2 · 2/0 %2 · 0/2 %2 · 1/2 %1
+- Gol (Yarı Motoru): 1.5 Üst %89 · 2.5 Üst %73 · 3.5 Üst %50 · 4.5 Üst %31 · 5.5 Üst %17 · 0-1 Gol %11 · 2-3 Gol %39 · 4-5 Gol %33 · 6+ Gol %17
+- Skor tahmini: MS 3-0 %12, 2-0 %11, 2-1 %9, 4-0 %9, 3-1 %8 · İY 1-0 %26, 2-0 %18, 0-0 %18 · 2Y 1-0 %22, 2-0 %19, 0-0 %12
+- Güven kademesi (değer onayı değildir): MS 1 %86 → A · 2.5 Üst %73 → B · KG Yok %52 → PAS
+- Araştırma (20 başlığın 17 tanesinde bilgi bulundu):
+  - Güncel form: Gaziantep FK son 6: 1G-1B-4M, gol 9-9 (20.12 Samsunspor 1-1 D, 14.12 Beşiktaş 1-3 E, 05.12 Konyaspor 0-2 D, 01.12 Aliağa F.A.Ş. 6-0 E, 28.11 Amed SK 1-2 E, 21.11 Gençlerbirliği 0-1 D) | Balıkesirspor son 6: 4G-0B-2M, gol 15-8 (19.12 Gemlik Sümerbey 1-2 D, 13.12 Karşıyaka 0-3 E, 05.12 Denizli İY 1959 2-1 D, 01.12 İstanbulspor 3-1 E, 28.11 Söke 1970 SK 4-0 E, 22.11 Ayvalıkgücü 5-1 D). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Gaziantep FK evinde son 5: 1G-0B-4M, gol 9-10 | Balıkesirspor deplasmanda son 5: 3G-1B-1M, gol 11-6
+  - Ligdeki durum: Süper Lig: Gaziantep FK 17. (16 maç, 9 puan, averaj -16). Balıkesirspor 3. Lig’de; sırası bulunamadı.
+  - Lig istatistikleri: Turkish Super Lig (297 maç, 2026-01-17…2026-12-21, ESPN arşivi): maç başı 2.84 gol, 2.5 Üst %59, KG Var %53, korner 9.4, kart adedi 4.4
+  - Oyuncu istatistikleri: En golcüler (yalnız bu kupada): Gaziantep FK: Karamba Gassama 2, Kacper Kozlowski 2, Halil Dervişoğlu 2 | Balıkesirspor: Furkan Çetinkaya 2, Tibet Durakçay 1, Ali Sinan Gayla 1
+  - Sakat / cezalı: Gaziantep FK (Telgraf): Kozlowski, Sorescu, Stewart, Fuat Bavuk, Tobiasz, L. Perez sakat. FotMob listesi: Camara, Sylla, Stewart şüpheli. Balıkesirspor: bulunamadı.
+  - Muhtemel kadrolar: MUHTEMEL (resmî değil) Gaziantep: Ataberk, Sabahattin, Efe, Arda, Kerim, Gassama, Gidado, Hansen, Bacuna, Mirza, Serdar. Balıkesirspor: Yasin Yiğit, Ayberk, Hüseyin, Furkan, Ahmet, Serhat, Celal Emir, Mustafa Mete, Sedat Yiğit, Ali, Tibet.
+  - Aralarındaki maçlar: Son maçlar: 05.05.2019 Balıkesirspor 1-2 Gaziantep FK; 10.12.2018 Gaziantep FK 0-2 Balıkesirspor; 28.04.2018 Gaziantep FK 0-1 Balıkesirspor; 15.12.2017 Balıkesirspor 1-0 Gaziantep FK; 20.04.2017 Gaziantep FK 1-1 Balıkesirspor
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: Yusuf Ziya Gündüz; yardımcılar Ayşenur Saygın, Samet Özkul; dördüncü Doğukan Yıldırım. Kart ortalaması bulunamadı.
+  - Motivasyon: Türkiye Kupası 5. eleme turu, tek maç; kazanan son 16 turuna çıkar. Gaziantep ligde küme hattında.
+  - Fikstür yoğunluğu: Gaziantep FK: son maç 4 gün önce (20.12), son 14 günde 2 maç | Balıkesirspor: son maç 5 gün önce (19.12), son 14 günde 2 maç
+  - Teknik direktör: Gaziantep FK: Volkan Demirel. Balıkesirspor: bulunamadı.
+  - Hava / saha: Gaziantep maç saatinde tahmin 11°C, rüzgâr 12 km/sa, yağış 0.0 mm
+  - Güncel haberler: Balıkesirspor kupada Arnavutköy’ü 1-0, İstanbulspor’u 3-1 eledi. Gaziantep, Aliağa’yı 6-0 yendi. A Spor.
+  - Takım gücü: Süper Lig takımı ile 3. Lig takımı; arada üç basamak var.
+  - İlk ve ikinci yarı performansı: bulunamadı
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: ESPN maç özeti arşivi: Gaziantep FK son 10 maç (son 2026-12-20), yaptığı/rakibin yaptığı ortalama: şut 14.4/12.9, isabetli 3.6/5.1, korner 4.8/3.9, kart adedi 2.0/1.6, faul 11.2/13.8 (kart puanı ayrı tutulmaz)
+  - Oranlar ve değişimi: Nesine MS 09:40 TSİ: 1/6.47/10.8 (önceki bülten kaydı yok)
+  - Araştırılmadı: Gol beklentisi (xG), İlk ve ikinci yarı performansı, Oyun tarzı ve taktik eşleşme
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (2 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (3 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: açık (4 pazar); hesaplandı: Yarı Motoru
+  - İkinci yarı: açık (1 pazar); hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: kapalı; hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: MS 1 yönü doğru, ama %86 için uyarı var: Gaziantep’in son 6 maçta tek galibiyeti alt lig takımına karşı, en az 6 eksiği yazılıyor. Lig farkı yine de büyük.
+- Kaynaklar: Fanatik - https://www.fanatik.com.tr/futbol/turkiye-kupasinda-hakemler-aciklandi-zorbay-kucuk-surprizi-2648982 - 24.12.2026 09:35–10:00 TSİ; Sporx puan durumu - https://www.sporx.com/turkiye-super-lig-puan-durumu - 24.12.2026 09:35–10:00 TSİ; Telgraf - https://telgraf.net/haber/29386681/gaziantep-fk-balikesirspor-maci-saat-kacta-hangi-kanalda-muhtemel-11ler (arama özeti) - 24.12.2026 09:35–10:00 TSİ; Politikam - https://www.politikam.com/gaziantep-fk-balikesirspor-maci-oncesi-volkan-demirel-kupa-hazirliklari - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4584346 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: bülten oranı yok.
+
+### 14:00 Pattani FC - Chonburi FC
+- Keskin fiyat (Polymarket (borsa), 09:32 TSİ): MS 3.70 / 4.00 / 2.08 · 2.5 Üst/Alt 1.79 / 2.27
+- Kapanış Motoru: MS 1 %27 · MS X %25 · MS 2 %48 · 2.5 Üst %56 · 2.5 Alt %44 · 3.5 Üst %33 · KG Var %58 · KG Yok %42 · Ev 1.5 Üst %35 · Dep 1.5 Üst %51
+- Kombine: ÇŞ 12 + 1.5 Üst %60 · ÇŞ 12 + 2.5 Üst %48 · ÇŞ 12 + KG Yok %36 · ÇŞ 1X + 1.5 Üst %40 · ÇŞ X2 + 1.5 Üst %59 · MS 1 + 1.5 Üst %21 · MS 2 + 1.5 Üst %39 · MS 1 + 2.5 Üst %17 · MS 2 + 2.5 Üst %31 · MS 1 + KG Var %15 · MS 2 + KG Var %24 · MS X + KG Var %19 · 2.5 Üst + KG Var %47 · 2.5 Alt + KG Yok %32 · 3.5 Üst + KG Var %30
+- Yarı Motoru: İY 1 %24 · İY X %40 · İY 2 %36 · 2Y 1 %25 · 2Y X %34 · 2Y 2 %41 · İY 0.5 Üst %73 · İY 1.5 Üst %37 · 2Y 1.5 Üst %49 · İki Yarıda 1.5 Üst %18 · İY KG Var %22 · 2Y KG Var %30 · İki Yarıda KG Var %7
+- İY/MS: 2/2 %28 · 0/2 %16 · 1/1 %15 · 0/0 %14 · 0/1 %10 · 1/0 %6 · 2/0 %5 · 1/2 %4 · 2/1 %2
+- Gol (Yarı Motoru): 1.5 Üst %79 · 2.5 Üst %56 · 3.5 Üst %33 · 4.5 Üst %17 · 5.5 Üst %7 · 0-1 Gol %21 · 2-3 Gol %46 · 4-5 Gol %26 · 6+ Gol %7
+- Skor tahmini: MS 1-1 %12, 1-2 %10, 0-1 %9, 0-2 %8, 2-1 %7 · İY 0-0 %27, 0-1 %20, 1-0 %16 · 2Y 0-1 %19, 0-0 %19, 1-0 %13
+- Güven kademesi (değer onayı değildir): MS 2 %48 → PAS · 2.5 Üst %56 → C · KG Var %58 → C
+- Araştırma (20 başlığın 15 tanesinde bilgi bulundu):
+  - Güncel form: Pattani son 6: 0G-2B-4M, gol 4-18 (20.12 Ratchaburi FC 0-2 D, 13.12 Rayong 2-2 E, 09.12 Songkhla 0-0 D, 05.12 Bangkok Utd 0-4 D, 28.11 Chiangrai Utd 1-5 E, 21.11 Sukhothai 1-5 E) | Chonburi son 6: 2G-1B-3M, gol 9-10 (20.12 Ayutthaya Utd 1-1 E, 13.12 Bangkok Utd 2-0 D, 08.12 Phichit United 1-2 D, 05.12 Rasi Salai 4-2 E, 28.11 Lamphun 0-3 D, 21.11 Uthai Thani 1-2 E). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Pattani evinde son 4: 1G-1B-2M, gol 6-13 | Chonburi deplasmanda son 5: 2G-1B-2M, gol 6-7
+  - Ligdeki durum: Tayland 1.Lig: Pattani 15. (13 maç, 8 puan, averaj -20); Chonburi 13. (13 maç, 14 puan, averaj -3); lider Prachuap 27 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst Pattani %77 | Chonburi %54; KG Var Pattani %62 | Chonburi %62 (13 maça kadar)
+  - Oyuncu istatistikleri: En golcüler (bu ligde): Pattani: Igor Neves Alves 5, Clayton 1, Nattanan Biesamrit 1 | Chonburi: Dennis Murillo 8, Stenio Junior 4, Enrique Fernandez Linares 1
+  - Sakat / cezalı: Chonburi: Tristan Do son maçta kırmızı kart gördü (20.12 Ayutthaya); bu maçta cezalı olduğu ayrıca doğrulanamadı. Pattani: bulunamadı.
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Mackolik arşivinde önceki maç yok
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: bulunamadı
+  - Motivasyon: İkisi de küme hattında: Pattani 8, Chonburi 14 puan.
+  - Fikstür yoğunluğu: Pattani: son maç 4 gün önce (20.12), son 14 günde 2 maç | Chonburi: son maç 4 gün önce (20.12), son 14 günde 2 maç
+  - Teknik direktör: Pattani: Rangsan Viwatchaichok ay başında geldi, 3 maçta galibiyeti yok. Chonburi: Withaya Laohakul.
+  - Hava / saha: Songkhla maç saatinde tahmin 27°C, rüzgâr 22 km/sa, yağış 0.2 mm Tinsulanon Stadı, Songkhla; Pattani kendi şehrinde oynamıyor. Bir sayfa farklı stat yazıyor.
+  - Güncel haberler: Chonburi ligde son 3 maçta yenilmedi (7 puan). Murillo bu 3 maçın hepsinde gol attı. Pattani 6 lig maçıdır kazanamıyor, bu maçlarda 20 gol yedi.
+  - Takım gücü: Pattani maç başı 0.62 puan | Chonburi maç başı 1.08 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): Pattani %15/%31/%54 | Chonburi %23/%38/%38
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: MS 1/X/2: Polymarket (borsa) 3.7/4/2.08 → 3.7/4/2.08 (23.12 22:51 → 24.12 09:32 TSİ; ilk kayıt açılış oranı değildir). Nesine MS 09:40 TSİ: 2.86/3.07/1.75
+  - Araştırılmadı: Muhtemel kadrolar, Gol beklentisi (xG), Hakem, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (2 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (3 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: açık (4 pazar); hesaplandı: Yarı Motoru
+  - İkinci yarı: açık (1 pazar); hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: kapalı; hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: MS 2 olasılığını destekliyor: Chonburi formda, Pattani evinde 7 maçta 1 galibiyet aldı ve kendi şehrinden uzakta oynuyor.
+- Kaynaklar: Bankeela - https://www.bankeela.info/footballthai/440537/ - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4539155 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Depodaki fiyat kaydı - data/global_odds/latest/references.json - 23.12 ve 24.12.2026; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: 2.5 Alt 1.83 · 2.5 Üst 1.43 · MS 1 2.86 · MS X 3.07 · MS 2 1.75
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: 2.5 Üst @ 1.43 (%56, beklenen getiri %-19.9)
+
+### 15:00 Al-Jazeera Amman - Al-Arabi Irbid
+- Keskin fiyat (Matchbook (borsa), 09:32 TSİ): MS 2.36 / 3.49 / 3.46 · 2.5 Üst/Alt 2.19 / 1.84
+- Kapanış Motoru: MS 1 %42 · MS X %29 · MS 2 %29 · 2.5 Üst %46 · 2.5 Alt %54 · 3.5 Üst %24 · KG Var %52 · KG Yok %48 · Ev 1.5 Üst %40 · Dep 1.5 Üst %31
+- Kombine: ÇŞ 12 + 1.5 Üst %51 · ÇŞ 12 + 2.5 Üst %39 · ÇŞ 12 + KG Yok %39 · ÇŞ 1X + 1.5 Üst %51 · ÇŞ X2 + 1.5 Üst %41 · MS 1 + 1.5 Üst %31 · MS 2 + 1.5 Üst %20 · MS 1 + 2.5 Üst %23 · MS 2 + 2.5 Üst %16 · MS 1 + KG Var %19 · MS 2 + KG Var %13 · MS X + KG Var %20 · 2.5 Üst + KG Var %38 · 2.5 Alt + KG Yok %41 · 3.5 Üst + KG Var %22
+- Yarı Motoru: İY 1 %33 · İY X %44 · İY 2 %24 · 2Y 1 %35 · 2Y X %38 · 2Y 2 %27 · İY 0.5 Üst %67 · İY 1.5 Üst %30 · 2Y 1.5 Üst %41 · İki Yarıda 1.5 Üst %13 · İY KG Var %18 · 2Y KG Var %25 · İki Yarıda KG Var %5
+- İY/MS: 1/1 %25 · 0/0 %17 · 2/2 %15 · 0/1 %15 · 0/2 %11 · 1/0 %6 · 2/0 %6 · 2/1 %3 · 1/2 %2
+- Gol (Yarı Motoru): 1.5 Üst %72 · 2.5 Üst %46 · 3.5 Üst %24 · 4.5 Üst %10 · 5.5 Üst %4 · 0-1 Gol %28 · 2-3 Gol %48 · 4-5 Gol %20 · 6+ Gol %4
+- Skor tahmini: MS 1-1 %14, 1-0 %11, 2-1 %9, 0-1 %9, 0-0 %8 · İY 0-0 %33, 1-0 %21, 0-1 %16 · 2Y 0-0 %24, 1-0 %19, 0-1 %16
+- Güven kademesi (değer onayı değildir): MS 1 %42 → PAS · 2.5 Alt %54 → C · KG Var %52 → PAS
+- Beraberlik kademesi: aday (MS X %29; geçmiş maçlarda en yüksek %40 dilim, bu dilimde beraberlik %30; değer onayı değildir)
+- Araştırma (20 başlığın 12 tanesinde bilgi bulundu):
+  - Güncel form: Al Jazeera son 6: 2G-1B-3M, gol 6-6 (12.12 Al Ordon 2-0 D, 03.12 Al-Hussein 1-3 E, 26.11 Al Buqaa 2-0 D, 19.11 Hay Al-Amir Has 0-1 E, 06.11 Al-Ramtha 0-1 E, 29.10 Al Salt 1-1 D) | Al Arabi son 6: 3G-1B-2M, gol 8-6 (12.12 Al-Ramtha 1-2 E, 03.12 Al Salt 2-1 D, 28.11 Al Faisaly 2-0 E, 20.11 Al Wihdat 0-1 D, 07.11 Doqarah 2-2 D, 30.10 Al Wihdat 1-0 D). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Al Jazeera evinde son 5: 0G-1B-4M, gol 3-8 | Al Arabi deplasmanda son 5: 2G-1B-2M, gol 6-8
+  - Ligdeki durum: Ürdün Premier Lig: Al Jazeera 5. (11 maç, 16 puan, averaj +9); Al Arabi 7. (11 maç, 14 puan, averaj -4); lider Al Faisaly 21 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst Al Jazeera %36 | Al Arabi %45; KG Var Al Jazeera %45 | Al Arabi %45 (11 maça kadar)
+  - Oyuncu istatistikleri: bulunamadı
+  - Sakat / cezalı: bulunamadı
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 18.09.2026 Al Arabi 0-0 Al Jazeera; 08.10.2023 Al Arabi 0-1 Al Jazeera; 21.03.2014 Al Arabi 0-1 Al Jazeera; 20.09.2013 Al Jazeera 1-0 Al Arabi; 11.02.2013 Al Jazeera 0-1 Al Arabi
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: bulunamadı
+  - Motivasyon: Ürdün 12. hafta, Petra Stadı; iki takım tabloda yan yana.
+  - Fikstür yoğunluğu: Al Jazeera: son maç 12 gün önce (12.12), son 14 günde 1 maç | Al Arabi: son maç 12 gün önce (12.12), son 14 günde 1 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Amman maç saatinde tahmin 18°C, rüzgâr 12 km/sa, yağış 0.0 mm
+  - Güncel haberler: Başlama saati sitelere göre değişiyor; Nesine 15:00.
+  - Takım gücü: Al Jazeera maç başı 1.45 puan | Al Arabi maç başı 1.27 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): Al Jazeera %36/%55/%9 | Al Arabi %9/%64/%27
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: Nesine MS 09:40 TSİ: 1.85/2.83/2.83 (önceki bülten kaydı yok)
+  - Araştırılmadı: Oyuncu istatistikleri, Sakat / cezalı, Muhtemel kadrolar, Gol beklentisi (xG), Hakem, Teknik direktör, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (2 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (3 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: açık (4 pazar); hesaplandı: Yarı Motoru
+  - İkinci yarı: açık (1 pazar); hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: kapalı; hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (3 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: Araştırma iki yönden birini öne çıkarmıyor; sezonun ilk maçı 0-0 bitti.
+- Kaynaklar: Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4583689 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: 2.5 Alt 1.48 · 2.5 Üst 1.74 · MS 1 1.85 · MS X 2.83 · MS 2 2.83
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: 2.5 Alt @ 1.48 (%54, beklenen getiri %-19.5)
+
+### 15:00 Keciörengücü - Kocaelispor
+- Keskin fiyat (Matchbook (borsa), 09:32 TSİ): MS 4.53 / 4.29 / 1.83 · 2.5 Üst/Alt 1.74 / 2.36
+- Kapanış Motoru: MS 1 %22 · MS X %23 · MS 2 %55 · 2.5 Üst %58 · 2.5 Alt %42 · 3.5 Üst %34 · KG Var %58 · KG Yok %42 · Ev 1.5 Üst %31 · Dep 1.5 Üst %56
+- Kombine: ÇŞ 12 + 1.5 Üst %62 · ÇŞ 12 + 2.5 Üst %50 · ÇŞ 12 + KG Yok %37 · ÇŞ 1X + 1.5 Üst %35 · ÇŞ X2 + 1.5 Üst %64 · MS 1 + 1.5 Üst %17 · MS 2 + 1.5 Üst %45 · MS 1 + 2.5 Üst %14 · MS 2 + 2.5 Üst %36 · MS 1 + KG Var %12 · MS 2 + KG Var %27 · MS X + KG Var %18 · 2.5 Üst + KG Var %47 · 2.5 Alt + KG Yok %32 · 3.5 Üst + KG Var %30
+- Yarı Motoru: İY 1 %21 · İY X %39 · İY 2 %40 · 2Y 1 %22 · 2Y X %33 · 2Y 2 %46 · İY 0.5 Üst %74 · İY 1.5 Üst %38 · 2Y 1.5 Üst %50 · İki Yarıda 1.5 Üst %19 · İY KG Var %22 · 2Y KG Var %30 · İki Yarıda KG Var %7
+- İY/MS: 2/2 %33 · 0/2 %18 · 0/0 %13 · 1/1 %12 · 0/1 %8 · 1/0 %5 · 2/0 %5 · 1/2 %4 · 2/1 %2
+- Gol (Yarı Motoru): 1.5 Üst %80 · 2.5 Üst %58 · 3.5 Üst %34 · 4.5 Üst %18 · 5.5 Üst %8 · 0-1 Gol %20 · 2-3 Gol %46 · 4-5 Gol %27 · 6+ Gol %8
+- Skor tahmini: MS 1-1 %11, 1-2 %10, 0-1 %9, 0-2 %9, 2-1 %6 · İY 0-0 %26, 0-1 %22, 1-0 %14 · 2Y 0-1 %20, 0-0 %18, 1-1 %13
+- Güven kademesi (değer onayı değildir): MS 2 %55 → PAS · 2.5 Üst %58 → C · KG Var %58 → C
+- Araştırma (20 başlığın 17 tanesinde bilgi bulundu):
+  - Güncel form: Keçiörengücü son 6: 4G-1B-1M, gol 10-5 (20.12 Muğlaspor 3-1 D, 12.12 Mardin 1969 1-0 E, 06.12 Batman Petrol 0-2 D, 02.12 Mardin 1969 4-1 E, 29.11 Kayserispor 1-1 E, 21.11 İstanbulspor 1-0 D) | Kocaelispor son 6: 4G-2B-0M, gol 13-5 (21.12 Trabzonspor 1-0 D, 13.12 Gençlerbirliği 2-1 E, 06.12 Erzurumspor FK 2-2 D, 02.12 Serik Spor 5-0 E, 29.11 Çorum FK 1-0 D, 21.11 Fenerbahçe 2-2 E). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Keçiörengücü evinde son 5: 3G-1B-1M, gol 9-6 | Kocaelispor deplasmanda son 5: 4G-1B-0M, gol 8-3
+  - Ligdeki durum: Süper Lig: Kocaelispor 5. (16 maç, 30 puan, averaj +7). 1. Lig: Keçiörengücü 7. (19 maç, 33 puan).
+  - Lig istatistikleri: Turkish Super Lig (297 maç, 2026-01-17…2026-12-21, ESPN arşivi): maç başı 2.84 gol, 2.5 Üst %59, KG Var %53, korner 9.4, kart adedi 4.4
+  - Oyuncu istatistikleri: En golcüler (yalnız bu kupada): Keçiörengücü: Herculano Bucancil Nabian 1, Jefferson 1, Halil Can Ayan 1 | Kocaelispor: Florian Aye 2, Bruno Petkovic 2, Metehan Altunbaş 2
+  - Sakat / cezalı: Kocaelispor kafilesinde yok: Metehan, Gonçalo Sousa, Ayé, Petkovic (Kocaeli Denge). Show, Dan Agyei, Haidara belirsiz (Kocaeli TV). Ayé ve Petkovic kupada takımın en golcüleri arasında. Keçiörengücü: bulunamadı.
+  - Muhtemel kadrolar: MUHTEMEL, kısmi (resmî değil) Kocaelispor: Onurcan Piri, Muharrem Cinan, Emir Ortakaya, Zoukrou, Onur Öztonga, Mustafa Ege Bilim, Bedirhan Yıldız, Gulliksen. Aynı liste Metehan’ı da yazıyor, ama o kafilede yok. Rotasyon ihtimali yüksek.
+  - Aralarındaki maçlar: Son maçlar: 11.05.2025 Kocaelispor 4-1 Keçiörengücü; 12.01.2025 Keçiörengücü 0-1 Kocaelispor; 25.02.2024 Keçiörengücü 2-2 Kocaelispor; 01.10.2023 Kocaelispor 3-0 Keçiörengücü; 04.03.2022 Kocaelispor 1-0 Keçiörengücü
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: Fatih Tokail. Kart ortalaması bulunamadı.
+  - Motivasyon: Türkiye Kupası 5. eleme turu, tek maç; kazanan son 16 turuna çıkar.
+  - Fikstür yoğunluğu: Keçiörengücü: son maç 4 gün önce (20.12), son 14 günde 2 maç | Kocaelispor: son maç 3 gün önce (21.12), son 14 günde 2 maç
+  - Teknik direktör: Kocaelispor: Selçuk İnan; genç oyunculara yer vermesi bekleniyor.
+  - Hava / saha: Ankara maç saatinde tahmin 11°C, rüzgâr 8 km/sa, yağış 0.0 mm
+  - Güncel haberler: Kocaelispor 21.12’de Trabzonspor’u deplasmanda 1-0 yendi, 3 gün sonra Ankara’da oynuyor. A Spor.
+  - Takım gücü: Kocaelispor bir üst ligde ve ilk 5’te; Keçiörengücü 1. Lig’in üst sıralarına yakın.
+  - İlk ve ikinci yarı performansı: bulunamadı
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: ESPN maç özeti arşivi: Kocaelispor son 10 maç (son 2026-12-21), yaptığı/rakibin yaptığı ortalama: şut 13.0/11.2, isabetli 5.1/3.9, korner 4.8/4.9, kart adedi 2.8/2.7, faul 14.6/16.8 (kart puanı ayrı tutulmaz)
+  - Oranlar ve değişimi: Nesine MS 09:40 TSİ: 3.57/3.36/1.49 (önceki bülten kaydı yok)
+  - Araştırılmadı: Gol beklentisi (xG), İlk ve ikinci yarı performansı, Oyun tarzı ve taktik eşleşme
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (2 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (3 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (4 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: açık (6 pazar); hesaplandı: Yarı Motoru
+  - İkinci yarı: açık (1 pazar); hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: açık (1 pazar); hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (20 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: MS 2 olasılığını zayıflatıyor: Kocaelispor’da dört oyuncu kafilede yok, üçü belirsiz ve rotasyon bekleniyor. Fiyatın bunu ne kadar içerdiği bilinmiyor; kadro açıklanınca yeniden bakılmalı.
+- Kaynaklar: Fanatik - https://www.fanatik.com.tr/futbol/turkiye-kupasinda-hakemler-aciklandi-zorbay-kucuk-surprizi-2648982 - 24.12.2026 09:35–10:00 TSİ; Sporx puan durumu - https://www.sporx.com/turkiye-super-lig-puan-durumu - 24.12.2026 09:35–10:00 TSİ; Kocaeli Denge - https://www.kocaelidenge.com/haber/29387995/kocaelisporun-keciorengucu-kafilesinde-dort-futbolcu-yer-almadi (arama özeti) - 24.12.2026 09:35–10:00 TSİ; Kocaeli TV - https://www.kocaelitv.com.tr/kocaelisporda-uc-futbolcunun-durumu-belirsiz-kupa-macinda-oynayacaklar-mi - 24.12.2026 09:35–10:00 TSİ; AA - https://aa.com.tr/tr/spor/ankara-keciorengucu-ziraat-turkiye-kupasinda-yarin-kocaelisporu-agirlayacak/4167981 - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4584358 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: MS 1 3.57 · MS X 3.36 · MS 2 1.49 · 2.5 Alt 1.90 · 2.5 Üst 1.38
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: 2.5 Üst @ 1.38 (%58, beklenen getiri %-20.6)
+
+### 15:00 Lamphun Warriors FC - Ratchaburi FC
+- Keskin fiyat (Polymarket (borsa), 09:32 TSİ): MS 3.90 / 4.06 / 2.01 · 2.5 Üst/Alt 1.74 / 2.35
+- Kapanış Motoru: MS 1 %26 · MS X %25 · MS 2 %50 · 2.5 Üst %58 · 2.5 Alt %42 · 3.5 Üst %34 · KG Var %59 · KG Yok %41 · Ev 1.5 Üst %35 · Dep 1.5 Üst %53
+- Kombine: ÇŞ 12 + 1.5 Üst %61 · ÇŞ 12 + 2.5 Üst %49 · ÇŞ 12 + KG Yok %36 · ÇŞ 1X + 1.5 Üst %39 · ÇŞ X2 + 1.5 Üst %60 · MS 1 + 1.5 Üst %20 · MS 2 + 1.5 Üst %41 · MS 1 + 2.5 Üst %16 · MS 2 + 2.5 Üst %33 · MS 1 + KG Var %14 · MS 2 + KG Var %26 · MS X + KG Var %19 · 2.5 Üst + KG Var %48 · 2.5 Alt + KG Yok %31 · 3.5 Üst + KG Var %31
+- Yarı Motoru: İY 1 %24 · İY X %39 · İY 2 %37 · 2Y 1 %24 · 2Y X %33 · 2Y 2 %43 · İY 0.5 Üst %74 · İY 1.5 Üst %38 · 2Y 1.5 Üst %50 · İki Yarıda 1.5 Üst %19 · İY KG Var %23 · 2Y KG Var %30 · İki Yarıda KG Var %7
+- İY/MS: 2/2 %30 · 0/2 %16 · 1/1 %14 · 0/0 %13 · 0/1 %9 · 1/0 %6 · 2/0 %5 · 1/2 %4 · 2/1 %2
+- Gol (Yarı Motoru): 1.5 Üst %80 · 2.5 Üst %58 · 3.5 Üst %34 · 4.5 Üst %18 · 5.5 Üst %8 · 0-1 Gol %20 · 2-3 Gol %46 · 4-5 Gol %27 · 6+ Gol %8
+- Skor tahmini: MS 1-1 %11, 1-2 %10, 0-1 %9, 0-2 %8, 2-1 %7 · İY 0-0 %26, 0-1 %21, 1-0 %15 · 2Y 0-1 %19, 0-0 %18, 1-1 %13
+- Güven kademesi (değer onayı değildir): MS 2 %50 → PAS · 2.5 Üst %57 → C · KG Var %59 → C
+- Araştırma (20 başlığın 15 tanesinde bilgi bulundu):
+  - Güncel form: Lamphun Warrior son 6: 1G-1B-4M, gol 8-17 (20.12 Buriram Utd 1-5 D, 12.12 Prachuap 2-3 E, 09.12 Muang Thong Utd 1-1 D, 05.12 Sisaket Utd 1-3 D, 28.11 Chonburi 3-0 E, 22.11 Chiangrai Utd 0-5 D) | Ratchaburi son 6: 4G-1B-1M, gol 9-5 (20.12 Pattani 2-0 E, 16.12 Borneo FC 2-1 D, 12.12 Thai Port FC 0-2 D, 09.12 Manila Digger 2-0 E, 06.12 Uthai Thani 2-2 E, 01.12 Beijing Guoan 1-0 D). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Lamphun Warrior evinde son 4: 2G-1B-1M, gol 8-4 | Ratchaburi deplasmanda son 4: 2G-0B-2M, gol 5-6
+  - Ligdeki durum: Tayland 1.Lig: Lamphun Warrior 14. (13 maç, 14 puan, averaj -7); Ratchaburi 9. (12 maç, 17 puan, averaj +7); lider Prachuap 27 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst Lamphun Warrior %69 | Ratchaburi %58; KG Var Lamphun Warrior %54 | Ratchaburi %58 (13 maça kadar)
+  - Oyuncu istatistikleri: En golcüler (bu ligde): Lamphun Warrior: Anderson Leonardo da Silva 7, Mohammed Osman 4, Wittaya Moonwong 2 | Ratchaburi: Phongsakorn Sangkasopha 5, Eakkanit Punya 4, Robert Zulj 4
+  - Sakat / cezalı: bulunamadı
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 11.04.2026 Lamphun 1-2 Ratchaburi FC; 18.10.2025 Ratchaburi FC 5-0 Lamphun; 17.05.2025 Lamphun 1-0 Ratchaburi FC (uzatma); 01.02.2025 Ratchaburi FC 1-1 Lamphun; 15.09.2024 Lamphun 1-0 Ratchaburi FC
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: bulunamadı
+  - Motivasyon: Lamphun küme hattında (14 puan); Ratchaburi 17 puanla orta sırada, 1 maçı eksik.
+  - Fikstür yoğunluğu: Lamphun Warrior: son maç 4 gün önce (20.12), son 14 günde 2 maç | Ratchaburi: son maç 4 gün önce (20.12), son 14 günde 3 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Lamphun maç saatinde tahmin 24°C, rüzgâr 3 km/sa, yağış 0.0 mm Lamphun Warriors Stadı.
+  - Güncel haberler: Lamphun son 6 maçta 17 gol yedi. Ratchaburi son 5 deplasmanda 3 galibiyet aldı. Siamsport tahmini 1-2.
+  - Takım gücü: Lamphun Warrior maç başı 1.08 puan | Ratchaburi maç başı 1.42 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): Lamphun Warrior %8/%62/%31 | Ratchaburi %50/%17/%33
+  - Oyun tarzı ve taktik eşleşme: Siamsport’a göre Lamphun savunması kolay gol yiyor, Ratchaburi deplasmanda kontra oynuyor.
+  - Korner, kart, faul: ESPN maç özeti arşivi: Ratchaburi FC son 10 maç (son 2026-12-01), yaptığı/rakibin yaptığı ortalama: şut 11.0/17.2, isabetli 4.0/5.3, korner 4.5/7.9, kart adedi 1.7/1.5, faul 9.4/11.6 (kart puanı ayrı tutulmaz) Yalnız Ratchaburi’nin Asya kupası maçları; lig ortalaması değildir.
+  - Oranlar ve değişimi: MS 1/X/2: Polymarket (borsa) 4/4/2 → 3.9/4.06/2.01 (23.12 22:51 → 24.12 09:32 TSİ; ilk kayıt açılış oranı değildir). Nesine MS 09:40 TSİ: 3.01/3.1/1.68
+  - Araştırılmadı: Sakat / cezalı, Muhtemel kadrolar, Gol beklentisi (xG), Hakem, Teknik direktör
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (2 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (3 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: açık (4 pazar); hesaplandı: Yarı Motoru
+  - İkinci yarı: açık (1 pazar); hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: kapalı; hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: MS 2 ve 2.5 Üst olasılıklarını destekliyor: Lamphun’un son 6 maçında 17 gol yediği yazılıyor. Karşı veri: Ratchaburi’nin son maçları daha az gollü.
+- Kaynaklar: Siamsport - https://www.siamsport.co.th/football-thailand/thaileague-1/113646/ - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4539156 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Depodaki fiyat kaydı - data/global_odds/latest/references.json - 23.12 ve 24.12.2026; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: MS 1 3.01 · MS X 3.10 · MS 2 1.68 · 2.5 Alt 1.84 · 2.5 Üst 1.42
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: 2.5 Üst @ 1.42 (%57, beklenen getiri %-18.4)
+
+### 15:30 El-Entag El-Harby - FC Masar
+- Keskin fiyat (Matchbook (borsa), 09:32 TSİ): MS 4.36 / 3.25 / 2.16 · 2.5 Üst/Alt 2.65 / 1.61
+- Kapanış Motoru: MS 1 %23 · MS X %31 · MS 2 %46 · 2.5 Üst %38 · 2.5 Alt %62 · 3.5 Üst %18 · KG Var %46 · KG Yok %54 · Ev 1.5 Üst %21 · Dep 1.5 Üst %38
+- Kombine: ÇŞ 12 + 1.5 Üst %46 · ÇŞ 12 + 2.5 Üst %33 · ÇŞ 12 + KG Yok %43 · ÇŞ 1X + 1.5 Üst %33 · ÇŞ X2 + 1.5 Üst %51 · MS 1 + 1.5 Üst %14 · MS 2 + 1.5 Üst %32 · MS 1 + 2.5 Üst %10 · MS 2 + 2.5 Üst %23 · MS 1 + KG Var %9 · MS 2 + KG Var %17 · MS X + KG Var %20 · 2.5 Üst + KG Var %31 · 2.5 Alt + KG Yok %48 · 3.5 Üst + KG Var %16
+- Yarı Motoru: İY 1 %20 · İY X %47 · İY 2 %32 · 2Y 1 %21 · 2Y X %41 · 2Y 2 %38 · İY 0.5 Üst %62 · İY 1.5 Üst %25 · 2Y 1.5 Üst %35 · İki Yarıda 1.5 Üst %9 · İY KG Var %15 · 2Y KG Var %21 · İki Yarıda KG Var %3
+- İY/MS: 2/2 %26 · 0/0 %20 · 0/2 %18 · 1/1 %12 · 0/1 %9 · 1/0 %5 · 2/0 %5 · 1/2 %2 · 2/1 %1
+- Gol (Yarı Motoru): 1.5 Üst %65 · 2.5 Üst %38 · 3.5 Üst %18 · 4.5 Üst %7 · 5.5 Üst %2 · 0-1 Gol %35 · 2-3 Gol %47 · 4-5 Gol %16 · 6+ Gol %2
+- Skor tahmini: MS 1-1 %15, 0-1 %15, 0-0 %11, 1-2 %9, 1-0 %9 · İY 0-0 %38, 0-1 %22, 1-0 %15 · 2Y 0-0 %28, 0-1 %23, 1-0 %14
+- Güven kademesi (değer onayı değildir): MS 2 %46 → PAS · 2.5 Alt %62 → C · KG Yok %54 → PAS
+- Beraberlik kademesi: en güçlü aday (MS X %31; geçmiş maçlarda en yüksek %10 dilim, bu dilimde beraberlik %33; değer onayı değildir)
+- Araştırma (20 başlığın 12 tanesinde bilgi bulundu):
+  - Güncel form: El Entag El Harby son 6: 4G-0B-2M, gol 7-3 (17.12 Maleyet Kafr El 2-0 D, 10.12 Team 1-0 E, 04.12 Tersana 0-1 D, 26.11 Kahraba 1-0 E, 19.11 Pharco 1-2 D, 05.11 Baladiyyat Al 2-0 E) | Masar son 6: 4G-2B-0M, gol 9-2 (18.12 Nasr Cairo 2-0 E, 11.12 Telecom Egypt 1-1 D, 04.12 Delta United 3-1 E, 27.11 Maleyet Kafr El 1-0 E, 20.11 Team 2-0 D, 05.11 Tersana 0-0 E). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: El Entag El Harby evinde son 5: 4G-0B-1M, gol 8-3 | Masar deplasmanda son 4: 1G-1B-2M, gol 5-5
+  - Ligdeki durum: Mısır 2. Lig: El Entag El Harby 12. (17 maç, 23 puan, averaj +5); Masar 1. (17 maç, 36 puan, averaj +17); lider Masar 36 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst El Entag El Harby %35 | Masar %47; KG Var El Entag El Harby %47 | Masar %53 (17 maça kadar)
+  - Oyuncu istatistikleri: bulunamadı
+  - Sakat / cezalı: bulunamadı
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 06.03.2026 Masar 0-1 El Harby; 09.10.2025 El Harby 1-4 Masar
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: Ahmed El Ghandour
+  - Motivasyon: İlk 3 takım üst lige çıkıyor, son 4 takım düşüyor. Masar lider, El Entag orta sırada.
+  - Fikstür yoğunluğu: El Entag El Harby: son maç 7 gün önce (17.12), son 14 günde 2 maç | Masar: son maç 6 gün önce (18.12), son 14 günde 2 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Kahire maç saatinde tahmin 29°C, rüzgâr 14 km/sa, yağış 0.0 mm El Salam Stadı.
+  - Güncel haberler: bulunamadı
+  - Takım gücü: El Entag El Harby maç başı 1.35 puan | Masar maç başı 2.12 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): El Entag El Harby %24/%53/%24 | Masar %47/%47/%6
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: Nesine MS 09:40 TSİ: 3.46/2.62/1.73 (önceki bülten kaydı yok)
+  - Araştırılmadı: Oyuncu istatistikleri, Sakat / cezalı, Muhtemel kadrolar, Gol beklentisi (xG), Teknik direktör, Güncel haberler, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: kapalı; hesaplandı: Yarı Motoru
+  - İkinci yarı: kapalı; hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: kapalı; hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: MS 2 yönünü zayıf destekliyor: Masar lider. Karşı veri: El Entag son iki maçını kazandı ve Masar’ı mart ayında deplasmanda 1-0 yendi.
+- Kaynaklar: Cairo Mubasher - https://www.cairomubasher.com/286115 - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4538166 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: 2.5 Alt 1.30 · 2.5 Üst 2.08 · MS 1 3.46 · MS X 2.62 · MS 2 1.73
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: 2.5 Alt @ 1.30 (%62, beklenen getiri %-19.1)
+
+### 15:30 Haras El Hodood - Maleyet Kafr El Zayiat
+- Keskin fiyat (Matchbook (borsa), 09:32 TSİ): MS 2.30 / 2.87 / 4.59 · 2.5 Üst/Alt 3.74 / 1.36
+- Kapanış Motoru: MS 1 %43 · MS X %35 · MS 2 %22 · 2.5 Üst %27 · 2.5 Alt %73 · 3.5 Üst %11 · KG Var %37 · KG Yok %63 · Ev 1.5 Üst %29 · Dep 1.5 Üst %15
+- Kombine: ÇŞ 12 + 1.5 Üst %35 · ÇŞ 12 + 2.5 Üst %24 · ÇŞ 12 + KG Yok %46 · ÇŞ 1X + 1.5 Üst %43 · ÇŞ X2 + 1.5 Üst %29 · MS 1 + 1.5 Üst %25 · MS 2 + 1.5 Üst %11 · MS 1 + 2.5 Üst %16 · MS 2 + 2.5 Üst %7 · MS 1 + KG Var %12 · MS 2 + KG Var %7 · MS X + KG Var %18 · 2.5 Üst + KG Var %22 · 2.5 Alt + KG Yok %58 · 3.5 Üst + KG Var %10
+- Yarı Motoru: İY 1 %30 · İY X %53 · İY 2 %17 · 2Y 1 %34 · 2Y X %46 · 2Y 2 %20 · İY 0.5 Üst %55 · İY 1.5 Üst %19 · 2Y 1.5 Üst %26 · İki Yarıda 1.5 Üst %5 · İY KG Var %11 · 2Y KG Var %16 · İki Yarıda KG Var %2
+- İY/MS: 0/0 %25 · 1/1 %24 · 0/1 %17 · 2/2 %11 · 0/2 %10 · 1/0 %5 · 2/0 %5 · 2/1 %2 · 1/2 %1
+- Gol (Yarı Motoru): 1.5 Üst %54 · 2.5 Üst %27 · 3.5 Üst %11 · 4.5 Üst %3 · 5.5 Üst %1 · 0-1 Gol %46 · 2-3 Gol %43 · 4-5 Gol %10 · 6+ Gol %1
+- Skor tahmini: MS 1-0 %19, 0-0 %16, 1-1 %15, 0-1 %11, 2-0 %9 · İY 0-0 %45, 1-0 %23, 0-1 %14 · 2Y 0-0 %36, 1-0 %23, 0-1 %15
+- Güven kademesi (değer onayı değildir): MS 1 %43 → PAS · 2.5 Alt %73 → B · KG Yok %63 → C
+- Beraberlik kademesi: en güçlü aday (MS X %35; geçmiş maçlarda en yüksek %10 dilim, bu dilimde beraberlik %33; değer onayı değildir)
+- Araştırma (20 başlığın 12 tanesinde bilgi bulundu):
+  - Güncel form: Haras El Hodood son 6: 4G-1B-1M, gol 4-2 (16.12 Team 1-0 D, 10.12 Tersana 1-0 E, 03.12 Kahraba 0-2 D, 27.11 Pharco 0-0 E, 19.11 Baladiyyat Al 1-0 D, 06.11 El Daklyeh 1-0 E) | Maleyet Kafr El Zayat son 6: 2G-2B-2M, gol 4-4 (17.12 El Harby 0-2 E, 10.12 Nasr Cairo 0-0 D, 04.12 Telecom Egypt 2-0 E, 27.11 Masar 0-1 D, 20.11 Delta United 1-1 E, 06.11 Team 1-0 E). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Haras El Hodood evinde son 5: 2G-3B-0M, gol 5-3 | Maleyet Kafr El Zayat deplasmanda son 4: 1G-1B-2M, gol 2-3
+  - Ligdeki durum: Mısır 2. Lig: Haras El Hodood 2. (17 maç, 33 puan, averaj +9); Maleyet Kafr El Zayat 5. (17 maç, 29 puan, averaj +6); lider Masar 36 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst Haras El Hodood %24 | Maleyet Kafr El Zayat %18; KG Var Haras El Hodood %29 | Maleyet Kafr El Zayat %29 (17 maça kadar)
+  - Oyuncu istatistikleri: bulunamadı
+  - Sakat / cezalı: bulunamadı
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 14.01.2015 Haras 3-0 Maleyet Kafr El
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: Tarek Magdy
+  - Motivasyon: İlk 3 takım üst lige çıkıyor, son 4 takım düşüyor. Haras 2., Maleyet 5.; ikisi de yükselme yarışında.
+  - Fikstür yoğunluğu: Haras El Hodood: son maç 8 gün önce (16.12), son 14 günde 2 maç | Maleyet Kafr El Zayat: son maç 7 gün önce (17.12), son 14 günde 2 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Iskenderiye maç saatinde tahmin 25°C, rüzgâr 24 km/sa, yağış 0.0 mm Haras El Hodood Stadı.
+  - Güncel haberler: bulunamadı
+  - Takım gücü: Haras El Hodood maç başı 1.94 puan | Maleyet Kafr El Zayat maç başı 1.71 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): Haras El Hodood %35/%65/%0 | Maleyet Kafr El Zayat %29/%59/%12
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: Nesine MS 09:40 TSİ: 1.84/2.35/3.6 (önceki bülten kaydı yok)
+  - Araştırılmadı: Oyuncu istatistikleri, Sakat / cezalı, Muhtemel kadrolar, Gol beklentisi (xG), Teknik direktör, Güncel haberler, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: kapalı; hesaplandı: Yarı Motoru
+  - İkinci yarı: kapalı; hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: kapalı; hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: MS 1 ve az gol yönünü destekliyor: Haras ligde evinde yenilmedi, iki takımın son maçları 0-0, 1-0 gibi skorlarla bitti.
+- Kaynaklar: Cairo Mubasher - https://www.cairomubasher.com/286115 - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4538167 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: MS 1 1.84 · MS X 2.35 · MS 2 3.60
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: MS 1 @ 1.84 (%43, beklenen getiri %-20.1)
+
+### 15:30 Ismaily - Team FC
+- Keskin fiyat (Matchbook (borsa), 09:32 TSİ): MS 2.50 / 3.01 / 3.73 · 2.5 Üst/Alt 3.20 / 1.45
+- Kapanış Motoru: MS 1 %40 · MS X %33 · MS 2 %27 · 2.5 Üst %31 · 2.5 Alt %69 · 3.5 Üst %13 · KG Var %42 · KG Yok %58 · Ev 1.5 Üst %29 · Dep 1.5 Üst %21
+- Kombine: ÇŞ 12 + 1.5 Üst %39 · ÇŞ 12 + 2.5 Üst %27 · ÇŞ 12 + KG Yok %44 · ÇŞ 1X + 1.5 Üst %44 · ÇŞ X2 + 1.5 Üst %35 · MS 1 + 1.5 Üst %24 · MS 2 + 1.5 Üst %15 · MS 1 + 2.5 Üst %17 · MS 2 + 2.5 Üst %11 · MS 1 + KG Var %13 · MS 2 + KG Var %9 · MS X + KG Var %19 · 2.5 Üst + KG Var %26 · 2.5 Alt + KG Yok %53 · 3.5 Üst + KG Var %12
+- Yarı Motoru: İY 1 %29 · İY X %50 · İY 2 %21 · 2Y 1 %32 · 2Y X %44 · 2Y 2 %24 · İY 0.5 Üst %59 · İY 1.5 Üst %21 · 2Y 1.5 Üst %30 · İki Yarıda 1.5 Üst %7 · İY KG Var %13 · 2Y KG Var %18 · İki Yarıda KG Var %2
+- İY/MS: 0/0 %23 · 1/1 %22 · 0/1 %16 · 2/2 %14 · 0/2 %12 · 1/0 %5 · 2/0 %5 · 2/1 %2 · 1/2 %1
+- Gol (Yarı Motoru): 1.5 Üst %59 · 2.5 Üst %31 · 3.5 Üst %13 · 4.5 Üst %5 · 5.5 Üst %1 · 0-1 Gol %41 · 2-3 Gol %45 · 4-5 Gol %12 · 6+ Gol %1
+- Skor tahmini: MS 1-0 %16, 1-1 %15, 0-0 %14, 0-1 %12, 2-1 %8 · İY 0-0 %41, 1-0 %21, 0-1 %16 · 2Y 0-0 %33, 1-0 %21, 0-1 %17
+- Güven kademesi (değer onayı değildir): MS 1 %40 → PAS · 2.5 Alt %69 → B · KG Yok %58 → C
+- Beraberlik kademesi: en güçlü aday (MS X %33; geçmiş maçlarda en yüksek %10 dilim, bu dilimde beraberlik %33; değer onayı değildir)
+- Araştırma (20 başlığın 11 tanesinde bilgi bulundu):
+  - Güncel form: Ismaily son 6: 1G-1B-4M, gol 3-7 (18.12 Tersana 0-1 D, 11.12 Kahraba 1-2 E, 03.12 Pharco 0-2 D, 27.11 Baladiyyat Al 0-2 E, 19.11 El Daklyeh 0-0 D, 29.10 Proxy 2-0 D) | Team son 6: 1G-0B-5M, gol 2-7 (16.12 Haras 0-1 E, 10.12 El Harby 0-1 D, 03.12 Nasr Cairo 0-1 E, 27.11 Telecom Egypt 2-1 D, 20.11 Masar 0-2 E, 06.11 Maleyet Kafr El 0-1 D). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Ismaily evinde son 4: 1G-0B-3M, gol 3-6 | Team deplasmanda son 4: 2G-0B-2M, gol 5-5
+  - Ligdeki durum: Mısır 2. Lig: Ismaily 18. (16 maç, 14 puan, averaj -8); Team 17. (17 maç, 15 puan, averaj -10); lider Masar 36 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst Ismaily %38 | Team %41; KG Var Ismaily %50 | Team %47 (17 maça kadar)
+  - Oyuncu istatistikleri: bulunamadı
+  - Sakat / cezalı: bulunamadı
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Mackolik arşivinde önceki maç yok
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: bulunamadı
+  - Motivasyon: İlk 3 takım üst lige çıkıyor, son 4 takım düşüyor. İkisi de düşme hattında: Ismaily 14, Team FC 15 puan.
+  - Fikstür yoğunluğu: Ismaily: son maç 6 gün önce (18.12), son 14 günde 2 maç | Team: son maç 8 gün önce (16.12), son 14 günde 2 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: İsmailiye Stadı.
+  - Güncel haberler: bulunamadı
+  - Takım gücü: Ismaily maç başı 0.88 puan | Team maç başı 0.88 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): Ismaily %13/%56/%25 | Team %18/%41/%41
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: Nesine MS 09:40 TSİ: 2.03/2.46/2.86 (önceki bülten kaydı yok)
+  - Araştırılmadı: Oyuncu istatistikleri, Sakat / cezalı, Muhtemel kadrolar, Gol beklentisi (xG), Hakem, Teknik direktör, Güncel haberler, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: kapalı; hesaplandı: Yarı Motoru
+  - İkinci yarı: kapalı; hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: kapalı; hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: MS 1 olasılığıyla uyumsuz veri var: Ismaily son 5 maçını kazanamadı ve bu maçlarda 1 gol attı. Rakip Team FC de son 3 maçını kaybetti; ikisi de düşme hattında.
+- Kaynaklar: Cairo Mubasher - https://www.cairomubasher.com/286115 - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4538168 - 24.12.2026 09:30–09:50 TSİ; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: MS 1 2.03 · MS X 2.46 · MS 2 2.86
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: MS 1 @ 2.03 (%40, beklenen getiri %-18.8)
+
+### 15:30 La Viena FC - Baladeyet Al-Mahalla
+- Keskin fiyat (Matchbook (borsa), 09:32 TSİ): MS 3.14 / 2.86 / 3.01 · 2.5 Üst/Alt 3.20 / 1.45
+- Kapanış Motoru: MS 1 %32 · MS X %35 · MS 2 %33 · 2.5 Üst %31 · 2.5 Alt %69 · 3.5 Üst %14 · KG Var %43 · KG Yok %57 · Ev 1.5 Üst %24 · Dep 1.5 Üst %26
+- Kombine: ÇŞ 12 + 1.5 Üst %38 · ÇŞ 12 + 2.5 Üst %27 · ÇŞ 12 + KG Yok %43 · ÇŞ 1X + 1.5 Üst %39 · ÇŞ X2 + 1.5 Üst %40 · MS 1 + 1.5 Üst %19 · MS 2 + 1.5 Üst %20 · MS 1 + 2.5 Üst %13 · MS 2 + 2.5 Üst %14 · MS 1 + KG Var %11 · MS 2 + KG Var %11 · MS X + KG Var %21 · 2.5 Üst + KG Var %27 · 2.5 Alt + KG Yok %53 · 3.5 Üst + KG Var %13
+- Yarı Motoru: İY 1 %25 · İY X %51 · İY 2 %24 · 2Y 1 %27 · 2Y X %44 · 2Y 2 %29 · İY 0.5 Üst %58 · İY 1.5 Üst %21 · 2Y 1.5 Üst %30 · İki Yarıda 1.5 Üst %7 · İY KG Var %13 · 2Y KG Var %19 · İki Yarıda KG Var %2
+- İY/MS: 0/0 %24 · 1/1 %17 · 2/2 %17 · 0/2 %14 · 0/1 %13 · 1/0 %6 · 2/0 %5 · 1/2 %2 · 2/1 %2
+- Gol (Yarı Motoru): 1.5 Üst %59 · 2.5 Üst %31 · 3.5 Üst %14 · 4.5 Üst %5 · 5.5 Üst %1 · 0-1 Gol %41 · 2-3 Gol %45 · 4-5 Gol %12 · 6+ Gol %1
+- Skor tahmini: MS 1-1 %16, 0-0 %14, 0-1 %13, 1-0 %13, 1-2 %7 · İY 0-0 %42, 1-0 %19, 0-1 %18 · 2Y 0-0 %33, 0-1 %19, 1-0 %18
+- Güven kademesi (değer onayı değildir): MS X %35 → PAS · 2.5 Alt %69 → B · KG Yok %57 → C
+- Beraberlik kademesi: en güçlü aday (MS X %35; geçmiş maçlarda en yüksek %10 dilim, bu dilimde beraberlik %33; değer onayı değildir)
+- Araştırma (20 başlığın 12 tanesinde bilgi bulundu):
+  - Güncel form: La Viena FC son 6: 2G-3B-1M, gol 8-6 (17.12 El Daklyeh 2-0 D, 11.12 El Mansura 1-0 E, 04.12 Proxy 1-1 D, 26.11 Delta United 1-1 D, 19.11 El Seka 2-2 E, 06.11 Tanta FC 1-2 D) | Baladiyyat Al Mehalla son 6: 3G-0B-3M, gol 5-4 (18.12 El Seka 2-0 E, 11.12 Tanta FC 0-1 D, 04.12 Derot 1-0 E, 27.11 Ismaily 2-0 D, 19.11 Haras 0-1 E, 05.11 El Harby 0-2 D). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: La Viena FC evinde son 4: 1G-3B-0M, gol 4-3 | Baladiyyat Al Mehalla deplasmanda son 5: 1G-1B-3M, gol 2-4
+  - Ligdeki durum: Mısır 2. Lig: La Viena FC 14. (17 maç, 17 puan, averaj -4); Baladiyyat Al Mehalla 11. (17 maç, 24 puan, averaj +2); lider Masar 36 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst La Viena FC %24 | Baladiyyat Al Mehalla %24; KG Var La Viena FC %53 | Baladiyyat Al Mehalla %29 (17 maça kadar)
+  - Oyuncu istatistikleri: bulunamadı
+  - Sakat / cezalı: bulunamadı
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 13.03.2026 Baladiyyat Al 0-1 Viena FC; 17.10.2025 Viena FC 2-1 Baladiyyat Al; 30.04.2025 Baladiyyat Al 0-0 Viena FC; 22.12.2024 Viena FC 2-1 Baladiyyat Al
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: El Sayed Shaaban
+  - Motivasyon: İlk 3 takım üst lige çıkıyor, son 4 takım düşüyor. La Viena düşme hattına yakın.
+  - Fikstür yoğunluğu: La Viena FC: son maç 7 gün önce (17.12), son 14 günde 2 maç | Baladiyyat Al Mehalla: son maç 6 gün önce (18.12), son 14 günde 2 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Assiuti Sport Stadı.
+  - Güncel haberler: bulunamadı
+  - Takım gücü: La Viena FC maç başı 1.00 puan | Baladiyyat Al Mehalla maç başı 1.41 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): La Viena FC %6/%59/%35 | Baladiyyat Al Mehalla %12/%59/%29
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: Nesine MS 09:40 TSİ: 2.49/2.32/2.41 (önceki bülten kaydı yok)
+  - Araştırılmadı: Oyuncu istatistikleri, Sakat / cezalı, Muhtemel kadrolar, Gol beklentisi (xG), Teknik direktör, Güncel haberler, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: kapalı; hesaplandı: Yarı Motoru
+  - İkinci yarı: kapalı; hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: kapalı; hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: Dengeli olasılıkları destekliyor: La Viena bu sezon maçlarının yaklaşık yarısında berabere kaldı.
+- Kaynaklar: Cairo Mubasher - https://www.cairomubasher.com/286115 - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4538170 - 24.12.2026 09:30–09:50 TSİ; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: MS 1 2.49 · MS X 2.32 · MS 2 2.41
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: MS X @ 2.32 (%35, beklenen getiri %-18.9)
+
+### 15:30 Tanta - Kahraba Ismailia
+- Keskin fiyat (Matchbook (borsa), 09:32 TSİ): MS 4.58 / 3.07 / 2.19 · 2.5 Üst/Alt 2.97 / 1.51
+- Kapanış Motoru: MS 1 %22 · MS X %33 · MS 2 %46 · 2.5 Üst %34 · 2.5 Alt %66 · 3.5 Üst %15 · KG Var %43 · KG Yok %57 · Ev 1.5 Üst %19 · Dep 1.5 Üst %35
+- Kombine: ÇŞ 12 + 1.5 Üst %42 · ÇŞ 12 + 2.5 Üst %29 · ÇŞ 12 + KG Yok %44 · ÇŞ 1X + 1.5 Üst %32 · ÇŞ X2 + 1.5 Üst %49 · MS 1 + 1.5 Üst %12 · MS 2 + 1.5 Üst %30 · MS 1 + 2.5 Üst %9 · MS 2 + 2.5 Üst %21 · MS 1 + KG Var %8 · MS 2 + KG Var %15 · MS X + KG Var %19 · 2.5 Üst + KG Var %28 · 2.5 Alt + KG Yok %51 · 3.5 Üst + KG Var %14
+- Yarı Motoru: İY 1 %19 · İY X %49 · İY 2 %31 · 2Y 1 %20 · 2Y X %42 · 2Y 2 %38 · İY 0.5 Üst %60 · İY 1.5 Üst %23 · 2Y 1.5 Üst %32 · İki Yarıda 1.5 Üst %8 · İY KG Var %13 · 2Y KG Var %19 · İki Yarıda KG Var %2
+- İY/MS: 2/2 %25 · 0/0 %22 · 0/2 %18 · 1/1 %12 · 0/1 %9 · 1/0 %5 · 2/0 %5 · 1/2 %2 · 2/1 %1
+- Gol (Yarı Motoru): 1.5 Üst %61 · 2.5 Üst %34 · 3.5 Üst %15 · 4.5 Üst %5 · 5.5 Üst %2 · 0-1 Gol %39 · 2-3 Gol %46 · 4-5 Gol %13 · 6+ Gol %2
+- Skor tahmini: MS 0-1 %16, 1-1 %15, 0-0 %13, 1-0 %10, 0-2 %9 · İY 0-0 %40, 0-1 %22, 1-0 %15 · 2Y 0-0 %31, 0-1 %23, 1-0 %14
+- Güven kademesi (değer onayı değildir): MS 2 %46 → PAS · 2.5 Alt %66 → B · KG Yok %57 → C
+- Beraberlik kademesi: en güçlü aday (MS X %33; geçmiş maçlarda en yüksek %10 dilim, bu dilimde beraberlik %33; değer onayı değildir)
+- Araştırma (20 başlığın 12 tanesinde bilgi bulundu):
+  - Güncel form: Tanta FC son 6: 2G-4B-0M, gol 6-4 (17.12 Pharco 0-0 D, 11.12 Baladiyyat Al 1-0 E, 04.12 El Daklyeh 2-2 D, 27.11 El Mansura 1-1 E, 20.11 Proxy 0-0 D, 06.11 Viena FC 2-1 E) | Kahraba Ismailia son 6: 3G-0B-3M, gol 9-6 (17.12 Derot 3-0 E, 11.12 Ismaily 2-1 D, 03.12 Haras 2-0 E, 26.11 El Harby 0-1 D, 20.11 Ceramica Cleo 2-3 E, 06.11 Telecom Egypt 0-1 D). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Tanta FC evinde son 4: 2G-2B-0M, gol 4-2 | Kahraba Ismailia deplasmanda son 5: 1G-2B-2M, gol 4-5
+  - Ligdeki durum: Mısır 2. Lig: Tanta FC 13. (17 maç, 20 puan, averaj -4); Kahraba Ismailia 4. (16 maç, 30 puan, averaj +13); lider Masar 36 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst Tanta FC %35 | Kahraba Ismailia %50; KG Var Tanta FC %41 | Kahraba Ismailia %38 (17 maça kadar)
+  - Oyuncu istatistikleri: bulunamadı
+  - Sakat / cezalı: bulunamadı
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 16.03.2025 Kahraba 2-1 Tanta FC; 11.11.2024 Tanta FC 1-1 Kahraba
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: Abdelrahman Saleh
+  - Motivasyon: İlk 3 takım üst lige çıkıyor, son 4 takım düşüyor. Kahraba 3. ya da 4. (kaynaklar farklı), Tanta orta-alt sırada.
+  - Fikstür yoğunluğu: Tanta FC: son maç 7 gün önce (17.12), son 14 günde 2 maç | Kahraba Ismailia: son maç 7 gün önce (17.12), son 14 günde 2 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Tanta Stadı.
+  - Güncel haberler: bulunamadı
+  - Takım gücü: Tanta FC maç başı 1.18 puan | Kahraba Ismailia maç başı 1.88 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): Tanta FC %18/%65/%12 | Kahraba Ismailia %31/%50/%19
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: Nesine MS 09:40 TSİ: 3.61/2.44/1.78 (önceki bülten kaydı yok)
+  - Araştırılmadı: Oyuncu istatistikleri, Sakat / cezalı, Muhtemel kadrolar, Gol beklentisi (xG), Teknik direktör, Güncel haberler, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: kapalı; hesaplandı: Yarı Motoru
+  - İkinci yarı: kapalı; hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: kapalı; hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: MS 2 yönünü kısmen destekliyor: Kahraba üst sıralarda. Karşı veri: Tanta son 6 maçında yenilmedi.
+- Kaynaklar: Cairo Mubasher - https://www.cairomubasher.com/286115 - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4538169 - 24.12.2026 09:30–09:50 TSİ; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: MS 1 3.61 · MS X 2.44 · MS 2 1.78
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: MS 2 @ 1.78 (%46, beklenen getiri %-18.7)
+
+### 15:50 Al-Nasr Dubai CSC - Khor Fakkan Club
+- Keskin fiyat (Polymarket (borsa), 09:32 TSİ): MS 1.64 / 4.85 / 5.38 · 2.5 Üst/Alt 1.55 / 2.82
+- Kapanış Motoru: MS 1 %61 · MS X %21 · MS 2 %19 · 2.5 Üst %64 · 2.5 Alt %36 · 3.5 Üst %41 · KG Var %61 · KG Yok %39 · Ev 1.5 Üst %64 · Dep 1.5 Üst %32
+- Kombine: ÇŞ 12 + 1.5 Üst %68 · ÇŞ 12 + 2.5 Üst %57 · ÇŞ 12 + KG Yok %36 · ÇŞ 1X + 1.5 Üst %70 · ÇŞ X2 + 1.5 Üst %32 · MS 1 + 1.5 Üst %53 · MS 2 + 1.5 Üst %15 · MS 1 + 2.5 Üst %44 · MS 2 + 2.5 Üst %13 · MS 1 + KG Var %32 · MS 2 + KG Var %11 · MS X + KG Var %17 · 2.5 Üst + KG Var %52 · 2.5 Alt + KG Yok %27 · 3.5 Üst + KG Var %36
+- Yarı Motoru: İY 1 %46 · İY X %35 · İY 2 %19 · 2Y 1 %50 · 2Y X %30 · 2Y 2 %20 · İY 0.5 Üst %78 · İY 1.5 Üst %44 · 2Y 1.5 Üst %55 · İki Yarıda 1.5 Üst %24 · İY KG Var %25 · 2Y KG Var %32 · İki Yarıda KG Var %8
+- İY/MS: 1/1 %39 · 0/1 %17 · 0/0 %11 · 2/2 %10 · 0/2 %7 · 1/0 %5 · 2/0 %5 · 2/1 %4 · 1/2 %2
+- Gol (Yarı Motoru): 1.5 Üst %85 · 2.5 Üst %64 · 3.5 Üst %41 · 4.5 Üst %23 · 5.5 Üst %11 · 0-1 Gol %15 · 2-3 Gol %43 · 4-5 Gol %30 · 6+ Gol %11
+- Skor tahmini: MS 2-1 %11, 1-1 %9, 2-0 %9, 1-0 %8, 3-1 %7 · İY 1-0 %23, 0-0 %22, 0-1 %12 · 2Y 1-0 %19, 0-0 %15, 1-1 %12
+- Güven kademesi (değer onayı değildir): MS 1 %61 → C · 2.5 Üst %64 → C · KG Var %61 → C
+- Araştırma (20 başlığın 14 tanesinde bilgi bulundu):
+  - Güncel form: Al Nasr son 6: 2G-0B-4M, gol 8-8 (13.12 Al Dhafra 0-1 D, 09.12 Al Riffa 3-1 D, 04.12 Shabab Al Ahli 0-1 E, 25.11 Qatar SC 0-2 D, 21.11 Baniyas SC 1-2 D, 08.11 Dubai Utd 4-1 E) | Khorfakkan son 6: 2G-2B-2M, gol 14-14 (13.12 Ajman 4-5 E, 05.12 Al Sharjah 2-2 D, 21.11 Al Jazira 1-1 E, 07.11 Hatta Dubai 2-1 D, 24.10 Al Dhafra 3-2 E, 18.10 Al Wahda 2-3 E). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Al Nasr evinde son 5: 3G-0B-2M, gol 10-4 | Khorfakkan deplasmanda son 3: 1G-1B-1M, gol 5-5
+  - Ligdeki durum: Birleşik Arap Emirlikleri Arap Körfez Ligi: Al Nasr 9. (10 maç, 11 puan, averaj +1); Khorfakkan 12. (10 maç, 9 puan, averaj -8); lider Al Wasl Dubai 24 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst Al Nasr %50 | Khorfakkan %60; KG Var Al Nasr %60 | Khorfakkan %70 (10 maça kadar)
+  - Oyuncu istatistikleri: En golcüler (bu ligde): Al Nasr: Chris Bedia 3, Ramon Mierez 3, A. Toure 2 | Khorfakkan: Tarik Tissoudali 4, Junior Flemmings 2, Aylton Boa Morte 2
+  - Sakat / cezalı: Khorfakkan: Abdulrahman Yousef sakat (FotMob). Al Nasr: FotMob’da eksik yok.
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 22.02.2026 Al Nasr 2-2 Khorfakkan; 17.01.2026 Khorfakkan 0-0 Al Nasr; 03.05.2025 Khorfakkan 3-3 Al Nasr; 15.12.2024 Al Nasr 3-1 Khorfakkan; 13.05.2024 Al Nasr 2-1 Khorfakkan
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: bulunamadı
+  - Motivasyon: BAE 12. hafta; ikisi de alt yarıda.
+  - Fikstür yoğunluğu: Al Nasr: son maç 11 gün önce (13.12), son 14 günde 1 maç | Khorfakkan: son maç 11 gün önce (13.12), son 14 günde 1 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Dubai maç saatinde tahmin 22°C, rüzgâr 19 km/sa, yağış 0.0 mm Al Maktoum Stadı.
+  - Güncel haberler: İki takım da önde olduğu maçlarda ligin en çok puan bırakan takımları: Al Nasr 11, Khorfakkan 9 puan. Khorfakkan son maçında Ajman’a 4-5 yenildi.
+  - Takım gücü: Al Nasr maç başı 1.10 puan | Khorfakkan maç başı 0.90 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): Al Nasr %40/%20/%40 | Khorfakkan %20/%40/%40
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: MS 1/X/2: Polymarket (borsa) 1.61/4.9/5.74 → 1.64/4.85/5.38 (23.12 22:51 → 24.12 09:32 TSİ; ilk kayıt açılış oranı değildir). Nesine MS 09:40 TSİ: 1.34/3.76/4.28
+  - Araştırılmadı: Muhtemel kadrolar, Gol beklentisi (xG), Hakem, Teknik direktör, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (2 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (3 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (4 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: açık (6 pazar); hesaplandı: Yarı Motoru
+  - İkinci yarı: açık (1 pazar); hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: açık (2 pazar); hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (19 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: 2.5 Üst ve KG Var yönünü destekliyor: Khorfakkan’ın son maçları çok gollü. MS 1 için uyarı: son üç karşılaşma berabere bitti ve Al Nasr sık sık öne geçip puan kaybediyor.
+- Kaynaklar: Emirates 24|7 - https://emirates24.net/sports/2412/158483/ - 24.12.2026 09:35–10:00 TSİ; 365Scores - https://www.365scores.com/ar/football/league/arabian-gulf-league-549/standings - 24.12.2026 09:35–10:00 TSİ; FotMob - https://www.fotmob.com/en-GB/matches/al-nasr-sc-vs-khorfakkan/ellw5qz - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4576091 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Depodaki fiyat kaydı - data/global_odds/latest/references.json - 23.12 ve 24.12.2026; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: 2.5 Alt 2.14 · 2.5 Üst 1.28 · MS 1 1.34 · MS X 3.76 · MS 2 4.28
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: 2.5 Üst @ 1.28 (%64, beklenen getiri %-17.4)
+
+### 17:00 Göztepe - Çorum FK
+- Keskin fiyat (Matchbook (borsa), 09:32 TSİ): MS 1.55 / 4.80 / 6.80 · 2.5 Üst/Alt 1.66 / 2.51
+- Kapanış Motoru: MS 1 %64 · MS X %21 · MS 2 %15 · 2.5 Üst %60 · 2.5 Alt %40 · 3.5 Üst %37 · KG Var %55 · KG Yok %45 · Ev 1.5 Üst %63 · Dep 1.5 Üst %25
+- Kombine: ÇŞ 12 + 1.5 Üst %66 · ÇŞ 12 + 2.5 Üst %54 · ÇŞ 12 + KG Yok %40 · ÇŞ 1X + 1.5 Üst %71 · ÇŞ X2 + 1.5 Üst %27 · MS 1 + 1.5 Üst %55 · MS 2 + 1.5 Üst %11 · MS 1 + 2.5 Üst %44 · MS 2 + 2.5 Üst %9 · MS 1 + KG Var %31 · MS 2 + KG Var %8 · MS X + KG Var %16 · 2.5 Üst + KG Var %46 · 2.5 Alt + KG Yok %30 · 3.5 Üst + KG Var %31
+- Yarı Motoru: İY 1 %48 · İY X %36 · İY 2 %16 · 2Y 1 %52 · 2Y X %31 · 2Y 2 %17 · İY 0.5 Üst %76 · İY 1.5 Üst %40 · 2Y 1.5 Üst %51 · İki Yarıda 1.5 Üst %21 · İY KG Var %22 · 2Y KG Var %28 · İki Yarıda KG Var %6
+- İY/MS: 1/1 %42 · 0/1 %19 · 0/0 %12 · 2/2 %8 · 0/2 %6 · 1/0 %5 · 2/0 %5 · 2/1 %4 · 1/2 %1
+- Gol (Yarı Motoru): 1.5 Üst %82 · 2.5 Üst %60 · 3.5 Üst %37 · 4.5 Üst %19 · 5.5 Üst %9 · 0-1 Gol %18 · 2-3 Gol %45 · 4-5 Gol %28 · 6+ Gol %9
+- Skor tahmini: MS 2-1 %11, 2-0 %10, 1-0 %10, 1-1 %10, 3-0 %7 · İY 1-0 %25, 0-0 %24, 2-0 %12 · 2Y 1-0 %22, 0-0 %17, 2-0 %13
+- Güven kademesi (değer onayı değildir): MS 1 %64 → C · 2.5 Üst %60 → C · KG Var %55 → PAS
+- Korner/kart (Model tahmini): beklenen korner 9.5, beklenen kart 4.2 · Korner 8.5 Üst %59 · Korner 9.5 Üst %47 · Korner 10.5 Üst %36 · Kart 3.5 Üst %61 · Kart 4.5 Üst %41
+- Araştırma (20 başlığın 17 tanesinde bilgi bulundu):
+  - Güncel form: Göztepe son 6: 3G-1B-2M, gol 8-8 (18.12 Amed SK 0-3 D, 13.12 Konyaspor 3-1 E, 07.12 Kasımpaşa 1-1 D, 03.12 Erciyes 38 FSK 3-2 E, 30.11 Trabzonspor 0-1 E, 22.11 Erzurumspor FK 1-0 D) | Çorum FK son 6: 1G-0B-5M, gol 6-14 (20.12 Gençlerbirliği 1-2 D, 11.12 Amed SK 0-4 E, 06.12 Trabzonspor 0-3 D, 02.12 Karacabey Bld. 3-0 D, 29.11 Kocaelispor 0-1 E, 23.11 Başakşehir 2-4 D). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Göztepe evinde son 5: 3G-0B-2M, gol 9-6 | Çorum FK deplasmanda son 5: 2G-0B-3M, gol 9-10
+  - Ligdeki durum: Süper Lig: Göztepe 10. (16 maç, 22 puan, averaj +2); Çorum FK 13. (16 maç, 16 puan, averaj -11).
+  - Lig istatistikleri: T1 (144 maç): maç başı 2.98 gol, 2.5 Üst %59, KG Var %49, GYM %51, korner 9.4, kart 4.2
+  - Oyuncu istatistikleri: En golcüler (yalnız bu kupada): Göztepe: Andre Henrique 2, Sinclair Armstrong 1 | Çorum FK: Youssoufa Moukoko 3, Toplam 0
+  - Sakat / cezalı: Çorum FK: Ramirez cezalı (AA); Serdar Saatçı, Berat Özdemir, Cengiz Ünder, Emircan Gürlük yok, Hüseyin Bulut şüpheli (DailySports). Göztepe: Novatus, Anjorin, Efkan Bekiroğlu, Furkan Bayır, Gökdeniz Bayrakdar, Gugeshashvili yok (DailySports).
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 25.10.2026 Göztepe 2-0 Çorum FK; 27.01.2024 Çorum FK 1-1 Göztepe; 26.08.2023 Göztepe 1-2 Çorum FK; 20.08.2013 Göztepe 3-1 Çorum FK
+  - Gol beklentisi (xG): Şut vekili (gerçek xG değil): Göztepe son 8 şut 14.4 (isabet 5.0); Çorum FK son 8 şut 13.8 (isabet 4.5); Korner/Kart model beklenen korner 9.5
+  - Hakem: Yücel Büyük; yardımcılar Özcan Sultanoğlu, Abdullah Uğur Sarı; dördüncü Burak Demirkıran. Kart ortalaması bulunamadı.
+  - Motivasyon: Türkiye Kupası 5. eleme turu, tek maç; kazanan son 16 turuna çıkar.
+  - Fikstür yoğunluğu: Göztepe: son maç 6 gün önce (18.12), son 14 günde 2 maç | Çorum FK: son maç 4 gün önce (20.12), son 14 günde 2 maç
+  - Teknik direktör: Çorum FK, Burak Yılmaz ile yollarını ayırdı; takımın başında Menderes Özarslan’ın çıkması bekleniyor. Göztepe hocası: bulunamadı.
+  - Hava / saha: Izmir maç saatinde tahmin 18°C, rüzgâr 7 km/sa, yağış 0.0 mm
+  - Güncel haberler: Çorum FK ligde son 5 maçını kaybetti. Gürsel Aksel Stadı, A Haber.
+  - Takım gücü: İkisi de Süper Lig takımı; Göztepe 6 puan ve 13 averaj önde.
+  - İlk ve ikinci yarı performansı: bulunamadı
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: ESPN maç özeti arşivi: Goztepe son 10 maç (son 2026-12-18), yaptığı/rakibin yaptığı ortalama: şut 14.3/12.5, isabetli 5.0/5.0, korner 5.2/4.1, kart adedi 1.8/1.9, faul 17.8/8.9 | Çorum FK son 10 maç (son 2026-12-20), yaptığı/rakibin yaptığı ortalama: şut 13.3/15.6, isabetli 4.7/4.6, korner 4.0/4.5, kart adedi 2.2/1.7, faul 13.3/12.2 (kart puanı ayrı tutulmaz)
+  - Oranlar ve değişimi: Nesine MS 09:40 TSİ: 1.22/4.02/5.53 (önceki bülten kaydı yok)
+  - Araştırılmadı: Muhtemel kadrolar, İlk ve ikinci yarı performansı, Oyun tarzı ve taktik eşleşme
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (2 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (3 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (2 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (4 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: açık (6 pazar); hesaplandı: Yarı Motoru
+  - İkinci yarı: açık (1 pazar); hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: açık (1 pazar); hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplandı: Korner modeli
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (20 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: MS 1 olasılığını destekliyor: Çorum FK ligde 5 maçtır kaybediyor, hocası gitti ve en az 5 eksiği var; ekimde Göztepe 2-0 kazandı. Göztepe’nin de 6 eksiği yazılıyor.
+- Kaynaklar: Fanatik - https://www.fanatik.com.tr/futbol/turkiye-kupasinda-hakemler-aciklandi-zorbay-kucuk-surprizi-2648982 - 24.12.2026 09:35–10:00 TSİ; Sporx puan durumu - https://www.sporx.com/turkiye-super-lig-puan-durumu - 24.12.2026 09:35–10:00 TSİ; AA - https://aa.com.tr/tr/spor/corum-fk-ziraat-turkiye-kupasinin-5-turunda-yarin-goztepe-ile-karsilasacak/4167990 - 24.12.2026 09:35–10:00 TSİ; DailySports - https://dailysports.net/predictions/corum-change-coach-but-keep-losing-goztepe-vs-corum-belediyespor-prediction (arama özeti) - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4584359 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: MS 1 1.22 · MS X 4.02 · MS 2 5.53 · 2.5 Alt 2.09 · 2.5 Üst 1.29
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: MS 1 @ 1.22 (%64, beklenen getiri %-21.3)
+
+### 17:25 Khaitan - Al Tadamon
+- Keskin fiyat (Matchbook (borsa), 09:32 TSİ): MS 3.52 / 3.94 / 2.16 · 2.5 Üst/Alt 1.76 / 2.32
+- Kapanış Motoru: MS 1 %28 · MS X %25 · MS 2 %46 · 2.5 Üst %57 · 2.5 Alt %43 · 3.5 Üst %34 · KG Var %60 · KG Yok %40 · Ev 1.5 Üst %37 · Dep 1.5 Üst %50
+- Kombine: ÇŞ 12 + 1.5 Üst %60 · ÇŞ 12 + 2.5 Üst %49 · ÇŞ 12 + KG Yok %35 · ÇŞ 1X + 1.5 Üst %42 · ÇŞ X2 + 1.5 Üst %58 · MS 1 + 1.5 Üst %22 · MS 2 + 1.5 Üst %38 · MS 1 + 2.5 Üst %18 · MS 2 + 2.5 Üst %31 · MS 1 + KG Var %16 · MS 2 + KG Var %24 · MS X + KG Var %20 · 2.5 Üst + KG Var %48 · 2.5 Alt + KG Yok %32 · 3.5 Üst + KG Var %31
+- Yarı Motoru: İY 1 %25 · İY X %39 · İY 2 %35 · 2Y 1 %26 · 2Y X %34 · 2Y 2 %40 · İY 0.5 Üst %74 · İY 1.5 Üst %38 · 2Y 1.5 Üst %49 · İki Yarıda 1.5 Üst %19 · İY KG Var %23 · 2Y KG Var %31 · İki Yarıda KG Var %7
+- İY/MS: 2/2 %27 · 1/1 %16 · 0/2 %16 · 0/0 %14 · 0/1 %10 · 1/0 %6 · 2/0 %6 · 1/2 %4 · 2/1 %2
+- Gol (Yarı Motoru): 1.5 Üst %80 · 2.5 Üst %57 · 3.5 Üst %34 · 4.5 Üst %17 · 5.5 Üst %7 · 0-1 Gol %20 · 2-3 Gol %46 · 4-5 Gol %26 · 6+ Gol %7
+- Skor tahmini: MS 1-1 %12, 1-2 %10, 0-1 %8, 2-1 %7, 0-2 %7 · İY 0-0 %26, 0-1 %20, 1-0 %16 · 2Y 0-1 %18, 0-0 %18, 1-0 %14
+- Güven kademesi (değer onayı değildir): MS 2 %46 → PAS · 2.5 Üst %57 → C · KG Var %60 → C
+- Araştırma (20 başlığın 10 tanesinde bilgi bulundu):
+  - Güncel form: Khaitan son 6: 1G-4B-1M, gol 11-9 (17.12 Shamiya 4-0 D, 10.12 Burgan 1-1 E, 03.12 Al Yarmouk 1-1 E, 26.11 Al Arabi 2-2 D, 20.11 Al Salmiyah 2-4 D, 04.11 Al Jazira 1-1 D) | Al Tadhamon son 6: 3G-3B-0M, gol 8-4 (13.12 Sulaibikhat 0-0 D, 06.12 Al Jahra 1-1 D, 01.12 Al Arabi 1-0 E, 26.11 Al Salmiyah 2-1 D, 20.11 Al Jazira 1-1 E, 06.11 Al Shabab 3-1 D). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Khaitan evinde son 3: 1G-2B-0M, gol 8-2 | Al Tadhamon deplasmanda son 5: 2G-2B-1M, gol 7-5
+  - Ligdeki durum: bulunamadı
+  - Lig istatistikleri: bulunamadı
+  - Oyuncu istatistikleri: bulunamadı
+  - Sakat / cezalı: Al Tadamon: Mohammed Al Sharifi sakat. Khaitan: bulunamadı.
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 26.02.2025 Al Tadhamon 2-1 Khaitan; 28.10.2024 Khaitan 1-4 Al Tadhamon; 23.11.2020 Al Tadhamon 1-2 Khaitan; 29.11.2019 Khaitan 1-2 Al Tadhamon; 13.01.2018 Al Tadhamon 5-3 Khaitan
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: bulunamadı
+  - Motivasyon: Emir Kupası yarı finali; kazanan finale çıkar. Al Tadamon daha önce 4 final kaybetti.
+  - Fikstür yoğunluğu: Khaitan: son maç 7 gün önce (17.12), son 14 günde 2 maç | Al Tadhamon: son maç 11 gün önce (13.12), son 14 günde 1 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Kuveyt maç saatinde tahmin 18°C, rüzgâr 13 km/sa, yağış 0.0 mm Jaber Al Mubarak Stadı.
+  - Güncel haberler: Khaitan çeyrek finalde Al Arabi’yi penaltılarla, Al Tadamon Salmiya’yı 2-1 eledi. Saat çelişkisi: Nesine 17:25, Mackolik 16:15 TSİ.
+  - Takım gücü: Khaitan ikinci ligde, Al Tadamon üst ligde.
+  - İlk ve ikinci yarı performansı: bulunamadı
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: Nesine MS 09:40 TSİ: 2.85/3.09/1.75 (önceki bülten kaydı yok)
+  - Araştırılmadı: Ligdeki durum, Lig istatistikleri, Oyuncu istatistikleri, Muhtemel kadrolar, Gol beklentisi (xG), Hakem, Teknik direktör, İlk ve ikinci yarı performansı, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (3 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Toplam gol aralığı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Tek/Çift: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Karşılıklı gol: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Avrupa handikabı: açık (1 pazar); hesaplandı: Kapanış Motoru / MarketBook
+  - Asya handikabı ve Asya Alt/Üst: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Doğru skor: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - İlk yarı: kapalı; hesaplandı: Yarı Motoru
+  - İkinci yarı: kapalı; hesaplandı: Yarı Motoru
+  - İY/MS: kapalı; hesaplandı: Yarı Motoru
+  - Takım golleri: kapalı; hesaplandı: Kapanış Motoru / MarketBook
+  - Gol zamanı: kapalı; hesaplandı: Yarı Motoru
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (5 pazar); hesaplandı: Kapanış Motoru / MarketBook
+- Araştırma yorumu: MS 2 yönünü kısmen destekliyor: Al Tadamon üst ligde ve son 5 karşılaşmanın 4’ünü kazandı. Al Anba maçı dengeli görüyor.
+- Kaynaklar: Al Anba - https://www.alanba.com.kw/1390646 - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4583252 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: 2.5 Alt 1.84 · 2.5 Üst 1.41 · MS 1 2.85 · MS X 3.09 · MS 2 1.75
+- Adil oranın üstünde Nesine seçeneği yok. En olası seçenek: 2.5 Üst @ 1.41 (%57, beklenen getiri %-19.9)
+
+### 18:00 El Ittihad SC El Iskandary - ZED FC
+- Fiyat kontrolü · MS eski veya geçersiz zaman · 2.5 eksik veya geçersiz fiyat
+- Keskin fiyat (Polymarket (borsa), 05:18 TSİ, 4.6 sa önce: ESKİ): MS 3.65 / 2.91 / 2.61 · 2.5 fiyatı yok
+- Kapanış Motoru: MS 1 %27 · MS X %34 · MS 2 %38 (2.5 fiyatı yok: gol pazarları gösterilmiyor)
+- Yarı Motoru: İY 1 %23 · İY X %49 · İY 2 %28 · 2Y 1 %24 · 2Y X %43 · 2Y 2 %33
+- İY/MS: 0/0 %23 · 2/2 %21 · 0/2 %15 · 1/1 %15 · 0/1 %11 · 1/0 %6 · 2/0 %6 · 1/2 %2 · 2/1 %2
+- Skor tahmini: MS 1-1 %16, 0-1 %13, 0-0 %13, 1-0 %11, 1-2 %8 · İY 0-0 %39, 0-1 %20, 1-0 %17 · 2Y 0-0 %30, 0-1 %20, 1-0 %16 (2.5 fiyatı yok: gol sayısı MS fiyatından türetildi, güven düşük)
+- Güven kademesi (değer onayı değildir): MS 2 %38 → PAS
+- Beraberlik kademesi: en güçlü aday (MS X %34; geçmiş maçlarda en yüksek %10 dilim, bu dilimde beraberlik %33; değer onayı değildir)
+- Araştırma (20 başlığın 14 tanesinde bilgi bulundu):
+  - Güncel form: Al Ittihad Sakandary son 6: 2G-4B-0M, gol 7-4 (15.12 Al Qanah 2-0 D, 08.12 ENPPI 2-2 E, 03.12 El Geish 1-1 D, 23.11 Wadi Degla 1-1 D, 18.11 El Gounah 1-0 D, 30.10 El Geish 0-0 E) | ZED son 6: 3G-3B-0M, gol 9-3 (14.12 Petrojet 5-2 E, 10.12 Asyut Petr 2-0 D, 02.12 Wadi Degla 1-1 E, 24.11 Abu Qair 0-0 E, 19.11 Smouha 1-0 E, 04.11 El Geish 0-0 E). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Al Ittihad Sakandary evinde son 4: 1G-2B-1M, gol 4-4 | ZED deplasmanda son 3: 1G-0B-2M, gol 3-3
+  - Ligdeki durum: Mısır Premier Lig: Al Ittihad Sakandary 5. (11 maç, 19 puan, averaj +5); ZED 6. (11 maç, 18 puan, averaj +4); lider Pyramids 34 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst Al Ittihad Sakandary %36 | ZED %45; KG Var Al Ittihad Sakandary %45 | ZED %55 (11 maça kadar)
+  - Oyuncu istatistikleri: En golcüler (bu ligde): Al Ittihad Sakandary: Hossam Hassan 4, Nour Alaa 2, Mohamed Toni 2 | ZED: Ahmet Atef 3, Abdelrahman El Nubi 2, Rafaat Khalil 2
+  - Sakat / cezalı: bulunamadı
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 14.04.2026 Al Ittihad 2-1 ZED; 06.01.2026 Al Ittihad 1-1 ZED; 22.09.2025 ZED 1-0 Al Ittihad; 06.05.2025 ZED 0-0 Al Ittihad; 11.01.2025 Al Ittihad 0-1 ZED
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: Amin Omar; yardımcılar Mohamed Ezzazi, Ahmed Lotfy; dördüncü Mohamed Abdel Awad; VAR Hesham Azab. Kart ortalaması bulunamadı.
+  - Motivasyon: Mısır 12. hafta; iki takım üst sıralarda birbirine yakın.
+  - Fikstür yoğunluğu: Al Ittihad Sakandary: son maç 9 gün önce (15.12), son 14 günde 1 maç | ZED: son maç 10 gün önce (14.12), son 14 günde 2 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Iskenderiye maç saatinde tahmin 23°C, rüzgâr 17 km/sa, yağış 0.0 mm
+  - Güncel haberler: ZED son maçında Petrojet’i 5-2 yendi. Al Ittihad ligde son 5 maçında yenilmedi.
+  - Takım gücü: Al Ittihad Sakandary maç başı 1.73 puan | ZED maç başı 1.64 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): Al Ittihad Sakandary %18/%64/%18 | ZED %18/%64/%18
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: MS 1/X/2: Polymarket (borsa) 3.65/2.91/2.61 → 3.65/2.91/2.61 (23.12 22:51 → 24.12 05:18 TSİ; ilk kayıt açılış oranı değildir). Nesine MS 09:40 TSİ: 2.85/2.44/2.06
+  - Araştırılmadı: Sakat / cezalı, Muhtemel kadrolar, Gol beklentisi (xG), Teknik direktör, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (2 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (3 pazar); gösterilmez: 2.5 fiyatı yok
+  - Toplam gol aralığı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - Tek/Çift: açık (2 pazar); gösterilmez: 2.5 fiyatı yok
+  - Karşılıklı gol: açık (4 pazar); gösterilmez: 2.5 fiyatı yok
+  - Avrupa handikabı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - Asya handikabı ve Asya Alt/Üst: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Doğru skor: kapalı; gösterilmez: 2.5 fiyatı yok
+  - İlk yarı: açık (6 pazar); gösterilmez: 2.5 fiyatı yok
+  - İkinci yarı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - İY/MS: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Takım golleri: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Gol zamanı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (19 pazar); gösterilmez: 2.5 fiyatı yok
+- Araştırma yorumu: Dengeli ve az gollü beklentiyi destekliyor: aralarındaki son 5 maçın hiçbiri 3 golü geçmedi, ikisi berabere bitti. Bir taraf öne çıkmıyor.
+- Kaynaklar: Yallakora - https://www.yallakora.com/egyptian-league/3031/news/579268/ - 24.12.2026 09:35–10:00 TSİ; Cairo 24 - https://www.cairo24.com/2552953 - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4537923 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Depodaki fiyat kaydı - data/global_odds/latest/references.json - 23.12 ve 24.12.2026; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: 2.5 Alt 1.24 · 2.5 Üst 2.25 · MS 1 2.85 · MS X 2.44 · MS 2 2.06
+- Listeden çıkarılan: tüm tercihler (fiyat 4.6 sa eski (sınır 2 sa); taze fiyatla yeniden çalıştır)
+- Fiyat eski: Nesine kıyası yapılmadı.
+
+### 18:35 Sharjah FC - Al Ain FC
+- Fiyat kontrolü · MS eski veya geçersiz zaman · 2.5 eksik veya geçersiz fiyat
+- Keskin fiyat (Polymarket (borsa), 05:18 TSİ, 4.6 sa önce: ESKİ): MS 4.19 / 4.19 / 1.91 · 2.5 fiyatı yok
+- Kapanış Motoru: MS 1 %24 · MS X %24 · MS 2 %52 (2.5 fiyatı yok: gol pazarları gösterilmiyor)
+- Yarı Motoru: İY 1 %22 · İY X %40 · İY 2 %38 · 2Y 1 %23 · 2Y X %33 · 2Y 2 %44
+- İY/MS: 2/2 %31 · 0/2 %17 · 0/0 %13 · 1/1 %13 · 0/1 %9 · 1/0 %5 · 2/0 %5 · 1/2 %4 · 2/1 %2
+- Skor tahmini: MS 1-1 %11, 1-2 %10, 0-1 %10, 0-2 %9, 2-1 %7 · İY 0-0 %27, 0-1 %22, 1-0 %15 · 2Y 0-1 %20, 0-0 %19, 1-1 %12 (2.5 fiyatı yok: gol sayısı MS fiyatından türetildi, güven düşük)
+- Güven kademesi (değer onayı değildir): MS 2 %52 → PAS
+- Araştırma (20 başlığın 14 tanesinde bilgi bulundu):
+  - Güncel form: Al Sharjah son 6: 4G-2B-0M, gol 12-4 (12.12 Al Wasl 1-1 D, 05.12 Khorfakkan 2-2 E, 20.11 Al Ittihad 3-0 D, 07.11 Shabab Al Ahli 2-0 E, 24.10 Al Urooba 1-0 E, 18.10 Ajman 3-1 D) | Al Ain son 6: 2G-2B-2M, gol 9-6 (18.12 Al Sadd 1-1 E, 12.12 Hatta Dubai 4-0 E, 07.12 Al Hilal Riyadh 0-1 D, 03.12 Al Jazira 1-2 D, 29.11 Shabab Al Ahli 2-1 E, 23.11 Esteghlal 1-1 E). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Al Sharjah evinde son 5: 3G-2B-0M, gol 7-3 | Al Ain deplasmanda son 4: 1G-1B-2M, gol 5-4
+  - Ligdeki durum: Birleşik Arap Emirlikleri Arap Körfez Ligi: Al Sharjah 4. (10 maç, 20 puan, averaj +10); Al Ain 5. (10 maç, 20 puan, averaj +9); lider Al Wasl Dubai 24 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst Al Sharjah %60 | Al Ain %60; KG Var Al Sharjah %50 | Al Ain %50 (10 maça kadar)
+  - Oyuncu istatistikleri: Sharjah: Kodjo Laba 4, Abdalla Suhail 3, Julimar 3. Al Ain: Baba Ilou 4, H. Rahimi 4, S. Rahimi 2. Laba, eski takımı Al Ain’e karşı ilk kez oynuyor.
+  - Sakat / cezalı: bulunamadı
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 06.05.2026 Al Sharjah 0-5 Al Ain; 02.01.2026 Al Ain 1-0 Al Sharjah; 29.11.2025 Al Ain 4-1 Al Sharjah; 15.11.2025 Al Sharjah 1-3 Al Ain; 12.05.2025 Al Sharjah 0-3 Al Ain
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: bulunamadı
+  - Motivasyon: İki takım da 20 puanda; şampiyonluk yarışı.
+  - Fikstür yoğunluğu: Al Sharjah: son maç 12 gün önce (12.12), son 14 günde 1 maç | Al Ain: son maç 6 gün önce (18.12), son 14 günde 2 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Sharjah maç saatinde tahmin 20°C, rüzgâr 18 km/sa, yağış 0.0 mm Sharjah Stadı.
+  - Güncel haberler: Al Ain son 9 karşılaşmada yenilmedi (5G-4B); Sharjah son 4 maçta Al Ain’e lig maçlarında gol atamadı (Emirates 24|7). Sharjah son 8 maçında yenilmedi.
+  - Takım gücü: Al Sharjah maç başı 2.00 puan | Al Ain maç başı 2.00 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): Al Sharjah %50/%20/%30 | Al Ain %40/%20/%40
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: ESPN maç özeti arşivi: Sharjah son 8 maç (son 2026-02-16), yaptığı/rakibin yaptığı ortalama: şut 9.4/13.1, isabetli 4.0/4.2, korner 3.2/4.4, kart adedi 2.6/2.0, faul 13.6/10.5 | Al Ain son 6 maç (son 2026-12-07), yaptığı/rakibin yaptığı ortalama: şut 14.5/12.8, isabetli 6.3/4.2, korner 4.0/6.7, kart adedi 1.8/1.3, faul 14.0/6.2 (kart puanı ayrı tutulmaz) Yalnız Asya kupası maçları; Sharjah verisi şubat ayından.
+  - Oranlar ve değişimi: MS 1/X/2: Polymarket (borsa) 4.26/4.17/1.9 → 4.19/4.19/1.91 (23.12 22:51 → 24.12 05:18 TSİ; ilk kayıt açılış oranı değildir). Nesine MS 09:40 TSİ: 3.11/3.18/1.63
+  - Araştırılmadı: Sakat / cezalı, Muhtemel kadrolar, Gol beklentisi (xG), Hakem, Teknik direktör, Oyun tarzı ve taktik eşleşme
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (2 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (3 pazar); gösterilmez: 2.5 fiyatı yok
+  - Toplam gol aralığı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - Tek/Çift: açık (2 pazar); gösterilmez: 2.5 fiyatı yok
+  - Karşılıklı gol: açık (4 pazar); gösterilmez: 2.5 fiyatı yok
+  - Avrupa handikabı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - Asya handikabı ve Asya Alt/Üst: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Doğru skor: kapalı; gösterilmez: 2.5 fiyatı yok
+  - İlk yarı: açık (6 pazar); gösterilmez: 2.5 fiyatı yok
+  - İkinci yarı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - İY/MS: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Takım golleri: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Gol zamanı: açık (2 pazar); gösterilmez: 2.5 fiyatı yok
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (20 pazar); gösterilmez: 2.5 fiyatı yok
+- Araştırma yorumu: MS 2 olasılığını geçmiş maçlar destekliyor; güncel form ise iki takımı eşit gösteriyor. Eksik oyuncu bilgisi bulunamadı.
+- Kaynaklar: Emirates 24|7 - https://emirates24.net/sports/2412/158483/ - 24.12.2026 09:35–10:00 TSİ; 365Scores - https://www.365scores.com/ar/football/league/arabian-gulf-league-549/standings - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4576095 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Depodaki fiyat kaydı - data/global_odds/latest/references.json - 23.12 ve 24.12.2026; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: 2.5 Alt 1.90 · 2.5 Üst 1.39 · MS 1 3.11 · MS X 3.18 · MS 2 1.63
+- Listeden çıkarılan: tüm tercihler (fiyat 4.6 sa eski (sınır 2 sa); taze fiyatla yeniden çalıştır)
+- Fiyat eski: Nesine kıyası yapılmadı.
+
+### 20:30 Besiktas - Eskisehirspor
+- Fiyat kontrolü · MS eski veya geçersiz zaman · 2.5 eksik veya geçersiz fiyat
+- Keskin fiyat (Smarkets (borsa), 05:19 TSİ, 4.6 sa önce: ESKİ): MS 1.07 / 23.69 / 48.99 · 2.5 fiyatı yok
+- Kapanış Motoru: MS 1 %94 · MS X %4 · MS 2 %2 (2.5 fiyatı yok: gol pazarları gösterilmiyor)
+- Yarı Motoru: İY 1 %79 · İY X %15 · İY 2 %6 · 2Y 1 %84 · 2Y X %11 · 2Y 2 %5
+- İY/MS: 1/1 %77 · 0/1 %12 · 2/1 %4 · 0/0 %2 · 1/0 %1 · 2/0 %1 · 2/2 %1 · 0/2 %1 · 1/2 %0
+- Skor tahmini: MS 4-0 %7, 5-0 %7, 5-1 %6, 4-1 %6, 3-0 %6 · İY 2-0 %18, 1-0 %15, 3-0 %14 · 2Y 2-0 %16, 3-0 %14, 1-0 %10 (2.5 fiyatı yok: gol sayısı MS fiyatından türetildi, güven düşük)
+- Güven kademesi (değer onayı değildir): MS 1 %94 → A
+- Araştırma (20 başlığın 17 tanesinde bilgi bulundu):
+  - Güncel form: Beşiktaş son 6: 4G-1B-1M, gol 15-9 (20.12 Çaykur Rizespor 3-0 E, 14.12 Gaziantep FK 3-1 D, 10.12 Leverkusen 0-4 D, 06.12 Samsunspor 6-2 E, 30.11 Galatasaray 1-1 E, 26.11 H. Beer Sheva 2-1 E) | Eskişehirspor son 6: 6G-0B-0M, gol 17-3 (20.12 Bucaspor 1928 3-1 D, 13.12 Gemlik Sümerbey 2-0 E, 06.12 Karşıyaka 1-0 D, 02.12 Bodrum FK 2-1 D, 29.11 Denizli İY 1959 6-0 E, 22.11 Söke 1970 SK 3-1 D). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Beşiktaş evinde son 5: 4G-1B-0M, gol 15-4 | Eskişehirspor deplasmanda son 5: 5G-0B-0M, gol 11-3
+  - Ligdeki durum: Süper Lig: Beşiktaş 2. (16 maç, 35 puan, averaj +22). Eskişehirspor 3. Lig’de; sırası bulunamadı.
+  - Lig istatistikleri: Turkish Super Lig (297 maç, 2026-01-17…2026-12-21, ESPN arşivi): maç başı 2.84 gol, 2.5 Üst %59, KG Var %53, korner 9.4, kart adedi 4.4
+  - Oyuncu istatistikleri: En golcüler (yalnız bu kupada): Eskişehirspor: Hasan Kaya 2, Mert Baser 2, Osman Arslantaş 1
+  - Sakat / cezalı: Beşiktaş: Agbadou, Trossard sakat; Taylan Bulut şüpheli. Eskişehirspor: bulunamadı.
+  - Muhtemel kadrolar: MUHTEMEL (resmî değil) Beşiktaş: Doğan, Murillo, Djalo, Ümit, Rıdvan, Ndidi, Miretti, Kartal, Poku, İlhan, Semih. Eskişehirspor: Bora, İsmail, Ertuğrul, Emre, Sarper, Mehmet, Ozan, Mert Başer, Osman, Beykan, Kerem.
+  - Aralarındaki maçlar: Son maçlar: 07.03.2016 Beşiktaş 3-1 Eskişehirspor; 04.10.2015 Eskişehirspor 1-2 Beşiktaş; 22.02.2015 Eskişehirspor 1-0 Beşiktaş; 27.09.2014 Beşiktaş 1-1 Eskişehirspor; 09.03.2014 Beşiktaş 1-0 Eskişehirspor
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: Davut Dakul Çelik: bu sezon 8 maçta 41 sarı kart (maç başı 5,1), 4 penaltı. Yardımcılar Gökmen Baltacı, Hüseyin Aylak; dördüncü Ayberk Demirbaş.
+  - Motivasyon: Türkiye Kupası 5. eleme turu, tek maç; kazanan son 16 turuna çıkar.
+  - Fikstür yoğunluğu: Beşiktaş: son maç 4 gün önce (20.12), son 14 günde 3 maç | Eskişehirspor: son maç 4 gün önce (20.12), son 14 günde 2 maç
+  - Teknik direktör: Beşiktaş: Italiano. Eskişehirspor: bulunamadı.
+  - Hava / saha: Istanbul maç saatinde tahmin 9°C, rüzgâr 20 km/sa, yağış 0.0 mm
+  - Güncel haberler: Eskişehirspor kupada Akşehirspor, Iğdır ve Bodrum’u eledi (Bodrum 2-1). Tüpraş Stadı, yaklaşık 2.000 konuk taraftar. A Haber.
+  - Takım gücü: Süper Lig ikincisi ile 3. Lig takımı; arada üç basamak var.
+  - İlk ve ikinci yarı performansı: bulunamadı
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: ESPN maç özeti arşivi: Besiktas son 10 maç (son 2026-12-20), yaptığı/rakibin yaptığı ortalama: şut 18.4/10.5, isabetli 7.5/4.4, korner 6.1/3.5, kart adedi 2.1/2.1, faul 14.5/12.3 (kart puanı ayrı tutulmaz)
+  - Oranlar ve değişimi: MS 1/X/2: Smarkets (borsa) 1.08/19.35/39.16 → 1.07/23.69/48.99 (23.12 22:51 → 24.12 05:19 TSİ; ilk kayıt açılış oranı değildir). Nesine MS 09:40 TSİ: 1/12/17.15
+  - Araştırılmadı: Gol beklentisi (xG), İlk ve ikinci yarı performansı, Oyun tarzı ve taktik eşleşme
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - Toplam gol aralığı: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Tek/Çift: açık (2 pazar); gösterilmez: 2.5 fiyatı yok
+  - Karşılıklı gol: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Avrupa handikabı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - Asya handikabı ve Asya Alt/Üst: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Doğru skor: kapalı; gösterilmez: 2.5 fiyatı yok
+  - İlk yarı: açık (2 pazar); gösterilmez: 2.5 fiyatı yok
+  - İkinci yarı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - İY/MS: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Takım golleri: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Gol zamanı: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: kapalı; gösterilmez: 2.5 fiyatı yok
+- Araştırma yorumu: MS 1 olasılığını destekliyor: güç farkı çok büyük, Beşiktaş ligde evinde yenilmedi. Eskişehirspor formda, ama rakip düzeyi çok farklı. Nesine MS 1 oranı 1,00; para kazandırmaz.
+- Kaynaklar: Fanatik - https://www.fanatik.com.tr/futbol/turkiye-kupasinda-hakemler-aciklandi-zorbay-kucuk-surprizi-2648982 - 24.12.2026 09:35–10:00 TSİ; Sporx puan durumu - https://www.sporx.com/turkiye-super-lig-puan-durumu - 24.12.2026 09:35–10:00 TSİ; Ajansspor - https://ajansspor.com/haber/besiktas-eskisehirspor-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-741734 - 24.12.2026 09:35–10:00 TSİ; Fotomaç - https://www.fotomac.com.tr/turkiye-kupasi/2026/12/24/besiktas-eskisehirspor-maci-saat-kacta-hangi-kanalda - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4584354 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Depodaki fiyat kaydı - data/global_odds/latest/references.json - 23.12 ve 24.12.2026; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: bülten oranı yok.
+
+### 21:00 Petrojet - Modern Sport FC
+- Fiyat kontrolü · MS eski veya geçersiz zaman · 2.5 eksik veya geçersiz fiyat
+- Keskin fiyat (Smarkets (borsa), 05:19 TSİ, 4.6 sa önce: ESKİ): MS 3.27 / 3.10 / 2.69 · 2.5 fiyatı yok
+- Kapanış Motoru: MS 1 %31 · MS X %32 · MS 2 %37 (2.5 fiyatı yok: gol pazarları gösterilmiyor)
+- Yarı Motoru: İY 1 %26 · İY X %46 · İY 2 %28 · 2Y 1 %27 · 2Y X %40 · 2Y 2 %33
+- İY/MS: 2/2 %20 · 0/0 %20 · 1/1 %17 · 0/2 %14 · 0/1 %12 · 1/0 %6 · 2/0 %6 · 1/2 %2 · 2/1 %2
+- Skor tahmini: MS 1-1 %15, 0-1 %11, 0-0 %10, 1-0 %10, 1-2 %8 · İY 0-0 %35, 0-1 %19, 1-0 %18 · 2Y 0-0 %27, 0-1 %19, 1-0 %17 (2.5 fiyatı yok: gol sayısı MS fiyatından türetildi, güven düşük)
+- Güven kademesi (değer onayı değildir): MS 2 %37 → PAS
+- Beraberlik kademesi: en güçlü aday (MS X %32; geçmiş maçlarda en yüksek %10 dilim, bu dilimde beraberlik %33; değer onayı değildir)
+- Araştırma (20 başlığın 14 tanesinde bilgi bulundu):
+  - Güncel form: Petrojet son 6: 0G-2B-4M, gol 3-12 (14.12 ZED 2-5 D, 10.12 Pyramids FC 0-2 E, 02.12 Abu Qair 0-2 E, 25.11 Ghazl Meha 0-2 D, 04.11 Masry 0-0 D, 31.10 Smouha 1-1 E) | Modern Sport Club son 6: 1G-2B-3M, gol 5-7 (16.12 Al Mokawloon 3-1 D, 09.12 Al Qanah 0-0 E, 01.12 Pyramids FC 2-4 D, 25.11 El Geish 0-0 D, 03.11 Al Qanah 0-1 D, 29.10 Al Ahly 0-1 E). E: evinde, D: deplasmanda.
+  - İç saha / deplasman: Petrojet evinde son 5: 1G-2B-2M, gol 5-8 | Modern Sport Club deplasmanda son 5: 1G-1B-3M, gol 7-9
+  - Ligdeki durum: Mısır Premier Lig: Petrojet 18. (11 maç, 9 puan, averaj -9); Modern Sport Club 7. (11 maç, 18 puan, averaj +4); lider Pyramids 34 puan
+  - Lig istatistikleri: Bu sezon ligde, takım başına: 2.5 Üst Petrojet %55 | Modern Sport Club %36; KG Var Petrojet %73 | Modern Sport Club %45 (11 maça kadar)
+  - Oyuncu istatistikleri: En golcüler (bu ligde): Petrojet: Ahmed Mawgod 3, Mostafa El Badry 3, Badr Moussa 2 | Modern Sport Club: Mahmoud Mamdouh Mahmoud 9, Mohamed Sabry 1, Mahmoud Hassan El Halawani 1
+  - Sakat / cezalı: bulunamadı
+  - Muhtemel kadrolar: bulunamadı
+  - Aralarındaki maçlar: Son maçlar: 17.05.2026 Petrojet 1-1 Modern SC; 01.03.2026 Modern SC 1-1 Petrojet; 20.01.2026 Petrojet 2-1 Modern SC (uzatma); 11.01.2026 Petrojet 0-2 Modern SC; 11.12.2024 Modern SC 0-1 Petrojet
+  - Gol beklentisi (xG): bulunamadı
+  - Hakem: Mohamed Maarouf; yardımcılar Khaled El Sayed, Ahmed Abdel Ghani; dördüncü Ahmed Gamal Shahin; VAR Amr El Shennawy. Kart ortalaması bulunamadı.
+  - Motivasyon: Petrojet düşme hattında; Modern orta-üst sırada.
+  - Fikstür yoğunluğu: Petrojet: son maç 10 gün önce (14.12), son 14 günde 2 maç | Modern Sport Club: son maç 8 gün önce (16.12), son 14 günde 1 maç
+  - Teknik direktör: bulunamadı
+  - Hava / saha: Suveys maç saatinde tahmin 21°C, rüzgâr 19 km/sa, yağış 0.0 mm Süveyş Stadı.
+  - Güncel haberler: Petrojet son 8 maçında kazanamadı (3 beraberlik, 5 yenilgi) ve son maçında ZED’e 2-5 yenildi. On Sport Max.
+  - Takım gücü: Petrojet maç başı 0.82 puan | Modern Sport Club maç başı 1.64 puan (yalnız lig puanı; güç puanı değil)
+  - İlk ve ikinci yarı performansı: İlk yarı sonuçları (ligde önde/berabere/geride): Petrojet %18/%36/%45 | Modern Sport Club %18/%45/%36
+  - Oyun tarzı ve taktik eşleşme: bulunamadı
+  - Korner, kart, faul: bulunamadı
+  - Oranlar ve değişimi: MS 1/X/2: Smarkets (borsa) 3.27/3.14/2.66 → 3.27/3.1/2.69 (23.12 22:51 → 24.12 05:19 TSİ; ilk kayıt açılış oranı değildir). Nesine MS 09:40 TSİ: 2.55/2.63/2.11
+  - Araştırılmadı: Sakat / cezalı, Muhtemel kadrolar, Gol beklentisi (xG), Teknik direktör, Oyun tarzı ve taktik eşleşme, Korner, kart, faul
+- Pazar incelemesi (20/20):
+  - Maç sonucu: açık (1 pazar); hesaplandı: Kapanış Motoru
+  - Çifte şans: açık (2 pazar); hesaplandı: Kapanış Motoru
+  - Beraberlikte iade: kapalı; hesaplandı: Kapanış Motoru
+  - Alt/Üst: açık (3 pazar); gösterilmez: 2.5 fiyatı yok
+  - Toplam gol aralığı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - Tek/Çift: açık (2 pazar); gösterilmez: 2.5 fiyatı yok
+  - Karşılıklı gol: açık (4 pazar); gösterilmez: 2.5 fiyatı yok
+  - Avrupa handikabı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - Asya handikabı ve Asya Alt/Üst: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Doğru skor: kapalı; gösterilmez: 2.5 fiyatı yok
+  - İlk yarı: açık (6 pazar); gösterilmez: 2.5 fiyatı yok
+  - İkinci yarı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - İY/MS: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Takım golleri: kapalı; gösterilmez: 2.5 fiyatı yok
+  - Gol zamanı: açık (1 pazar); gösterilmez: 2.5 fiyatı yok
+  - Golcü: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Oyuncu özel: kapalı; hesaplanmadı: oyuncu verisi eksik
+  - Korner: kapalı; hesaplanmadı: takım arşivi eksik
+  - Kart: kapalı; hesaplanmadı: kart verisi eksik
+  - Kombine: açık (19 pazar); gösterilmez: 2.5 fiyatı yok
+- Araştırma yorumu: MS 2 yönünü destekliyor: Petrojet son 8 maçında kazanamadı, Modern son maçını 3-1 kazandı ve Mahmoud Mamdouh’un 9 golü var. Aralarındaki son iki lig maçı 1-1 bitti.
+- Kaynaklar: Cairo Mubasher - https://www.cairomubasher.com/286110 - 24.12.2026 09:35–10:00 TSİ; Cairo 24 - https://www.cairo24.com/2552953 - 24.12.2026 09:35–10:00 TSİ; Mackolik arşivi - arsiv.mackolik.com/Match/Head2Head.aspx?id=4537924 - 24.12.2026 09:30–09:50 TSİ; MET Norway - api.met.no/weatherapi/locationforecast - 24.12.2026 10:00 TSİ; Depodaki fiyat kaydı - data/global_odds/latest/references.json - 23.12 ve 24.12.2026; Nesine bülteni - bulten.nesine.com/api/bulten/getprebultenfull - 24.12.2026 09:40 TSİ
+- Nesine: 2.5 Alt 1.34 · 2.5 Üst 2.00 · MS 1 2.55 · MS X 2.63 · MS 2 2.11
+- Listeden çıkarılan: tüm tercihler (fiyat 4.6 sa eski (sınır 2 sa); taze fiyatla yeniden çalıştır)
+- Fiyat eski: Nesine kıyası yapılmadı.
+
+## İlk Motor • Nesine (karşılaştırma, bahis onayı değildir)
+
+- 11:30 Pusamania Borneo - Arema · Endonezya 1. Lig • eski arşiv (2026-05-22), uzlaşma dışı: MS 1 %64 · MS X %21 · MS 2 %15 · 2.5 Üst %59 · KG Var %54 | Nesine: 2.5 Alt 2.00 · 2.5 Üst 1.34 · MS 1 1.35 · MS X 3.61 · MS 2 4.36 · Tek 1.64 · Çift 1.57 · İY 1.5 Alt 1.38 · İY 1.5 Üst 1.91 · İY KG Var 3.24 · İY KG Yok 1.06 · KG Var 1.41 · KG Yok 1.86 · İY Tek 1.70 · İY Çift 1.52 · 2Y KG Var 2.57 · 2Y KG Yok 1.17 · 2Y 1 1.65 · 2Y X 2.53 · 2Y 2 4.03 · Ev 1.5 Üst 1.32
+- 14:30 ZOB Ahan I. - Kheybar Khorramabad · İran Pro Ligi • eski arşiv (2026-02-21), uzlaşma dışı: MS 1 %37 · MS X %36 · MS 2 %27 · 2.5 Üst %23 · KG Var %32 | Nesine: MS 1 1.97 · MS X 2.55 · MS 2 2.87 · 2.5 Alt 1.28 · 2.5 Üst 2.15 · ÇŞ 1X 1.12 · ÇŞ 12 1.17 · ÇŞ X2 1.33 · MS 1 + 1.5 Üst 2.82 · MS X + 1.5 Üst 4.02 · MS 2 + 1.5 Üst 4.44 · Ev 1.5 Üst 2.28 · 2.5 Alt + KG Var 5.28 · 2.5 Üst + KG Var 2.61 · 2.5 Alt + KG Yok 1.61 · 2.5 Üst + KG Yok 11.10 · Tek 1.68 · Çift 1.53 · KG Var 1.81 · KG Yok 1.44 · İY Tek 1.90 · İY Çift 1.39 · 1.5 Alt 2.15 · 1.5 Üst 1.28 · 2Y 1 2.37 · 2Y X 1.96 · 2Y 2 3.16 · İY 0.5 Alt 2.00 · İY 0.5 Üst 1.34
+- 14:30 Fajr Sepasi - Shams Azar Qazvin · İran Pro Ligi • eski arşiv (2026-02-27), uzlaşma dışı: MS 1 %42 · MS X %33 · MS 2 %25 · 2.5 Üst %28 · KG Var %36 | Nesine: MS 1 1.32 · MS X 3.16 · MS 2 5.79 · 2.5 Alt 1.28 · 2.5 Üst 2.15 · MS 1 + 2.5 Alt 2.36 · MS X + 2.5 Alt 3.43 · MS 2 + 2.5 Alt 8.70 · MS 1 + 2.5 Üst 2.66 · MS X + 2.5 Üst 28.50 · MS 2 + 2.5 Üst 15.95 · 2.5 Alt + KG Var 7.19 · 2.5 Üst + KG Var 3.19 · 2.5 Alt + KG Yok 1.50 · 2.5 Üst + KG Yok 6.10 · Ev 1.5 Üst 1.71 · Tek 1.62 · Çift 1.59 · KG Var 2.26 · KG Yok 1.24 · İY Tek 1.84 · İY Çift 1.41 · 1.5 Alt 2.12 · 1.5 Üst 1.29 · 2Y 1 1.72 · 2Y X 2.06 · 2Y 2 5.59 · İY 0.5 Alt 2.08 · İY 0.5 Üst 1.30
+- 15:00 Lamphun Warrior - Ratchaburi · Tayland 1.Lig • eski arşiv (2026-05-10), uzlaşma dışı: MS 1 %36 · MS X %29 · MS 2 %35 · 2.5 Üst %45 · KG Var %51 | Nesine: MS 1 3.01 · MS X 3.10 · MS 2 1.68 · 2.5 Alt 1.84 · 2.5 Üst 1.42 · ÇŞ 1X 1.49 · ÇŞ 12 1.10 · ÇŞ X2 1.10 · Ev 1.5 Üst 2.22 · İY 1.5 Alt 1.31 · İY 1.5 Üst 2.05 · Tek 1.65 · Çift 1.55 · İY ÇŞ 1X 1.27 · İY ÇŞ 12 1.30 · İY ÇŞ X2 1.06 · Dep 1.5 Üst 1.55 · İY Tek 1.73 · İY Çift 1.49 · KG Var 1.36 · KG Yok 1.94 · İY KG Var 3.23 · İY KG Yok 1.06 · 2Y KG Var 2.53 · 2Y KG Yok 1.17 · 2Y 1 3.08 · 2Y X 2.37 · 2Y 2 2.00
+  - Yarı • ayrı hedef, bağımsız oy sayılmaz
+- 15:50 Al Nasr Dubai - Khor Fakkan · BAE - Arap Körfez Ligi • eski arşiv (2025-05-03), uzlaşma dışı: MS 1 %52 · MS X %24 · MS 2 %25 · 2.5 Üst %61 · KG Var %62 | Nesine: 2.5 Alt 2.14 · 2.5 Üst 1.28 · MS 1 1.34 · MS X 3.76 · MS 2 4.28 · Ev 1.5 Üst 1.28 · MS 1 + 2.5 Alt 4.51 · MS X + 2.5 Alt 5.57 · MS 2 + 2.5 Alt 11.80 · MS 1 + 2.5 Üst 1.78 · MS X + 2.5 Üst 9.99 · MS 2 + 2.5 Üst 6.36 · 2.5 Alt + KG Var 8.03 · 2.5 Üst + KG Var 1.59 · 2.5 Alt + KG Yok 2.84 · 2.5 Üst + KG Yok 5.67 · Tek 1.62 · Çift 1.58 · İY 1.5 Alt 1.42 · İY 1.5 Üst 1.84 · Dep 1.5 Üst 2.52 · İY KG Var 3.08 · İY KG Yok 1.08 · İY Tek 1.69 · İY Çift 1.53 · 3.5 Alt 1.39 · 3.5 Üst 1.90 · MS 1 + 3.5 Alt 2.38 · MS X + 3.5 Alt 5.61 · MS 2 + 3.5 Alt 6.25 · MS 1 + 3.5 Üst 2.74 · MS X + 3.5 Üst 10.05 · MS 2 + 3.5 Üst 12.40 · KG Var 1.36 · KG Yok 1.95 · 2Y KG Var 2.44 · 2Y KG Yok 1.19 · 4.5 Alt 1.07 · 4.5 Üst 3.16 · 2Y 1 1.64 · 2Y X 2.60 · 2Y 2 3.98 · İY 0.5 Alt 3.21 · İY 0.5 Üst 1.07 · MS 1 + 1.5 Üst 1.49 · MS X + 1.5 Üst 4.43 · MS 2 + 1.5 Üst 5.28
+  - Yarı • ayrı hedef, bağımsız oy sayılmaz
+- 16:00 Paykan - M. Sepahan · İran Pro Ligi • eski arşiv (2026-02-27), uzlaşma dışı: MS 1 %20 · MS X %34 · MS 2 %46 · 2.5 Üst %25 · KG Var %32 | Nesine: MS 1 5.31 · MS X 3.18 · MS 2 1.35 · 2.5 Alt 1.46 · 2.5 Üst 1.78 · MS 1 + 1.5 Üst 8.58 · MS X + 1.5 Üst 4.81 · MS 2 + 1.5 Üst 1.70 · 2.5 Alt + KG Var 6.63 · 2.5 Üst + KG Var 2.46 · 2.5 Alt + KG Yok 1.80 · 2.5 Üst + KG Yok 5.87 · Tek 1.65 · Çift 1.55 · Dep 1.5 Üst 1.55 · İY Tek 1.78 · İY Çift 1.46 · 3.5 Alt 1.08 · 3.5 Üst 3.12 · KG Var 1.84 · KG Yok 1.42 · 1.5 Alt 2.61 · 1.5 Üst 1.16 · İY 0.5 Alt 2.37 · İY 0.5 Üst 1.21 · 2Y 1 4.85 · 2Y X 2.19 · 2Y 2 1.71
+- 18:00 AL Ittihad - ZED · Mısır Premier Lig • eski arşiv (2026-05-29), uzlaşma dışı: MS 1 %31 · MS X %32 · MS 2 %37 · 2.5 Üst %33 · KG Var %41 | Nesine: 2.5 Alt 1.24 · 2.5 Üst 2.25 · MS 1 2.85 · MS X 2.44 · MS 2 2.06 · MS 1 + 2.5 Alt 4.81 · MS X + 2.5 Alt 2.73 · MS 2 + 2.5 Alt 3.62 · MS 1 + 2.5 Üst 6.27 · MS X + 2.5 Üst 15.95 · MS 2 + 2.5 Üst 4.29 · 2.5 Alt + KG Var 5.08 · 2.5 Üst + KG Var 2.73 · 2.5 Alt + KG Yok 1.58 · 2.5 Üst + KG Yok 11.75 · MS 1 + 1.5 Üst 4.46 · MS X + 1.5 Üst 3.93 · MS 2 + 1.5 Üst 3.02 · Ev 1.5 Üst 3.10 · Tek 1.71 · Çift 1.51 · İY 1.5 Alt 1.08 · İY 1.5 Üst 3.11 · Dep 1.5 Üst 2.41 · MS 1 + 3.5 Alt 3.27 · MS X + 3.5 Alt 2.71 · MS 2 + 3.5 Alt 2.44 · MS 1 + 3.5 Üst 16.55 · MS X + 3.5 Üst 15.80 · MS 2 + 3.5 Üst 10.20 · İY Tek 1.91 · İY Çift 1.38 · KG Var 1.84 · KG Yok 1.42 · ÇŞ 1X 1.29 · ÇŞ 12 1.20 · ÇŞ X2 1.12 · 1.5 Alt 2.08 · 1.5 Üst 1.30 · İY 0.5 Alt 1.96 · İY 0.5 Üst 1.35 · 2Y 1 3.13 · 2Y X 1.91 · 2Y 2 2.46
+- 18:30 AL Talaba - Erbil SC · Irak Ligi • eski arşiv (2025-09-20), uzlaşma dışı: MS 1 %50 · MS X %28 · MS 2 %22 · 2.5 Üst %41 · KG Var %46 | Nesine: MS 1 3.00 · MS X 2.61 · MS 2 1.88 · 2.5 Alt 1.41 · 2.5 Üst 1.85 · ÇŞ 1X 1.37 · ÇŞ 12 1.17 · ÇŞ X2 1.11 · Tek 1.70 · Çift 1.52 · Dep 1.5 Üst 1.98 · KG Var 1.62 · KG Yok 1.59 · İY Tek 1.83 · İY Çift 1.43 · 2Y KG Var 3.24 · 2Y KG Yok 1.06 · 2Y 1 3.16 · 2Y X 2.07 · 2Y 2 2.24 · İY 0.5 Alt 2.23 · İY 0.5 Üst 1.25
+- 18:30 Karbalaa - Diyala · Irak Ligi • eski arşiv (2025-07-04), uzlaşma dışı: MS 1 %19 · MS X %26 · MS 2 %56 · 2.5 Üst %47 · KG Var %48 | Nesine: MS 1 2.62 · MS X 2.40 · MS 2 2.22 · 2.5 Alt 1.37 · 2.5 Üst 1.94 · ÇŞ 1X 1.24 · ÇŞ 12 1.20 · ÇŞ X2 1.16 · Tek 1.75 · Çift 1.48 · İY ÇŞ 1X 1.13 · İY ÇŞ 12 1.44 · İY ÇŞ X2 1.09 · Dep 1.5 Üst 2.26 · İY Tek 1.84 · İY Çift 1.42 · KG Var 1.61 · KG Yok 1.59 · 2Y KG Var 3.27 · 2Y KG Yok 1.06 · İY 0.5 Alt 2.17 · İY 0.5 Üst 1.27 · 2Y 1 2.85 · 2Y X 2.00 · 2Y 2 2.53
+- 18:35 Sharjah - AL Ain · BAE - Arap Körfez Ligi • eski arşiv (2025-09-11), uzlaşma dışı: MS 1 %32 · MS X %26 · MS 2 %42 · 2.5 Üst %57 · KG Var %61 | Nesine: 2.5 Alt 1.90 · 2.5 Üst 1.39 · MS 1 3.11 · MS X 3.18 · MS 2 1.63 · 2.5 Alt + KG Var 6.59 · 2.5 Üst + KG Var 1.65 · 2.5 Alt + KG Yok 2.56 · 2.5 Üst + KG Yok 7.67 · MS 1 + 2.5 Alt 8.21 · MS X + 2.5 Alt 4.54 · MS 2 + 2.5 Alt 4.79 · MS 1 + 2.5 Üst 4.71 · MS X + 2.5 Üst 9.05 · MS 2 + 2.5 Üst 2.31 · Ev 1.5 Üst 2.22 · İY 1.5 Alt 1.34 · İY 1.5 Üst 2.01 · Tek 1.65 · Çift 1.56 · İY ÇŞ 1X 1.29 · İY ÇŞ 12 1.29 · İY ÇŞ X2 1.05 · MS 1 + 4.5 Alt 3.78 · MS X + 4.5 Alt 3.29 · MS 2 + 4.5 Alt 2.08 · MS 1 + 4.5 Üst 14.15 · MS X + 4.5 Üst 34.50 · MS 2 + 4.5 Üst 6.22 · Dep 1.5 Üst 1.50 · KG Var 1.35 · KG Yok 1.96 · ÇŞ 1X 1.53 · ÇŞ 12 1.08 · ÇŞ X2 1.09 · İY Tek 1.72 · İY Çift 1.50 · MS 1 + 3.5 Alt 4.49 · MS X + 3.5 Alt 4.55 · MS 2 + 3.5 Alt 2.61 · MS 1 + 3.5 Üst 9.05 · MS X + 3.5 Üst 9.05 · MS 2 + 3.5 Üst 3.86 · 3.5 Alt 1.28 · 3.5 Üst 2.14 · İY KG Var 3.17 · İY KG Yok 1.07 · 2Y KG Var 2.49 · 2Y KG Yok 1.18 · İY 0.5 Alt 2.86 · İY 0.5 Üst 1.11 · 2Y 1 3.16 · 2Y X 2.41 · 2Y 2 1.94
+- 20:30 Teuta - KF Egnatia R. · Arnavutluk Süper Ligi • eski arşiv (2025-09-20), uzlaşma dışı: MS 1 %30 · MS X %33 · MS 2 %37 · 2.5 Üst %29 · KG Var %38 | Nesine: 2.5 Alt 1.39 · 2.5 Üst 1.90 · MS 1 1.77 · MS X 2.80 · MS 2 3.07 · Ev 1.5 Üst 1.96 · Tek 1.65 · Çift 1.56 · İY Tek 1.84 · İY Çift 1.42 · KG Var 1.70 · KG Yok 1.52 · ÇŞ 1X 1.10 · ÇŞ 12 1.13 · ÇŞ X2 1.43 · 2Y 1 2.14 · 2Y X 2.09 · 2Y 2 3.28 · İY 0.5 Alt 2.17 · İY 0.5 Üst 1.27
+- 20:30 Dodoma - Young Africans SC · Tanzanya Premier Lig • eski arşiv (2026-06-30), uzlaşma dışı: MS 1 %7 · MS X %19 · MS 2 %73 · 2.5 Üst %47 · KG Var %35 | Nesine: 2.5 Alt 1.84 · 2.5 Üst 1.41 · Tek 1.62 · Çift 1.59 · İY 1.5 Alt 1.35 · İY 1.5 Üst 1.97 · İY Tek 1.69 · İY Çift 1.53 · KG Var 2.53 · KG Yok 1.17 · 2Y 1 12.15 · 2Y X 2.86 · 2Y 2 1.23
+- 21:00 Petrojet - Modern Sport Club · Mısır Premier Lig • eski arşiv (2026-05-28), uzlaşma dışı: MS 1 %39 · MS X %31 · MS 2 %29 · 2.5 Üst %35 · KG Var %42 | Nesine: 2.5 Alt 1.34 · 2.5 Üst 2.00 · MS 1 2.55 · MS X 2.63 · MS 2 2.11 · MS 1 + 2.5 Alt 4.69 · MS X + 2.5 Alt 3.06 · MS 2 + 2.5 Alt 3.99 · MS 1 + 2.5 Üst 5.04 · MS X + 2.5 Üst 14.10 · MS 2 + 2.5 Üst 4.06 · MS 1 + 1.5 Üst 3.70 · MS X + 1.5 Üst 3.94 · MS 2 + 1.5 Üst 2.97 · 2.5 Alt + KG Var 5.35 · 2.5 Üst + KG Var 2.39 · 2.5 Alt + KG Yok 1.71 · 2.5 Üst + KG Yok 11.00 · Ev 1.5 Üst 2.65 · İY 1.5 Alt 1.11 · İY 1.5 Üst 2.85 · Tek 1.66 · Çift 1.54 · İY ÇŞ 1X 1.13 · İY ÇŞ 12 1.47 · İY ÇŞ X2 1.07 · Dep 1.5 Üst 2.30 · KG Var 1.71 · KG Yok 1.51 · ÇŞ 1X 1.28 · ÇŞ 12 1.16 · ÇŞ X2 1.17 · MS 1 + 3.5 Alt 3.05 · MS X + 3.5 Alt 3.04 · MS 2 + 3.5 Alt 2.59 · MS 1 + 3.5 Üst 12.05 · MS X + 3.5 Üst 14.00 · MS 2 + 3.5 Üst 9.18 · İY Tek 1.86 · İY Çift 1.41 · 1.5 Alt 2.31 · 1.5 Üst 1.23 · 2Y 1 2.86 · 2Y X 2.02 · 2Y 2 2.48 · İY 0.5 Alt 2.08 · İY 0.5 Üst 1.30
+- 21:00 R. Casablanca - Wydad · Fas Premier Ligi • eski arşiv (2026-07-05), uzlaşma dışı: MS 1 %51 · MS X %28 · MS 2 %20 · 2.5 Üst %39 · KG Var %43 | Nesine: 2.5 Alt 1.29 · 2.5 Üst 2.12 · MS 1 2.57 · MS X 2.50 · MS 2 2.17 · 2.5 Alt + KG Var 5.15 · 2.5 Üst + KG Var 2.55 · 2.5 Alt + KG Yok 1.64 · 2.5 Üst + KG Yok 11.60 · MS 1 + 1.5 Üst 3.84 · MS X + 1.5 Üst 3.88 · MS 2 + 1.5 Üst 3.14 · Tek 1.69 · Çift 1.53 · İY ÇŞ 1X 1.11 · İY ÇŞ 12 1.49 · İY ÇŞ X2 1.07 · İY Tek 1.89 · İY Çift 1.39 · KG Var 1.77 · KG Yok 1.47 · ÇŞ 1X 1.26 · ÇŞ 12 1.18 · ÇŞ X2 1.17 · 1.5 Alt 2.19 · 1.5 Üst 1.27 · 2Y 1 2.89 · 2Y X 1.96 · 2Y 2 2.55 · İY 0.5 Alt 2.02 · İY 0.5 Üst 1.33 · Dep 1.5 Üst 2.43
+- 23:00 Dunbeholden - Arnett Gardens · Jamaika Premier Lig • eski arşiv (2025-09-14), uzlaşma dışı: MS 1 %22 · MS X %25 · MS 2 %54 · 2.5 Üst %53 · KG Var %55 | Nesine: MS 1 3.28 · MS X 3.08 · MS 2 1.62 · 2.5 Alt 1.79 · 2.5 Üst 1.45 · ÇŞ 1X 1.54 · ÇŞ 12 1.10 · ÇŞ X2 1.07 · Ev 1.5 Üst 2.38 · Tek 1.66 · Çift 1.55 · İY 1.5 Alt 1.30 · İY 1.5 Üst 2.08 · Dep 1.5 Üst 1.53 · İY Tek 1.73 · İY Çift 1.49 · İY KG Var 3.33 · İY KG Yok 1.05 · KG Var 1.40 · KG Yok 1.88 · 2Y KG Var 2.61 · 2Y KG Yok 1.16 · 2Y 1 3.28 · 2Y X 2.35 · 2Y 2 1.94
+- 23:00 Racing Utd - Mount Pleasant · Jamaika Premier Lig • eski arşiv (2025-09-14), uzlaşma dışı: MS 1 %17 · MS X %25 · MS 2 %58 · 2.5 Üst %48 · KG Var %48 | Nesine: 2.5 Alt 1.69 · 2.5 Üst 1.52 · MS 1 3.84 · MS X 3.12 · MS 2 1.50 · İY 1.5 Alt 1.27 · İY 1.5 Üst 2.18 · Tek 1.65 · Çift 1.55 · Dep 1.5 Üst 1.51 · KG Var 1.49 · KG Yok 1.73 · İY Tek 1.74 · İY Çift 1.48 · 2Y KG Var 2.85 · 2Y KG Yok 1.11 · 2Y 1 3.70 · 2Y X 2.32 · 2Y 2 1.84
+
+- Atlandı • Gaziantep FK – Balıkesirspor • lig_yok
+- Atlandı • Pattani – Chonburi • takim_belirsiz
+- Atlandı • AL Taraji Club – AL Rayan • lig_yok
+- Atlandı • Al Jazeera – AL Arabi • takim_belirsiz
+- Atlandı • A. Keçiörengücü – Kocaelispor • lig_yok
+- Atlandı • Haras Hodood – Maleyat Kafr El Z. • lig_yok
+- Atlandı • Entag Harby – Masar • lig_yok
+- Atlandı • Ismaily Sc – Team Cairo • lig_yok
+- Atlandı • Tanta – Kahrabaa Ismailia • lig_yok
+- Atlandı • La Viena – Baladiyyat AL M. • lig_yok
+- Atlandı • AL Nasr Cairo – Telecom Egypt • lig_yok
+- Atlandı • S Sazi Qeshm – Ario Eslamshahr • lig_yok
+- Atlandı • Olympique B. – Club Sportif Sfaxien • takim_belirsiz
+- Atlandı • AL Kahraba – AL Mosul SC • dort_mac_yok
+- Atlandı • Göztepe – Çorum FK • lig_yok
+- Atlandı • Khaitan SC – AL Tadhamon • lig_yok
+- Atlandı • Bouri – AL Bahrain • lig_yok
+- Atlandı • Trabzonspor – Sebat SK • lig_yok
+- Atlandı • Qalali Club – AL Budaiya • lig_yok
+- Atlandı • Al Kuveyt SC – Al Fehaheel • lig_yok
+- Atlandı • D. Tirana – KF Tirana • takim_belirsiz
+- Atlandı • Beşiktaş – Eskişehirspor • lig_yok
+- Atlandı • Cer. Cleopatra – El Ahly (Mıs) • takim_belirsiz
+- Atlandı • Tru Juice – Montego Bay Utd • takim_belirsiz
+Olasılıklar garanti değildir; bahis tavsiyesi değildir. Fiyatları maçtan önce yeniden kontrol et.
