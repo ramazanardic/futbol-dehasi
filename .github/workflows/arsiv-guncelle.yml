@@ -40,6 +40,11 @@ jobs:
           else
             echo "::warning title=arsiv-guncelle::Kaynak okunamadı; arşiv bu turda değişmedi"
           fi
+      - name: ESPN eski kupa satırları
+        # Uzatmaya gitmiş maçların 90 dakika skoru: her gün en yeni 600 satır, bitince iş kendiliğinden boşalır.
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python scripts/espn_istatistik.py --gun 1 --onar 600
       - name: ESPN istatistik arşivi
         id: espn
         run: |
@@ -48,17 +53,13 @@ jobs:
           else
             echo "::warning title=espn-istatistik::ESPN okunamadı; istatistik arşivi bu turda değişmedi"
           fi
-      - name: ESPN eski kupa satırları
-        # Uzatmaya gitmiş maçların 90 dakika skoru: her gün en yeni 600 satır, bitince iş kendiliğinden boşalır.
-        continue-on-error: true
-        timeout-minutes: 12
-        run: python scripts/espn_istatistik.py --gun 1 --onar 600
       - name: Commit data
         if: steps.guncelle.outputs.ok == '1' || steps.espn.outputs.ok == '1'
         run: |
+          git add data/xg/fd_xg_maclar.csv.gz
           git config user.name "arsiv-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/matches.csv data/arsiv/espn_istatistik.csv.gz data/xg/fd_xg_maclar.csv.gz
+          git add data/matches.csv data/arsiv/espn_istatistik.csv.gz
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "data(arsiv): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
