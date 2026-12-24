@@ -149,8 +149,9 @@ Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz.
    ve motorun değerli seçimi alınan oranla yazılır; okunamazsa nedeni `calisma.jsonl`'a düşer. Eşleşen maçın Nesine
    oranları (MS, 2,5, İY, İY/MS) motorun aynı andaki olasılığı, adil oranı ve EV'siyle, oran ya da taze
    keskin fiyatla motor olasılığı değiştikçe `nesine.jsonl`'a eklenir; İY ve İY/MS'te Yarı Motoru'nun ≥ %5 avantaj gördüğü seçimler `yari_deger` türüyle seçimlere
-   girer. İY ve İY/MS pazarları bülten kimliğiyle değil oranlarla tanınır (İY/MS'in maç sonu toplamı Nesine MS'ini,
-   İY'nin olasılıkları İY/MS'in ilk yarı toplamını tutmalı); seçilen kimlik satıra, bültendeki 3 ve 9 seçenekli
+   girer. İY ve İY/MS pazarları resmî bülten kimliğiyle (7 ve 5) okunur; oranlar yalnız sağlamadır (İY/MS'in maç sonu
+   toplamı Nesine MS'ini, İY de MS'yi ve varsa İY/MS'in ilk yarı toplamını tutmalı, tutmayan pazar yazılmaz). İY/MS
+   kapalıyken İY yine okunur; kimlik satıra, bültendeki 3 ve 9 seçenekli
    pazarlar `calisma.jsonl`'a yazılır. Her çalışmada `reports/ileri_kayit/son_oranlar.json` baştan yazılır: 24 saat
    içinde başlayacak her maçın güncel açık oranları ve pazarların açık/kapalı durumu.
 2. **sonuc:** başlamasının üstünden en az 90 dakika geçen maçlar bitmiş ESPN maçlarıyla ad + başlama saatiyle eşlenir; doğrulanmış 90 dakika
