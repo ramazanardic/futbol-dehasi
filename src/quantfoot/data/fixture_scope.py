@@ -12,8 +12,10 @@ import unicodedata
 _MARKER = re.compile(
     r"\b(?:kadin(?:lar)?|bayan(?:lar)?|women(?:['’]?s)?|woman|ladies|girls?|female|"
     r"frauen(?:liga|bundesliga|fussball)?|damen\w*|vrouwen\w*|femenin\w*|feminin\w*|femminil\w*|femeni|femenil|liga f|fem|"
-    r"damallsvenskan|nwsl|wsl2?|uwcl|wwc|wleague|wfc|superligafemenina|"
-    r"usl super league|concacaf w|french premiere ligue|copa de la reina|shebelieves|herlens|arnold[\s.]+clark|pinatar[\s.]+cup)\b"
+    r"damallsvenskan|nwsl|wsl2?|uwcl|uwec|wwc|wleague|wfc|superligafemenina|"
+    r"usl super league|concacaf w|french premiere ligue|copa de la reina|shebelieves|herlens|arnold[\s.]+clark|pinatar[\s.]+cup|"
+    r"toppserien|elitettan|kvinner|kvinde\w*|kvenna|naisten|kobiet|zeny|we league|wk league|nadeshiko|swpl|algarve cup|"
+    r"svenska cupen dam|wu-?(?:17|19|20|21|23))\b"
     r"|[\[(]\s*(?:k|w|f|kad|fem)\s*[\])]|\.w\.(?=[a-z0-9])|\bfc\.w[a-z]+\d+\b"
 )
 _TEAM_SUFFIX = re.compile(r"\s+w(?:\s+u-?\d{2})?$", re.I)
@@ -24,7 +26,12 @@ _PAIR_ID = re.compile(r"^\d{12}-.+-(?:k|w|women)-.+-(?:k|w|women)$")
 
 # Adında kadın işareti olmayan ESPN kadın ligleri; takım adları da erkek kulübüyle aynı yazılır, yalnız kimlik ayırır:
 # Première Ligue (Fransa), USL Super League (ABD), Northern Super League (Kanada), Concacaf W Gold / Champions Cup.
-_ESPN_LEAGUE_IDS = frozenset({"20955", "23633", "23286", "22060", "22946"})
+# Liste data/arsiv/espn_ligler.csv'deki kadın liglerinin tamamıdır (Liga F, Copa de la Reina, WSL kupası...).
+_ESPN_LEAGUE_IDS = frozenset({
+    "795", "3923", "3925", "5342", "5499", "8097", "18969", "18992", "19945", "20115", "20226", "20381", "20649",
+    "20703", "20865", "20955", "20956", "21191", "21211", "22060", "22946", "23088", "23286", "23390", "23523",
+    "23537", "23541", "23633", "24079", "24081", "24405",
+})
 _ESPN_UID_LEAGUE = re.compile(r"~l:(\d+)")
 
 
@@ -88,6 +95,8 @@ _LEGACY_EXCLUDED_IDS = frozenset({
 def _marked(value: str, team: bool) -> bool:
     text = unicodedata.normalize("NFKD", value.casefold().replace("ı", "i").replace("_", " "))
     text = "".join(c for c in text if not unicodedata.combining(c)).strip()
+    if not team and "-" in text:  # "liga-f", "copa-de-la-reina"
+        return _marked(text.replace("-", " "), team) or bool(_MARKER.search(text))
     return bool(_MARKER.search(text) or (team and _TEAM_SUFFIX.search(text)))
 
 

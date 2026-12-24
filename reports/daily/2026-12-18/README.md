@@ -42,6 +42,6 @@ Kural: olasılık en az %55, global en iyi oran adil oranın üstünde ve en az 
 - Kheybar – Malavan: bir sayfa 14:30, Nesine 15:00.
 - Antwerp – Leuven: kulüp sitesi 21:45, Nesine 22:45.
 - Arsenal U21 – Man City U21: Man City'nin resmi sitesine göre bugün 22:00'de.
-- NEC – Gaddafi: erkek maçı olduğu doğrulanamadı; [tek kural](../../../AGENTS.md) gereği incelenmedi ve dosyalara alınmadı.
+- NEC – Gaddafi: erkek maçı olduğu doğrulanamadı; [tek kural](../../../AGENTS.md) gereği incelenmemeliydi. 24 Aralık düzeltmesi: maç Uganda erkek ligi fikstürüyle eşleşti ve araştırma, maç listesi ve sıralama dosyalarında duruyor.
 
 Kaynak notları kısa olgusal özetlerdir; ham bülten ya da üçüncü taraf sayfa dökümü yayımlanmadı. Bu dosyalar arşiv CSV'lerini, motor kurallarını ve eğitim verisini değiştirmez.

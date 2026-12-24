@@ -6,7 +6,7 @@ name: oran-tazele
 # Neden ayrı iş: GitHub zamanlanmış işleri yoğunlukta geciktiriyor ve çoğunu hiç başlatmıyor. 11 Ara'da global-odds'un
 # 15 cron'undan yalnız 3'ü çalıştı; günlük rapor 4,8 sa eski dosyayı, akşam maçları 10 sa eski fiyatı kullandı.
 # Bu iş cron'a güvenmez: tek çalıştırma SURE_DK boyunca döner, sonunda kendini workflow_dispatch ile yeniden başlatır
-# (GITHUB_TOKEN'la tetiklenen workflow_dispatch yeni çalıştırma açar). Zincir koparsa 3 saatte bir cron yeniden
+# (GITHUB_TOKEN'la tetiklenen workflow_dispatch yeni çalıştırma açar). Zincir koparsa 6 saatte bir cron yeniden
 # başlatır; concurrency aynı anda tek çalıştırma tutar, bekleyen en fazla bir tane olur (eskisi iptal edilir).
 # Durdurmak için: Actions > oran-tazele > Disable workflow.
 #

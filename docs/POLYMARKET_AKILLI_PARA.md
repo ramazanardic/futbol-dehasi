@@ -5,7 +5,7 @@
 > ölçümde (`scripts/gec_fiyat_olcum.py`) yön sinyalinin CLV'si eksi çıktı. Geçmiş satırlar defterde kalır; `polymarket_takip.py --kaydet` elle yazabilir.
 
 Polymarket artık yalnız fiyat çeken bir kaynak değil; her maç için üç sinyal grubu üretir. Hiçbiri örneklem dışı
-fayda ölçülmeden olasılığa ya da tercihe karışmaz (AGENTS.md: deney motoru otomatik üretime alınmaz).
+fayda ölçülmeden olasılığa ya da tercihe karışmaz (deney motoru ölçülmeden üretime alınmaz).
 
 | Sinyal | Nerede | Ne ölçer |
 |---|---|---|
