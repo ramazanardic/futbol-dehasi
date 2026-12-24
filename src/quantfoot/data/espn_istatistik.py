@@ -8,7 +8,11 @@ Afrika, kupalar...). Bu modül o maçları ``data/arsiv/espn_istatistik.csv.gz``
 Kurallar:
 - Kadın futbolu alınmaz: yarışma adı (``fixture_scope``) ve ESPN kodu (``.w.``, ``women``) iki kez denetlenir.
 - Yalnız bitmiş maçlar; satır bir kez yazılır (ESPN olay kimliğiyle tekil), var olan satır değişmez.
-- İstatistiği olmayan maç da skoruyla yazılır (istatistik hücreleri boş); sayı uydurulmaz.
+- İstatistiği olmayan maç da skoruyla yazılır (istatistik hücreleri boş); sayı uydurulmaz. ESPN'in bütün sayıları 0
+  gönderdiği maç da istatistiksizdir.
+- Skor 90 dakikanın skorudur; ``bitis`` maçın nasıl bittiğini söyler (FT, AET, PEN; "?" kanıt yok). İlk yarı yalnız gol dakikası ya da
+  dolu istatistik doğruluyorsa yazılır (sonuçlandırmadaki kanıt kuralı): ESPN küçük liglerde bilinmeyen devreye 0 yazar.
+- 24 Aralık 2026 öncesi satırlarda ``bitis`` boştur; ``onar`` uzatmaya gidebilen yarışmaları yeniden okuyup doldurur.
 - Ağ ya da kaynak hatası satır üretmez ve hata fırlatmaz: o gün/olay atlanır, sayaçta görünür.
 """
 
@@ -26,7 +30,8 @@ from typing import Any, Callable, Iterable, Mapping
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.paths import REPO_ROOT
 from quantfoot.data.ad_anahtari import ascii_katla
-from quantfoot.data.espn_lig import KITA, Kapsam, grup
+from quantfoot.data.espn_lig import mac_kitasi, mac_ligi
+from quantfoot.data.ulke import kita, lig_ulkesi, parantez_ulkesi, yarisma_ulkesi
 
 DOSYA = REPO_ROOT / "data" / "arsiv" / "espn_istatistik.csv.gz"
 SKOR_TABLOSU = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
@@ -37,7 +42,10 @@ KAYNAK = "ESPN maç özeti (site.api.espn.com)"
 ISTATISTIK = {"totalShots": "sut", "shotsOnTarget": "isabet", "wonCorners": "korner", "foulsCommitted": "faul",
               "yellowCards": "sari", "redCards": "kirmizi", "possessionPct": "topa_sahip"}
 SUTUNLAR = (["olay", "tarih", "saat_utc", "lig_kodu", "lig", "ev", "dep", "ev_gol", "dep_gol", "iy_ev", "iy_dep"]
-            + [f"{y}_{s}" for s in ISTATISTIK.values() for y in ("ev", "dep")])
+            + [f"{y}_{s}" for s in ISTATISTIK.values() for y in ("ev", "dep")] + ["bitis"])
+_STAT_SUTUN = [f"{y}_{s}" for s in ISTATISTIK.values() for y in ("ev", "dep")]
+_SAYIM = [f"{y}_{s}" for s in ("sut", "korner", "faul") for y in ("ev", "dep")]
+_DUZ_LIG = re.compile(r"[a-z]{3}\.\d")  # "tur.1": uzatması olmayan lig; kupa, eleme ve hazırlık kodları bu biçimde değil
 _KADIN_KOD = re.compile(r"(?:^|\.)w(?:\.|$)|wom|wchamp|femen|frauen|reina", re.I)
 
 
@@ -54,22 +62,33 @@ def _sayi(x: Any) -> float | None:
     return v if v == v and v >= 0 else None
 
 
-def _ilk_yari(ozet: Mapping[str, Any], ev_id: str, dep_id: str) -> tuple[int | None, int | None]:
-    """``header`` takımlarının ``linescores`` ilk periyodu; yoksa boş."""
-    comp = ((ozet.get("header") or {}).get("competitions") or [{}])[0]
-    iy: dict[str, int | None] = {}
-    for c in comp.get("competitors") or []:
-        ls = c.get("linescores") or []
-        v = _sayi((ls[0] or {}).get("displayValue")) if ls else None
-        iy[str((c.get("team") or {}).get("id") or c.get("id"))] = int(v) if v is not None else None
-    return iy.get(ev_id), iy.get(dep_id)
+def _bos(x: Any) -> bool:
+    return x in ("", None)
+
+
+def temizle(satir: dict[str, Any]) -> dict[str, Any]:
+    """Hepsi 0 gelen istatistiği ve kanıtı olmayan ilk yarıyı boşaltır (yazarken ve eski satırı okurken)."""
+    if not any((_sayi(satir.get(k)) or 0) > 0 for k in _SAYIM):
+        for k in _STAT_SUTUN:
+            satir[k] = ""
+        if _bos(satir.get("bitis")):  # kanıt kuralından önce yazılmış satır: devre skoru bilinmiyor
+            satir["iy_ev"] = satir["iy_dep"] = ""
+    return satir
 
 
 def ozet_satiri(olay: Mapping[str, Any], ozet: Mapping[str, Any] | None) -> dict[str, Any] | None:
     """Skor tablosu olayı + (varsa) özet -> arşiv satırı; bitmemiş, eksik ya da kadın maçı ``None``."""
+    from quantfoot.data.arsiv import espn_completed_phase
+    from quantfoot.evaluation.settlement import parse_espn_score_evidence
+
     comp = (olay.get("competitions") or [{}])[0]
-    if not ((comp.get("status") or olay.get("status") or {}).get("type") or {}).get("completed"):
+    durum = (comp.get("status") or olay.get("status") or {}).get("type") or {}
+    if not durum.get("completed"):
         return None
+    kanit = parse_espn_score_evidence(ozet, str(olay.get("id") or "") or None) if ozet else {}
+    if kanit.get("result_conflict"):
+        return None
+    bitis = kanit.get("status") if kanit.get("completed") else espn_completed_phase(durum)
     cs = {c.get("homeAway"): c for c in comp.get("competitors") or [] if isinstance(c, Mapping)}
     if "home" not in cs or "away" not in cs:
         return None
@@ -78,6 +97,10 @@ def ozet_satiri(olay: Mapping[str, Any], ozet: Mapping[str, Any] | None) -> dict
     lig_kodu = str(lig_bilgi.get("slug") or (olay.get("season") or {}).get("slug") or "")
     lig = str(lig_bilgi.get("name") or "")
     eg, dg = _sayi(cs["home"].get("score")), _sayi(cs["away"].get("score"))
+    if kanit.get("completed"):
+        eg, dg = kanit["ft90"]
+    elif bitis != "FT":
+        return None  # uzatmaya giden maçın 90 dakika skoru bilinmiyor
     if not ev or not dep or eg is None or dg is None or kadin_mi(lig_kodu, lig, ev, dep):
         return None
     zaman = str(comp.get("date") or olay.get("date") or "")
@@ -86,13 +109,12 @@ def ozet_satiri(olay: Mapping[str, Any], ozet: Mapping[str, Any] | None) -> dict
     except ValueError:
         return None
     satir: dict[str, Any] = {"olay": str(olay.get("id") or ""), "tarih": t.date().isoformat(), "saat_utc": t.strftime("%H:%M"),
-                             "lig_kodu": lig_kodu, "lig": lig, "ev": ev, "dep": dep, "ev_gol": int(eg), "dep_gol": int(dg)}
+                             "lig_kodu": lig_kodu, "lig": lig, "ev": ev, "dep": dep, "ev_gol": int(eg), "dep_gol": int(dg), "bitis": bitis}
     ev_id = str((cs["home"].get("team") or {}).get("id") or "")
     dep_id = str((cs["away"].get("team") or {}).get("id") or "")
     if ozet:
-        iy_ev, iy_dep = _ilk_yari(ozet, ev_id, dep_id)
-        if iy_ev is not None and iy_dep is not None and iy_ev <= eg and iy_dep <= dg:
-            satir["iy_ev"], satir["iy_dep"] = iy_ev, iy_dep
+        if kanit.get("completed") and kanit.get("ht"):
+            satir["iy_ev"], satir["iy_dep"] = kanit["ht"]
         for takim in ((ozet.get("boxscore") or {}).get("teams") or []):
             tid = str((takim.get("team") or {}).get("id") or "")
             yon = "ev" if tid == ev_id else "dep" if tid == dep_id else None
@@ -106,14 +128,14 @@ def ozet_satiri(olay: Mapping[str, Any], ozet: Mapping[str, Any] | None) -> dict
             if satir.get(f"{y}_isabet") is not None and satir.get(f"{y}_sut") is not None \
                     and satir[f"{y}_isabet"] > satir[f"{y}_sut"]:
                 satir.pop(f"{y}_isabet")
-    return satir
+    return temizle(satir) if satir.get("ev_sut") is not None or satir.get("dep_sut") is not None else satir
 
 
 def oku(yol: Path = DOSYA) -> list[dict[str, str]]:
     if not yol.is_file():
         return []
     with gzip.open(yol, "rt", encoding="utf-8", newline="") as fh:
-        return [r for r in csv.DictReader(fh)
+        return [temizle({**dict.fromkeys(SUTUNLAR, ""), **r}) for r in csv.DictReader(fh)
                 if not kadin_mi(r.get("lig_kodu", ""), r.get("lig", ""), r.get("ev", ""), r.get("dep", ""))]
 
 
@@ -202,9 +224,60 @@ def guncelle(baslangic: dt.date, bitis: dt.date, *, yol: Path = DOSYA, get: Call
     return sayac
 
 
+def onar(*, yol: Path = DOSYA, get: Callable[[str, dict], dict | None] | None = None, en_fazla: int = 600,
+         bekle: float = 0.05) -> dict[str, int]:
+    """``bitis`` sütunu olmadan yazılmış, uzatmaya gidebilecek maçları en yeniden başlayarak yeniden okur.
+
+    Özet 90 dakika skorunu, bitişi ve doğrulanmış ilk yarıyı verir; istatistik hücreleri olduğu gibi kalır."""
+    from quantfoot.evaluation.settlement import parse_espn_score_evidence
+
+    get = get or _varsayilan_get()
+    satirlar = oku(yol)
+    bekleyen = [r for r in satirlar if _bos(r.get("bitis")) and not _DUZ_LIG.fullmatch(r.get("lig_kodu") or "")]
+    bekleyen.sort(key=lambda r: r.get("tarih") or "", reverse=True)
+    sayac = {"sorulan": 0, "onarilan": 0, "skoru_degisen": 0, "kanitsiz": 0, "kalan": len(bekleyen)}
+    for r in bekleyen[:en_fazla]:
+        sayac["sorulan"] += 1
+        ozet = get(OZET, {"event": r["olay"]})
+        kanit = parse_espn_score_evidence(ozet, r["olay"]) if isinstance(ozet, dict) else {}
+        if not isinstance(ozet, dict):
+            continue  # ağ hatası: sonraki turda yeniden sorulur
+        if not kanit.get("completed"):
+            r["bitis"], r["iy_ev"], r["iy_dep"] = "?", "", ""  # özet kanıt vermiyor: bir daha sorma, 90 dakika sayma
+            sayac["kanitsiz"] += 1
+            continue
+        skor = [str(x) for x in kanit["ft90"]]
+        sayac["skoru_degisen"] += skor != [str(r["ev_gol"]), str(r["dep_gol"])]
+        r["ev_gol"], r["dep_gol"] = skor
+        r["iy_ev"], r["iy_dep"] = kanit["ht"] or ("", "")
+        r["bitis"] = kanit["status"]
+        sayac["onarilan"] += 1
+        if bekle:
+            time.sleep(bekle)
+    if sayac["onarilan"] or sayac["kanitsiz"]:
+        yaz(satirlar, yol)
+    sayac["kalan"] -= sayac["onarilan"] + sayac["kanitsiz"]
+    return sayac
+
+
+_PARANTEZ = re.compile(r"\([^)]*\)\s*$")
+_MILLI = re.compile(r"^fifa\.(?:world|friendly)|^uefa\.(?:nations|euro(?:\.|_|$))|\.(?:nations|gold|asian|america|championship)|^global\.gulf")
+_GENEL = frozenset({"deportivo", "sport", "sporting", "racing", "rangers", "olimpia", "nacional", "independiente", "municipal"})
+_KITA_KULUP = re.compile(r"sampiyonlar ligi|avrupa ligi|konferans ligi|libertadores|sudamericana|konfederasyon kupasi")
+
+
+def mac_ulkesi(ad: str, lig: str | None) -> str | None:
+    """Takımın ülkesi: önce adındaki kısaltma ("AL Hilal (Sdn)"), sonra maçın ligi."""
+    return parantez_ulkesi(ad) or lig_ulkesi(lig or "")
+
+
 def _kelimeler(ad: str) -> set[str]:
     duz = ascii_katla(ad)
     return {k[:3] for k in re.findall(r"[a-z0-9]+", duz) if len(k) >= 3 and k not in {"club", "the", "united", "city"}}
+
+
+def _tam_kelime(ad: str) -> set[str]:
+    return {k for k in re.findall(r"[a-z0-9]+", ascii_katla(ad)) if len(k) >= 4 and k not in {"club", "united", "city", "town"}}
 
 
 class Arsiv:
@@ -216,8 +289,10 @@ class Arsiv:
         for r in self.satirlar:
             for yon in ("ev", "dep"):
                 self.takimlar.setdefault(r.get(yon, ""), []).append((r, yon))
-        self._gruplar = {t: {g for r, _ in m if (g := grup(r.get("lig_kodu", "")))} for t, m in self.takimlar.items()}
-        self._bul_onbellek: dict[tuple[str, str | None], str | None] = {}
+        self._bul_onbellek: dict[tuple[str, str | None, bool, frozenset[str] | None], str | None] = {}
+        self.milli = {t for t, rows in self.takimlar.items() if any(_MILLI.search(r.get("lig_kodu", "")) for r, _ in rows)}
+        # takım adı -> ulusal lig ya da kupalarda oynadığı ülkeler; yalnız kıta kupası ya da hazırlık maçı olanda boş
+        self.ulkeler = {t: {u for r, _ in rows if (u := yarisma_ulkesi(r.get("lig_kodu", "")))} for t, rows in self.takimlar.items()}
         self._kelime: dict[str, set[str]] = {}
         for t in self.takimlar:
             for k in _kelimeler(t):
@@ -227,71 +302,74 @@ class Arsiv:
     def yukle(cls, yol: Path = DOSYA) -> "Arsiv":
         return cls(oku(yol))
 
-    def _dogrulandi(self, takim: str, g: str | None) -> bool:
-        """Takımın arşivdeki yarışmaları ``g`` grubunu (ülke, kıta kulüp kupası, milli) kanıtlıyor mu?"""
-        gruplar = self._gruplar.get(takim, set())
-        if g not in KITA.values():
-            return g in gruplar
-        # Kıta kupası: aynı adla o kıtadan iki ülkenin takımı varsa ("River Plate") hangisi olduğu bilinemez.
-        ulkeler = sum(KITA.get(x) == g for x in gruplar)
-        return ulkeler == 1 or (ulkeler == 0 and g in gruplar)
+    def maclari(self, takim: str, ad: str, lig: str | None = None) -> list[tuple[dict, str]]:
+        """``takim_bul``un bulduğu takımın satırları; aynı adı taşıyan başka ülke kulübünün maçları ("Santos") çıkarılır."""
+        ulke = mac_ulkesi(ad, lig)
+        rows = self.takimlar.get(takim, [])
+        if ulke is None or len(self.ulkeler.get(takim, ())) < 2:
+            return rows
+        return [(r, y) for r, y in rows if (yarisma_ulkesi(r["lig_kodu"]) or ulke) == ulke
+                and ulke in (kita(r["lig_kodu"]) or {ulke})]
 
-    def takim_bul(self, ad: str, kapsam: Kapsam | None = None) -> str | None:
+    def takim_bul(self, ad: str, lig: str | None = None) -> str | None:
         """Arşivdeki takım adı; emin olunamazsa ``None`` (yanlış takımın verisi, verisizlikten kötüdür).
 
-        ``kapsam`` (``espn_lig.mac_kapsami``) verilirse yalnız maçın ülkesinde ya da kıta kupasında oynadığı arşivden
-        görülen takımlar adaydır; kapsam doğrulanamıyorsa sonuç ``None``. Verilmezse yalnız ada bakılır.
+        ``lig`` maçın ligidir (Nesine adı ya da football-data kodu): ülkesi biliniyorsa yalnız o ülkede oynayan kulüpler
+        adaydır ("Barcelona (Ekv)" İspanya'nın Barcelona'sı, "U. Chile" Şili milli takımı değildir). Ülke bilinmiyorsa
+        (kıta kupası, hazırlık) birden çok ülkede geçen ad belirsizdir; kıta kupasında başka kıtanın kulübü aday olmaz.
 
         Tam/takma ad eşleşmesi (1,0) tek ise kabul edilir. Benzerlik 0,9 ve üstü kabul edilir; yalnız alt küme eşleşmesi (0,88: "Tottenham" ~ "Tottenham Hotspur") en az
         6 harfli adda kabul edilir. Bu iki durumda ikinci en iyi aday 0,85'e ulaşıyorsa ad belirsiz sayılır.
         """
-        g = kapsam.grup if kapsam else None
-        if kapsam and g is None:
-            return None
-        if ad in self.takimlar and (g is None or self._dogrulandi(ad, g)):
+        ulke = mac_ulkesi(ad, lig)
+        kupa_kitasi = None if ulke else mac_kitasi(lig)
+        kulup = ulke is not None or bool(_KITA_KULUP.search(ascii_katla(lig or "")))
+
+        def uygun(t: str) -> bool:
+            u = self.ulkeler[t]
+            if kulup and not u and t in self.milli:
+                return False
+            if not ulke:
+                return len(u) < 2 and (kupa_kitasi is None or (u <= kupa_kitasi if u else all(
+                    kupa_kitasi & (kita(r["lig_kodu"]) or kupa_kitasi) for r, _ in self.takimlar[t])))
+            return ulke in u if u else all(ulke in (kita(r["lig_kodu"]) or {ulke}) for r, _ in self.takimlar[t])
+
+        if ad in self.takimlar and uygun(ad):
             return ad
-        if (ad, g) not in self._bul_onbellek:
+        anahtar = (ad, ulke, kulup, kupa_kitasi)
+        if anahtar not in self._bul_onbellek:
             from quantfoot.data.fixture_identity import fixture_similarity
 
-            adaylar = set().union(*(self._kelime.get(k, set()) for k in _kelimeler(ad)))  # ortak kelimesi olanlar
-            puanlar = sorted(((fixture_similarity(ad, t), t) for t in adaylar
-                              if t and (g is None or self._dogrulandi(t, g))), reverse=True)
-            sonuc = None
-            if puanlar:
+            yalin = _PARANTEZ.sub("", ad).strip() if parantez_ulkesi(ad) else ad
+            adaylar = set().union(*(self._kelime.get(k, set()) for k in _kelimeler(yalin)))  # ortak kelimesi olanlar
+            uzun = len(re.sub(r"[^A-Za-z0-9]", "", ad)) >= 6
+
+            def sec(adlar: Iterable[str]) -> str | None:
+                puanlar = sorted(((fixture_similarity(yalin, t), t) for t in adlar), reverse=True)
+                if not puanlar:
+                    return None
                 (p1, t1), p2 = puanlar[0], (puanlar[1][0] if len(puanlar) > 1 else 0.0)
-                uzun = len(re.sub(r"[^A-Za-z0-9]", "", ad)) >= 6
-                if (p1 >= .99 and p2 < .99) or (p2 < .85 and (p1 >= .9 or (p1 >= .88 and uzun))):
-                    sonuc = t1
-            self._bul_onbellek[ad, g] = sonuc
-        return self._bul_onbellek[ad, g]
+                return t1 if (p1 >= .99 and p2 < .99) or (p2 < .85 and (p1 >= .9 or (p1 >= .88 and uzun))) else None
 
-    def maclar(self, takim: str, kapsam: Kapsam | None = None) -> list[tuple[dict, str]]:
-        """Takımın (satır, "ev"/"dep") maçları, yeniden eskiye.
+            sonuc = sec(t for t in adaylar if t and uygun(t))
+            if sonuc and ascii_katla(sonuc) in _GENEL and ascii_katla(yalin) != ascii_katla(sonuc):
+                sonuc = None  # "Deportivo Maritimo", "Deportivo" (La Coruña) değildir
+            # Ülkesi arşivden bilinmeyen aday (yalnız hazırlık/kıta maçı): ad ya da bir kelimesi harfi harfine tutmalı ("AL Rayan"
+            # Suudi, "Al-Rayyan SC" Katar) ve ad bütün kulüpler içinde de tek olmalı.
+            if ulke and sonuc and not self.ulkeler[sonuc] and (
+                    (fixture_similarity(yalin, sonuc) < .99 and not _tam_kelime(yalin) & _tam_kelime(sonuc))
+                    or sec(t for t in adaylar if t and t not in self.milli) != sonuc):
+                sonuc = None
+            self._bul_onbellek[anahtar] = sonuc
+        return self._bul_onbellek[anahtar]
 
-        Arşiv takımı adıyla tutar; aynı adı iki ülke taşıyorsa ("Santos": Brezilya, Meksika) kapsamın ülkesine ait
-        olduğu belli olmayan maçlar alınmaz.
-        """
-        hepsi = self.takimlar.get(takim, [])
-        g = kapsam.grup if kapsam else None
-        gruplar = self._gruplar.get(takim, set())
-        ulkeler = {x for x in gruplar if x in KITA}
-        # Ülkesinin kıtası dışında kıta kupası da adaş kulüp demektir ("Vitesse": Hollanda ve Burkina Faso).
-        kulup = len(ulkeler | ((gruplar & set(KITA.values())) - {KITA[x] for x in ulkeler}))
-        if g is None or kulup < 2:
-            return hepsi
-        kita = KITA.get(g, g)
-        kitadan = {x for x in ulkeler if KITA[x] == kita}
-        izinli = {g} | (kitadan | {kita} if len(kitadan) == 1 else set())
-        return [(r, y) for r, y in hepsi if grup(r.get("lig_kodu", "")) in izinli]
-
-    def takim_ortalamalari(self, ad: str, once: dt.date, *, son: int = 10,
-                           kapsam: Kapsam | None = None) -> dict[str, Any] | None:
+    def takim_ortalamalari(self, ad: str, once: dt.date, *, son: int = 10, lig: str | None = None) -> dict[str, Any] | None:
         """Son ``son`` istatistikli maçta takımın yaptığı/rakibin yaptığı şut, korner, kart adedi, faul ortalaması."""
-        bulunan = self.takim_bul(ad, kapsam)
+        bulunan = self.takim_bul(ad, lig)
         if not bulunan:
             return None
         g = once.isoformat()
-        maclar = [(r, y) for r, y in self.maclar(bulunan, kapsam) if r.get("tarih", "") < g and r.get("ev_sut") not in ("", None)][:son]
+        maclar = [(r, y) for r, y in self.maclari(bulunan, ad, lig) if r.get("tarih", "") < g and r.get("ev_sut") not in ("", None)][:son]
         if len(maclar) < 3:
             return None
 
@@ -332,18 +410,15 @@ def _f(x: float | None) -> str:
     return "bulunamadı" if x is None else f"{x:.1f}"
 
 
-def arastirma_basliklari(arsiv: Arsiv, ev: str, dep: str, gun: dt.date, kapsam: Kapsam | None) -> dict[str, str]:
+def arastirma_basliklari(arsiv: Arsiv, ev: str, dep: str, gun: dt.date, lig: str | None = None) -> dict[str, str]:
     """``korner_kart_faul`` ve ``lig_istatistik`` başlıkları için ESPN arşivi metni; veri yoksa boş sözlük.
 
-    Takım, maçın ülkesi/kıtasıyla (``kapsam``) doğrulanır; maçın ligi bilinmiyorsa hiçbir başlık yazılmaz. Lig
-    istatistiği yalnız maçın kendi ligindendir, takımın son oynadığı yarışmadan alınmaz.
+    Lig istatistiği yalnız maçın kendi yarışmasındandır (``lig``); takımın son oynadığı kupadan alınmaz.
     """
     out: dict[str, str] = {}
-    if kapsam is None:
-        return out
-    parcalar = []
+    parcalar, lig_kodu = [], mac_ligi(lig)
     for ad in (ev, dep):
-        o = arsiv.takim_ortalamalari(ad, gun, kapsam=kapsam)
+        o = arsiv.takim_ortalamalari(ad, gun, lig=lig)
         if not o:
             continue
         parcalar.append(f"{o['takim']} son {o['n']} maç (son {o['son_tarih']}), yaptığı/rakibin yaptığı ortalama: "
@@ -352,7 +427,7 @@ def arastirma_basliklari(arsiv: Arsiv, ev: str, dep: str, gun: dt.date, kapsam: 
                         f"faul {_f(o['faul_yap'])}/{_f(o['faul_yen'])}")
     if parcalar:
         out["korner_kart_faul"] = "ESPN maç özeti arşivi: " + " | ".join(parcalar) + " (kart puanı ayrı tutulmaz)"
-    if kapsam.lig and (lo := arsiv.lig_ozeti(kapsam.lig, gun)):
+    if lig_kodu and (lo := arsiv.lig_ozeti(lig_kodu, gun)):
         t = (f"{lo['lig']} ({lo['n']} maç, {lo['ilk']}…{lo['son']}, ESPN arşivi): maç başı {lo['gol']:.2f} gol, "
              f"2.5 Üst %{100 * lo['ust25']:.0f}, KG Var %{100 * lo['kg']:.0f}")
         if lo["korner"] is not None:

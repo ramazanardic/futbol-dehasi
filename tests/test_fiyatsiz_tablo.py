@@ -87,9 +87,15 @@ def test_disabled_flag_returns_none(monkeypatch):
     assert ft.correct(_grid(), _params()) is None
 
 
+class _Takimlar:
+    rho, attack = -0.05, {"A": 0.0, "B": 0.0}
+
+    def expected_goals(self, home, away, **_):
+        return 1.6, 1.0
+
+
 def _predict(**kw):
-    inp = P.MatchForecastInput(home="A", away="B", home_xg=1.6, away_xg=1.0, **kw)
-    return P.predict_match(inp)
+    return P.predict_match(P.MatchForecastInput(home="A", away="B", **kw), dc_model=_Takimlar())
 
 
 def test_predictor_applies_only_without_price(monkeypatch):
@@ -98,6 +104,12 @@ def test_predictor_applies_only_without_price(monkeypatch):
     assert unpriced["unpriced_grid_correction"] is True
     priced = _predict(sharp_1x2_odds=(2.0, 3.5, 4.0), sharp_ou25_odds=(1.9, 1.95))
     assert priced["unpriced_grid_correction"] is False
+
+
+def test_manual_xg_is_not_pulled_to_the_average(monkeypatch):
+    """Düzeltme takım modelinin hatasından öğrenildi; elle girilen xG'ye uygulanınca girilen gol sayısı değişiyordu."""
+    monkeypatch.setattr(ft, "load_params", lambda path=None: _params())
+    assert _predict(home_xg=2.6, away_xg=1.8)["unpriced_grid_correction"] is False
 
 
 def test_predictor_unpriced_1x2_unchanged_by_correction(monkeypatch):

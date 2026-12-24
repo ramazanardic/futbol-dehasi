@@ -158,12 +158,13 @@ def test_yenile_yerel_degisiklikte_cekmez(monkeypatch):
 
     def sahte_run(cmd, **kw):
         cagrilar.append(cmd)
-        return subprocess.CompletedProcess(cmd, 0, stdout=" M data/x.csv\n", stderr="")
+        cikti = " M data/x.csv\n"
+        return subprocess.CompletedProcess(cmd, 0, stdout=cikti if kw.get("text") else cikti.encode(), stderr="")
 
     monkeypatch.setattr(otomatik.subprocess, "run", sahte_run)
     r = kopru.Api(simdi=lambda: NOW, ag=False).yenile()
-    assert r["tamam"] is False and "yerel değişiklik" in r["mesaj"]
-    assert all("pull" not in c for c in cagrilar)
+    assert r["tamam"] is True and "yerel değişiklik" in r["mesaj"]  # yalnız fiyat dosyası ayrıca okundu
+    assert not any(k in c for c in cagrilar for k in ("pull", "merge", "reset", "checkout", "stash"))
 
 
 def test_logo_sirasi_marka_onbellek_espn_yer_tutucu(tmp_path):

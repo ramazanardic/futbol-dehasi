@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from arsiv_espn_tara import UA, fetch_day  # noqa: E402
 
 from quantfoot.data.arsiv import espn_rows  # noqa: E402
-from quantfoot.data.elo_context import advance_local_elo  # noqa: E402
+from quantfoot.data.elo_context import advance_local_elo, build_local_elo_from_archive, load_elo_start_ratings  # noqa: E402
 from quantfoot.data.fixture_scope import espn_fixture_excluded  # noqa: E402
 
 FALLBACK = ROOT / "data" / "clubelo_fallback.json"
@@ -63,6 +63,9 @@ def run(path: Path = FALLBACK, today: dt.date | dt.datetime | None = None, max_d
         get_day=None) -> dict:
     today = today or dt.datetime.now(dt.timezone.utc)
     payload = json.loads(path.read_text(encoding="utf-8"))
+    if "adaslar" not in payload and path == FALLBACK:  # ülke ayrımı olmayan eski tablo: arşivden bir kez yeniden kur
+        build_local_elo_from_archive(output_path=path, start_ratings=load_elo_start_ratings())
+        payload = json.loads(path.read_text(encoding="utf-8"))
     through = str(payload.get("through_date") or "")
     if not through:
         raise SystemExit(f"{path} through_date taşımıyor; önce build_local_elo_from_archive ile yeniden kur")

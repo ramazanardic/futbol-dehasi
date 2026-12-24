@@ -12,17 +12,21 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
 from pathlib import Path
 from typing import Any, Callable
 
+from quantfoot.data import uzak_veri
 from quantfoot.uygulama import yollar
 
 _GIZLI = 0x08000000 if sys.platform == "win32" else 0  # CREATE_NO_WINDOW: pythonw altında konsol açılmasın
 
-VARSAYILAN_AYAR = {"guncelleme_dk": 15, "oto_arastirma": True, "yapay_zeka": True}
+VARSAYILAN_AYAR = {"guncelleme_dk": 15, "oto_arastirma": True, "yapay_zeka": True, "en_az_oran": 1.2}
+NESINE_ORANLARI = "reports/ileri_kayit/son_oranlar.json"  # saatlik işin yazdığı güncel Nesine oranları (24 saat)
+ORAN_TABANLARI = (1.0, 1.1, 1.2, 1.3, 1.4, 1.5)  # öne çıkarılan sonuç için en düşük oran (yalnız ekran süzgeci)
 ARALIKLAR = (5, 10, 15, 30, 60)
 PENCERE_SA = 24           # önceden hazırlanan maçlar: önümüzdeki 24 saatte başlayanlar
 YAKIN_SA = 6              # bu kadar kalan maç önce hazırlanır ve fiyat/ilk 11 değiştikçe yenilenir
@@ -40,7 +44,8 @@ def ayar(ad: str) -> Any:
 
 # ------------------------------------------------------------------------------------------------ git (salt okuma)
 class Git:
-    """``git fetch`` + yalnız ileri sarma. Yerel değişiklik varsa hiçbir şey çekmez; aynı anda tek git işlemi."""
+    """``git fetch`` + yalnız ileri sarma; aynı anda tek git işlemi. Yerel değişiklik ya da gönderilmemiş commit varsa
+    dala dokunmaz, yalnız güncel fiyat ve kadro dosyalarını ayrı klasöre okur (``uzak_veri``)."""
 
     def __init__(self, kok: Path) -> None:
         self.kok = Path(kok)
@@ -60,9 +65,8 @@ class Git:
                 return {"durum": "hata", "yeni": False, "mesaj": f"git durumu okunamadı: {durum.stderr.strip()[:200]}"}
             if durum.stdout.strip():
                 dosyalar = [s[3:] for s in durum.stdout.splitlines()[:5]]
-                return {"durum": "yerel", "yeni": False,
-                        "mesaj": "Depoda kaydedilmemiş yerel değişiklik var; veri çekilmedi. "
-                                 f"Değişen dosyalar: {', '.join(dosyalar)}"}
+                return self._ayri_oku("yerel", "Depoda kaydedilmemiş yerel değişiklik var; dal ilerletilmedi. "
+                                               f"Değişen dosyalar: {', '.join(dosyalar)}")
             once = self._git("rev-parse", "HEAD").stdout.strip()
             f = self._git("fetch", "-q", "origin", timeout=90)
             if f.returncode != 0:
@@ -73,16 +77,42 @@ class Git:
                 return {"durum": "hata", "yeni": False, "mesaj": f"Uzak dal bulunamadı: {hedef.stderr.strip()[:200]}"}
             hedef_sha = hedef.stdout.strip()
             if hedef_sha == once:
+                self._ayri_sil()
                 return {"durum": "guncel", "yeni": False, "mesaj": "Veri zaten güncel."}
+            if self._git("merge-base", "--is-ancestor", "HEAD", "@{u}").returncode == 1:
+                n = self._git("rev-list", "--count", "@{u}..HEAD").stdout.strip() or "?"
+                return self._ayri_oku("ayrisma", f"Bu klasörde GitHub'a gönderilmemiş {n} commit var; dal ilerletilmedi. "
+                                                 "Commit gönderilince her şey yeniden güncellenir.", fetch=False)
             m = self._git("merge", "--ff-only", "-q", "@{u}", timeout=180)
             if m.returncode != 0:
                 return {"durum": "hata", "yeni": False,
                         "mesaj": f"Veri çekilemedi: {(m.stderr or m.stdout).strip()[:300]}"}
+            self._ayri_sil()
             return {"durum": "guncel", "yeni": True, "once": once, "sonra": hedef_sha, "mesaj": "Güncel veri çekildi."}
         except (OSError, subprocess.TimeoutExpired) as exc:
             return {"durum": "cevrimdisi", "yeni": False, "mesaj": f"git çalıştırılamadı: {exc}"}
         finally:
             self.kilit.release()
+
+    def _ayri_oku(self, durum: str, mesaj: str, *, fetch: bool = True) -> dict[str, Any]:
+        """Dal ilerletilemiyor: fiyat ve bu ayın kadro dosyası uzaktan ayrı klasöre okunur."""
+        klasor = yollar.uzak_veri_klasoru()
+        fiyat = klasor / uzak_veri.FIYAT
+        once = fiyat.read_bytes() if fiyat.is_file() else None
+        ay = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m")
+        try:
+            yazilan = uzak_veri.al(self.kok, klasor, (uzak_veri.FIYAT, NESINE_ORANLARI,
+                                                         f"data/ileri_kayit/{ay}/kadro.jsonl"), fetch=fetch)
+        except OSError as exc:
+            return {"durum": durum, "yeni": False, "fiyat_ayri": False, "mesaj": f"{mesaj} Güncel fiyat da okunamadı: {exc}"}
+        if uzak_veri.FIYAT not in yazilan:
+            return {"durum": durum, "yeni": False, "fiyat_ayri": False, "mesaj": f"{mesaj} Güncel fiyat okunamadı."}
+        return {"durum": durum, "yeni": fiyat.read_bytes() != once, "fiyat_ayri": True,
+                "mesaj": f"{mesaj} Güncel fiyatlar yine de ayrıca okundu."}
+
+    @staticmethod
+    def _ayri_sil() -> None:
+        shutil.rmtree(yollar.uzak_veri_klasoru(), ignore_errors=True)
 
     def bas(self) -> str | None:
         """Yerel HEAD."""
@@ -161,7 +191,8 @@ def kod_calisir() -> bool:
 
 
 def _kadro_kayitlari(ay: str) -> list[dict]:
-    path = yollar.depo_koku() / "data" / "ileri_kayit" / ay / "kadro.jsonl"
+    path = yollar.veri_dosyasi(f"data/ileri_kayit/{ay}/kadro.jsonl",
+                               yollar.depo_koku() / "data" / "ileri_kayit" / ay / "kadro.jsonl")
     try:
         st = path.stat()
     except OSError:
@@ -219,7 +250,10 @@ def hazir_oku(anahtar: str) -> dict[str, Any] | None:
 
 
 def hazir_yaz(satir: dict[str, Any], sonuc: dict[str, Any], now: dt.datetime, ilk11_kadro: bool) -> dict[str, Any]:
-    arastirma_ilk11 = any(b.get("anahtar") == "muhtemel_11" and b.get("metin")
+    from quantfoot.data.oto_arastirma import ILK11_KESIN
+
+    # Yalnız ESPN'in açıkladığı kadro kesindir; haberdeki "muhtemel 11" ESPN'e yeniden bakılmasını durdurmaz.
+    arastirma_ilk11 = any(b.get("anahtar") == "muhtemel_11" and str(b.get("metin") or "").startswith(ILK11_KESIN)
                           for b in (sonuc.get("arastirma") or {}).get("basliklar") or [])
     kayit = {"anahtar": satir["anahtar"], "surum": surum(satir, ilk11_kadro),
              "ilk11": bool(ilk11_kadro or arastirma_ilk11), "hazirlanma_utc": now.isoformat(timespec="seconds"),

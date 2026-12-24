@@ -75,13 +75,6 @@ def test_ag_puan_hedef_oyuncu_ve_muhtemel_eksik(arsiv, monkeypatch):
     assert "Yok" in b["sakat_cezali"] and "muhtemel" in b["sakat_cezali"]
 
 
-def test_lig_biliniyorsa_baska_ulkenin_takimi_kullanilmaz(arsiv):
-    from quantfoot.data.espn_lig import mac_kapsami
-
-    assert T.yerel_basliklar(arsiv, "Alfa", "Beta", GUN, mac_kapsami("Mısır Premier Lig")) == {}
-    assert T.yerel_basliklar(arsiv, "Alfa", "Beta", GUN, mac_kapsami("T1")) == T.yerel_basliklar(arsiv, "Alfa", "Beta", GUN)
-
-
 def test_kadin_maci_arastirilmaz(monkeypatch):
     monkeypatch.setattr(T, "arsiv", lambda: pytest.fail("kadın maçı için arşive bakılmamalı"))
     assert T.basliklar("Arsenal Women", "Chelsea Women", GUN) == {}

@@ -84,24 +84,6 @@ matrislerinde DC (1,0)/(0,1) düzeltmelerinin yer değiştirmiş olduğu bulundu
 
 ---
 
-## 4. Kadın futbolu — tüm modeller
-
-| Makale | Bulgu |
-|---|---|
-| Michels, Ötting & Karlis (2023) — arXiv:2307.02139 | Kadın futbolu skor dağılımı erkeklerden farklı; ayrı modelleme gerekiyor. |
-| Iván-Baragaño ve ark. (2024) — PMC11694205 | 2019→2023 Dünya Kupası arasında oyun yapısı hızla değişti (daha fazla topa sahip olma, daha fazla denge). Yapı durağan değil. |
-
-**Repo durumu:** Eğitim verisi (`matches.csv`) erkek ligleri. 18 Kasım'da UWCL
-maçlarında model, piyasadan belirgin şekilde düşük favori olasılığı verdi (ör. Chelsea
-%75 model / %89 oran). `half_model_params` ve `league_tail_regime` kadın ligleri için
-yalnızca birkaç sabit profil içeriyor.
-
-**[P1] Öneri:** Kadın maçları için ayrı veri ve kalibrasyon gelene kadar bu maçlarda
-model olasılığı **kullanılmamalı** veya yalnızca piyasa olasılığı (devig) temel alınmalı.
-En azından `MatchRiskContext`'e "kalibre edilmemiş rekabet" bayrağı eklenmeli.
-
----
-
 ## 5. Dinamik takım gücü — `models/kalman.py`, `models/gas_poisson.py`, `models/glicko2.py`, `models/ratings.py`
 
 | Makale | Bulgu |

@@ -68,16 +68,6 @@ def test_build_auto_research_fills_verified_fields_without_future_leakage(tmp_pa
     assert "rest_days" in kadro[m.key]["teams"]["home"]
 
 
-def test_unpriced_first_engine_probs_produce_valid_distribution(tmp_path):
-    data_dir = _make_archive(tmp_path)
-    day = dt.date(2026, 12, 12)
-    df = OA.load_archive_history(data_dir, before_day=day, min_year=2021)
-    probs = OA.unpriced_first_engine_probs("Arsenal", "Chelsea", "E0", day, df, {"Arsenal": 1950.0, "Chelsea": 1820.0})
-    assert probs is not None
-    assert abs(probs["MS 1"] + probs["MS X"] + probs["MS 2"] - 1.0) < 1e-6
-    assert 0.0 < probs["2.5 Üst"] < 1.0 and 0.0 < probs["KG Var"] < 1.0
-
-
 def test_st_oto_arastirma_preserves_existing_values(tmp_path, monkeypatch):
     ref_path = tmp_path / "references.json"
     ref_path.write_text(json.dumps({
@@ -143,7 +133,7 @@ def test_espn_archive_headings_are_checked_against_match_league(tmp_path):
                  "ev_korner": 5, "dep_korner": 4} for i in range(n)]
 
     data = _make_archive(tmp_path)
-    E.yaz(rows("Al Ittihad", "ksa.1") + rows("Goztepe", "tur.1") + rows("Arsenal", "eng.1") + rows("Arsenal", "arg.3"),
+    E.yaz(rows("Al Ittihad", "ksa.1") + rows("Goztepe", "tur.1"),
           data / "arsiv" / E.DOSYA.name)
     now = dt.datetime(2026, 12, 24, 3, tzinfo=dt.timezone.utc)
 
@@ -155,10 +145,8 @@ def test_espn_archive_headings_are_checked_against_match_league(tmp_path):
     assert not {"korner_kart_faul", "lig_istatistik"} & set(misir["arastirma"]) and not misir["kaynaklar"]
     goz = bul("Göztepe", "Bilinmeyen", "Türkiye Süper Ligi")["arastirma"]
     assert "Goztepe son 10" in goz["korner_kart_faul"] and goz["lig_istatistik"].startswith("tur.1")
-    assert "korner_kart_faul" not in bul("Göztepe", "Bilinmeyen")["arastirma"]  # lig bilinmiyor
-    assert "Goztepe" in bul("Göztepe", "Bilinmeyen", lig_adlari={"m": "Türkiye Süper Ligi"})["arastirma"]["korner_kart_faul"]
-    # Lig yazmıyor ama iki takım da İngiltere arşivinde: ülke bilinir
-    assert "Arsenal son 10" in bul("Arsenal", "Chelsea")["arastirma"]["korner_kart_faul"]
+    assert "lig_istatistik" not in bul("Göztepe", "Bilinmeyen")["arastirma"]  # maçın ligi bilinmiyor
+    assert bul("Göztepe", "Bilinmeyen", lig_adlari={"m": "Türkiye Süper Ligi"})["arastirma"] == goz
 
 
 def test_resolve_teams_blocks_cross_country_false_matches():
@@ -294,8 +282,33 @@ def test_understat_native_columns_only_feed_recent_linked_league_rows(tmp_path):
     now = dt.datetime(2026, 12, 12, 10, tzinfo=dt.timezone.utc)
     report, _ = OA.build_auto_research([fixture], day, now, data_root=data, allow_network=False)
     metric = report["xg"]["arastirma"]["gol_beklentisi"]
-    assert "Arsenal son 3 Understat xG 1.75" in metric
+    assert "Arsenal son 3 gerçek xG 1.75" in metric
     assert "Şut vekili" not in metric
+
+
+def test_football_data_xg_fills_when_understat_is_silent(tmp_path):
+    from quantfoot.data.xg_arsiv import fd_xg_yenile
+
+    data = _make_archive(tmp_path)
+    kok = tmp_path / "kaynak" / "season_2627"
+    kok.mkdir(parents=True)
+    satir = "E0,{:02d}/11/2026,Arsenal,Chelsea,2,1,{},{},14,9\n"
+    dosya = kok / "E0.csv"
+    baslik = "Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,HxG,AxG,HS,AS\n"
+    # 18 Kasım satırında xG sütununa şut sayısı yazılmış: xG sayılmaz.
+    dosya.write_text(baslik + "".join(satir.format(d, 1.75, 0.5) for d in (3, 8, 13)) + satir.format(18, 14, 9))
+    hedef = data / "xg" / "fd_xg_maclar.csv.gz"
+    assert fd_xg_yenile(tmp_path / "kaynak", hedef) == {"satir": 3, "yeni": 3}
+    ilk = hedef.read_bytes()
+    assert fd_xg_yenile(tmp_path / "kaynak", hedef)["yeni"] == 0 and hedef.read_bytes() == ilk
+    # Kaynak düzeltince satır girer.
+    dosya.write_text(dosya.read_text().replace(satir.format(18, 14, 9), satir.format(18, 1.35, 0.7)))
+    assert fd_xg_yenile(tmp_path / "kaynak", hedef) == {"satir": 4, "yeni": 1}
+    fixture = SimpleNamespace(key="xg", home="Arsenal", away="Chelsea", league="E0", korner_kart={}, eksikler={})
+    report, _ = OA.build_auto_research([fixture], dt.date(2026, 12, 12), dt.datetime(2026, 12, 12, 10, tzinfo=dt.timezone.utc),
+                                       data_root=data, allow_network=False)
+    metric = report["xg"]["arastirma"]["gol_beklentisi"]
+    assert "Arsenal son 4 gerçek xG 1.65" in metric and "Şut vekili" not in metric
 
 
 def test_espn_scoreboard_uses_http_get(monkeypatch, tmp_path):

@@ -56,7 +56,6 @@ Sonuç: "futbol dehası" olmanın yolu daha karmaşık model değil; (a) her şe
 | 9 | Modified Glicko (açık veri/kod, 1.2 milyon maç) ile `pyramid` / Glicko karşılaştırması | Shelopugin & Sirotkin 2026 (arXiv:2611.15378) |
 | 10 | Uyarlanabilir önselli dinamik Bayes model (transfer / hoca değişimi kırılmaları) | Macrì-Demartino ve ark. 2025 (arXiv:2508.05891, `footBayes`) |
 | 11 | CatBoost + pi-ratings karşılaştırma modeli | Bunker ve ark. 2024 (arXiv:2403.07669) |
-| 12 | Kadın futbolu için ayrı model (şimdilik devre dışı) | Michels ve ark. 2023 (arXiv:2307.02139) |
 | 13 | Gol zamanında aynı takımın art arda gol eğilimi; iki gol geride çarpanının yeniden tahmini | Ayana ve ark. 2025 (arXiv:2501.18606); Maia ve ark. 2023 (arXiv:2312.04338) |
 | 14 | Tek parametreli favori–sürpriz yanlılığı düzeltmeli devig | Goto ve ark. 2026 (arXiv:2604.17194) |
 

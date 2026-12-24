@@ -4,8 +4,8 @@ Kural (Ramazan, 18 Ara: "İsabet ve kar olacak şekilde", "1,30 oranın üstünd
 - adil olasılık: Pinnacle'ın 1X2 ya da 2,5 Alt/Üst fiyatından marjı power yöntemiyle çıkarılmış olasılık,
 - seçim: olasılık ≥ ``MIN_OLASILIK`` (%55), en yüksek büro oranı ≥ ``TABAN_ORAN`` (1,30) ve
   en yüksek oran × adil olasılık > 1 (oran adil oranın üstünde).
-Arşivde (``scripts/global_fiyat_karnesi.py``) 2023-07 sonrası testte 4.414 seçim %64 tuttu, ortalama oran 1,62,
-getiri +%3,1 (± 2,3). Bu modül olasılık ya da tahmin değiştirmez; Nesine seçimlerine karışmaz.
+Arşivde (``scripts/global_fiyat_karnesi.py``) 2023-07 sonrası testte 3.444 seçim %64 tuttu, ortalama oran 1,63,
+getiri +%2,7 (± 2,7): sıfırdan ayrılmıyor, kâr kanıtlı değil. Bu modül olasılık ya da tahmin değiştirmez; Nesine seçimlerine karışmaz.
 """
 
 from __future__ import annotations

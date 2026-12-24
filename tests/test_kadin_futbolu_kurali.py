@@ -132,3 +132,22 @@ def test_isaretsiz_espn_kadin_ligleri_kimlikten_elenir():
         assert excluded({"l": lig, "h": "Paris Saint-Germain", "a": "Toulouse"})
     assert excluded({"league": "USL Super League"})
     assert not excluded({"uid": "s:600~l:3955~e:1", "league": "Greek Super League"})
+
+
+def test_kadin_ligi_adlari_ve_espn_kimlikleri_taninir():
+    import csv
+    import re
+    from pathlib import Path
+
+    from quantfoot.data import fixture_scope as fs
+
+    for lig in ("Toppserien", "Elitettan", "Norgesmesterskapet Kvinner", "Kvindeligaen", "Kansallinen Naisten Liiga", "Ekstraliga kobiet",
+                "Úrvalsdeild kvenna", "I. liga ženy", "WE League", "WK League", "Nadeshiko League", "SWPL 1", "Algarve Cup",
+                "Svenska Cupen Dam", "WU19 Euro", "liga-f", "copa-de-la-reina"):
+        assert fs.excluded({"league": lig, "home": "A", "away": "B"}), lig
+    for lig in ("FA Cup", "Liga FPD", "Superliga", "1. HNL", "Amsterdamse Cup", "Bundesliga", "WAFU Cup"):
+        assert not fs.excluded({"league": lig, "home": "A", "away": "B"}), lig
+    root = Path(__file__).resolve().parents[1]
+    with open(root / "data/arsiv/espn_ligler.csv", encoding="utf-8", newline="") as fh:
+        kadin = {r["id"] for r in csv.DictReader(fh) if re.search(r"\.w\.|\.w$|women|wwc|wworld|femen|reina", r["slug"])}
+    assert len(kadin) > 20 and kadin <= fs._ESPN_LEAGUE_IDS

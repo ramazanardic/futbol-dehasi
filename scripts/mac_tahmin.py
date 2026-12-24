@@ -68,8 +68,6 @@ def main(argv: list[str] | None = None) -> int:
                     help="Keskin fiyat varken piyasa log-havuzu ağırlığı (0..0.97)")
     ap.add_argument("--home-out", action="append", default=[], help="Ev eksik (Ad:POZ:durum[:dakika_payi])")
     ap.add_argument("--away-out", action="append", default=[], help="Dep eksik (Ad:POZ:durum[:dakika_payi])")
-    ap.add_argument("--home-rest", type=float, default=None, help="Ev sahibi dinlenme günü")
-    ap.add_argument("--away-rest", type=float, default=None, help="Deplasman dinlenme günü")
     ap.add_argument("--json", action="store_true", help="JSON çıktısı bas")
     args = ap.parse_args(argv)
     if excluded(vars(args)):
@@ -90,8 +88,6 @@ def main(argv: list[str] | None = None) -> int:
         market_weight=args.market_weight,
         home_absences=_parse_absences(args.home_out),
         away_absences=_parse_absences(args.away_out),
-        home_rest_days=args.home_rest,
-        away_rest_days=args.away_rest,
     )
     res = predict_match(inp)
     if args.json:

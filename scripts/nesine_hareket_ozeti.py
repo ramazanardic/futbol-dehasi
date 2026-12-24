@@ -47,6 +47,9 @@ def main():
     args = parser.parse_args()
     rows = nk.oku(ROOT / "data/nesine_kayit", (args.gun - timedelta(days=7)).isoformat())
     n, moves = summarize(rows, args.gun)
+    if not n:  # bilgisayardaki oran kaydı kapalıyken her gün "0 maç" sayfası birikmesin
+        print(f"Nesine oran kaydı yok ({args.gun}); hareket sayfası yazılmadı")
+        return
     lines = [f"# Nesine oran hareketleri · {args.gun}", "",
              f"Başlama günü TSİ. Maç öncesi kaydı bulunan {n} maç. Dört ana pazar grubunda oranı değişmiş "
              f"{len(moves)} maç-seçim çifti. Bunların {sum(m[7] > 0 for m in moves)} tanesinde yön değişti.",

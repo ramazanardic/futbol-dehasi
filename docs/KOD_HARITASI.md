@@ -31,7 +31,7 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 | [`quantfoot.data.espn_eslestir`](../src/quantfoot/data/espn_eslestir.py) | ESPN günlük maç listesi ve kayıtlı maçla eşleştirme (ileri kayıt sonuçları ve ilk 11 güncellemesi için). |
 | [`quantfoot.data.espn_goal_timeline`](../src/quantfoot/data/espn_goal_timeline.py) | Cross-check ESPN regulation half scores against observed goal events. |
 | [`quantfoot.data.espn_istatistik`](../src/quantfoot/data/espn_istatistik.py) | ESPN maç özetlerinden arşiv istatistiklerini toplar. |
-| [`quantfoot.data.espn_lig`](../src/quantfoot/data/espn_lig.py) | Maçın lig etiketini ESPN arşivindeki ülke ve lige bağlar; takım eşleşmesi bununla doğrulanır. |
+| [`quantfoot.data.espn_lig`](../src/quantfoot/data/espn_lig.py) | Maçın lig etiketini ESPN arşivindeki kendi yarışmasına ve kıtasına bağlar. |
 | [`quantfoot.data.espn_prior_features`](../src/quantfoot/data/espn_prior_features.py) | Verified regulation player facts and optional reconciled half shots from ESPN. |
 | [`quantfoot.data.ev_toplama`](../src/quantfoot/data/ev_toplama.py) | Yerel Nesine sonuçlarını ve kapanış teyitlerini işler. |
 | [`quantfoot.data.fixture_identity`](../src/quantfoot/data/fixture_identity.py) | Provider aliases and kickoff tolerance for fixture matching. |
@@ -61,7 +61,9 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 | [`quantfoot.data.soccerdata_bridge`](../src/quantfoot/data/soccerdata_bridge.py) | Integration bridge for probberechts/soccerdata (https://github.com/probberechts/soccerdata). |
 | [`quantfoot.data.takim_arastirmasi`](../src/quantfoot/data/takim_arastirmasi.py) | Takımların ESPN arşivindeki son maçlarından form, devre, oyuncu, eksik ve hedef bilgisi. |
 | [`quantfoot.data.takim_karantina`](../src/quantfoot/data/takim_karantina.py) | Eşleşmeyen takım adları için hafif karantina kuyruğu. |
+| [`quantfoot.data.ulke`](../src/quantfoot/data/ulke.py) | Yarışma kodu, ESPN lig kodu ve Nesine lig adından ülke; aynı adlı kulüpleri ayırmak için. |
 | [`quantfoot.data.understat`](../src/quantfoot/data/understat.py) | Understat gerçek xG — sayfadaki gömülü ``JSON.parse('...')`` bloklarını çözer (resmî API yok). |
+| [`quantfoot.data.uzak_veri`](../src/quantfoot/data/uzak_veri.py) | Uzak daldaki veri dosyalarını çalışma ağacına ve dallara dokunmadan okur. |
 | [`quantfoot.data.veri_kesimi`](../src/quantfoot/data/veri_kesimi.py) | Ortak veri başlangıcından eski maç ve sezonları eler. |
 | [`quantfoot.data.verified_fixture_pairs`](../src/quantfoot/data/verified_fixture_pairs.py) | Source-checked exceptions for exact provider pairs, never global aliases. |
 | [`quantfoot.data.verified_results`](../src/quantfoot/data/verified_results.py) | Secondary FT evidence for fixtures absent from the ESPN scoreboard. |

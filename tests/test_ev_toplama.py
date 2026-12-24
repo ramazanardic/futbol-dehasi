@@ -95,11 +95,38 @@ def test_tur_ag_hatasi_doldurmayi_tamamlanmis_saymaz(tmp_path):
     def fetch(day):
         if day == "2026-12-10":
             raise ConnectionError("x")
-        return {"d": []}
+        return _payload()
 
     yerel: dict = {}
     out = ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, dt.datetime(2026, 12, 17, 12, tzinfo=UTC), fetch=fetch)
     assert out["hata"] == ["2026-12-10: ConnectionError: x"] and "dolduruldu" not in yerel
+
+
+def test_tur_bicimi_bozuk_ya_da_bos_yaniti_hata_sayar(tmp_path):
+    """Akışın biçimi değişirse tur "başarılı, 0 maç" deyip günü kapatmamalı."""
+    yerel = {"dolduruldu": "2026-12-16T12:00:00Z", "son_geriye": "2026-12-17T11:59:00Z"}
+    now = dt.datetime(2026, 12, 17, 12, tzinfo=UTC)
+    out = ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, now, fetch=lambda day: {"data": [1], "ok": True})
+    assert len(out["hata"]) == 2 and "data, ok" in out["hata"][0] and "son_sonuc" not in yerel
+    # Bugün henüz maç olmayabilir; dün boş gelirse hatadır ve gün unutulmaz.
+    out = ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, now, fetch=lambda day: {"d": []})
+    assert [h[:10] for h in out["hata"]] == ["2026-12-16"] and yerel["eksik_gunler"] == ["2026-12-16"]
+    out = ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, now + dt.timedelta(minutes=30), fetch=lambda day: _payload())
+    assert "hata" not in out and "eksik_gunler" not in yerel
+
+
+def test_bilgisayar_kapaliyken_kacan_gunler_sorulur():
+    now = dt.datetime(2026, 12, 24, 12, tzinfo=UTC)
+    durum = {"dolduruldu": "2026-12-01T12:00:00Z", "son_sonuc": "2026-12-18T20:00:00Z", "son_geriye": "2026-12-18T20:00:00Z"}
+    assert ET.sonuc_gunleri(now, durum) == [
+        "2026-12-23", "2026-12-24", "2026-12-22", "2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18"]
+    durum["son_sonuc"] = "2026-10-01T00:00:00Z"
+    assert len(ET.sonuc_gunleri(now, durum)) == ET.GERIYE_GUN + 1
+    taze = {"dolduruldu": "x", "son_sonuc": "2026-12-24T11:59:00Z", "son_geriye": "2026-12-24T11:59:00Z",
+            "eksik_gunler": ["2026-12-20"]}
+    assert ET.sonuc_gunleri(now, taze) == []
+    taze["son_sonuc"] = "2026-12-24T11:00:00Z"
+    assert ET.sonuc_gunleri(now, taze) == ["2026-12-23", "2026-12-24", "2026-12-20"]
 
 
 def test_eski_gunler_sikistirilir(tmp_path):
@@ -158,7 +185,7 @@ def test_tur_sure_dolunca_kalan_gunleri_sonraki_tura_birakir(tmp_path):
     now = dt.datetime(2026, 12, 17, 12, tzinfo=UTC)
     zaman = iter(range(0, 10_000, 50))  # her sorgu 50 sn sürüyor gibi
     yerel: dict = {}
-    out = ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, now, fetch=lambda day: {"d": []},
+    out = ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, now, fetch=lambda day: _payload(),
                  saat=lambda: next(zaman), sure_sn=180)
     assert out["ertelenen"] == 15 - 3 and "dolduruldu" not in yerel and yerel["son_sonuc"]
     # Sonraki tur okunmuş eski günleri atlar; yarıda kalan doldurma sonunda tamamlanır.
@@ -166,7 +193,7 @@ def test_tur_sure_dolunca_kalan_gunleri_sonraki_tura_birakir(tmp_path):
 
     def kayit(day):
         sorulan.append(day)
-        return {"d": []}
+        return _payload()
 
     for _ in range(6):
         if yerel.get("dolduruldu"):

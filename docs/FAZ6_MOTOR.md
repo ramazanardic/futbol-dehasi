@@ -10,7 +10,7 @@ P(MS=(H, A), İY=(h1, a1)) = P(MS) · P(İY | MS)
 
 **Maç sonu tablosu.** Kalibre 1X2 ve 2,5 olasılığına oturtulmuş Dixon-Coles tablosudur.
 
-**Yarılar.** Yarı Motoru'nun koşullu tablosundan gelir. Tablo ~190 bin maçtan öğrenildi; skor durumuna göre
+**Yarılar.** Yarı Motoru'nun koşullu tablosundan gelir. Tablo 2020 sonrası ~71 bin maçtan öğrenildi; skor durumuna göre
 tempo değişimini taşır. İkinci yarı skoru (H − h1, A − a1) olduğundan İY, 2Y ve MS aynı 4 boyutlu dağılımın
 kenarlarıdır.
 
@@ -62,7 +62,7 @@ faktör yok sayılır.
 - Toplam en fazla ±0,15 log-odds.
 - Her olasılık en fazla ±3 puan değişir.
 
-**Üretimdeki davranış.** `AGENTS.md`'ye göre kişisel yorum olasılığı değiştirmez. Bu yüzden üretimde düzeltme
+**Üretimdeki davranış.** Kişisel yorum olasılığı değiştirmez. Bu yüzden üretimde düzeltme
 yalnız **önizleme** olarak gösterilir. `no_bet` ya da yüksek risk güven kademesini PAS yapar.
 
 ## Çıktı: güven kademesi — `quantfoot.models.guven_kademesi`
@@ -80,7 +80,7 @@ Faz 7'de her çeyrek yalnız geçmişle öğrenildi.
 seçimin kademesini yazar. Eşikler `data/calibration/guven_kademesi.json` dosyasından okunur (Kapanış Motoru
 olasılıklarına göre öğrenildi). Araştırmayla çelişen seçim ve bağlam PAS'ı kademeyi PAS yapar.
 
-Kademe bir **güven etiketidir, değer onayı değildir**. Resmî kasa onayı `AGENTS.md` kurallarıyla verilir.
+Kademe bir **güven etiketidir, değer onayı değildir**. Seçim ve eşikler yalnız ölçüme dayanır.
 
 ## Üretime alınmayan parça
 
@@ -89,7 +89,7 @@ Stacking motorunun kendisi üretime alınmadı (Faz 7 kanıtı):
 - T-60 sürümü açılış fiyatıyla eşit.
 
 Fiyatsız maçta Dixon-Coles'a karşı ölçülen katkı Faz 7 raporundadır. Canlı kullanım için önce gölge kayıt
-gerekir; `AGENTS.md` deney motorunun otomatik üretime alınmasını yasaklar.
+gerekir; deney motoru ölçülmeden üretime alınmaz.
 
 ## Canlı gölge kayıt (kaldırıldı, Aralık 2026)
 

@@ -68,10 +68,6 @@ class MatchForecastInput:
     elo_weight: float = 0.15
     home_absences: Sequence[PlayerImpact] = field(default_factory=tuple)
     away_absences: Sequence[PlayerImpact] = field(default_factory=tuple)
-    home_rest_days: float | None = None
-    away_rest_days: float | None = None
-    home_european_midweek: bool = False
-    away_european_midweek: bool = False
     temperature: float = 1.0
     # Kick-off day; lets date-aware models (dynamic GAS) decay ratings over the gap since each team last played.
     match_date: dt.date | None = None
@@ -296,14 +292,10 @@ def predict_match(
         base_source = "league_neutral_prior"
         log.warning("%s - %s: takım modeli yok, sabit lig öncülüne (%.2f/%.2f) düşüldü.", inp.home, inp.away, base_h, base_a)
 
-    # 2. Confirmed lineup, absence & rest-days fatigue multipliers
+    # 2. Confirmed lineup & absence multipliers
     lineup_adj = compute_lineup_adjustments(
         inp.home_absences,
         inp.away_absences,
-        home_rest_days=inp.home_rest_days,
-        away_rest_days=inp.away_rest_days,
-        home_european_midweek=inp.home_european_midweek,
-        away_european_midweek=inp.away_european_midweek,
     )
     h_mult = lineup_adj["home_xg_mult"]
     a_mult = lineup_adj["away_xg_mult"]
@@ -512,7 +504,8 @@ def predict_match(
     final_mat = _rake_matrix(final_mat, cal_1x2, target_over25)
     # Fiyatsız maç: 2,5 Üst / KG kalibrasyonu ve skor hücresi çarpanı (geçmişten öğrenildi; 1X2 aynı kalır).
     unpriced_corrected = False
-    if market_1x2_vec is None and p_over25_mkt is None:
+    # Yalnız takım modelinden gelen tabloya: elle girilen xG ortalamaya çekilmez.
+    if market_1x2_vec is None and p_over25_mkt is None and inp.home_xg is None and inp.away_xg is None:
         corrected = _unpriced_grid_correction(final_mat)
         if corrected is not None:
             final_mat, unpriced_corrected = corrected, True

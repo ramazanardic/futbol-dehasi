@@ -528,7 +528,9 @@ def _sema_kapisi(add: pd.DataFrame) -> pd.DataFrame:
     """Yeni satırları ``quantfoot.data.sema`` kapısından geçirir.
 
     Kaynağın bozuk 1X2 fiyatı (marj %97–%125 dışı ya da 1,01 altı; ör. ek liglerde 3,80 / 3,50 / 11,88) maçı silmez,
-    yalnız o fiyat hücrelerini boşaltır. Yine şemadan geçmeyen satır (tutarsız skor, şut vb.) eklenmez.
+    yalnız o fiyat hücrelerini boşaltır. Bozuk şut, korner ya da kart hücresi de öyle: maç ve skoru korunur
+    (29 Eki 2026 Fiorentina - Atalanta 2-2, "şut 2, isabetli 5" yüzünden arşive hiç girmiyordu). Yine şemadan geçmeyen
+    satır (tutarsız skor, aynı takım vb.) eklenmez.
     """
     if not len(add):
         return add
@@ -546,6 +548,14 @@ def _sema_kapisi(add: pd.DataFrame) -> pd.DataFrame:
             if bozuk.any():
                 add.loc[bozuk, list(grup)] = np.nan
                 print(f"şema: {int(bozuk.sum())} satırda bozuk {grup[0][:3]} 1X2 fiyatı boşaltıldı (maç korunur)")
+    for sut, isabet in (("HomeShots", "HomeTarget"), ("AwayShots", "AwayTarget")):
+        if {sut, isabet} <= set(add.columns):
+            a, b = (pd.to_numeric(add[k], errors="coerce") for k in (sut, isabet))
+            add.loc[b > a, [sut, isabet]] = np.nan
+    for k in ("HomeShots", "AwayShots", "HomeTarget", "AwayTarget", "HomeCorners", "AwayCorners", "HomeFouls", "AwayFouls",
+              "HomeYellow", "AwayYellow", "HomeRed", "AwayRed"):
+        if k in add.columns:
+            add.loc[pd.to_numeric(add[k], errors="coerce") < 0, k] = np.nan
     hatali = [i for i, r in zip(add.index, add.to_dict("records")) if satir_hatasi(MacSatiri, r)]
     if hatali:
         print(f"şema: {len(hatali)} satır şemadan geçmedi, eklenmedi")
@@ -563,6 +573,10 @@ def main(argv: list[str] | None = None) -> None:
         k = refresh_espn_days(args.espn_gun)
         print(f"ESPN tazeleme: {k} skor satırı -> {ESPN_RECENT}")
     n = update(dry_run=args.dry_run)
+    if not args.dry_run:
+        from quantfoot.data.xg_arsiv import fd_xg_yenile
+
+        print(f"football-data xG: {fd_xg_yenile()}")
     print(f"arşiv: {n} yeni maç {'adayı (yazılmadı)' if args.dry_run else 'eklendi'} -> {ARCHIVE}")
 
 

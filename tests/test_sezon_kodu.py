@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from quantfoot.data import match_dossier, oto_arastirma, web_research
-from quantfoot.data.sezon import season_code, season_codes, season_start
+from quantfoot.data.sezon import season_code, season_codes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,7 +23,6 @@ def test_sezon_kodu(gun, kod):
 def test_eski_adlar_ayni_fonksiyon():
     assert match_dossier.season_code is season_code
     assert oto_arastirma._season_code is season_code
-    assert oto_arastirma.season_start is season_start
 
 
 def test_pencere_sezon_sinirini_asar():
@@ -58,3 +57,14 @@ def test_sezon_klasoru_yoksa_uyarir(tmp_path, caplog):
     with caplog.at_level(logging.WARNING, logger="quantfoot.data.oto_arastirma"):
         oto_arastirma.load_archive_history(tmp_path, before_day=dt.date(2026, 12, 17))
     assert any("season_2627" in r.getMessage() for r in caplog.records)
+
+
+def test_takvim_yili_liginde_sezon_ocakta_baslar():
+    from quantfoot.data.sezon import lig_sezon_baslangici as bas
+
+    mayis = dt.date(2026, 5, 10)
+    assert bas("BRA", mayis) == dt.date(2026, 1, 1) and bas("E0", mayis) == bas(None, mayis) == dt.date(2025, 7, 1)
+    assert bas("SWE", dt.date(2026, 11, 1)) == dt.date(2026, 1, 1)
+    # Japonya 2026 ortasında, ABD 2027 ortasında yaz-bahar sezonuna geçer.
+    assert bas("JAP", mayis) == dt.date(2026, 1, 1) and bas("JAP", dt.date(2026, 12, 1)) == dt.date(2026, 7, 1)
+    assert bas("USA", dt.date(2027, 5, 1)) == dt.date(2027, 1, 1) and bas("USA", dt.date(2027, 9, 1)) == dt.date(2027, 7, 1)

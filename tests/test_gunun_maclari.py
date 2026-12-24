@@ -728,3 +728,80 @@ def test_sezon_sonu_adimi_yalniz_tek_gol_pazarlarini_kaydirir(tmp_path, monkeypa
     assert son.kapanis["MS 1 + KG Var"] == 0.3 and son.kapanis["MS 1"] == 0.62  # kombine ve MS aynı
     assert erken.sezon_sonu == {} and erken.kapanis["KG Var"] == 0.45  # başka lig: eşlenmedi, değişmedi
     assert G.sezon_sonu_kaydirmasi("SP1", "2026-09-01", "Getafe", "Osasuna") is None  # sezon başı
+
+
+# ------------------------------------------------------------------- eski 2.5 fiyatı, gün süzgeci, en az oran
+def _nesine_mac(kod, ev, dep, esd, ms, au=(1.70, 1.75)):
+    return {"TYPE": 1, "C": kod, "HN": ev, "AN": dep, "LN": "İspanya", "ESD": esd, "MA": [
+        {"MTID": 1, "MS": 1, "OCA": [{"N": i, "O": o} for i, o in enumerate(ms, 1)]},
+        {"MTID": 12, "MS": 1, "OCA": [{"N": i, "O": o} for i, o in enumerate(au, 1)]}]}
+
+
+def test_stale_goal_price_is_shown_as_old_but_never_selected(tmp_path):
+    ko = "2026-12-11T20:00:00+00:00"
+    taze = _ref("Elche CF", "Sevilla", ko, ou=None, fetched_utc="2026-12-11T13:30:00+00:00")
+    eski = _ref("Elche CF", "Sevilla", ko, source="Smarkets (borsa)", fetched_utc="2026-12-11T09:00:00+00:00")
+    bpath = tmp_path / "b.json"
+    bpath.write_text(json.dumps({"sg": {"EA": [_nesine_mac(1, "Elche CF", "Sevilla", "2026-12-11T23:00:00",
+                                                           (2.0, 3.2, 3.3), (1.70, 9.0))]}}), encoding="utf-8")
+    ctx = _ctx(tmp_path, [taze, eski], bulten=bpath)
+    G.st_mac_listesi(ctx)
+    G.st_kapanis(ctx)
+    G.st_yari(ctx)
+    [m] = ctx.matches
+    assert m.ou25 == [1.9, 1.95] and m.price_age_h(NOW) == 0.5 and m.gol_yasi_h(NOW) == 5 and not m.gol_taze(NOW)
+    assert "KG Var" in m.kapanis and "2.5 Üst" in m.kapanis
+    G.st_deger(ctx)  # Nesine 2.5 Üst oranı 9.0: taze fiyatla açıkça "değerli" olurdu
+    secilen = [m.tercih.get("en_olasi"), *m.tercih.get("degerli", []), *m.model_adaylari]
+    assert not any("Üst" in p["market"] or "Alt" in p["market"] for p in secilen if p)
+    assert G.report_match(m, NOW)["veri_kalitesi"]["fiyat_sorunlari"].keys() == {"2.5"}
+    md = G.render(ctx, [])
+    assert "5.0 sa önce: ESKİ, gol pazarları yalnız bilgi" in md and "2.5 fiyatı yok" not in md
+
+
+def test_value_list_keeps_only_the_report_day_and_prints_the_time(tmp_path):
+    refs = [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00", x12=(2.10, 3.60, 3.70)),
+            _ref("Getafe", "Osasuna", "2026-12-13T20:00:00+00:00", x12=(2.10, 3.60, 3.70))]
+    bpath = tmp_path / "b.json"
+    bpath.write_text(json.dumps({"sg": {"EA": [
+        _nesine_mac(1, "Elche CF", "Sevilla", "2026-12-11T23:00:00", (2.40, 3.40, 3.00)),
+        _nesine_mac(2, "Getafe", "Osasuna", "2026-12-13T23:00:00", (2.40, 3.40, 3.00))]}}), encoding="utf-8")
+    ctx = _ctx(tmp_path, refs, bulten=bpath)
+    done = G.run_stages(ctx, [("mac_listesi", G.st_mac_listesi), ("kapanis", G.st_kapanis), ("deger", G.st_deger)],
+                        log=lambda *_: None)
+    assert {r["home"] for r in ctx.value_rows} == {"Elche CF"}
+    assert "başka günlerde 1 daha" in done[-1].note
+    assert "- 23:00 Elche CF - Sevilla: MS 1 @ 2.40" in G.render(ctx, done)
+
+
+def test_low_odds_are_left_out_of_the_probability_lists(tmp_path):
+    ctx, m = _priced_match(tmp_path)
+    m.nesine["MS 1"] = 1.15
+    m.tercih["degerli"] = [{"market": "MS 1", "probability": 0.95, "odds": 1.15, "edge": 0.09}]
+    assert not G.confidence_rankings(ctx.matches, ctx.now, G.EN_AZ_ORAN)["onayli_secimler"]
+    assert G.confidence_rankings(ctx.matches, ctx.now)["onayli_secimler"]
+    assert "@ 1.15 (olasılık %95.00)" not in G.render(ctx, [])
+    ctx.args.en_az_oran = 1.0
+    assert "@ 1.15 (olasılık %95.00)" in G.render(ctx, [])
+    satir = {"home": "A", "away": "B", "kickoff_utc": "x", "market": "MS 1", "onayli": True,
+             "olasiliklar": {"ilk": .9, "kapanis": .9}}
+    assert [r["odds"] for r in G.strongest_shared_matches([{**satir, "odds": 1.1}, {**satir, "home": "C", "odds": 1.3}],
+                                                          en_az_oran=1.2)] == [1.3]
+
+
+def test_diverged_branch_still_reads_current_prices(tmp_path, monkeypatch):
+    import subprocess as sp
+
+    from quantfoot.data import uzak_veri
+
+    monkeypatch.setattr(G, "_run", lambda *a, **k: sp.CompletedProcess([], 128, "", "fatal: Not possible to fast-forward"))
+    monkeypatch.setattr(G, "OUT_ROOT", tmp_path / "gunluk")
+    monkeypatch.setattr(uzak_veri, "al", lambda kok, hedef, *a, **k: [uzak_veri.FIYAT])
+    ctx = _ctx(tmp_path, [])
+    ctx.args.git_yok, ctx.args.oran_tazele, ctx.args.referans = False, 0, str(G.REFS)
+    assert "ayrıca okundu" in G.st_guncelle(ctx)
+    assert ctx.args.referans == str(tmp_path / "uzak_veri" / uzak_veri.FIYAT)
+    ctx.args.referans = str(G.REFS)
+    monkeypatch.setattr(uzak_veri, "al", lambda *a, **k: [])
+    with pytest.raises(RuntimeError, match="fast-forward"):
+        G.st_guncelle(ctx)

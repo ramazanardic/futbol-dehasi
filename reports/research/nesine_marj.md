@@ -17,4 +17,4 @@ Veri: `data/nesine_kayit`, 330.825 pazar gözlemi (kadın maçları elendi). Mar
   diğer liglerde %0,23. 15 Aralık öncesi %4,5, sonrası %16,4: iki parçada da yüksek. Sebep bu liglerde global
   fiyatın kadro haberiyle maç günü çok oynaması; o anki adil fiyata göre değer yalnız 2 kez (1 maç) görüldü.
 - Karar: kural yok, izleme etiketi var. `nesine_uyari` bu liglerdeki adayları `izleme="genc_lig"` ile işaretliyor;
-  eşik değişmedi. Yeterli örnek birikince (en az 100 etiketli uyarı) CLV ayrı ölçülecek.
+  eşik değişmedi. Uyarı işi 19 Aralık 2026'da kaldırıldı; bu ölçüm yapılmayacak.

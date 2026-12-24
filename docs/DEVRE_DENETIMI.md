@@ -1,7 +1,6 @@
 # Sonuç ve devre denetimi
 
-Günlük rapordaki `karar` alanı PAS veya DEĞER olur. JSON tüketicileri sadece
-`onayli_secimler` listesini kullanır. En olası fiyat karşılaştırması bir kontrol
+Günlük rapordaki `karar` alanı PAS veya DEĞER olur. En olası fiyat karşılaştırması bir kontrol
 satırıdır. Geçmiş kayıtlarda `tur=en_guvenli` her zaman pas kabul edilir.
 
 Yeni ilk tahmin için referans fiyatının yaşı en fazla iki saattir.

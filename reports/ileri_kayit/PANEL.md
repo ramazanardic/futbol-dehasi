@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-24T06:35:09+00:00.
-Maç öncesi tahmin 1504, doğrulanmış sonuç 1341.
+Son kayıt turu (UTC) 2026-12-24T10:59:58+00:00.
+Maç öncesi tahmin 1506, doğrulanmış sonuç 1390.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,14 +12,14 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 176 | %56.2 | 0.5775 | 0.9727 |
-| Kapanış | 176 | %53.4 | 0.5706 | 0.9652 |
-| Öğrenen karışım | 176 | %52.8 | 0.5724 | 0.9670 |
-| Log-Pool karışım | 176 | %52.8 | 0.5706 | 0.9651 |
+| Pro | 177 | %55.9 | 0.5791 | 0.9753 |
+| Kapanış | 177 | %53.1 | 0.5722 | 0.9674 |
+| Öğrenen karışım | 177 | %52.5 | 0.5740 | 0.9696 |
+| Log-Pool karışım | 177 | %52.5 | 0.5722 | 0.9674 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0075, gün kümeli bootstrap 95% aralığı -0.0312 / +0.0296, 176 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0304 / +0.0297, 177 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1223; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1225; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 102 | 80/22 | 80/22 | 0.5285 / 0.5318 |
-| 2.5 Üst | 102 | 61/41 | 64/38 | 0.6801 / 0.6677 |
-| 3.5 Üst | 102 | 65/37 | 65/37 | 0.6287 / 0.6350 |
-| 4.5 Üst | 102 | 77/25 | 77/25 | 0.5422 / 0.5361 |
-| KG Var | 102 | 60/42 | 66/36 | 0.6729 / 0.6551 |
-| Ev 1.5 Üst | 102 | 56/46 | 59/43 | 0.6804 / 0.6963 |
-| Dep 1.5 Üst | 102 | 69/33 | 68/34 | 0.6081 / 0.6052 |
+| 1.5 Üst | 103 | 81/22 | 81/22 | 0.5253 / 0.5285 |
+| 2.5 Üst | 103 | 62/41 | 65/38 | 0.6787 / 0.6660 |
+| 3.5 Üst | 103 | 65/38 | 65/38 | 0.6317 / 0.6381 |
+| 4.5 Üst | 103 | 78/25 | 78/25 | 0.5394 / 0.5331 |
+| KG Var | 103 | 61/42 | 67/36 | 0.6715 / 0.6533 |
+| Ev 1.5 Üst | 103 | 56/47 | 60/43 | 0.6810 / 0.6955 |
+| Dep 1.5 Üst | 103 | 69/34 | 68/35 | 0.6097 / 0.6084 |
 
 ## Nesine oran hareketleri
 
@@ -46,9 +46,9 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | KG Var | 1.47 | 1.75 | +19.05% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Üst | 1.81 | 2.15 | +18.78% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | 2.5 Alt | 1.58 | 1.31 | -17.09% |
+| 2026-12-24 | Pattani FC – Chonburi FC | MS 1 | 2.95 | 3.45 | +16.95% |
+| 2026-12-24 | Khaitan – Al Tadamon | MS 2 + 3.5 Üst | 4.32 | 5.03 | +16.44% |
 | 2026-12-24 | Alajuelense – C.S. Cartaginés | KG Yok | 1.75 | 1.47 | -16.00% |
-| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | MS 2 | 2.47 | 2.83 | +14.57% |
-| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | Hnd(-1) 1 | 4.01 | 3.47 | -13.47% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | Ev 1.5 Alt | 1.44 | 1.28 | -11.11% |
-| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | 2Y 2 | 2.75 | 3.04 | +10.55% |
-| 2026-12-24 | Alajuelense – C.S. Cartaginés | Hnd(-1) 1 | 3.42 | 3.76 | +9.94% |
+| 2026-12-24 | Pattani FC – Chonburi FC | İY 1 | 3.31 | 3.83 | +15.71% |
+| 2026-12-24 | Pattani FC – Chonburi FC | Hnd(+1) 2 | 2.88 | 2.44 | -15.28% |
+| 2026-12-24 | El-Ittihad – FC Masr | MS 2 + 3.5 Üst | 9.86 | 11.30 | +14.60% |

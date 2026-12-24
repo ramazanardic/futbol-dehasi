@@ -40,6 +40,7 @@ import os
 import subprocess
 import sys
 import traceback
+from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
 
@@ -420,6 +421,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
     have_global = {(r["id"], r["secim"]) for r in ledger.read("global_secim")}
     ids = {t["id"] for t in existing}
     broad_ids = {r["id"] for r in ledger.read("kor_pazar")} if clock is not None else set()
+    gol_uzmani_neden: Counter[str] = Counter()
     for group, b in _nesine_groups(refs, bulten, now):
         # Kayıt, raporla aynı fiyatı kullanır: taze satır önce (G.head_of). Önceden grubun ilk satırı (kaynak sırası)
         # alınıyordu; sabahki Pinnacle ya da football-data fiyatı taze borsa fiyatının yerine seçim üretiyordu.
@@ -477,7 +479,8 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                     broad = broad_forecasts(prices["x12"], prices["ou25"], league, wide_full, wide_half)
                     if league and prices["ou25"] is not None:
                         try:
-                            goals = gol_uzmani.forecast(league, rec["home"], rec["away"], now, ko, broad["Kapanış"])
+                            goals = gol_uzmani.forecast(league, rec["home"], rec["away"], now, ko, broad["Kapanış"],
+                                                        gol_uzmani_neden)
                             if goals:
                                 broad[gol_uzmani.NAME] = goals
                         except (ValueError, OSError, KeyError, TypeError, OverflowError) as exc:
@@ -635,7 +638,9 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
     ledger.append("global_secim", new_g)
     ledger.append("kor_pazar", new_broad, month_of=lambda r: IK.utc(r["kickoff_utc"]).astimezone(IK.TSI).date().isoformat())
 
-    return {"global_secim": len(new_g), "yeni_tahmin": len(new_t), "fiyat": len(new_p), "secim": len(new_s), "nesine_oran": len(new_n), "kor_pazar": len(new_broad),
+    # Gölge modelin atladığı maçlar nedeniyle görünsün: eksik takım adı sessizce örneği daraltıyordu.
+    golge = {"gol_uzmani_atlanan": dict(gol_uzmani_neden)} if gol_uzmani_neden else {}
+    return {**golge, "global_secim": len(new_g), "yeni_tahmin": len(new_t), "fiyat": len(new_p), "secim": len(new_s), "nesine_oran": len(new_n), "kor_pazar": len(new_broad),
             "nesine_yari": sum(1 for r in new_n if any(k.startswith("İY") for k in r["oranlar"]))}
 
 
@@ -703,14 +708,16 @@ def _final_scores(rec: dict) -> tuple[list[int], list[int] | None, str] | None:
 
 def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = None,
           fetch_event: Callable | None = None, clock: Callable | None = None,
-          nesine_kanit: dict[str, dict] | None = None) -> dict[str, Any]:
+          nesine_kanit: dict[str, dict] | None = None, nesine_akis: Callable | None = None,
+          fd_sonuclari: dict | None = None) -> dict[str, Any]:
     from quantfoot.data import espn_eslestir as SI
+    from quantfoot.data import ev_toplama as ET
 
     use_secondary = day_events is None and fetch_event is None
     if nesine_kanit is None:
-        from quantfoot.data import ev_toplama as ET
-
         nesine_kanit = ET.sonuc_kanitlari() if use_secondary else {}
+    if nesine_akis is None and use_secondary:
+        nesine_akis = ET.fetch_results
     clock = clock or ((lambda: dt.datetime.now(dt.timezone.utc)) if use_secondary else (lambda: now))
     if day_events is None:
         day_events = SI.espn_day_events
@@ -718,14 +725,15 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
         from quantfoot.evaluation.settlement import fetch_espn_result
 
         fetch_event = fetch_espn_result
-    from quantfoot.data.verified_results import fetch_day, index_day, match_by_name, secondary_targets
+    from quantfoot.data.verified_results import (fetch_day, football_data_sonuclari, football_data_sonucu, index_day,
+                                                 match_by_name, secondary_targets)
     (results,) = ledger.read_canonical("sonuclar")
     done = {s["id"] for s in results}
     raw_results = ledger.read("sonuclar")
     used = {str(r["livescore_event"]) for r in raw_results if r.get("livescore_event")}
     used_espn = {str(r["espn_event"]) for r in raw_results if r.get("espn_event")}
     used_nesine = {str(r["nesine_event"]) for r in raw_results if r.get("nesine_event")}
-    code_of = {mid: code for code, mid in ledger.nesine_identities()[0].items()} if nesine_kanit else {}
+    code_of = {mid: code for code, mid in ledger.nesine_identities()[0].items()} if nesine_kanit or nesine_akis else {}
     secondary = {}
     seen: set[str] = set()
     todo = []
@@ -762,17 +770,36 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
     rows = []
     fetched: dict[str, tuple[dict | None, dt.datetime]] = {}
 
+    if fd_sonuclari is None:
+        fd_sonuclari = football_data_sonuclari() if use_secondary else {}
+    nesine_gunleri: dict[str, dict[str, dict]] = {}
+
+    def nesine_gunu(day: str) -> dict[str, dict]:
+        """Bir günün Nesine sonuç akışından kanıtlar; gün tur başına bir kez istenir."""
+        if day not in nesine_gunleri:
+            try:
+                satirlar = ET.sonuc_satirlari(
+                    ET.yanit_dogrula(nesine_akis(day), day, now.astimezone(IK.TSI).date()), day)
+            except Exception:  # noqa: BLE001 - akış okunamazsa öbür kaynaklar sürer
+                stats.setdefault("nesine_hata", []).append(day)
+                satirlar = []
+            stamp = IK.iso(clock())
+            nesine_gunleri[day] = ET.kanitlar({"t": stamp, **r} for r in satirlar)
+        return nesine_gunleri[day]
+
     def recover_nesine(fixture, kickoff) -> bool:
-        """Ev bilgisayarının okuduğu Nesine sonucu; kimlik maçın kendi Nesine koduyla, isimle değil."""
+        """Kayıtlı ya da akıştan okunan Nesine sonucu; kimlik maçın kendi Nesine koduyla, isimle değil."""
         code = code_of.get(fixture["id"])
         proof = nesine_kanit.get(code) if code else None
+        if code and proof is None and nesine_akis:
+            proof = nesine_gunu(kickoff.astimezone(IK.TSI).date().isoformat()).get(code)
         if not proof or code in used_nesine:
             return False
         try:
             seen = IK.utc(proof["ilk_gorulme"])
         except (KeyError, TypeError, ValueError):
             return False
-        if proof["gun"] != kickoff.astimezone(IK.TSI).date().isoformat() or seen <= kickoff or seen > now:
+        if proof["gun"] != kickoff.astimezone(IK.TSI).date().isoformat() or seen <= kickoff or seen > clock():
             stats["nesine_teyitsiz"] = stats.get("nesine_teyitsiz", 0) + 1
             return False
         row = {"id": fixture["id"], "kickoff_utc": fixture["kickoff_utc"], "kayit_utc": IK.iso(seen),
@@ -784,7 +811,7 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
                 ht_seen = IK.utc(proof["ht_gorulme"])
             except (KeyError, TypeError, ValueError):
                 ht_seen = None
-            if ht_seen is None or ht_seen > now:
+            if ht_seen is None or ht_seen > clock():
                 row["ht"] = None
             else:
                 row["ht_verified_utc"] = IK.iso(ht_seen)
@@ -797,6 +824,13 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
         mid = fixture["id"]
         if recover_nesine(fixture, kickoff):
             return
+        # Depodaki football-data dosyaları: maçtan günler sonra gelir ama her büyük ligi kapsar.
+        if fd_sonuclari and (proof := football_data_sonucu(fixture, kickoff, fd_sonuclari)):
+            received = clock()
+            if received > kickoff:
+                rows.append({"id": mid, "kickoff_utc": fixture["kickoff_utc"], "kayit_utc": IK.iso(received), **proof})
+                stats["football_data_sonuc"] = stats.get("football_data_sonuc", 0) + 1
+                return
         if mid not in targets:
             return
         date = kickoff.astimezone(IK.TSI).date()
@@ -983,9 +1017,13 @@ def main(argv: list[str] | None = None) -> int:
     if "kaydet" in args.adim or "sonuc" in args.adim:
         ledger.append("calisma", [run], month_of=lambda r: IK.month_key(r["kayit_utc"]))
     if "ozet" in args.adim:
+        from quantfoot.evaluation import haftalik_karne as HK
         from quantfoot.evaluation import lig_karnesi as LK
 
         written = IK.write_reports(ledger, args.rapor) + LK.yaz(ledger, args.rapor)
+        # Biten haftanın karnesi: sonuçların bir kısmı günler sonra gelir, hafta boyunca tazelenir.
+        if HK.yaz(ledger, args.rapor / "HAFTALIK.md", now):
+            written.append(args.rapor / "HAFTALIK.md")
         try:
             from quantfoot.evaluation import pro_xg_shadow
 

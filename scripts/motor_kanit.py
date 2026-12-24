@@ -351,9 +351,7 @@ def compute_metrics_block(y, p, odds=None, clv=None):
 
 def _stat_half_predictions_2627(df, cache=None):
     """2026/27 ortak maçlarında keskin fiyattan bağımsız İlk Motor istatistiksel yarı olasılıkları."""
-    from collections import defaultdict, deque
-    from quantfoot.data.engine_archive import rates
-    from quantfoot.models.kapanis_motoru import _grid, DEFAULT_RHO
+    from ilk_motor_gol import canli_yol_tablolari
 
     if cache and "half_test" in cache and "half_params" in cache and "half_mkt_grid" in cache:
         params = cache["half_params"]
@@ -364,30 +362,13 @@ def _stat_half_predictions_2627(df, cache=None):
         params = bt.fit_upto(df, priced, raw_grids, 2026)
         test = priced[priced.season == 2026].reset_index(drop=True)
         mkt_full = apply_score_factors(raw_grids[priced.season == 2026], params.score_factors)
-    # Kronolojik takım ve lig geçmişi yalnızca önceki maçlardan (leakage yok)
-    test_keys = set(zip(test.Division, test.MatchDate, test.HomeTeam, test.AwayTeam))
-    mus = {}
-    for div, part in df.groupby("Division"):
-        league = deque(maxlen=400)
-        teams = defaultdict(lambda: deque(maxlen=25))
-        for day, games in part.sort_values("MatchDate").groupby("MatchDate"):
-            for x in games.itertuples():
-                if (div, day, x.HomeTeam, x.AwayTeam) in test_keys:
-                    mu = rates(teams[x.HomeTeam], teams[x.AwayTeam], league, day)
-                    if mu:
-                        mus[(div, day, x.HomeTeam, x.AwayTeam)] = mu
-            for x in games.itertuples():
-                league.append((day, x.FTHome, x.FTAway))
-                teams[x.HomeTeam].append((day, x.FTHome, x.FTAway))
-                teams[x.AwayTeam].append((day, x.FTAway, x.FTHome))
-
-    idx_ok = [i for i, x in enumerate(test.itertuples()) if (x.Division, x.MatchDate, x.HomeTeam, x.AwayTeam) in mus]
+    ilk = canli_yol_tablolari()
+    anahtar = list(zip(test.Division, test.MatchDate, test.HomeTeam, test.AwayTeam))
+    idx_ok = [i for i, k in enumerate(anahtar) if k in ilk]
     if not idx_ok:
         return None
     sub = test.iloc[idx_ok].reset_index(drop=True)
-    lh = np.array([mus[(x.Division, x.MatchDate, x.HomeTeam, x.AwayTeam)][0] for x in sub.itertuples()])
-    la = np.array([mus[(x.Division, x.MatchDate, x.HomeTeam, x.AwayTeam)][1] for x in sub.itertuples()])
-    stat_grid = _grid(lh, la, DEFAULT_RHO)
+    stat_grid = np.stack([ilk[anahtar[i]] for i in idx_ok]).astype(float)
 
     # Piyasa Yarı Motoru (aynı eşleşen alt küme)
     mkt_grid = mkt_full[idx_ok]
@@ -670,20 +651,11 @@ def forward(snapshots, results, errors=None):
 def nesine_check(path):
     import json
 
+    from quantfoot.evaluation.ileri_kayit import Ledger
+
+    # Defterin okuyucusu: sıkıştırılmış günler (.jsonl.gz) ve doğrulanmış sonuçlar dahil.
     errors = []
-
-    def read(name):
-        for file in sorted((bt.ROOT / "data/ileri_kayit").glob("*/" + name + ".jsonl")):
-            with file.open(encoding="utf-8") as stream:
-                for line in stream:
-                    if not line.strip():
-                        continue
-                    try:
-                        yield json.loads(line)
-                    except ValueError:
-                        errors.append({"kaynak": name, "dosya": file.name, "neden": "bozuk_json"})
-
-    df = forward(read("nesine"), read("sonuclar"), errors=errors)
+    df = forward(*Ledger(bt.ROOT / "data" / "ileri_kayit").read_canonical("nesine", "sonuclar"), errors=errors)
     df.to_csv(path / "nesine_tum.csv", index=False)
     (path / "nesine_hatalar.json").write_text(
         json.dumps({"bozuk_kayit_sayisi": len(errors), "kayitlar": errors[:200]}, ensure_ascii=False, indent=2),

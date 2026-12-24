@@ -318,6 +318,66 @@ def read_xg(path: Path | None = None) -> list[dict]:
         return out
 
 
+FD_XG_UST = 8.0  # bir takımın gerçek xG'si bunu aşmaz; aşan hücre xG değil şut sayısıdır
+
+
+def fd_xg_gecerli(ev_xg: Any, dep_xg: Any, ev_sut: Any = None, dep_sut: Any = None) -> bool:
+    """football-data satırındaki xG gerçekten xG mi? Kaynak bir kez iki sütunu eksik yayınlayınca şut sayıları xG
+    sütununa kaymıştı (16 Ara 2026 Atromitos - AEK: 10/11, doğrusu 0,63/2,25)."""
+    hx, ax, hs, as_ = (_finite(v) for v in (ev_xg, dep_xg, ev_sut, dep_sut))
+    if hx is None or ax is None or max(hx, ax) > FD_XG_UST:
+        return False
+    return not (hs is not None and as_ is not None and hs + as_ > 0 and (hx, ax) == (hs, as_))
+
+
+def fd_xg_satirlari(sezon_kok: Path, since: str = "2025-07-01") -> list[dict]:
+    """``season_*/*.csv`` dosyalarındaki oynanmış maçların ``HxG/AxG`` satırları."""
+    out = []
+    for path in sorted(sezon_kok.glob("season_*/*.csv")):
+        text = path.read_text(encoding="utf-8-sig", errors="ignore")
+        for r in csv.DictReader(text.splitlines()):
+            gun = None
+            for fmt in ("%d/%m/%Y", "%d/%m/%y"):
+                try:
+                    gun = dt.datetime.strptime((r.get("Date") or "").strip(), fmt).date()
+                    break
+                except ValueError:
+                    continue
+            hg, ag = _finite(r.get("FTHG")), _finite(r.get("FTAG"))
+            div, ev, dep = ((r.get(k) or "").strip() for k in ("Div", "HomeTeam", "AwayTeam"))
+            if (gun is None or gun.isoformat() < since or hg is None or ag is None or not div or not ev or not dep
+                    or ev == dep or excluded({"Div": div, "home": ev, "away": dep})
+                    or not fd_xg_gecerli(r.get("HxG"), r.get("AxG"), r.get("HS"), r.get("AS"))):
+                continue
+            yil = gun.year if gun.month >= 7 else gun.year - 1
+            out.append({"tarih": gun.isoformat(), "div": div, "sezon": f"{yil}/{(yil + 1) % 100:02d}", "ev": ev, "dep": dep,
+                        "hg": int(hg), "ag": int(ag), "ev_xg": round(float(r["HxG"]), 4), "dep_xg": round(float(r["AxG"]), 4),
+                        "kaynak": f"football-data:{path.parent.name}"})
+    return out
+
+
+def fd_xg_yenile(sezon_kok: Path | None = None, path: Path | None = None) -> dict[str, int]:
+    """Depodaki sezon dosyalarından ``fd_xg_maclar.csv.gz``'yi yeniler; kaynaktaki düzeltme eski satırın yerine geçer."""
+    path = path or FD_XG_FILE
+    eski = read_fd_xg(path)
+    anahtar = lambda r: (r["tarih"], r["div"], r["ev"], r["dep"])  # noqa: E731
+    satirlar = {anahtar(r): r for r in eski}
+    satirlar.update({anahtar(r): r for r in fd_xg_satirlari(sezon_kok or ROOT / "data" / "global_odds" / "latest")})
+    rows = sorted(satirlar.values(), key=anahtar)
+    if rows != sorted(eski, key=anahtar) or not path.exists():
+        import io
+
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, FD_XG_FIELDS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        gecici = path.with_suffix(".tmp")
+        gecici.write_bytes(gzip.compress(buf.getvalue().encode("utf-8"), mtime=0))
+        gecici.replace(path)
+    return {"satir": len(rows), "yeni": len(rows) - len(eski)}
+
+
 def read_fd_xg(path: Path | None = None) -> list[dict]:
     """football-data.co.uk ``HxG/AxG`` arşivini (``data/xg/fd_xg_maclar.csv.gz``) okur."""
     path = path or FD_XG_FILE
@@ -326,7 +386,8 @@ def read_fd_xg(path: Path | None = None) -> list[dict]:
     with gzip.open(path, "rt", encoding="utf-8", newline="") as fh:
         out = []
         for r in csv.DictReader(fh):
-            if excluded({"Div": r.get("div"), "home": r.get("ev"), "away": r.get("dep")}):
+            if (excluded({"Div": r.get("div"), "home": r.get("ev"), "away": r.get("dep")})
+                    or not fd_xg_gecerli(r.get("ev_xg"), r.get("dep_xg"))):
                 continue
             try:
                 out.append({

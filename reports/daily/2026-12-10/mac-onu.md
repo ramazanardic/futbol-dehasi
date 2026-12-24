@@ -2,7 +2,7 @@
 
 Türkiye saati esas alındı. 23.00 seansı için 22.52 civarındaki fiyat ve kadro anlıkları kullanıldı. Erken maçların skor ve canlı durumları raporun veri toplama anındaki kayıtlardır.
 
-**85 karşılaşma tespit edildi.** 36 UEFA maçı, 1 İngiltere League One maçı ve 48 diğer karşılaşma. 23.00 seansındaki 18 maç için Futbol Dehası çalıştırıldı. Daha erken biten 19 UEFA maçında skor ve mevcut maç istatistikleri kullanıldı. Alt lig, rezerv ve gençlik maçlarının dünya çapındaki eksiksiz kapsamı doğrulanamadı.
+**84 karşılaşma tespit edildi.** 36 UEFA maçı, 1 İngiltere League One maçı ve 47 diğer karşılaşma. 23.00 seansındaki 18 maç için Futbol Dehası çalıştırıldı. Daha erken biten 19 UEFA maçında skor ve mevcut maç istatistikleri kullanıldı. Alt lig, rezerv ve gençlik maçlarının dünya çapındaki eksiksiz kapsamı doğrulanamadı.
 
 ## 23.00 seansı
 
@@ -220,7 +220,6 @@ FT maçın bittiğini, AP penaltı atışlarının tamamlandığını, HT devre 
 | indonesia / super-league | [Persijap Jepara – Persita Tangerang](https://www.livescore.mobi/football/indonesia/super-league/persijap-jepara-vs-persita-tangerang/1866234/?tz=3) | — | FT | 0-3 |
 | iraq / iraq-stars-league | [Al-Mosul – Ghaz Al-Shamal SC](https://www.livescore.mobi/football/iraq/iraq-stars-league/al-mosul-vs-ghaz-al-shamal-sc/1871309/?tz=3) | — | FT | 0-0 |
 | iraq / iraq-stars-league | [Al-Jolan SC – Karbalaa](https://www.livescore.mobi/football/iraq/iraq-stars-league/al-jolan-sc-vs-karbalaa/1871304/?tz=3) | — | FT | 2-3 |
-| mexico / liga-mx-apertura-play-off-women | [CD Guadalajara W – Monterrey W](https://www.livescore.mobi/football/mexico/liga-mx-apertura-play-off-women/cd-guadalajara-w-vs-monterrey-w/1918794/?tz=3) | — | FT | 1-1 |
 | montenegro / 1-cfl | [Decic Tuzi – FK Arsenal Tivat](https://www.livescore.mobi/football/montenegro/1-cfl/decic-tuzi-vs-fk-arsenal-tivat/1794008/?tz=3) | — | FT | 3-1 |
 | montenegro / 1-cfl | [Jezero – Mornar](https://www.livescore.mobi/football/montenegro/1-cfl/jezero-vs-mornar/1794006/?tz=3) | — | FT | 1-1 |
 | poland / ii-liga | [Zawisza Bydgoszcz – GKS Tychy 71](https://www.livescore.mobi/football/poland/ii-liga/zawisza-bydgoszcz-vs-gks-tychy-71/1808672/?tz=3) | — | FT | 0-2 |

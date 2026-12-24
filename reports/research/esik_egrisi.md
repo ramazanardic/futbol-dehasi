@@ -21,8 +21,8 @@ durumda bile (kapanış fiyatını bilerek) 578 maçın yalnız 24'ünde Nesine 
 maçtan saatler önce bilinemeyen büyük piyasa hareketlerinden (kadro haberi) doğuyordu.
 
 Sonuç: eşik ve pazar değişikliği yapılmadı; ikisi de kapanışa göre %10-20 zarar demek. Genişletilmiş pazarların
-`ileri_kayit.py` değer taramasına girmemesi bu yüzden koruyucu. Maça yakın 10 dakikalık tarama `nesine_uyari.py`
-(`--ek-pazarlar`) zaten çalışıyor. Veri büyüdükçe bu ölçüm yeniden çalıştırılmalı.
+`ileri_kayit.py` değer taramasına girmemesi bu yüzden koruyucu. Maça yakın 10 dakikalık tarama (`nesine_uyari.py`)
+19 Aralık 2026'da kaldırıldı. Veri büyüdükçe bu ölçüm yeniden çalıştırılmalı.
 
 ## Düşük eşikli ayrı liste (17 Ara, Ramazan: "Eşiği düşür")
 

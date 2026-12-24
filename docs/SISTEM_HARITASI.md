@@ -12,8 +12,8 @@ rapor neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER
 | --- | --- | --- | --- |
 | `scripts/fetch_global_odds.py` | Keskin piyasa fiyatları (borsa, Pinnacle benzeri bürolar) | `data/global_odds/latest/` | `global-odds` iş akışı |
 | `scripts/elo_yerel_guncelle.py` | Yerel kulüp Elo'su, ESPN sonuçlarıyla her gün ilerletilir (Club Elo GitHub sunucularından gelen bağlantıyı kabul etmediği için Club Elo okuması kaldırıldı) | `data/clubelo_fallback.json` | `global-odds` iş akışı |
-| football-data.co.uk (`scripts/arsiv_guncelle.py`) | Sonuçlar, açılış/kapanış oranları (Pinnacle dahil) | `data/matches.csv` | Elle |
-| Geniş arşiv (`scripts/arsiv_*.py`) | 826 bin+ ayrık maç | `data/arsiv/` | Elle |
+| football-data.co.uk (`scripts/arsiv_guncelle.py`) | Sonuçlar, açılış/kapanış oranları (Pinnacle Ekim 2025'e kadar), gerçek xG | `data/matches.csv`, `data/xg/fd_xg_maclar.csv.gz` | `arsiv-guncelle` iş akışı |
+| Geniş arşiv (`scripts/arsiv_*.py`) | 380 bin+ ayrık maç (2020 ve sonrası) | `data/arsiv/` | Elle |
 | Open-Matchday CSV'leri | 100+ lig fikstür, sonuç ve 20 büro oranı | Bellek (anlık indirilir) | `open_matchday_tahmin.py` |
 | ESPN | Canlı fikstürler ve sonuçlar | `data/ileri_kayit/` (sonuç) | `ileri-kayit`, `ilk11-guncelle`, canlı modüller |
 | ESPN maç özeti (`scripts/espn_istatistik.py`) | `matches.csv` dışındakiler dahil ESPN'deki tüm erkek liglerinin skor, ilk yarı, şut, isabetli şut, korner, kart, faul (2025-07'den) | `data/arsiv/espn_istatistik.csv.gz` | `arsiv-guncelle` (son 7 gün) |
@@ -22,12 +22,14 @@ rapor neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER
 
 | Motor | Dosya | Girdi | Pazarlar | Nerede kullanılır |
 | --- | --- | --- | --- | --- |
-| **İlk motor** (Pro Engine) | `src/quantfoot/predictor.py` (`predict_match`) | Takım gücü modelleri (xG Dixon-Coles, Bivariate Poisson, GAS, Pi, piyasa-türevli reyting, Elo) + varsa keskin fiyat, füzyon ve kalibrasyon | Tüm aileler: MS, gol Alt/Üst, KG, takım golü, İY, İY/MS (Yarı Motoru, İlk Motor’un skor tablosuyla), skor, korner/kart beklentisi | `mac_tahmin.py`, canlı maç modülleri, Open-Matchday'de fiyatı olmayan maçlar (bu maçlarda skor tablosu `models/fiyatsiz_tablo.py` ile 2,5 Üst/KG kalibrasyonu ve skor çarpanlarından geçer; ölçüm `reports/research/fiyatsiz_tablo.md`), `quantfoot` CLI |
+| **İlk Motor** | `src/quantfoot/models/gol_modeli.py` (`data/engine_archive.py` üstünden) | Takımların 2023+ maçları, lig içi Elo, geçmiş maç fiyatları | Tam maç ve yarı pazarları (yarılar Yarı Motoru'nun tablosuyla) | Fiyatı olmayan bülten maçı: `gunun_maclari.py`, uygulama, `ileri_kayit.py`; ölçüm `reports/research/ilk_motor_gol.md` |
+| **Birleşik motor** (Pro) | `src/quantfoot/predictor.py` (`predict_match`) | Takım gücü modelleri (xG Dixon-Coles, Bivariate Poisson, GAS, Pi, piyasa-türevli reyting, Elo) + varsa keskin fiyat, füzyon ve kalibrasyon | Tüm aileler: MS, gol Alt/Üst, KG, takım golü, İY, İY/MS (Yarı Motoru, birleşik motorun skor tablosuyla), skor, korner/kart beklentisi | `mac_tahmin.py`, canlı maç modülleri, Open-Matchday'de fiyatı olmayan maçlar (bu maçlarda skor tablosu `models/fiyatsiz_tablo.py` ile 2,5 Üst/KG kalibrasyonu ve skor çarpanlarından geçer; ölçüm `reports/research/fiyatsiz_tablo.md`), `quantfoot` CLI |
 | **Kapanış Motoru** | `src/quantfoot/models/kapanis_motoru.py` | Yalnızca fiyat: 1X2 + 2.5 Alt/Üst | Tam maç pazarlarının hepsi (fiyata oturtulmuş skor tablosundan) | `kapanis_tahmin.py`, `gunun_maclari.py`, `ileri_kayit.py`; Open-Matchday'de 1X2 **ve** 2.5 fiyatı olan maçlar (`models/kapanis_site.py`) |
-| **Yarı Motoru** | `src/quantfoot/models/yari_motoru.py` | Kapanış Motoru'nun skor tablosu | İY/MS, İY skoru, 2. yarı skoru, iki yarıda KG, 5.5 Üst | `yari_tahmin.py`, `gunun_maclari.py`, `ileri_kayit.py`; panel, İlk Motor, omni pazar ağacı ve değer taramasında da İY, İY/MS ve yarı KG’nin tek kaynağı |
+| **Yarı Motoru** | `src/quantfoot/models/yari_motoru.py` | Kapanış Motoru'nun skor tablosu | İY/MS, İY skoru, 2. yarı skoru, iki yarıda KG, 5.5 Üst | `yari_tahmin.py`, `gunun_maclari.py`, `ileri_kayit.py`; panel, İlk Motor, birleşik motor, omni pazar ağacı ve değer taramasında da İY, İY/MS ve yarı KG’nin tek kaynağı |
 
 Kural: aynı maç için tek motor kullanılır. Keskin 1X2 fiyatı varsa Kapanış + Yarı Motoru (2.5 fiyatı yoksa gol
-pazarları "güven düşük"), yoksa ilk motor. Rapor her maçta hangi motorun kullanıldığını yazar.
+pazarları "güven düşük"), yoksa İlk Motor. `predictor.py` günlük yolda çalışmaz; yalnız elle girilen maç,
+Open-Matchday ve `quantfoot` komutunda kullanılır. Rapor her maçta hangi motorun kullanıldığını yazar.
 
 ## 3. Katmanlar (`src/quantfoot/markets/`, `strategy/`, `evaluation/`)
 
@@ -36,7 +38,7 @@ pazarları "güven düşük"), yoksa ilk motor. Rapor her maçta hangi motorun k
 - **Strateji:** `strategy/` (değer, Kelly, CLV süzgeci, bahis miktarı). Eski kupon katmanı (`coupons/`) Aralık 2026'da kaldırıldı.
 - **Ölçüm:** `evaluation/` (walk-forward, ileri kayıt, haftalık karne, lig karnesi, hata analizi, Nesine kapanış kaydı).
 
-Ek katmanlar (hepsi main'de): gol uçları ayarı (ilk motorun içinde), Nesine–Pinnacle değer listesi (`markets/nesine_deger.py`),
+Ek katmanlar (hepsi main'de): gol uçları ayarı (birleşik motorun içinde), Nesine–Pinnacle değer listesi (`markets/nesine_deger.py`),
 oran kayması (`markets/oran_kaymasi.py`), piyasa bilgili korner/kart (`markets/korner_kart_piyasa.py`), eksik oyuncu etkisi
 (`markets/kadro_haber.py`, ilk 11 güncellemesi kullanır), ilk 11 güncellemesi (`markets/ilk11_guncelleme.py`, bölüm 8) ve değer listesindeki bahis
 miktarı kuralı (`strategy/bahis_miktari.py`: çeyrek Kelly; seçim ve maç başına kasanın %2'si, gün başına %10, %0,25'lik
@@ -75,7 +77,7 @@ Hata ayrıntısı `%LOCALAPPDATA%\FutbolDehasi\gunluk.txt`'ye yazılır (`tests/
 
 ## 5. Günün tüm maçları (tek komut + web araştırması)
 
-`python scripts/gunun_maclari.py` (ayrıntı: AGENTS.md). Herhangi bir yapay zekâ aracı ya da kişi çalıştırabilir.
+`python scripts/gunun_maclari.py` (ayrıntı: `docs/GUNLUK_ARASTIRMA.md`). Herhangi bir yapay zekâ aracı ya da kişi çalıştırabilir.
 İş bölümü: script sayısal kısmı yapar, komutu çalıştıran yapay zekâ her maçı kendi web araştırmasıyla inceler.
 Script sırayla: `git pull` → `references.json`'dan günün başlamamış maçları (aynı maçın farklı kaynakları birleştirilir)
 → Premier Lig için FPL sakat/cezalı listesi → Kapanış Motoru → Yarı Motoru → Nesine değer listesi ve maç başına
@@ -85,24 +87,25 @@ tercih (beklenen değer filtresi; sabit alt oran yok; çifte şans ve tek/çift 
 `arastirma.json` (git'e girmez). İlk çalıştırmada `arastirma.json` uygun maçlar için araştırma başlıklarıyla (form, ligdeki durum,
 lig ve oyuncu istatistikleri, sakat/cezalı, muhtemel kadro, aralarındaki maçlar, xG, hakem, motivasyon, fikstür...)
 ve 20 pazar ailesiyle yazılır; keskin fiyatı olmayan açık bülten maçları da yalnız araştırma için yer alır.
-Yapay zekâ araştırmadan önce `oto_arastirma` adımı ücretsiz kaynaklardan boş başlıkları doldurur: yerel arşivden form, iç/dış, lig durumu ve aralarındaki maçlar; FPL'den Premier Lig sakatları; ESPN'den hakem ve stat; ESPN maç özetinden açıklanan ilk 11 (yalnız iki kadro da yayımlanınca) ve son 7 günün takım etiketli haberleri. `matches.csv`'de olmayan liglerde (Şampiyonlar Ligi, Suudi, Güney Amerika, Afrika, kupalar...) korner/kart/faul ve lig istatistiği başlıkları ESPN maç özeti arşivinden, yalnız maç gününden önceki maçlarla doldurulur. Takım, maçın ülkesi ya da kıta kupasıyla doğrulanır; doğrulanamazsa (ör. ülkenin ligi ESPN arşivinde yoksa) boş kalır. Lig istatistiği yalnız maçın kendi yarışmasındandır. Araştırmacının yazdığı `bulunamadı` korunur, yeniden doldurulmaz. Kaynak yanıt vermezse başlık sessizce boş kalır, hata üretmez. Yapay zekâ kalan başlıkları doldurup komutu tekrar çalıştırınca rapor doğrulanabilen bulguları birleştirir. Ek kaynak (FBref, Sofascore, Transfermarkt, Firecrawl vb.) gerekirse kullanılabilir; sitenin kullanım koşullarına ve hız sınırına uyulur.
+Yapay zekâ araştırmadan önce `oto_arastirma` adımı ücretsiz kaynaklardan boş başlıkları doldurur: yerel arşivden form, iç/dış, lig durumu ve aralarındaki maçlar; FPL'den Premier Lig sakatları; ESPN'den hakem ve stat; ESPN maç özetinden açıklanan ilk 11 (yalnız iki kadro da yayımlanınca) ve son 7 günün takım etiketli haberleri. `matches.csv`'de olmayan liglerde (Şampiyonlar Ligi, Suudi, Güney Amerika, Afrika, kupalar...) korner/kart/faul ve lig istatistiği başlıkları ESPN maç özeti arşivinden, yalnız maç gününden önceki maçlarla doldurulur. Lig biliniyorsa takım maçın ülkesinde ya da kıtasında aranır; başka yerin takımı bağlanmaz, başlık boş kalır. Lig istatistiği yalnız maçın kendi yarışmasındandır. Araştırmacının yazdığı `bulunamadı` korunur, yeniden doldurulmaz. Kaynak yanıt vermezse başlık sessizce boş kalır, hata üretmez. Yapay zekâ kalan başlıkları doldurup komutu tekrar çalıştırınca rapor doğrulanabilen bulguları birleştirir. Ek kaynak (FBref, Sofascore, Transfermarkt, Firecrawl vb.) gerekirse kullanılabilir; sitenin kullanım koşullarına ve hız sınırına uyulur.
 
 ## 6. GitHub Actions
 
 | İş akışı | Ne zaman | Ne yapar |
 | --- | --- | --- |
 | `ci-tests` | Her PR ve main'e her push | `ruff` + tüm Python testleri |
-| `global-odds` | 05:00, 08:00, 17:00 TSİ tam; gün içinde 2 saatte bir hafif | Fiyatları çeker, tam çalışmada yerel Elo'yu ESPN sonuçlarıyla ilerletir, değişikliği commit eder |
-| `oran-tazele` | Sürekli: tek çalıştırma ~5,5 sa döner, sonunda kendini yeniden başlatır; zincir koparsa 3 sa'te bir cron | Başlamasına 8 saatten az kalan maçların Smarkets + Matchbook fiyatını yarım saatte bir yeniler, saatte bir `ileri-kayit`'i başlatır (GitHub cron'u güvenilmez: 11 Ara'da 15 global-odds cron'undan 3'ü çalıştı). Herkese açık repoda ücretsiz, oran API'lerinde kota yok |
-| `ileri-kayit` | Saatte bir: oran-tazele döngüsü fiyat yeniledikten sonra başlatır; :47 cron'u yedek | İleriye dönük tahmin defteri: maç öncesi tahmin, fiyat ve Nesine seçimlerini, maç sonrası ESPN skorunu yazar, özeti üretir, commit eder (bölüm 8) |
+| `global-odds` | 05:00, 08:00, 13:00, 17:00 TSİ tam; gün içinde yaklaşık 2 saatte bir hafif | Fiyatları çeker, tam çalışmada yerel Elo'yu ESPN sonuçlarıyla ilerletir, değişikliği commit eder |
+| `oran-tazele` | Sürekli: tek çalıştırma ~5,5 sa döner, sonunda kendini yeniden başlatır; zincir koparsa 6 sa'te bir cron | Başlamasına 8 saatten az kalan maçların Smarkets + Matchbook fiyatını yarım saatte bir yeniler, saatte bir `ileri-kayit`'i başlatır (GitHub cron'u güvenilmez: 11 Ara'da 15 global-odds cron'undan 3'ü çalıştı). Herkese açık repoda ücretsiz, oran API'lerinde kota yok |
+| `ileri-kayit` | Saatte bir: oran-tazele döngüsü fiyat yeniledikten sonra başlatır; :47 cron'u yedek | İleriye dönük tahmin defteri: maç öncesi tahmin, fiyat ve Nesine seçimlerini yazıp hemen gönderir; sonra skorları (ESPN, Nesine, football-data, LiveScore) ve özeti ekler (bölüm 8) |
 | `ilk11-guncelle` | oran-tazele döngüsü bakılacak maç varken başlatır; 15 dk'lık cron yedek | ESPN ilk 11'inden eksik düzenli oyuncuları bulur, `kadro.jsonl`'e yazar (bölüm 8) |
 | `haber-arastir` | oran-tazele döngüsü saatte bir başlatır; saatlik cron yedek | Önümüzdeki 24 saatin maç haberlerini NVIDIA modeline okutur, `data/haber/` dosyalarına ekler (`scripts/haber_arastir.py`) |
 | `xg-guncelle` | Günlük 07:37 UTC (cron_yedek 26 sa'te bir dener) | Understat xG'sini dener, pazartesi arşivi yeniler |
 | `arsiv-guncelle` | Günlük 06:17 ve 22:41 UTC (cron_yedek 26 sa'te bir dener) | Oynanan maçları `data/matches.csv`'ye, ESPN maç özetlerini `data/arsiv/espn_istatistik.csv.gz`'ye ekler |
-| `haftalik-karne` | Pazartesi 02:41 UTC (cron_yedek yedek) | `reports/ileri_kayit/HAFTALIK.md` haftalık karne |
+| `haftalik-karne` | Pazartesi 02:41 UTC (cron_yedek yedek) | `reports/ileri_kayit/HAFTALIK.md` haftalık karne, 2026/27 sezon karnesi, motor kör testi (`reports/research/motor_kor_test/`), ilk 11 zamanlaması |
+| `gol-uzmani` | Her ayın 2'si 04:17 UTC | Gol uzmanı gölge modelini yeniden öğrenir (canlı seçimi değiştirmez) |
 | `dal-temizligi` | Yalnız elle | Eski dalları listeler; "sil" işaretliyse PR'ı birleşmiş dalları siler |
 
-Bu dokuz iş dışında zamanlanmış iş yoktur. 19 Aralık sadeleştirmesinde kaldırılanlar (bölüm 7): `nesine-uyari`,
+Bu tablo dışında zamanlanmış iş yoktur (`tests/test_is_takvimi.py` denetler). 19 Aralık sadeleştirmesinde kaldırılanlar (bölüm 7): `nesine-uyari`,
 `poly-para-akisi`, `arastirma-kapsam`, `faz6-golge`, `v5-veri-akisi`, `kadro-gecmisi`, `deep-data-real-smoke`,
 `deep-data-recent-expansion`, `nesine-2020-coverage`.
 
@@ -149,8 +152,9 @@ Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz.
    ve motorun değerli seçimi alınan oranla yazılır; okunamazsa nedeni `calisma.jsonl`'a düşer. Eşleşen maçın Nesine
    oranları (MS, 2,5, İY, İY/MS) motorun aynı andaki olasılığı, adil oranı ve EV'siyle, oran ya da taze
    keskin fiyatla motor olasılığı değiştikçe `nesine.jsonl`'a eklenir; İY ve İY/MS'te Yarı Motoru'nun ≥ %5 avantaj gördüğü seçimler `yari_deger` türüyle seçimlere
-   girer. İY ve İY/MS pazarları bülten kimliğiyle değil oranlarla tanınır (İY/MS'in maç sonu toplamı Nesine MS'ini,
-   İY'nin olasılıkları İY/MS'in ilk yarı toplamını tutmalı); seçilen kimlik satıra, bültendeki 3 ve 9 seçenekli
+   girer. İY ve İY/MS pazarları resmî bülten kimliğiyle (7 ve 5) okunur; oranlar yalnız sağlamadır (İY/MS'in maç sonu
+   toplamı Nesine MS'ini, İY de MS'yi ve varsa İY/MS'in ilk yarı toplamını tutmalı, tutmayan pazar yazılmaz). İY/MS
+   kapalıyken İY yine okunur; kimlik satıra, bültendeki 3 ve 9 seçenekli
    pazarlar `calisma.jsonl`'a yazılır. Her çalışmada `reports/ileri_kayit/son_oranlar.json` baştan yazılır: 24 saat
    içinde başlayacak her maçın güncel açık oranları ve pazarların açık/kapalı durumu.
 2. **sonuc:** başlamasının üstünden en az 90 dakika geçen maçlar bitmiş ESPN maçlarıyla ad + başlama saatiyle eşlenir; doğrulanmış 90 dakika
@@ -184,7 +188,9 @@ okur, yalnız değişeni aynı defter biçiminde `tahminler/oran_kaydi/` altına
 `data/nesine_kayit/` altına GitHub'a da gönderir (haftalık karne kullanır). Kurulum: `docs/ORAN_KAYDI.md`.
 Bilgisayardaki zamanlanmış görev Aralık 2026'dan beri kapalı; kayıt yalnız elle çalıştırılınca büyür.
 Her turda `scripts/ev_toplama.py` de çalışır: Nesine'nin kendi sonuç akışından maç sonu ve ilk yarı skorları ile
-kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` altına yazılıp aynı commit'le gönderilir.
+kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` altına yazılıp aynı commit'le gönderilir. Bu görev kapalıyken
+de sonuçlar eksik kalmaz: `scripts/ileri_kayit.py`, ESPN'de bulunmayan ve Nesine kodu olan maçın skorunu aynı akıştan
+okur; akış okunamazsa `GENEL.md` günü yazar.
 
 [14 Aralık 2026 sonuç denetimi ve araştırma dalları](SONUC_DENETIMI_2026_12_14.md)
 
@@ -211,7 +217,9 @@ bağlanmaz. 12-19 Aralık'ın 66 fiyat anında Nesine'ye bağlanan maç grubu 2.
 bilinen 66.123 aynı saatli çiftte de yanlış kabul çıkmadı.
 
 23 Aralık 2026 ölçümü: sağlayıcı adı bilinen 1.136 sonuçta 1.110 doğru, 0 yanlış; doğru maç havuzdan çıkarılınca da
-0 yanlış. Defterdeki 32 mükerrer maç birleşti. Adla bulunan sonuçlar defterde `eslesme: ad_benzerligi` taşır.
+0 yanlış. Defterdeki 32 mükerrer maç birleşti. Defterde ayrıca aynı dakikada bir takımı kesin aynı ve 1X2 olasılıkları
+0,015 içinde tutan kayıtlar (öbür ad hiç benzemese de, "FC Masr" / "ZED FC") ve başlama saati değişip 48 saat içinde
+yeniden kaydedilen maçlar tek sayılır: sonucu olan, yoksa son kaydedilen saat kalır. Adla bulunan sonuçlar defterde `eslesme: ad_benzerligi` taşır.
 Bu örnek, adı zaten çözülebilmiş maçlardan oluştuğu için iyimserdi: ilk canlı turda bulunan 132 sonucun biri yanlıştı
 ("Farnham Town – Dagenham & Redbridge" yerine "Fakenham Town – Redbridge"). O satır `result_conflict` ile geçersiz
 sayıldı ve hiçbir tarafı kesin olmayan eşleşmede ad eşiği 0,80'den 0,86'ya çıktı. Belirsiz maç sonuçsuz bırakılır.

@@ -6,6 +6,7 @@ name: ileri-kayit
 #   sonuc   bitmiş maçların ESPN skoru
 #   ozet    reports/ileri_kayit/GENEL.md ve haftalik/
 #   hata    reports/ileri_kayit/HATALAR.md: tutmayan seçimlerin nedenleri ve tekrarlayan kalıplar (scripts/hata_analizi.py)
+# Tahminler yazılır yazılmaz ayrı commit'le gönderilir; sonuç ve rapor adımındaki hata o saatin tahminini silmez.
 # Dosyalar yalnız büyür: var olan satır değişirse ya da silinirse iş commit etmeden durur.
 #
 # Zamanlama: asıl tetik oran-tazele döngüsü (saatte bir, fiyat yenilendikten hemen sonra workflow_dispatch); GitHub
@@ -30,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       OMP_NUM_THREADS: "2"
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -39,34 +40,58 @@ jobs:
           cache: "pip"
       - name: Install
         run: pip install -c requirements-lock.txt requests numpy scipy pandas filelock lightgbm scikit-learn
-      - name: Kaydet, sonuçla, özetle
-        timeout-minutes: 10
+      - name: Tahminleri kaydet
+        timeout-minutes: 7
         run: |
           git pull -q --ff-only || true   # kuyrukta beklerken gelen en yeni fiyat dosyası
-          python scripts/ileri_kayit.py
+          python scripts/ileri_kayit.py --adim kaydet
+      - name: Tahminleri gönder
+        # Rapor ya da sonuç adımı hata verse de o saatin tahmini kaybolmasın: maç başlayınca geri getirilemez.
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: |
+          python scripts/defter_ekleme_denetimi.py
+          git config user.name "ileri-kayit-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ileri_kayit reports/ileri_kayit/son_oranlar.json
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "data(ileri-kayit): $(date -u +%Y-%m-%dT%H:%MZ) tahmin"
+          for i in 1 2 3 4; do
+            git pull -q --rebase --autostash origin main && git push -q && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Sonuçla, özetle
+        if: ${{ !cancelled() }}
+        timeout-minutes: 7
+        run: python scripts/ileri_kayit.py --adim sonuc ozet
       - name: Hata analizi (tutmayan seçimlerin nedenleri)
         # reports/ileri_kayit/HATALAR.md + hata_analizi.json; yalnız defteri okur, kural değiştirmez.
+        if: ${{ !cancelled() }}
         run: python scripts/hata_analizi.py || echo "::warning::hata analizi üretilemedi"
       - name: Global fiyat kuralı karnesi
         # reports/ileri_kayit/GLOBAL_SECIM.md + global_secim.json; seçimler kaydet adımında maç öncesi yazılır.
+        if: ${{ !cancelled() }}
         run: python scripts/global_secim_karnesi.py || echo "::warning::global seçim karnesi üretilemedi"
       - name: Nesine gün içi oran hareketleri
-        run: python scripts/nesine_hareket_ozeti.py
+        if: ${{ !cancelled() }}
+        run: python scripts/nesine_hareket_ozeti.py || echo "::warning::Nesine hareket özeti üretilemedi"
       - name: Geçmiş günlerin kör pazar kaydını sıkıştır
+        if: ${{ !cancelled() }}
         run: python scripts/ileri_kayit.py --adim sikistir
-      - name: Yalnız ekleme denetimi
-        # Sıkıştırmadan sonra çalışır ve .gz içeriğini de açıp karşılaştırır (numstat .gz silmesini göremiyordu).
-        run: python scripts/defter_ekleme_denetimi.py
-      - name: Commit
+      - name: Sonuç ve raporları gönder
+        if: ${{ !cancelled() }}
         timeout-minutes: 3
         run: |
+          # Sıkıştırmadan sonra çalışır ve .gz içeriğini de açıp karşılaştırır; satır değiştiyse gönderilmez.
+          python scripts/defter_ekleme_denetimi.py
           git config user.name "ileri-kayit-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ileri_kayit reports/ileri_kayit
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "data(ileri-kayit): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do
-            git pull -q --rebase origin main && git push -q && exit 0
+            git pull -q --rebase --autostash origin main && git push -q && exit 0
             sleep 5
           done
           exit 1

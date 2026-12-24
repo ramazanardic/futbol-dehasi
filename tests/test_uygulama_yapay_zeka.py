@@ -51,6 +51,19 @@ def test_dayanaksiz_bilgi_atilir(ek):
     assert yapay_zeka.ayikla(_yanit(**ek), [_haber()]) == []
 
 
+@pytest.mark.parametrize("metin", ["Bu maç için atanan hakem bilgisi yok.", "Elgin City'nin sakat oyuncu bilgisi bulunmamaktadır.",
+                                   "Elgin City ilk 11'i açıklamamıştır.", "Elgin City kaptanı Danny Mitchell cezalı.",
+                                   "Danny Devine 3 maç cezalı."])
+def test_bos_cumle_ve_haberde_gecmeyen_ad_sayi_atilir(metin):
+    assert yapay_zeka.ayikla(_yanit(metin=metin), [_haber()]) == []
+
+
+def test_bos_bolum_atilir_bilgi_kalir():
+    [b] = yapay_zeka.ayikla(_yanit(metin="Danny Devine cezalı; hakem hakkında bilgi yok."), [_haber()])
+    assert b["metin"] == "Danny Devine cezalı"
+    assert yapay_zeka._bos_ifadesiz("Forfar için yeni bir sakatlık bildirilmemiştir.")  # gerçek bilgi: kalır
+
+
 def test_bozuk_yanit_hata_verir_kayit_yazilmaz():
     with pytest.raises(ValueError):
         yapay_zeka.arastir(_mac(), NOW, topla=lambda *a: [_haber()], sor=lambda m, k: "")
@@ -162,11 +175,15 @@ def test_koprude_ayar_kapaliysa_calismaz_hata_gunluge_yazilir(monkeypatch):
     ("Maç Arab Contractors Stadium'da oynanacak; hava ve zemin hakkında bilgi yok.",
      "Maç Arab Contractors Stadium'da oynanacak"),
     ("Gaziantep için Trivante Stewart sakat; Balıkesirspor için vaka yok", "Gaziantep için Trivante Stewart sakat; Balıkesirspor için vaka yok"),
+    ("Hakem detayı paylaşılmamıştır.", ""),
+    ("Arbroath ilk 11'ini henüz açıklamadı.", ""),
+    ("Arbroath ilk 11'i açıklandı.", "Arbroath ilk 11'i açıklandı."),
     ("Kaptan kadroda yok; bu maçta oynamayacak.", "Kaptan kadroda yok; bu maçta oynamayacak."),
     ("Kulüp sitesinde kadro bilgisi bulunmaktadır.", "Kulüp sitesinde kadro bilgisi bulunmaktadır."),
 ])
 def test_bilgi_yok_cumlesi_bulgu_sayilmaz_gercek_bilgi_kalir(metin, kalan):
-    assert [b["metin"] for b in yapay_zeka.ayikla(_yanit(metin=metin), [_haber()])] == ([kalan] if kalan else [])
+    haber = _haber(f"{_haber()['metin']} {metin}")  # adlar haberde geçsin: burada yalnız boş cümle süzgeci sınanır
+    assert [b["metin"] for b in yapay_zeka.ayikla(_yanit(metin=metin), [haber])] == ([kalan] if kalan else [])
 
 
 def test_eski_kayittaki_bilgi_yok_cumlesi_de_gosterilmez():

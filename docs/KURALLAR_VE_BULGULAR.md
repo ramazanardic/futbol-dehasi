@@ -63,12 +63,15 @@ Kural (`src/quantfoot/markets/global_fiyat.py`):
 3. Piyasadaki en yüksek büro oranı en az 1,30 olsun ve Pinnacle'ın adil oranından yüksek olsun.
 
 Arşiv ölçümü (`scripts/global_fiyat_karnesi.py`, rapor `reports/research/global_fiyat_karnesi.md`): kural 2020-2023
-verisiyle kuruldu, 2023-2026 hiç bakılmamış dönemde denendi.
+verisiyle kuruldu, 2023-07 – 2026-01 arasındaki hiç bakılmamış dönemde denendi. Yalnız Pinnacle fiyatı olan maçlar
+sayılır (football-data bu fiyatı Ocak 2026'dan beri vermiyor).
 
-- 4.414 seçim, %64 tuttu, ortalama oran 1,62.
-- Her 100 birimde ortalama 3 birim kâr (şans payı ±2,3).
-- Kural olmadan 1,30 üstü her seçim: 100 birimde 3,6 birim zarar.
-- Kâr her yıl artıda ama küçük, ancak yüzlerce seçimde görünür. Lig bazında örnek az.
+- 3.444 seçim, %64 tuttu, ortalama oran 1,63.
+- Her 100 birimde ortalama 2,7 birim kâr, şans payı ±2,7: aralık sıfırı içeriyor. **Kâr kanıtlı değil, yalnız olası.**
+- Fark %2'den büyük seçimlerde kazanç görünmüyor (496 seçim, +%0,9 ± 7).
+- Kural olmadan 1,30 üstü her seçim: 100 birimde 3,1 birim zarar.
+- 24 Aralık 2026'ya kadar burada yazan "4.414 seçim, 3 birim kâr" sayısında beşte bir oranında Pinnacle dışı yedek fiyat
+  vardı.
 
 Bu kâr Nesine'ye taşınmaz. En yüksek oranlar yabancı bürolardan gelir; Türkiye'de bu bürolarda oynamak yasal değildir
 ve kazanan hesaplar sınırlanır. Bu yüzden kural yalnız ölçüm içindir.

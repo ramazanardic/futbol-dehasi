@@ -209,7 +209,19 @@ def git_pull(push: bool) -> str | None:
             _git("rebase", "--abort")
         lines = (r.stderr or r.stdout).strip().splitlines()
         return "git pull başarısız" + (f": {lines[-1][:200]}" if lines else "")
+    # --autostash yerel değişikliği geri koyarken çakışırsa git yine 0 döner; çakışma işaretli dosyayla sürme.
+    cakisan = _git("diff", "--name-only", "--diff-filter=U").stdout.split()
+    if cakisan:
+        return "git pull: yerel değişiklik çakıştı: " + ", ".join(cakisan)[:200]
     return None
+
+
+def _kayit_disi_dosyalar() -> list[str]:
+    """Gönderilmemiş commit'lerin dokunduğu, kayıt klasörleri dışındaki dosyalar."""
+    r = _git("log", "--format=", "--name-only", "origin/main..HEAD")
+    if r.returncode != 0:
+        raise OSError((r.stderr or "git log").strip()[:200])
+    return sorted({f for f in r.stdout.splitlines() if f and not f.startswith(tuple(f"{d}/" for d in GIT_DIRS))})
 
 
 def git_gonder(now: dt.datetime, deneme: int = 3) -> str:
@@ -232,6 +244,10 @@ def git_gonder(now: dt.datetime, deneme: int = 3) -> str:
         ahead = _git("rev-list", "--count", "origin/main..HEAD").stdout.strip()
         if ahead in ("", "0"):
             return "değişiklik yok"
+        # Bilgisayarda elle yapılmış başka commit'ler testten ve onaydan geçmeden ana koda gitmesin.
+        baska = _kayit_disi_dosyalar()
+        if baska:
+            return "gönderilmedi: gönderilmemiş commit'lerde kayıt dışı dosya var: " + ", ".join(baska)[:200]
         env = _git_env()
         err = ""
         for i in range(deneme):
@@ -419,11 +435,11 @@ def tek_kopya(path: Path):
     return fh
 
 
-KOD_YOLLARI = ("scripts/oran_kaydi.py", "src/quantfoot")
+KOD_YOLLARI = ("scripts/oran_kaydi.py", "scripts/gunun_maclari.py", "scripts/ileri_kayit.py", "src/quantfoot")
 
 
 def kod_imzasi() -> str | None:
-    """Döngünün belleğe yüklediği kodun git imzası (``oran_kaydi.py`` ve ``src/quantfoot``). Veri commit'leri
+    """Döngünün belleğe yüklediği kodun git imzası (``KOD_YOLLARI``). Veri commit'leri
     değiştirmez; okunamazsa ``None`` (o zaman yeniden başlatma denenmez)."""
     try:
         r = _git("rev-parse", *(f"HEAD:{y}" for y in KOD_YOLLARI))

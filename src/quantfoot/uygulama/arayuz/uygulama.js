@@ -153,12 +153,41 @@ async function listeYukle(gun, zorla) {
     if (!durum.listeler[durum.gun]) listeCiz();
     try {
       durum.listeler[durum.gun] = await api().gunun_listesi(durum.gun, !!zorla);
+      durum.listeZamani = Date.now();
     } catch (err) {
       durum.listeler[durum.gun] = { hata: "Liste hazırlanamadı: uygulama motoruna ulaşılamadı. Yeniden deneyin; sürerse uygulamayı kapatıp açın.", maclar: [] };
     }
   }
   listeCiz();
   hazirlariYukle(durum.gun);
+}
+
+/* Gün dönümü ve eskiyen liste. Uygulama gece boyu açık kalabilir: TSİ günü değişince Bugün/Yarın yer değiştirir;
+   veri hiç gelmese de liste 15 dakikada bir yeniden istenir ki "eski fiyat" işareti donmasın. */
+const LISTE_YENILE_MS = 15 * 60 * 1000;
+function tsiGunu(ms) { return new Date(ms + 3 * 3600 * 1000).toISOString().slice(0, 10); }
+function gunleriKur(bugun, yarin) {
+  if (!bugun || bugun === durum.bugun) return false;
+  const eski = durum.bugun;
+  durum.bugun = bugun; durum.yarin = yarin;
+  if (!durum.gun || durum.gun < bugun) durum.gun = bugun;
+  if (eski) delete durum.listeler[eski];
+  $("#tarih-etiketi").textContent = trUpper(tarihYazi(bugun));
+  return !!eski;
+}
+function gunKontrol(simdi) {
+  if (!durum.bugun) return;
+  const degisti = gunleriKur(tsiGunu(simdi), tsiGunu(simdi + 24 * 3600 * 1000));
+  if (degisti || simdi - (durum.listeZamani || simdi) >= LISTE_YENILE_MS) {
+    durum.listeZamani = simdi;
+    delete durum.listeler[durum.gun === durum.bugun ? durum.yarin : durum.bugun];
+    if (durum.ekran === "liste") listeTazele(); else delete durum.listeler[durum.gun];
+  }
+}
+async function listeTazele() {
+  const gun = durum.gun;
+  try { durum.listeler[gun] = await api().gunun_listesi(gun, false); } catch (err) { return; }
+  if (durum.gun === gun && durum.ekran === "liste") { listeCiz(); hazirlariYukle(gun); }
 }
 
 /* Önceden hazırlanmış analizler: satırda küçük kobalt nokta, tıklanınca anında açılır. */
@@ -262,12 +291,8 @@ function listeGovdesiCiz() {
   }
   if (durum.sirala === "emin") { govde.replaceChildren(...eminParcalari(maclar)); return; }
   const parcalar = [];
-  // Kahraman: modelin en net gördüğü sonuç (en yüksek MS olasılığı).
-  let enIyi = null;
-  for (const m of maclar) {
-    const i = m.ms.indexOf(Math.max(...m.ms));
-    if (!enIyi || m.ms[i] > enIyi.p) enIyi = { m, i, p: m.ms[i] };
-  }
+  // Kahraman: modelin en net gördüğü sonuç; ayardaki en az orandan düşükler öne çıkarılmaz (yalnız ekran süzgeci).
+  const enIyi = enNetSonuc(maclar, durum.enAzOran);
   if (enIyi && !durum.filtre) {
     const m = enIyi.m;
     const kim = enIyi.i === 0 ? `${m.ev} kazanır` : enIyi.i === 2 ? `${m.dep} kazanır` : "berabere biter";
@@ -279,7 +304,7 @@ function listeGovdesiCiz() {
         h("p", { class: "etiket", style: { margin: "0 0 10px", color: "#1F3BFF" } }, "MODELİN EN NET GÖRDÜĞÜ SONUÇ"),
         h("div", { class: "mac" }, logoEl(m.ev, m.logo_ev), h("span", { class: "ad" }, m.ev),
           h("span", { class: "etiket" }, "–"), logoEl(m.dep, m.logo_dep), h("span", { class: "ad" }, m.dep)),
-        h("p", { class: "not" }, `Modele göre ${kim}. ${m.saat} · ${m.lig}. Olasılık keskin piyasa fiyatından; kesinlik değil.`))));
+        h("p", { class: "not" }, `Modele göre ${kim}. ${m.saat} · ${m.lig}. ${enIyi.nesine ? `Nesine oranı ${oranYazi(enIyi.nesine)}. ` : "Nesine oranı bulunamadı. "}Olasılık keskin piyasa fiyatından; kesinlik değil.`))));
   }
   const gruplar = new Map();
   for (const m of maclar) {
@@ -301,11 +326,24 @@ function listeGovdesiCiz() {
   govde.replaceChildren(...parcalar);
 }
 
-/* Maçın en emin tek tahmini: MS, 2,5 Alt/Üst ve KG içinden en yüksek olasılık. Gol fiyatı yoksa yalnız MS.
+function oranYazi(o) { return o ? Number(o).toFixed(2).replace(".", ",") : "—"; }
+/* Nesine oranı yoksa adil oran (1/olasılık) sınanır: Nesine payı yüzünden gerçek oran ondan yüksek olmaz sayılır. */
+function enNetSonuc(maclar, enAzOran) {
+  let enIyi = null;
+  for (const m of maclar) {
+    const i = m.ms.indexOf(Math.max(...m.ms));
+    const nesine = m.nesine_ms ? m.nesine_ms[i] : null;
+    if (!m.ms[i] || (nesine || 1 / m.ms[i]) < (enAzOran || 1)) continue;
+    if (!enIyi || m.ms[i] > enIyi.p) enIyi = { m, i, p: m.ms[i], nesine };
+  }
+  return enIyi;
+}
+
+/* Maçın en emin tek tahmini: MS, 2,5 Alt/Üst ve KG içinden en yüksek olasılık. Gol fiyatı yoksa ya da eskiyse yalnız MS.
    Geçmiş isabeti scripts/emin_dilimleri.py (en_emin) aynı kuralla ölçer. */
 function enEmin(m) {
   const s = [["MS 1", m.ms[0]], ["MS X", m.ms[1]], ["MS 2", m.ms[2]]];
-  if (m.gol_fiyati) s.push(["2,5 Üst", m.ust25], ["2,5 Alt", 1 - m.ust25], ["KG Var", m.kg], ["KG Yok", 1 - m.kg]);
+  if (m.gol_fiyati && !m.eski_gol_fiyati) s.push(["2,5 Üst", m.ust25], ["2,5 Alt", 1 - m.ust25], ["KG Var", m.kg], ["KG Yok", 1 - m.kg]);
   const [ad, p] = s.reduce((a, b) => (b[1] > a[1] ? b : a));
   return { ad, p };
 }
@@ -337,11 +375,12 @@ function eminParcalari(maclar) {
 }
 
 function satirEl(m, emin) {
-  const eski = m.eski_fiyat;
+  const eski = m.eski_fiyat || (m.gol_fiyati && m.eski_gol_fiyati);
+  const net = m.ms.indexOf(Math.max(...m.ms));
   const uyari = m.cakisma ? `Aynı takım aynı saatte bir maçta daha görünüyor: ${m.cakisma}. Kayıtlardan en az biri yanlış.` : null;
   const hazirMi = durum.hazirlar[m.gun] && durum.hazirlar[m.gun].has(m.anahtar);
   return h("button", { type: "button", class: "satir", "data-anahtar": m.anahtar, onclick: () => macAc(m),
-    "aria-label": `${m.saat} ${m.ev} - ${m.dep}: ev ${yuzde(m.ms[0])}, beraberlik ${yuzde(m.ms[1])}, deplasman ${yuzde(m.ms[2])}${uyari ? `. ${uyari}` : ""}` },
+    "aria-label": `${m.saat} ${m.ev} - ${m.dep}: ev ${yuzde(m.ms[0])}, beraberlik ${yuzde(m.ms[1])}, deplasman ${yuzde(m.ms[2])}${m.nesine_ms ? `; Nesine ${["1", "X", "2"][net]} oranı ${oranYazi(m.nesine_ms[net])}` : ""}${uyari ? `. ${uyari}` : ""}` },
     h("span", { class: "saat", title: uyari }, m.saat, uyari ? h("span", { class: "uyari-isaret" }, " !") : null,
       hazirMi ? hazirNokta() : null),
     h("span", { class: "takim ev" }, h("span", { class: "ad" }, m.ev), logoEl(m.ev, m.logo_ev)),
@@ -352,6 +391,8 @@ function satirEl(m, emin) {
       h("span", { class: "etiket lig-adi", title: m.lig || "" }, m.lig || ""),
       eski ? h("span", { class: "etiket" }, "ESKİ FİYAT") : null, eski ? h("span", { class: "deger uyari-isaret" }, "!") : null)
     : h("span", { class: "ek" },
+      h("span", { class: "etiket", title: "En olası maç sonucunun güncel Nesine oranı" }, `NESİNE ${["1", "X", "2"][net]}`),
+      h("span", { class: "deger sayi" }, oranYazi(m.nesine_ms && m.nesine_ms[net])),
       h("span", { class: "etiket" }, "2,5 ÜST"), h("span", { class: "deger sayi" }, m.gol_fiyati ? yuzde(m.ust25) : "—"),
       h("span", { class: "etiket" }, eski ? "ESKİ FİYAT" : "KG VAR"),
       h("span", { class: `deger sayi${eski ? " uyari-isaret" : ""}` }, eski ? "!" : (m.gol_fiyati ? yuzde(m.kg) : "—"))),
@@ -460,7 +501,9 @@ function sonucCiz(s) {
     ms[2] === enBuyuk ? `${m.dep} ${yuzde(ms[2])} ile kazanır` : `en olası sonuç beraberlik (${yuzde(ms[1])})`;
   const fiyatli = s.tur === "fiyatli";
   const kunye = [m.lig, m.gun ? tarihYazi(m.gun) : null, m.saat].filter(Boolean).join(" · ");
-  const eskiFiyat = s.fiyat && s.fiyat.yas_sa !== null && s.fiyat.yas_sa > 2;
+  // Hazır analiz saatler sonra açılabilir: yaş, hazırlandığı andan değil fiyatın alındığı andan hesaplanır.
+  const yasSa = fiyatYasi(s.fiyat, s.mac);
+  const eskiFiyat = yasSa !== null && yasSa > 2;
   const golVar = !(s.aileler || []).some((x) => x.no === "4" && x.durum !== "hesaplandı");
   const kok = $("#ekran-detay");
   const renkli = (i) => (ms[i] === enBuyuk ? (i === 0 ? "ev-renk" : i === 2 ? "dep-renk" : "") : "soluk");
@@ -544,6 +587,11 @@ function skorBlogu(s) {
   return blok("Skor", "ISI HARİTASI", parcalar);
 }
 
+function fiyatYasi(f, mac) {
+  if (!f || f.yas_sa === null || f.yas_sa === undefined) return null;
+  const basladi = mac && Date.parse(mac.baslama_utc) <= Date.now();  // geçmiş analizde kayıt anındaki yaş gösterilir
+  return basladi || !f.alindi_utc ? f.yas_sa : (Date.now() - Date.parse(f.alindi_utc)) / 3600000;
+}
 function kiyasSatiri(etiket, p1, px, p2) {
   return h("div", { class: "kiyas-satir" }, h("div", { class: "kiyas" },
     h("span", { class: "sol sayi" }, yuzde(p1)), h("span", { class: "orta" }, `${etiket} · X ${yuzde(px)}`),
@@ -627,7 +675,7 @@ function veriBlogu(s) {
   if (f) {
     const x12 = (f.x12 || []).map((o) => sayi(o, 2)).join(" / ");
     govde.push(satir("Fiyat", `${f.kaynak} · 1X2 ${x12}${f.ou25 ? ` · 2,5 Ü/A ${f.ou25.map((o) => sayi(o, 2)).join(" / ")}` : ""}`));
-    govde.push(satir("Fiyat yaşı", f.yas_sa === null ? "bilinmiyor" : `${sayi(f.yas_sa, 1)} saat`));
+    govde.push(satir("Fiyat yaşı", fiyatYasi(f, s.mac) === null ? "bilinmiyor" : `${sayi(fiyatYasi(f, s.mac), 1)} saat`));
     if ((f.kaynaklar || []).length > 1) govde.push(satir("Birleşen kaynak", f.kaynaklar.join(", ")));
   }
   if (s.mac && s.mac.arsiv) {
@@ -1037,12 +1085,15 @@ function saatEki(hhmm) {  // "12:40" -> "12:40'ta" (Türkçe ses uyumu, okunan s
 }
 function durumCiz(d) {
   durum.oto = d;
+  if (d && gunleriKur(d.bugun, d.yarin) && durum.ekran === "liste") listeYukle(durum.gun);
   const el = $("#durum-satiri");
   if (!el || !d) return;
   const son = d.veri_utc ? ` · son veri ${saatYazi(d.veri_utc)}` : "";
   let metin = "";
   if (d.durum === "guncel" && d.kontrol_utc) metin = `Veri ${saatEki(saatYazi(d.kontrol_utc))} güncellendi`;
   else if (d.durum === "cevrimdisi") metin = `Çevrimdışı${son}`;
+  else if (d.fiyat_ayri) metin = `Fiyatlar ${saatEki(saatYazi(d.kontrol_utc))} okundu · ${d.durum === "ayrisma" ? "gönderilmemiş commit var" : "yerel değişiklik var"}, kod güncellenmedi`;
+  else if (d.durum === "ayrisma") metin = `Gönderilmemiş commit var · veri çekilmedi${son}`;
   else if (d.durum === "yerel") metin = `Yerel değişiklik var · veri çekilmedi${son}`;
   else if (d.durum === "hata") metin = `Güncellenemedi${son}`;
   else if (d.calisiyor) metin = "Veri denetleniyor";
@@ -1050,6 +1101,7 @@ function durumCiz(d) {
   el.textContent = metin;
   el.title = [d.mesaj, d.hazirlanan ? `Hazırlanan: ${d.hazirlanan}` : ""].filter(Boolean).join("\n");
   el.classList.toggle("calisiyor", !!(d.calisiyor || d.hazirlanan));
+  el.classList.toggle("uyari", !d.fiyat_ayri && ["ayrisma", "yerel", "hata"].includes(d.durum));
 }
 
 /* ------------------------------------------------------------------ ayarlar */
@@ -1062,18 +1114,23 @@ async function ayarDegistir(ad, deger) {
   const r = await api().ayar_degistir(ad, deger);
   if (!r.tamam) bildir(r.mesaj || "Ayar kaydedilemedi.", true);
   ayarlarCiz(r);
+  if (ad === "en_az_oran") { durum.enAzOran = r.en_az_oran; if (durum.ekran === "liste") listeGovdesiCiz(); }
   if (ad === "marka_klasoru") { logoOnbellek.clear(); if (durum.ekran === "liste") listeGovdesiCiz(); }
 }
 function ayarlarCiz(a) {
   const govde = $("#ayarlar-govde");
   const secim = h("select", { id: "ayar-aralik", onchange: (e) => ayarDegistir("guncelleme_dk", Number(e.target.value)) },
     (a.aralik_secenekleri || []).map((dk) => h("option", { value: dk, selected: dk === a.guncelleme_dk }, `${dk} DK`)));
+  const oranSecimi = h("select", { id: "ayar-oran", onchange: (e) => ayarDegistir("en_az_oran", Number(e.target.value)) },
+    (a.oran_secenekleri || []).map((o) => h("option", { value: o, selected: o === a.en_az_oran }, o <= 1 ? "Süzme" : oranYazi(o))));
   govde.replaceChildren(
+    h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-oran" }, "Öne çıkan sonuç için en az oran"), oranSecimi,
+      h("p", { class: "aciklama" }, "Listenin başındaki en net sonuç bu orandan düşükse sıradaki maça geçilir. Yalnız ekran süzgecidir; ölçülen hiçbir oran bandı Nesine'de kârlı değil.")),
     h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-aralik" }, "Otomatik güncelleme aralığı"), secim,
       h("p", { class: "aciklama" }, "GitHub otomasyonunun ittiği yeni fiyat ve ilk 11 verisini çeker (yalnız okuma). Açılışta ve bilgisayar uykudan uyanınca da bakılır.")),
     h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-arastirma" }, "Otomatik araştırma"),
       anahtarEl("ayar-arastirma", a.oto_arastirma, (v) => ayarDegistir("oto_arastirma", v)),
-      h("p", { class: "aciklama" }, "Önümüzdeki 6 saatte başlayan maçları arka planda analiz eder; tıklayınca anında açılır. İlk 11 açıklanınca yeniden yapılır. Geçmişe yalnız sizin açtıklarınız yazılır.")),
+      h("p", { class: "aciklama" }, "Önümüzdeki 24 saatte başlayan maçları, yakın olandan başlayarak arka planda analiz eder; tıklayınca anında açılır. İlk 11 açıklanınca yeniden yapılır. Geçmişe yalnız sizin açtıklarınız yazılır.")),
     h("div", { class: "ayar" }, h("label", { class: "ad", for: "ayar-yapay-zeka" }, "Yapay zekâ ile haber araştırma"),
       anahtarEl("ayar-yapay-zeka", a.yapay_zeka, (v) => ayarDegistir("yapay_zeka", v)),
       h("p", { class: "aciklama" }, a.yapay_zeka_anahtar
@@ -1120,8 +1177,9 @@ $("#ayarlar-dugmesi").addEventListener("click", async () => {
     }
   }
   durum.baslangic = b;
-  durum.bugun = b.bugun; durum.yarin = b.yarin; durum.gun = b.bugun;
-  $("#tarih-etiketi").textContent = trUpper(tarihYazi(b.bugun));
+  durum.enAzOran = b.en_az_oran;
+  gunleriKur(b.bugun, b.yarin);
+  setInterval(() => gunKontrol(Date.now()), 60 * 1000);
   veriZamani(b.fiyat_dosyasi_utc);
   durumCiz(b.durum);
   listeYukle(b.bugun);

@@ -321,7 +321,8 @@ def render(v: Mapping[str, Any], start: dt.datetime, end: dt.datetime, now: dt.d
         nes = sum(1 for c in calisma if str(c.get("nesine") or "").startswith("hata"))
         espn = sum(1 for c in calisma if c.get("espn_hata"))
         if calisma:
-            lines.append(f"- Kayıt çalışması: {len(calisma)}; Nesine okunamayan {nes}, ESPN günü okunamayan {espn}.")
+            turlar = [c for c in calisma if "kaydet" in (c.get("adim") or ["kaydet"])]
+            lines.append(f"- Kayıt çalışması: {len(turlar)}; Nesine okunamayan {nes}, ESPN günü okunamayan {espn}.")
         else:
             lines.append("- Bu haftaya ait kayıt çalışması özeti yok.")
     lines.append("")

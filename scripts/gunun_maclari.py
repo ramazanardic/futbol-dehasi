@@ -188,6 +188,15 @@ class Match:
         except (TypeError, ValueError):
             return None
 
+    def gol_yasi_h(self, now: dt.datetime) -> float | None:
+        """2.5 Alt/Üst fiyatının yaşı (saat); fiyat ya da zaman damgası yoksa None."""
+        return _age_h({"fetched_utc": self.ou25_fetched_utc}, now) if self.ou25 else None
+
+    def gol_taze(self, now: dt.datetime) -> bool:
+        """2.5 fiyatı seçimde kullanılabilecek kadar yeni mi (eskisi yalnız gösterilir)."""
+        age = self.gol_yasi_h(now)
+        return age is not None and 0 <= age <= TAZE_FIYAT_SA
+
     @property
     def key(self) -> str:
         """arastirma.json'daki kimlik: başlama saati (TSİ) ve iki takım."""
@@ -254,6 +263,12 @@ def goal_ref(group: list[dict], now: dt.datetime) -> dict:
     return max(valid, key=lambda r: _utc(r["fetched_utc"]), default={})
 
 
+def goal_ref_eski(group: list[dict], now: dt.datetime) -> dict:
+    """Taze 2.5 fiyatı yoksa en yeni eski 2.5 fiyatı: yalnız gösterim için ("eski" işaretiyle), seçimde kullanılmaz."""
+    valid = [r for r in group if _ou25(r) and (age := _age_h(r, now)) is not None and age >= 0]
+    return max(valid, key=lambda r: _utc(r["fetched_utc"]), default={})
+
+
 def head_of(group: list[dict], now: dt.datetime) -> dict:
     """Grubun kullanılacak fiyatı: taze (``TAZE_FIYAT_SA`` içinde) satırlar önce, sonra kaynak sırası (``_rank``),
     eşitlikte en yeni. Hiç taze satır yoksa en yeni satır. Önceden yalnız kaynak sırasına bakılıyordu: sabahki Pinnacle
@@ -308,9 +323,25 @@ def st_guncelle(ctx: Ctx) -> str:
         notes.append("git pull atlandı (--git-yok)")
     else:
         r = _run(["git", "pull", "-q", "--ff-only"], timeout=180)
-        if r.returncode != 0:
-            raise RuntimeError(f"git pull başarısız: {(r.stderr or r.stdout).strip()[:300]}")
-        notes.append("git pull tamam")
+        if r.returncode == 0:
+            notes.append("git pull tamam")
+        else:
+            neden = (r.stderr or r.stdout).strip()[:300]
+            if Path(ctx.args.referans).resolve() != REFS.resolve():
+                raise RuntimeError(f"git pull başarısız: {neden}")
+            # Gönderilmemiş commit ya da yerel değişiklik varken ileri sarma olmaz: dala dokunmadan yalnız güncel
+            # fiyat dosyası okunur (kod ve arşiv yereldeki hâliyle kalır).
+            from quantfoot.data import uzak_veri
+
+            hedef = OUT_ROOT.parent / "uzak_veri"
+            try:
+                yazilan = uzak_veri.al(ROOT, hedef)
+            except OSError as exc:
+                raise RuntimeError(f"git pull başarısız: {neden}; güncel fiyat da okunamadı: {exc}") from exc
+            if not yazilan:
+                raise RuntimeError(f"git pull başarısız: {neden}")
+            ctx.args.referans = str(hedef / uzak_veri.FIYAT)
+            notes.append(f"yerel dal ilerletilemedi ({neden.splitlines()[-1][:120]}); güncel fiyat dosyası ayrıca okundu")
     if ctx.args.oran_tazele:
         r = _run([sys.executable, "scripts/fetch_global_odds.py", "--light", str(ctx.args.oran_tazele)])
         if r.returncode != 0:
@@ -365,7 +396,7 @@ def st_mac_listesi(ctx: Ctx) -> str:
         day_refs.append(ref)
     for g in group_references(day_refs):
         head = head_of(g, ctx.now)
-        gref = goal_ref(g, ctx.now)
+        gref = goal_ref(g, ctx.now) or goal_ref_eski(g, ctx.now)
         ou = _ou25(gref)
         league = next((_fd_league(r.get("league")) for r in g if _fd_league(r.get("league"))), None)
         books = next((r.get("books_x12") for r in g if r.get("books_x12")), {}) or {}
@@ -686,7 +717,11 @@ def st_deger(ctx: Ctx) -> str:
     from quantfoot.evaluation.lig_karnesi import dislanan_ligler
 
     # Değer listesi yalnız taze keskin fiyatla: eski fiyat maça kadar kaçabilir (11 Ara: MS 1 1,95 -> 2,91).
-    ctx.value_rows = nd.value_bets(bulten, refs, now=ctx.now, dislanan=dislanan_ligler(), max_age_h=TAZE_FIYAT_SA)
+    # Bülten ve fiyat dosyası birkaç günü kapsar; raporun listesi yalnız kendi gününün maçlarıdır (araştırma elemesi
+    # ve miktar tavanı da yalnız bu güne uygulanır).
+    tum_gunler = nd.value_bets(bulten, refs, now=ctx.now, dislanan=dislanan_ligler(), max_age_h=TAZE_FIYAT_SA)
+    ctx.value_rows = [r for r in tum_gunler if _utc(r["kickoff_utc"]).astimezone(TSI).date() == ctx.day]
+    baska_gun = len(tum_gunler) - len(ctx.value_rows)
     if ctx.value_rows:
         from quantfoot.markets import nesine_uyari as _nu
 
@@ -717,12 +752,14 @@ def st_deger(ctx: Ctx) -> str:
             if nes_all:
                 book = build_market_book_from_joint(ctx.extra["joint_by_key"][m.key], division=m.league)
                 m.pazar_kitabi = summarize_market_book(book, nesine_odds=nes_all)
-        if m.kapanis and m.nesine:
-            picks = select_picks(m.kapanis, m.nesine)
+        # Eski 2.5 fiyatından gelen gol olasılıkları gösterilir ama seçime girmez.
+        kap, yar = (p if m.gol_taze(ctx.now) else _result_only(p, None) for p in (m.kapanis, m.yari))
+        if kap and m.nesine:
+            picks = select_picks(kap, m.nesine)
             m.tercih = {"en_olasi": asdict(picks["en_olasi"]) if picks["en_olasi"] else None,
                         "degerli": [asdict(p) for p in picks["degerli"]]}
-        if m.yari and m.nesine_yari:
-            ypicks = select_picks(m.yari, m.nesine_yari)
+        if yar and m.nesine_yari:
+            ypicks = select_picks(yar, m.nesine_yari)
             if ypicks["degerli"]:
                 degerli = list(m.tercih.get("degerli") or []) + [asdict(p) for p in ypicks["degerli"]]
                 degerli.sort(key=lambda r: -r["edge"])
@@ -732,14 +769,15 @@ def st_deger(ctx: Ctx) -> str:
             if not m.tercih.get("en_olasi") and ypicks["en_olasi"]:
                 m.tercih.setdefault("degerli", [])
                 m.tercih["en_olasi"] = asdict(ypicks["en_olasi"])
-        if m.nesine_ek and (m.kapanis or m.yari):
+        if m.nesine_ek and (kap or yar):
             # Türetilmiş/kombine pazarlarda çoklu keskin büro doğrulaması olmadığından "Model tahmini" adayıdır.
-            birlesik = {**(m.yari or {}), **(m.kapanis or {})}
+            birlesik = {**yar, **kap}
             epicks = select_picks(birlesik, m.nesine_ek)
             if epicks["degerli"]:
                 m.model_adaylari = [asdict(p) for p in epicks["degerli"][:4]]
                 model_cand_count += len(m.model_adaylari)
-    return (f"{origin}: {len(bulten)} maç, eşleşen {paired}, değerli {len(ctx.value_rows)}, "
+    return (f"{origin}: {len(bulten)} maç, eşleşen {paired}, değerli {len(ctx.value_rows)}"
+            + (f" (başka günlerde {baska_gun} daha, listeye alınmadı)" if baska_gun else "") + ", "
             f"yarı değer {yari_pick_count}, ek model adayı {model_cand_count}")
 
 
@@ -790,7 +828,7 @@ def st_ilk_motor(ctx: Ctx) -> str:
         age = ref.price_age_h(ctx.now) if ref else None
         fresh = age is not None and age <= TAZE_FIYAT_SA and _utc(ref.fetched_utc) <= ctx.now
         closing = ref.kapanis if fresh else {}
-        halves = ref.yari if fresh and ref.ou25 else {}
+        halves = ref.yari if fresh and ref.gol_taze(ctx.now) else {}
         latest = min(group.loc[(group.HomeTeam == team) | (group.AwayTeam == team), "MatchDate"].max().date()
                      for team in (h, a))
         old = (ctx.day - latest).days > 90
@@ -1173,7 +1211,10 @@ def st_guven(ctx: Ctx) -> str:
         celisen = r.get("celisen") or []
         pas_baglam = bool((r.get("baglam") or {}).get("pas"))
         out: dict[str, Any] = {}
+        gol_eski = m.gol_yasi_h(ctx.now) is not None and not m.gol_taze(ctx.now)
         for pazar, secenekler in GUVEN_PAZARLARI:
+            if gol_eski and pazar != "MS":  # eski 2.5 fiyatı yalnız gösterilir, kademe almaz
+                continue
             probs = [m.kapanis.get(s) for s in secenekler]
             if pazar not in cfg or not all(isinstance(x, (int, float)) for x in probs):
                 continue
@@ -1433,8 +1474,18 @@ def report_match(match, now):
     return row
 
 
-def confidence_rankings(matches, now):
-    """Rank already eligible offers by probability, keeping policy approval separate."""
+EN_AZ_ORAN = 1.20  # listelerde görünen en düşük Nesine oranı; motor kuralı değil, ekran süzgeci (--en-az-oran)
+
+
+def _oran_tabani(ctx: Ctx) -> float:
+    return float(getattr(ctx.args, "en_az_oran", EN_AZ_ORAN))
+
+
+def confidence_rankings(matches, now, en_az_oran=1.0):
+    """Rank already eligible offers by probability, keeping policy approval separate.
+
+    ``en_az_oran``: bundan düşük oranlı seçenekler sıralamaya alınmaz (olasılığa göre sıralama en düşük oranları üste
+    taşır)."""
     approved, model_only = [], []
     for match in matches:
         if excluded(asdict(match)):
@@ -1448,7 +1499,7 @@ def confidence_rankings(matches, now):
             for pick in picks:
                 market, odds, prob = pick["market"], pick["odds"], pick.get("probability")
                 if (prob is None or not math.isfinite(prob) or not 0 <= prob <= 1
-                        or not math.isfinite(odds) or odds <= 1.0
+                        or not math.isfinite(odds) or odds <= 1.0 or odds < en_az_oran
                         or not any(offers.get(market) == odds for offers in
                                    (match.nesine, match.nesine_yari, match.nesine_ek))):
                     continue
@@ -1499,12 +1550,12 @@ def comparable_two_motors(ctx):
     return sorted(out, key=lambda p: (-p["dusuk_olasilik"], p["kickoff_utc"], p["home"], p["market"]))
 
 
-def strongest_shared_matches(rows, *, approved=True):
+def strongest_shared_matches(rows, *, approved=True, en_az_oran=1.0):
     """One exact target per fixture, ranked by the weaker engine's probability; never mixes approval statuses.
 
     No fixed probability floor or list length: every shared fixture is ranked.
     """
-    eligible = [r for r in rows if r["onayli"] is approved]
+    eligible = [r for r in rows if r["onayli"] is approved and r.get("odds", math.inf) >= en_az_oran]
     eligible.sort(key=lambda r: (-min(r["olasiliklar"].values()), -max(r["olasiliklar"].values()),
                                  -(r.get("edge") or 0.0), r["kickoff_utc"], r["home"], r["away"], r["market"]))
     chosen = {}
@@ -1552,15 +1603,19 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             for r in ctx.value_rows[:15]:
                 k_not = {"tek_borsa_fiyati": " · ⚠ tek borsa",
                          "dogrulanmis_kaynak_yok": " · ⚠ kaynak konsensüsü doğrulanamadı"}.get(r.get("kaynak_kalite"), "")
-                lines.append(f"- {r['home']} - {r['away']}: {r['selection']} @ {r['nesine_odds']:.2f} (adil "
+                saat = f"{_utc(r['kickoff_utc']).astimezone(TSI):%H:%M} " if r.get("kickoff_utc") else ""
+                lines.append(f"- {saat}{r['home']} - {r['away']}: {r['selection']} @ {r['nesine_odds']:.2f} (adil "
                              f"{r['fair_odds']:.2f}, avantaj %{100 * r['ev']:.1f}, {r['sharp_source']}{k_not})")
         else:
             lines.append("- Eşiği geçen seçenek yok.")
     else:
         lines.append("- Bülten oranı okunamadı; Nesine kıyası yok.")
 
-    ranked = confidence_rankings(ctx.matches, ctx.now)
-    lines += ["", "## En yüksek olasılıklı seçenekler (fiyat kontrolünden geçen, tüm uygun pazarlar)", ""]
+    taban = _oran_tabani(ctx)
+    ranked = confidence_rankings(ctx.matches, ctx.now, taban)
+    lines += ["", "## En yüksek olasılıklı seçenekler (fiyat kontrolünden geçen, tüm uygun pazarlar)", "",
+              f"Bu ve sonraki sıralamalarda Nesine oranı {taban:.2f} altındaki seçenekler gösterilmez "
+              "(`--en-az-oran`). Süzgeç kârlılık göstergesi değildir: ölçülen hiçbir oran bandı kârlı değil.", ""]
     lines.extend(
         f"- {p['home']} - {p['away']}: {p['market']} @ {p['odds']:.2f} (olasılık %{100 * p['probability']:.2f})"
         for p in ranked["onayli_secimler"][:15]
@@ -1576,7 +1631,7 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
     lines += ["", "## İlk ve Kapanış ortak karşılaştırma", "",
               "Aynı maç ve hedef; iki olasılıktan düşük olanına göre sıralı. Yarı Motoru kullanılmaz."]
     comparable = comparable_two_motors(ctx)
-    strongest = strongest_shared_matches(comparable)
+    strongest = strongest_shared_matches(comparable, en_az_oran=taban)
     lines += ["", "### Ortak onaylı maçlar (iki motorun düşük olasılığına göre sıralı)", ""]
     for row in strongest:
         ps = row["olasiliklar"]
@@ -1584,7 +1639,7 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                      f"İlk %{100 * ps['ilk']:.2f} / Kapanış %{100 * ps['kapanis']:.2f}")
     if not strongest:
         lines.append("- Ortak onaylı seçenek yok.")
-    model_shortlist = strongest_shared_matches(comparable, approved=False)
+    model_shortlist = strongest_shared_matches(comparable, approved=False, en_az_oran=taban)
     if model_shortlist:
         lines += ["", "### En güçlü ortak model tahminleri (onay değil)", ""]
         for row in model_shortlist:
@@ -1592,7 +1647,7 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             lines.append(f"- {row['home']} - {row['away']}: {row['market']} @ {row['odds']:.2f}; "
                          f"İlk %{100 * ps['ilk']:.2f} / Kapanış %{100 * ps['kapanis']:.2f}")
     lines += ["", "### Diğer karşılaştırma kayıtları (listeyi doldurmaz)", ""]
-    for row in [r for r in comparable if r not in strongest and r not in model_shortlist][:15]:
+    for row in [r for r in comparable if r["odds"] >= taban and r not in strongest and r not in model_shortlist][:15]:
         ps = row["olasiliklar"]
         status = "Onaylı" if row["onayli"] else "Karşılaştırma, onay değil"
         lines.append(f"- {row['home']} - {row['away']}: {row['market']} @ {row['odds']:.2f}; "
@@ -1604,6 +1659,9 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         lig = f" · {m.league}" if m.league else ""
         lines.append(f"### {m.title}{lig}")
         ou = f" · 2.5 Üst/Alt {m.ou25[0]:.2f} / {m.ou25[1]:.2f}" if m.ou25 else " · 2.5 fiyatı yok"
+        if m.ou25 and not m.gol_taze(ctx.now):
+            gol_yas = m.gol_yasi_h(ctx.now)
+            ou += f" ({gol_yas:.1f} sa önce: ESKİ, gol pazarları yalnız bilgi)" if gol_yas is not None else " (zaman damgası yok)"
         fetched = f", {_utc(m.fetched_utc).astimezone(TSI):%H:%M} TSİ" if m.price_age_h(ctx.now) is not None else ", zaman damgası yok"
         report = report_match(m, ctx.now)
         issues = report["veri_kalitesi"]["fiyat_sorunlari"]
@@ -1725,6 +1783,8 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             lig = f" · {row['league']}" if row.get("league") else ""
             if row.get("eski_arsiv"):
                 lig += f" • eski arşiv ({row['son_veri']}), uzlaşma dışı"
+            elif (ctx.day - dt.date.fromisoformat(row["son_veri"])).days > 30:
+                lig += f" • arşivdeki son maç {row['son_veri']}"
             probs = _market_row(row.get("olasiliklar") or {}, ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var"))
             nes = " · ".join(f"{k} {v:.2f}" for k, v in (row.get("nesine") or {}).items())
             lines.append(f"- {row['baslama_tsi']} {row['home']} - {row['away']}{lig}: {probs} | Nesine: {nes}")
@@ -1767,10 +1827,10 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
     payload = {"tarih": ctx.day.isoformat(), "hazirlanma_utc": ctx.now.isoformat(timespec="seconds"),
                "fiyat_dosyasi": ctx.refs_meta, "adimlar": [asdict(s) for s in stages],
                "deger_listesi": ctx.value_rows,
-               "olasilik_siralama": confidence_rankings(ctx.matches, ctx.now),
+               "olasilik_siralama": confidence_rankings(ctx.matches, ctx.now, _oran_tabani(ctx)),
                "ilk_kapanis_ortak_karsilastirma": comparable,
-               "en_guclu_ortak_maclar": strongest_shared_matches(comparable),
-               "en_guclu_ortak_model_tahminleri": strongest_shared_matches(comparable, approved=False),
+               "en_guclu_ortak_maclar": strongest_shared_matches(comparable, en_az_oran=_oran_tabani(ctx)),
+               "en_guclu_ortak_model_tahminleri": strongest_shared_matches(comparable, approved=False, en_az_oran=_oran_tabani(ctx)),
                "maclar": [report_match(m, ctx.now) for m in ctx.matches],
                "ilk_motor_atlanan": ctx.extra.get("ilk_motor_atlanan", []),
                "ilk_motor_maclar": ctx.extra.get("ilk_motor_maclar") or []}
@@ -1817,6 +1877,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="yerelde fetch_global_odds --light SAAT çalıştır (Türkiye'den kaynaklar kapalı olabilir)")
     ap.add_argument("--tam-dosya", type=int, default=0, metavar="N", help="ilk N maç için tam maç dosyası")
     ap.add_argument("--en-fazla", type=int, default=0, help="en fazla bu kadar maç (0 = hepsi)")
+    ap.add_argument("--en-az-oran", type=float, default=EN_AZ_ORAN,
+                    help="olasılık sıralamalarında gösterilecek en düşük Nesine oranı (varsayılan %(default)s; 1 = süzme)")
     ap.add_argument("--atla", nargs="*", default=[], choices=[n for n, _ in STAGES], help="atlanacak adımlar")
     ap.add_argument("--cikti", help="rapor klasörü (varsayılan tahminler/gunluk/<tarih>)")
     return ap

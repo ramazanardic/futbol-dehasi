@@ -6,7 +6,7 @@ Gerekirse git geçmişinden geri alınabilir. Güncel sistem için `docs/SISTEM_
 
 ## Geçmiş kayıtlar
 
-[Kasım 2026 değerlendirmeleri](2026-11-degerlendirme/README.md) günlük veri ve özetleri bir arada tutar.
+Kasım 2026 günlük değerlendirmeleri 24 Aralık 2026'da silindi: isabet sayılarının içinde kadın futbolu maçları vardı.
 
 Aşağıdaki Excel dosyaları, hazırlandıkları tarihteki incelemelerdir. Bağlantılar temizlik öncesindeki sabit Git sürümüne gider. Dosyayı açtıktan sonra GitHub üzerinden indirebilirsiniz.
 

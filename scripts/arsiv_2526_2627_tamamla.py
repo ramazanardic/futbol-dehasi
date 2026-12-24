@@ -67,6 +67,7 @@ from arsiv_guncelle import (  # noqa: E402
     _team_col,
     resolve_espn_team,
 )
+from quantfoot.data.xg_arsiv import fd_xg_gecerli  # noqa: E402
 from quantfoot.data.arsiv import COLS as ARCHIVE_COLS, espn_completed_phase, team_key  # noqa: E402
 from quantfoot.data.elo_context import _canonical_club_key, _elo_step  # noqa: E402
 from quantfoot.data.fixture_scope import excluded, is_women_match  # noqa: E402
@@ -300,7 +301,7 @@ def sync_global_odds_2527(
 
                 hx = _clean_num(row.get("HxG"), min_val=0.0)
                 ax = _clean_num(row.get("AxG"), min_val=0.0)
-                if hx and ax:
+                if hx and ax and fd_xg_gecerli(hx, ax, row.get("HS"), row.get("AS")):
                     xg_by_key[k] = {
                         "tarih": day, "div": div, "sezon": _season_of(day),
                         "ev": home, "dep": away, "hg": ft[0], "ag": ft[1],

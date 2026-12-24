@@ -288,6 +288,7 @@ def test_main_runs_all_steps_offline(tmp_path):
     [run] = IK.Ledger(tmp_path / "d").read("calisma")
     assert run["yeni_tahmin"] == 1 and run["nesine"].startswith("atlandı")
     assert (tmp_path / "r" / "GENEL.md").exists()
+    assert (tmp_path / "r" / "HAFTALIK.md").exists()  # biten haftanın karnesi saatlik çalışmada tazelenir
 
 
 def test_closing_rows_follow_the_freshest_source(tmp_path):
@@ -1058,6 +1059,90 @@ def test_nesine_result_needs_matching_day_and_post_kickoff_sighting(tmp_path, pr
     stats = S.sonuc(led, now, day_events=lambda day: [], fetch_event=lambda eid: None, clock=lambda: now,
                     nesine_kanit={"101": proof})
     assert stats["sonuc"] == 0 and stats["nesine_teyitsiz"] == 1
+
+
+def _nesine_akisi(*skorlar, st="MS"):
+    """GetUnliveMatches biçiminde, 101 kodlu maçın verilen maç sonu skorlarıyla yanıtı."""
+    return {"d": [{"C": 101, "ST": st, "HT": "Galatasaray", "AT": "Fenerbahçe", "L": "Süper Lig", "D": "20261212",
+                   "ES": [{"T": 1, "H": h, "A": a}]} for h, a in skorlar]}
+
+
+def _akisla_sonuc(led, akis, now):
+    return S.sonuc(led, now, day_events=lambda day: [], fetch_event=lambda eid: None,
+                   clock=lambda: now + dt.timedelta(minutes=1), nesine_kanit={}, nesine_akis=akis)
+
+
+def test_nesine_feed_settles_fixture_without_stored_proof(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    now, istenen = T0 + dt.timedelta(hours=12), []
+
+    def akis(day):
+        istenen.append(day)
+        return _nesine_akisi((2, 1))
+
+    stats = _akisla_sonuc(led, akis, now)
+    assert stats["sonuc"] == stats["nesine_sonuc"] == 1 and istenen == ["2026-12-12"]
+    [row] = led.read("sonuclar")
+    assert row["ft"] == [2, 1] and row["nesine_event"] == "101"
+    assert row["kayit_utc"] == IK.iso(now + dt.timedelta(minutes=1))
+    # Sonucu gelen maç için akış bir daha istenmez.
+    assert _akisla_sonuc(led, akis, now)["aranan"] == 0 and len(istenen) == 1
+
+
+def test_nesine_feed_error_conflict_or_unfinished_leaves_match_open(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    now = T0 + dt.timedelta(hours=12)
+
+    def bozuk(day):
+        raise OSError("erişim yok")
+
+    stats = _akisla_sonuc(led, bozuk, now)
+    assert stats["sonuc"] == 0 and stats["nesine_hata"] == ["2026-12-12"]
+    assert _akisla_sonuc(led, lambda day: _nesine_akisi((2, 1), (1, 1)), now)["sonuc"] == 0
+    assert _akisla_sonuc(led, lambda day: _nesine_akisi((2, 1), st="ERT"), now)["sonuc"] == 0
+
+
+def test_changed_nesine_format_is_reported_not_counted_as_empty_day(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    now = T0 + dt.timedelta(hours=12)
+    stats = _akisla_sonuc(led, lambda day: {"data": []}, now)
+    assert stats["sonuc"] == 0 and stats["nesine_hata"] == ["2026-12-12"]
+
+
+def test_football_data_file_settles_fixture_missing_elsewhere(tmp_path):
+    from quantfoot.data.verified_results import football_data_sonuclari
+
+    led = IK.Ledger(tmp_path / "d")
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    [t] = led.read("tahminler")
+    ko = IK.utc(t["kickoff_utc"])
+    (tmp_path / "fd" / "season_2627").mkdir(parents=True)
+    satir = f"T1,{ko:%d/%m/%Y},{ko:%H:%M},Galatasaray,Fenerbahce"  # aralıkta Londra = UTC
+    dosya = tmp_path / "fd" / "season_2627" / "T1.csv"
+    dosya.write_text("Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,HTHG,HTAG\n" + satir + ",2,1,1,0\n" + satir + ",,,,\n")
+    now = T0 + dt.timedelta(hours=12)
+    kwargs = {"day_events": lambda day: [], "fetch_event": lambda eid: None, "nesine_kanit": {},
+              "clock": lambda: now + dt.timedelta(minutes=1)}
+    stats = S.sonuc(led, now, fd_sonuclari=football_data_sonuclari(tmp_path / "fd"), **kwargs)
+    assert stats["sonuc"] == stats["football_data_sonuc"] == 1
+    [row] = led.read_canonical("sonuclar")[0]
+    assert (row["ft"], row["ht"], row["kaynak"]) == ([2, 1], [1, 0], "football-data")
+    # Aynı dakikada iki uygun satır varsa karar verilmez.
+    dosya.write_text(dosya.read_text() + satir + ",0,0,0,0\n")
+    led2 = IK.Ledger(tmp_path / "d2")
+    S.kaydet(led2, _refs(_ref()), T0, _bulten())
+    assert S.sonuc(led2, now, fd_sonuclari=football_data_sonuclari(tmp_path / "fd"), **kwargs)["sonuc"] == 0
+
+
+def test_hourly_job_pushes_predictions_before_reports():
+    """Rapor ya da sonuç adımı hata verse de o saatin tahmini gönderilmiş olmalı."""
+    ik = (ROOT / ".github" / "workflows" / "ileri-kayit.yml").read_text(encoding="utf-8")
+    kaydet, gonder = ik.index("--adim kaydet"), ik.index("- name: Tahminleri gönder")
+    assert kaydet < gonder < ik.index("--adim sonuc ozet") < ik.index("- name: Sonuç ve raporları gönder")
+    assert ik.count("python scripts/defter_ekleme_denetimi.py") == ik.count("git commit -q") == 2
 
 
 def test_conflicting_espn_and_nesine_scores_block_the_match(tmp_path):

@@ -69,6 +69,6 @@ E2, EC, E1. SC3'te kazanç yok (+0,002). Tam tablo raporda.
 
 - Fiyatlı maçlar Kapanış Motoru'nda kalır.
 - Güven kademesi günlük rapora eklendi. Değer onayı değildir.
-- Fiyatsız maç için DC + LightGBM stacking, İlk Motor'un yerine **aday**. `AGENTS.md` gereği önce gölge kayıtla
+- Fiyatsız maç için DC + LightGBM stacking, İlk Motor'un yerine **aday**. Önce gölge kayıtla
   canlı ölçülmeli; otomatik üretime alınmadı.
 - Bahis kuralları değişmez. Model avantajı keskin fiyata karşı ölçülmeye devam eder.

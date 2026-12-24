@@ -209,44 +209,21 @@ def _team_absence_effect(players: Sequence[PlayerImpact]) -> tuple[float, float,
     return att_mult, def_mult, notes
 
 
-def _rest_fatigue_effect(rest_days: float | None, european_midweek: bool = False) -> tuple[float, float]:
-    """Compute (attack_mult, defense_conceded_mult) from turnaround days and midweek travel."""
-    if rest_days is None:
-        return 1.0, 1.0
-    d = float(rest_days)
-    att = 1.0
-    dfn = 1.0
-    if d <= 2.5:
-        att *= 0.94
-        dfn *= 1.045
-    elif d <= 3.5:
-        att *= 0.975
-        dfn *= 1.02
-    if european_midweek and d <= 4.0:
-        att *= 0.98
-        dfn *= 1.015
-    return att, dfn
-
-
 def compute_lineup_adjustments(
     home_players: Sequence[PlayerImpact] = (),
     away_players: Sequence[PlayerImpact] = (),
-    *,
-    home_rest_days: float | None = None,
-    away_rest_days: float | None = None,
-    home_european_midweek: bool = False,
-    away_european_midweek: bool = False,
 ) -> dict[str, Any]:
-    """Compute bounded lambda multipliers for both teams from confirmed lineups, absences, and rest."""
+    """Compute bounded lambda multipliers for both teams from confirmed lineups and absences.
+
+    Dinlenme günü çarpanı yoktur: elle yazılmış eski çarpanlar 6.492 geçmiş maçta log kaybını iyileştirmedi
+    (−0,0006 ± 0,0008) ve kısa dinlenen takımın daha az gol attığı görülmedi (24 Ara 2026).
+    """
     h_att, h_def, h_notes = _team_absence_effect(home_players)
     a_att, a_def, a_notes = _team_absence_effect(away_players)
 
-    hr_att, hr_def = _rest_fatigue_effect(home_rest_days, home_european_midweek)
-    ar_att, ar_def = _rest_fatigue_effect(away_rest_days, away_european_midweek)
-
     # Home expected goals scale with home attack strength * away defensive vulnerability
-    home_xg_mult = max(0.72, min(1.28, h_att * hr_att * a_def * ar_def))
-    away_xg_mult = max(0.72, min(1.28, a_att * ar_att * h_def * hr_def))
+    home_xg_mult = max(0.72, min(1.28, h_att * a_def))
+    away_xg_mult = max(0.72, min(1.28, a_att * h_def))
 
     return {
         "home_xg_mult": round(home_xg_mult, 4),
