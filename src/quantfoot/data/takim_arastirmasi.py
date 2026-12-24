@@ -18,7 +18,7 @@ from quantfoot.data import match_research as MR
 
 KAYNAK = "ESPN takım kadroları ve son maç özetleri (site.api.espn.com)"
 SON = 10
-GUNCEL_GUN = 30  # son arşiv maçı bundan eskiyse takım güncel sayılmaz (ligi arşivde yok ya da ara vermiş)
+GUNCEL_GUN = E.GUNCEL_GUN
 LIG_KODU = r"[a-z]{3}\.\d"  # ulusal lig; kupalar ("tur.cup") uymaz
 _KILIT = threading.Lock()
 _ARSIV: tuple[Any, E.Arsiv] | None = None
@@ -118,7 +118,7 @@ def yerel_basliklar(a: E.Arsiv, ev: str, dep: str, gun: dt.date, lig: str | None
         if v:
             parca.setdefault(k, []).append(v)
 
-    bulunan, lig_kodu = {}, a.mac_ligi(ev, dep, gun, lig)
+    bulunan, lig_kodu = {}, None
     for ad, yer, t in zip((ev, dep), ("ev", "dep"), a.mac_takimlari(ev, dep, lig)):
         m = _maclar(a, t, gun, ad, lig) if t else []
         if not m:
@@ -126,6 +126,7 @@ def yerel_basliklar(a: E.Arsiv, ev: str, dep: str, gun: dt.date, lig: str | None
         bulunan[yer] = (t, m)
         if not _guncel(m, gun):
             continue
+        lig_kodu = lig_kodu or next((i["lig_kodu"] for i in m if re.fullmatch(LIG_KODU, i["lig_kodu"])), None)
         ekle("form", f"{ad}: " + ", ".join(
             f"{_harf(i)} {i['at']}-{i['ye']} {i['rakip']} ({'ev' if i['yer'] == 'ev' else 'dep'})" for i in m[:5]))
         ekle("ic_dis", _yer(ad, m, yer))

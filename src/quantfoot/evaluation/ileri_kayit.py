@@ -42,6 +42,12 @@ RESULT_LOOKBACK_DAYS = 10
 KINDS = ("meta_golge", "pro", "pro_golge", "pro_xg", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
          "nesine", "uyari", "mac_onu", "kor_pazar", "faz6_golge",
          "global_secim")  # global_secim: global fiyat kuralının maç öncesi seçimleri (quantfoot.markets.global_fiyat)  # uyari: geçmiş anlık Nesine uyarıları (yazan iş Aralık 2026'da kaldırıldı)
+# Geçersiz sayılan seçimler: satır defterde kalır (defter yalnız büyür), karnelere girmez. Anahtar satırı tek başına
+# belirler: (maç kimliği, tür, seçim, kayıt anı). Buraya yalnız depo sahibinin onayladığı satır eklenir.
+GECERSIZ_SECIMLER = {
+    ("202612211100-bac-ninh-fc-dong-a-thanh-hoa", "deger", "MS 2", "2026-12-21T09:46:26.683829+00:00"):
+        "66 dakikalık eski borsa fiyatıyla değer sanıldı; 6 dakikalık fiyatla beklenen getiri -%27 idi",
+}
 DAILY_KINDS = frozenset({"kor_pazar"})  # günlük klasöre yazılabilen tek tür; diğerleri yalnız YYYY-AA
 FOLDER_MONTH = re.compile(r"\d{4}-\d{2}")
 FOLDER_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -433,6 +439,8 @@ class Ledger:
                 target = duplicates.get(mid, mid)
                 if mid in blocked or target in blocked or excluded(row):
                     continue
+                if kind == "secimler" and gecersiz_secim(row):
+                    continue
                 if mid != target:
                     if kind == "tahminler":
                         continue
@@ -447,6 +455,11 @@ class Ledger:
 
 
 # ------------------------------------------------------------------------------------------------ yardımcılar
+def gecersiz_secim(row: Mapping[str, Any]) -> bool:
+    """Satır ``GECERSIZ_SECIMLER`` listesindeyse True."""
+    return (row.get("id"), row.get("tur"), row.get("secim"), row.get("kayit_utc")) in GECERSIZ_SECIMLER
+
+
 def first_by_id(rows: Iterable[Mapping[str, Any]], duplicates: list[str] | None = None) -> dict[str, dict[str, Any]]:
     """Yalnız ekleme defterinde bir kimliğin ilk satırı esastır; sonradan eklenen aynı kimlik onu ezemez.
 

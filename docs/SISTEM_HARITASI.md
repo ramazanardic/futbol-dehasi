@@ -87,7 +87,7 @@ tercih (beklenen değer filtresi; sabit alt oran yok; çifte şans ve tek/çift 
 `arastirma.json` (git'e girmez). İlk çalıştırmada `arastirma.json` uygun maçlar için araştırma başlıklarıyla (form, ligdeki durum,
 lig ve oyuncu istatistikleri, sakat/cezalı, muhtemel kadro, aralarındaki maçlar, xG, hakem, motivasyon, fikstür...)
 ve 20 pazar ailesiyle yazılır; keskin fiyatı olmayan açık bülten maçları da yalnız araştırma için yer alır.
-Yapay zekâ araştırmadan önce `oto_arastirma` adımı ücretsiz kaynaklardan boş başlıkları doldurur: yerel arşivden form, iç/dış, lig durumu ve aralarındaki maçlar; FPL'den Premier Lig sakatları; ESPN'den hakem ve stat; ESPN maç özetinden açıklanan ilk 11 (yalnız iki kadro da yayımlanınca) ve son 7 günün takım etiketli haberleri. `matches.csv`'de olmayan liglerde (Şampiyonlar Ligi, Suudi, Güney Amerika, Afrika, kupalar...) korner/kart/faul ve lig istatistiği başlıkları ESPN maç özeti arşivinden, yalnız maç gününden önceki maçlarla doldurulur. Takım maçın ülkesinde aranır; ülke bilinmiyorsa yalnız benzeyen ad, rakibi aynı yerden bulunmadıkça kabul edilmez. ESPN arşivinden lig istatistiği yalnız maçın kendi yarışması doğrulanırsa yazılır (ulusal kupada yazılmaz). Araştırmacının "bulunamadı" yazdığı başlık yeniden doldurulmaz; yalnız gün içinde açıklananlar (hakem, sakat/cezalı, kadro, haber, saha) sonradan gelebilir. Kaynak yanıt vermezse başlık sessizce boş kalır, hata üretmez. Yapay zekâ kalan başlıkları doldurup komutu tekrar çalıştırınca rapor doğrulanabilen bulguları birleştirir. Ek kaynak (FBref, Sofascore, Transfermarkt, Firecrawl vb.) gerekirse kullanılabilir; sitenin kullanım koşullarına ve hız sınırına uyulur.
+Yapay zekâ araştırmadan önce `oto_arastirma` adımı ücretsiz kaynaklardan boş başlıkları doldurur: yerel arşivden form, iç/dış, lig durumu ve aralarındaki maçlar; FPL'den Premier Lig sakatları; ESPN'den hakem ve stat; ESPN maç özetinden açıklanan ilk 11 (yalnız iki kadro da yayımlanınca) ve son 7 günün takım etiketli haberleri. `matches.csv`'de olmayan liglerde (Şampiyonlar Ligi, Suudi, Güney Amerika, Afrika, kupalar...) korner/kart/faul ve lig istatistiği başlıkları ESPN maç özeti arşivinden, yalnız maç gününden önceki maçlarla doldurulur. Lig biliniyorsa takım maçın ülkesinde ya da kıtasında aranır; başka yerin takımı bağlanmaz, başlık boş kalır. Lig hiç bilinmiyorsa yalnız benzeyen ad, rakibi aynı yerden bulunmadıkça kabul edilmez. Lig istatistiği yalnız maçın kendi yarışmasındandır. Arşivdeki son maçı 30 günden eski olan takımın form, iç/dış, fikstür, şut ve korner/kart bilgisi yazılmaz; aralarındaki maçlar tam tarihle kalır. Araştırmacının yazdığı `bulunamadı` korunur, yeniden doldurulmaz. Kaynak yanıt vermezse başlık sessizce boş kalır, hata üretmez. Yapay zekâ kalan başlıkları doldurup komutu tekrar çalıştırınca rapor doğrulanabilen bulguları birleştirir. Ek kaynak (FBref, Sofascore, Transfermarkt, Firecrawl vb.) gerekirse kullanılabilir; sitenin kullanım koşullarına ve hız sınırına uyulur.
 
 ## 6. GitHub Actions
 
@@ -142,7 +142,8 @@ Bu tablo dışında zamanlanmış iş yoktur (`tests/test_is_takvimi.py` denetle
 
 ## 8. İleriye dönük kayıt (motorun gerçek başarısı)
 
-Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz. `scripts/ileri_kayit.py`
+Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz. Hatalı olduğu anlaşılan seçim silinmez:
+`evaluation/ileri_kayit.py` içindeki `GECERSIZ_SECIMLER` listesine nedeniyle yazılır ve karnelere girmez. `scripts/ileri_kayit.py`
 (`ileri-kayit` iş akışı, saatte bir) üç adım çalıştırır:
 
 1. **kaydet:** `references.json`'da başlamasına 12 saatten az kalan ve kaydı olmayan her maç için o anki keskin fiyat
