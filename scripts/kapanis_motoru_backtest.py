@@ -157,14 +157,13 @@ def section_1x2(d: pd.DataFrame, px: dict[str, np.ndarray], y: np.ndarray, year:
     x = np.nan_to_num(x)
     base = np.isfinite(px["PS"]).all(1) & np.isfinite(px["PSC"]).all(1) & np.isfinite(px["B365"]).all(1)
     base &= np.isfinite(px["MAX"]).all(1) & (year >= 2012)
-    mu, sd = x[base & (year < 2019)].mean(0), x[base & (year < 2019)].std(0) + 1e-9
-    xs = (x - mu) / sd
     model = np.full((len(d), 3), np.nan)
     flb = np.full((len(d), 3), np.nan)
     for season in range(2019, int(year.max()) + 1):
         tr, te = base & (year < season), base & (year == season)
-        if not te.any():
+        if not te.any() or tr.sum() < 1000:  # arşiv 2020'de başlar: ilk sezonun öğrenecek geçmişi yok
             continue
+        xs = (x - x[tr].mean(0)) / (x[tr].std(0) + 1e-9)  # ölçek de yalnız önceki sezonlardan
         coef, b = fit_offset_logit(xs[tr], lps[tr], y[tr], 1e-4)
         model[te] = softmax(lps[te] + xs[te] @ coef + b)
         # favourite-longshot / draw correction alone: z_c = a_c log p_c + b_c, last six seasons
@@ -176,7 +175,9 @@ def section_1x2(d: pd.DataFrame, px: dict[str, np.ndarray], y: np.ndarray, year:
 
         w = minimize(f, np.array([1.0, 1.0, 1.0, 0.0, 0.0]), method="L-BFGS-B").x
         flb[te] = softmax(lps[te] * w[:3] + np.array([w[3], 0.0, w[4]]))
-    te = base & (year >= TEST_FROM)
+    te = base & (year >= TEST_FROM) & np.isfinite(model).all(1)
+    if not te.any():
+        raise SystemExit("1X2 ölçümü için önceki sezonu olan test maçı yok")
     rows = {}
     for name, p in (("Pinnacle (bahis anı)", px["PS"][te]), ("Bet365", px["B365"][te]),
                     ("Kalibre piyasa (FLB)", flb[te]), ("Piyasa + model düzeltmesi", model[te]),

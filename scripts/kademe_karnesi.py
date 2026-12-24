@@ -160,7 +160,7 @@ def run_forward(esik: dict) -> dict:
     if d.empty:
         return out
     for market in PAZARLAR:
-        r = d[d.pazar == market]
+        r = d[d.pazar == market.replace("MS skoru", "Skor")]  # defterdeki ad: "Skor 0-0"
         if r.empty or market not in esik:
             continue
         p, y, o = r.p.to_numpy(float), r.y.to_numpy(float), r.oran.to_numpy(float)
@@ -192,7 +192,8 @@ def write_md(arsiv: dict, ileri: dict) -> str:
              f"Getiri yalnız Pinnacle fiyatlı {m['pinnacle_fiyatli']} maçta. Dilim: motorun en emin olduğu ilk "
              "%40 / %20 / %10 / %5 / %1 maç. Aralık: gerçekleşme oranının %95 Wilson aralığı. \"Bet365 sırası\": "
              "aynı sayıda maç Bet365'in kendi olasılığıyla seçilseydi gerçekleşme oranı. MS ve 2.5'te motor "
-             "olasılığı Pinnacle fiyatının kendisidir.", ""]
+             "olasılığı Pinnacle fiyatının kendisidir. Getirilerdeki ± değeri %95 aralıktır; bir dilimin getirisi onlarca "
+             "satır içinden okunduğu için tek başına kanıt sayılmaz.", ""]
     for market, v in arsiv["pazarlar"].items():
         lines.append(f"## {market} (tüm maçlarda gerçekleşme {_pct(v['taban'])})")
         lines.append("")
@@ -204,7 +205,7 @@ def write_md(arsiv: dict, ileri: dict) -> str:
             for ad, et in (("bet365", "Bet365"), ("en_yuksek", "en yüksek oran")):
                 g = r.get(f"getiri_{ad}")
                 if g:
-                    s += f"; getiri {et} {100 * g['roi']:+.1f} ± {100 * g['sh']:.1f}".replace(".", ",")
+                    s += f"; getiri {et} {100 * g['roi']:+.1f} ± {196 * g['sh']:.1f}".replace(".", ",")
             lines.append(s)
         lines.append("")
     lines += ["## İleri kayıt (Nesine oranı, maç öncesi kaydedilen motor olasılığı)", "",
