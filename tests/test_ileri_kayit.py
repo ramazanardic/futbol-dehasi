@@ -1060,6 +1060,49 @@ def test_nesine_result_needs_matching_day_and_post_kickoff_sighting(tmp_path, pr
     assert stats["sonuc"] == 0 and stats["nesine_teyitsiz"] == 1
 
 
+def _nesine_akisi(*skorlar, st="MS"):
+    """GetUnliveMatches biçiminde, 101 kodlu maçın verilen maç sonu skorlarıyla yanıtı."""
+    return {"d": [{"C": 101, "ST": st, "HT": "Galatasaray", "AT": "Fenerbahçe", "L": "Süper Lig", "D": "20261212",
+                   "ES": [{"T": 1, "H": h, "A": a}]} for h, a in skorlar]}
+
+
+def _akisla_sonuc(led, akis, now):
+    return S.sonuc(led, now, day_events=lambda day: [], fetch_event=lambda eid: None,
+                   clock=lambda: now + dt.timedelta(minutes=1), nesine_kanit={}, nesine_akis=akis)
+
+
+def test_nesine_feed_settles_fixture_without_stored_proof(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    now, istenen = T0 + dt.timedelta(hours=12), []
+
+    def akis(day):
+        istenen.append(day)
+        return _nesine_akisi((2, 1))
+
+    stats = _akisla_sonuc(led, akis, now)
+    assert stats["sonuc"] == stats["nesine_sonuc"] == 1 and istenen == ["2026-12-12"]
+    [row] = led.read("sonuclar")
+    assert row["ft"] == [2, 1] and row["nesine_event"] == "101"
+    assert row["kayit_utc"] == IK.iso(now + dt.timedelta(minutes=1))
+    # Sonucu gelen maç için akış bir daha istenmez.
+    assert _akisla_sonuc(led, akis, now)["aranan"] == 0 and len(istenen) == 1
+
+
+def test_nesine_feed_error_conflict_or_unfinished_leaves_match_open(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    now = T0 + dt.timedelta(hours=12)
+
+    def bozuk(day):
+        raise OSError("erişim yok")
+
+    stats = _akisla_sonuc(led, bozuk, now)
+    assert stats["sonuc"] == 0 and stats["nesine_hata"] == ["2026-12-12"]
+    assert _akisla_sonuc(led, lambda day: _nesine_akisi((2, 1), (1, 1)), now)["sonuc"] == 0
+    assert _akisla_sonuc(led, lambda day: _nesine_akisi((2, 1), st="ERT"), now)["sonuc"] == 0
+
+
 def test_conflicting_espn_and_nesine_scores_block_the_match(tmp_path):
     rows = [{"id": "m", "kickoff_utc": KO, "kayit_utc": "2026-12-12T19:00:00+00:00", "ft": [2, 1], "durum": "FT",
              "kaynak": "Nesine", "nesine_event": "101"},

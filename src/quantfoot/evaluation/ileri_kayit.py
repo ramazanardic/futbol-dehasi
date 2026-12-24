@@ -1111,7 +1111,7 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
         lines.append(f"LiveScore üzerinden doğrulanan sonuç: {secondary}.")
     nesine = sum(j.sonuc.get("kaynak") == "Nesine" for j in rows)
     if nesine:
-        lines.append(f"Nesine sonuç akışından (ev bilgisayarı, maç koduyla) doğrulanan sonuç: {nesine}.")
+        lines.append(f"Nesine sonuç akışından (maç koduyla) doğrulanan sonuç: {nesine}.")
     manual = sum(j.sonuc.get("kaynak") == "Çift kaynak" for j in rows)
     if manual:
         lines.append(f"İki kaynak bağlantısıyla elle doğrulanan sonuç: {manual}.")
@@ -1129,6 +1129,8 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
             lines.append(f"Son sonuç turu ({last['kayit_utc']}): {last['aranan']} arandı, {last['sonuc']} eklendi; "
                          f"{last['sonuc_eslesmedi']} bitmiş ESPN maçına eşleşmedi, "
                          f"{last['sonuc_teyitsiz']} skor teyidi yok, {last['sonuc_istek_hata']} özet erişim hatası.")
+            if last.get("nesine_hata"):
+                lines.append(f"Nesine sonuç akışı okunamayan günler: {', '.join(last['nesine_hata'])}.")
             if last.get("ikincil_hata"):
                 lines.append(f"LiveScore erişim hatası olan günler: {', '.join(last['ikincil_hata'])}.")
             from quantfoot.data.fixture_time import fixture_time

@@ -184,7 +184,9 @@ okur, yalnız değişeni aynı defter biçiminde `tahminler/oran_kaydi/` altına
 `data/nesine_kayit/` altına GitHub'a da gönderir (haftalık karne kullanır). Kurulum: `docs/ORAN_KAYDI.md`.
 Bilgisayardaki zamanlanmış görev Aralık 2026'dan beri kapalı; kayıt yalnız elle çalıştırılınca büyür.
 Her turda `scripts/ev_toplama.py` de çalışır: Nesine'nin kendi sonuç akışından maç sonu ve ilk yarı skorları ile
-kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` altına yazılıp aynı commit'le gönderilir.
+kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` altına yazılıp aynı commit'le gönderilir. Bu görev kapalıyken
+de sonuçlar eksik kalmaz: `scripts/ileri_kayit.py`, ESPN'de bulunmayan ve Nesine kodu olan maçın skorunu aynı akıştan
+okur; akış okunamazsa `GENEL.md` günü yazar.
 
 [14 Aralık 2026 sonuç denetimi ve araştırma dalları](SONUC_DENETIMI_2026_12_14.md)
 
