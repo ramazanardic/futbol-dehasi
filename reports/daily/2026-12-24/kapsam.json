@@ -1,0 +1,29 @@
+{
+ "tarih": "2026-12-24",
+ "mac_sayisi": 46,
+ "arastirilan_mac": 46,
+ "arastirilmayan_mac": 0,
+ "kural_geregi_cikarilan": 0,
+ "bulunamayan_basliklar": {
+  "Gol beklentisi (xG)": 45,
+  "Oyun tarzı ve taktik eşleşme": 41,
+  "Muhtemel kadrolar": 39,
+  "Korner, kart, faul": 35,
+  "Teknik direktör": 32,
+  "Sakat / cezalı": 31,
+  "Hakem": 27,
+  "Oyuncu istatistikleri": 23,
+  "Motivasyon": 17,
+  "Hava / saha": 17,
+  "Güncel haberler": 17,
+  "İlk ve ikinci yarı performansı": 16,
+  "Lig istatistikleri": 12,
+  "Ligdeki durum": 11,
+  "Takım gücü": 10,
+  "İç saha / deplasman": 9,
+  "Fikstür yoğunluğu": 8,
+  "Güncel form": 6,
+  "Aralarındaki maçlar": 5,
+  "Oranlar ve değişimi": 3
+ }
+}
