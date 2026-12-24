@@ -458,11 +458,13 @@ def build_auto_research(
     allow_network: bool = True,
     engine_groups: dict | None = None,
     verified_bulletin: dict | None = None,
+    lig_adlari: Mapping[str, str] | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     """Maç listesi için otomatik ön araştırma (``arastirma_girdileri``) ve ``kadro_kontrol`` payload'ları üretir.
 
     Dönen ilk sözlük ``{match.key: {"arastirma": {...}, "kaynaklar": [...]}}``,
-    ikincisi ``{match.key: kadro_research_dict}`` biçimindedir.
+    ikincisi ``{match.key: kadro_research_dict}`` biçimindedir. ``lig_adlari`` (maç anahtarı -> lig adı), maç kaydında
+    lig yoksa ESPN arşivindeki takımı doğrulamak içindir.
     """
     matches = [m for m in matches if not is_women_match(m.league, m.home, m.away)]
     if not matches:
@@ -481,7 +483,7 @@ def build_auto_research(
     if allow_network:
         espn_events = _espn_day_index(_fetch_espn_scoreboard(day))
 
-    from quantfoot.data import espn_istatistik
+    from quantfoot.data import espn_istatistik, espn_lig
 
     espn_yol = root / "arsiv" / espn_istatistik.DOSYA.name
     espn_arsiv = espn_istatistik.Arsiv.yukle(espn_yol) if espn_yol.is_file() else None
@@ -664,7 +666,11 @@ def build_auto_research(
 
         # matches.csv dışındaki ligler (ve korner/kart/faul) için ESPN maç özeti arşivi; yalnız maç gününden önceki maçlar
         if espn_arsiv is not None and ("korner_kart_faul" not in heads or "lig_istatistik" not in heads):
-            ek = espn_istatistik.arastirma_basliklari(espn_arsiv, m.home, m.away, archive_day)
+            kapsam = espn_lig.mac_kapsami(getattr(m, "nesine_lig", None), m.league, (lig_adlari or {}).get(m.key))
+            if kapsam is None and h_arc and a_arc and not supplemental and (k := espn_lig.mac_kapsami(div)):
+                # Lig yazmıyor ama iki takım da aynı ülkenin arşivinde: ülke belli, yarışma (lig mi kupa mı) değil.
+                kapsam = espn_lig.Kapsam(k.grup)
+            ek = espn_istatistik.arastirma_basliklari(espn_arsiv, m.home, m.away, archive_day, kapsam)
             for k, v in ek.items():
                 heads.setdefault(k, v)
             if ek:

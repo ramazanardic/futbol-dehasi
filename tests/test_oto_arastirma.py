@@ -115,6 +115,52 @@ def test_st_oto_arastirma_preserves_existing_values(tmp_path, monkeypatch):
     assert saved["maclar"][0]["arastirma"]["fikstur"] == "3 gün önce maç"
 
 
+def test_st_oto_arastirma_keeps_explicit_not_found(tmp_path, monkeypatch):
+    """Araştırmacının bilerek yazdığı "bulunamadı" sonraki çalıştırmada doldurulmaz; boş başlık doldurulur."""
+    monkeypatch.setattr(OA, "_fetch_espn_scoreboard", lambda *_: [])
+    now = dt.datetime(2026, 12, 24, 3, tzinfo=dt.timezone.utc)
+    ctx = G.Ctx(args=G.build_parser().parse_args(["--git-yok", "--cikti", str(tmp_path)]), now=now, day=now.date())
+    ctx.extra["bulten"] = [{"code": 1, "home": "Alfa", "away": "Beta", "league": "Mısır Premier Lig",
+                           "kickoff_utc": "2026-12-24T15:00:00Z", "odds": {"MS 1": 1.5}}]
+    tpl = G.research_template(ctx)
+    yazilan = {"korner_kart_faul": "bulunamadı", "lig_istatistik": "Bulunamadı.", "hakem": "doğrulanamadı", "form": " "}
+    tpl["maclar"][0]["arastirma"].update(yazilan)
+    (tmp_path / "arastirma.json").write_text(json.dumps(tpl, ensure_ascii=False), encoding="utf-8")
+    key = G._research_fixtures(ctx)[0].key
+    monkeypatch.setattr(OA, "build_auto_research", lambda *a, **k: (
+        {key: {"arastirma": dict.fromkeys(yazilan, "OTOMATİK"), "kaynaklar": []}}, {}))
+    assert "1 başlık otomatik dolduruldu" in G.st_oto_arastirma(ctx)
+    ar = json.loads((tmp_path / "arastirma.json").read_text(encoding="utf-8"))["maclar"][0]["arastirma"]
+    assert {k: ar[k] for k in yazilan} == {**yazilan, "form": "OTOMATİK"}
+
+
+def test_espn_archive_headings_are_checked_against_match_league(tmp_path):
+    from quantfoot.data import espn_istatistik as E
+
+    def rows(team, code, n=20):
+        return [{"olay": f"{team}{code}{i}", "tarih": f"2026-11-{i + 1:02d}", "saat_utc": "18:00", "lig_kodu": code,
+                 "lig": code, "ev": team, "dep": f"Rakip {i}", "ev_gol": 1, "dep_gol": 0, "ev_sut": 9, "dep_sut": 5,
+                 "ev_korner": 5, "dep_korner": 4} for i in range(n)]
+
+    data = _make_archive(tmp_path)
+    E.yaz(rows("Al Ittihad", "ksa.1") + rows("Goztepe", "tur.1") + rows("Arsenal", "eng.1") + rows("Arsenal", "arg.3"),
+          data / "arsiv" / E.DOSYA.name)
+    now = dt.datetime(2026, 12, 24, 3, tzinfo=dt.timezone.utc)
+
+    def bul(home, away, nesine_lig=None, **kw):
+        m = SimpleNamespace(key="m", home=home, away=away, league=None, nesine_lig=nesine_lig, korner_kart={}, eksikler={})
+        return OA.build_auto_research([m], now.date(), now, data_root=data, allow_network=False, engine_groups={}, **kw)[0]["m"]
+
+    misir = bul("El-Ittihad", "Modern Sport FC", "Mısır Premier Lig")
+    assert not {"korner_kart_faul", "lig_istatistik"} & set(misir["arastirma"]) and not misir["kaynaklar"]
+    goz = bul("Göztepe", "Bilinmeyen", "Türkiye Süper Ligi")["arastirma"]
+    assert "Goztepe son 10" in goz["korner_kart_faul"] and goz["lig_istatistik"].startswith("tur.1")
+    assert "korner_kart_faul" not in bul("Göztepe", "Bilinmeyen")["arastirma"]  # lig bilinmiyor
+    assert "Goztepe" in bul("Göztepe", "Bilinmeyen", lig_adlari={"m": "Türkiye Süper Ligi"})["arastirma"]["korner_kart_faul"]
+    # Lig yazmıyor ama iki takım da İngiltere arşivinde: ülke bilinir
+    assert "Arsenal son 10" in bul("Arsenal", "Chelsea")["arastirma"]["korner_kart_faul"]
+
+
 def test_resolve_teams_blocks_cross_country_false_matches():
     rows = [
         {"MatchDate": pd.Timestamp("2026-10-01"), "Division": "I1", "HomeTeam": "Parma", "AwayTeam": "Verona"},

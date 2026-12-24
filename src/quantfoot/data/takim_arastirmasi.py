@@ -15,6 +15,7 @@ from typing import Any
 
 from quantfoot.data import espn_istatistik as E
 from quantfoot.data import match_research as MR
+from quantfoot.data.espn_lig import Kapsam
 
 KAYNAK = "ESPN takım kadroları ve son maç özetleri (site.api.espn.com)"
 SON = 10
@@ -39,10 +40,10 @@ def arsiv() -> E.Arsiv | None:
         return _ARSIV[1]
 
 
-def _maclar(a: E.Arsiv, takim: str, gun: dt.date) -> list[dict[str, Any]]:
+def _maclar(a: E.Arsiv, takim: str, gun: dt.date, kapsam: Kapsam | None = None) -> list[dict[str, Any]]:
     """Takımın son maçları (yeniden eskiye), kendi gözünden: attığı/yediği ve ilk yarı attığı/yediği."""
     out = []
-    for r, yon in a.takimlar.get(takim, []):
+    for r, yon in a.maclar(takim, kapsam):
         if not (gun - dt.timedelta(days=365)).isoformat() <= r["tarih"] < gun.isoformat():
             continue
         diger = "dep" if yon == "ev" else "ev"
@@ -110,7 +111,7 @@ def _moral(ad: str, m: list[dict[str, Any]]) -> str | None:
     return None
 
 
-def yerel_basliklar(a: E.Arsiv, ev: str, dep: str, gun: dt.date) -> dict[str, str]:
+def yerel_basliklar(a: E.Arsiv, ev: str, dep: str, gun: dt.date, kapsam: Kapsam | None = None) -> dict[str, str]:
     """Ağ gerektirmeyen başlıklar."""
     parca: dict[str, list[str]] = {}
 
@@ -120,8 +121,8 @@ def yerel_basliklar(a: E.Arsiv, ev: str, dep: str, gun: dt.date) -> dict[str, st
 
     bulunan, lig_kodu = {}, None
     for ad, yer in ((ev, "ev"), (dep, "dep")):
-        t = a.takim_bul(ad)
-        m = _maclar(a, t, gun) if t else []
+        t = a.takim_bul(ad, kapsam)
+        m = _maclar(a, t, gun, kapsam) if t else []
         if not m:
             continue
         bulunan[yer] = (t, m)
@@ -196,7 +197,7 @@ def _takim_agdan(ad: str, takim: str, maclar: list[dict[str, Any]]) -> dict[str,
     return out
 
 
-def ag_basliklari(a: E.Arsiv, ev: str, dep: str, gun: dt.date) -> dict[str, str]:
+def ag_basliklari(a: E.Arsiv, ev: str, dep: str, gun: dt.date, kapsam: Kapsam | None = None) -> dict[str, str]:
     """Oyuncu, muhtemel eksik, puan durumu ve hedef. Bir takım düşerse öbürü yine yazılır."""
     global _AG_GUNU
     with _KILIT:
@@ -206,8 +207,8 @@ def ag_basliklari(a: E.Arsiv, ev: str, dep: str, gun: dt.date) -> dict[str, str]
             _AG_GUNU = gun
     parca: dict[str, list[str]] = {}
     for ad in (ev, dep):
-        t = a.takim_bul(ad)
-        m = _maclar(a, t, gun) if t else []
+        t = a.takim_bul(ad, kapsam)
+        m = _maclar(a, t, gun, kapsam) if t else []
         if not m or not _guncel(m, gun):
             continue
         try:
@@ -219,11 +220,12 @@ def ag_basliklari(a: E.Arsiv, ev: str, dep: str, gun: dt.date) -> dict[str, str]
     return {k: "; ".join(v) for k, v in parca.items()}
 
 
-def basliklar(ev: str, dep: str, gun: dt.date, *, ag: bool = True) -> dict[str, str]:
+def basliklar(ev: str, dep: str, gun: dt.date, *, ag: bool = True, kapsam: Kapsam | None = None) -> dict[str, str]:
+    """``kapsam`` (maçın ligi/ülkesi) biliniyorsa takım onunla doğrulanır; bilinmiyorsa yalnız ada bakılır."""
     a = None if E.kadin_mi("", "", ev, dep) else arsiv()
     if a is None:
         return {}
-    out = yerel_basliklar(a, ev, dep, gun)
-    for k, v in (ag_basliklari(a, ev, dep, gun) if ag else {}).items():
+    out = yerel_basliklar(a, ev, dep, gun, kapsam)
+    for k, v in (ag_basliklari(a, ev, dep, gun, kapsam) if ag else {}).items():
         out[k] = f"{v}; {out[k]}" if k in out else v
     return out

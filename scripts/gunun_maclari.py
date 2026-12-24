@@ -984,7 +984,8 @@ def research_field_status(entry: dict | None) -> dict[str, str]:
 def st_oto_arastirma(ctx: Ctx) -> str:
     """Yerel arşiv, FPL ve açık ESPN verisinden ``arastirma.json`` boş başlıklarını otomatik doldurur.
 
-    Mevcut (kullanıcı/yapay zekâ tarafından doldurulmuş) başlıkların veya bozuk JSON'un üzerine asla yazmaz.
+    Mevcut (kullanıcı/yapay zekâ tarafından doldurulmuş) başlıkların veya bozuk JSON'un üzerine asla yazmaz;
+    araştırmacının yazdığı "bulunamadı" da bir sonuçtur ve korunur.
     """
     matches = _research_fixtures(ctx)
     if not matches:
@@ -1019,7 +1020,7 @@ def st_oto_arastirma(ctx: Ctx) -> str:
         ar = entry.setdefault("arastirma", {k: "" for k in ARASTIRMA_BASLIKLARI})
         changed = False
         for k, val in auto.get("arastirma", {}).items():
-            if _research_found(val) and not _research_found(ar.get(k)):
+            if _research_found(val) and not _filled(ar.get(k)):
                 ar[k] = val
                 added_fields += 1
                 changed = True

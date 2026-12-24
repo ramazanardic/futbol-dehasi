@@ -31,6 +31,7 @@ Yeni bir modül eklediğinizde açıklamasını bu tabloya ekleyin. Depo denetim
 | [`quantfoot.data.espn_eslestir`](../src/quantfoot/data/espn_eslestir.py) | ESPN günlük maç listesi ve kayıtlı maçla eşleştirme (ileri kayıt sonuçları ve ilk 11 güncellemesi için). |
 | [`quantfoot.data.espn_goal_timeline`](../src/quantfoot/data/espn_goal_timeline.py) | Cross-check ESPN regulation half scores against observed goal events. |
 | [`quantfoot.data.espn_istatistik`](../src/quantfoot/data/espn_istatistik.py) | ESPN maç özetlerinden arşiv istatistiklerini toplar. |
+| [`quantfoot.data.espn_lig`](../src/quantfoot/data/espn_lig.py) | Maçın lig etiketini ESPN arşivindeki ülke ve lige bağlar; takım eşleşmesi bununla doğrulanır. |
 | [`quantfoot.data.espn_prior_features`](../src/quantfoot/data/espn_prior_features.py) | Verified regulation player facts and optional reconciled half shots from ESPN. |
 | [`quantfoot.data.ev_toplama`](../src/quantfoot/data/ev_toplama.py) | Yerel Nesine sonuçlarını ve kapanış teyitlerini işler. |
 | [`quantfoot.data.fixture_identity`](../src/quantfoot/data/fixture_identity.py) | Provider aliases and kickoff tolerance for fixture matching. |
