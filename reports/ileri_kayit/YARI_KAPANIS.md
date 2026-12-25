@@ -6,7 +6,7 @@ Satırlar motorun o Nesine kaydındaki beklenen değerine (EV) göre ayrılır. 
 
 | Pazar | Motor EV | Seçim | Maç | Ort. CLV | CLV > 0 payı |
 |---|---|---:|---:|---:|---:|
-| İY | EV ≤ 0 | 708 | 236 | −%18.10 ±0.22 | %0.3 |
+| İY | EV ≤ 0 | 711 | 237 | −%18.10 ±0.22 | %0.3 |
 | İY/MS | EV ≤ 0 | 1404 | 156 | −%27.07 ±0.42 | %0.1 |
 | İY 0.5 | EV ≤ 0 | 556 | 278 | −%19.47 ±0.23 | %0.0 |
 | İY 1.5 | EV ≤ 0 | 760 | 380 | −%19.12 ±0.17 | %0.1 |
