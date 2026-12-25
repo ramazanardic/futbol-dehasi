@@ -131,7 +131,7 @@ MS, KG ve 2.5 pazarları Kapanış motorundan, 5.5 ve yarı pazarları Yarı mot
 
 Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç durumu göstermez. Saatler TSİ, maç kimliğindeki tarih ve saat UTC olabilir.
 
-<details><summary>MS 1 • 25 aday</summary>
+<details><summary>MS 1 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -148,7 +148,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>MS X • 25 aday</summary>
+<details><summary>MS X • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -157,15 +157,15 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612251230-proxy-work-club-el-dakhleya-sc | 25.12 06.26 | 15.30 | %33.8 | Eksik |
 | 4 | 202612251400-al-ramtha-al-wehdat | 25.12 09.37 | 17.00 | %32.2 | Eksik |
 | 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %32.0 | Eksik |
-| 6 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %31.7 | Eksik |
-| 7 | 202612251230-delta-united-el-mansoura | 25.12 06.26 | 15.30 | %29.6 | Eksik |
-| 8 | 202612251200-hapoel-jerusalem-hapoel-haifa | 25.12 09.37 | 15.00 | %27.0 | Eksik |
-| 9 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %26.4 | Eksik |
-| 10 | 202612251250-al-arabi-umm-al-quwain-forte-virtus-fc | 25.12 08.37 | 15.50 | %26.2 | Eksik |
+| 6 | 202612251230-delta-united-el-mansoura | 25.12 06.26 | 15.30 | %29.6 | Eksik |
+| 7 | 202612251200-hapoel-jerusalem-hapoel-haifa | 25.12 09.37 | 15.00 | %27.0 | Eksik |
+| 8 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %26.4 | Eksik |
+| 9 | 202612251250-al-arabi-umm-al-quwain-forte-virtus-fc | 25.12 08.37 | 15.50 | %26.2 | Eksik |
+| 10 | 202612251230-dayrout-tersana-sc | 25.12 06.26 | 15.30 | %25.9 | Eksik |
 
 </details>
 
-<details><summary>MS 2 • 25 aday</summary>
+<details><summary>MS 2 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -182,7 +182,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>2.5 Üst • 6 aday</summary>
+<details><summary>2.5 Üst • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -190,25 +190,23 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 2 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %58.8 | Eksik |
 | 3 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %57.0 | Eksik |
 | 4 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %47.2 | Eksik |
-| 5 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %40.5 | Eksik |
-| 6 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %40.1 | Eksik |
+| 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %40.1 | Eksik |
 
 </details>
 
-<details><summary>KG Var • 6 aday</summary>
+<details><summary>KG Var • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %61.4 | Eksik |
 | 2 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %59.2 | Eksik |
 | 3 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %50.6 | Eksik |
-| 4 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %49.7 | Eksik |
-| 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %49.5 | Eksik |
-| 6 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %48.0 | Eksik |
+| 4 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %49.5 | Eksik |
+| 5 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %48.0 | Eksik |
 
 </details>
 
-<details><summary>2.5 Üst &amp; KG Var • 6 aday</summary>
+<details><summary>2.5 Üst &amp; KG Var • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -216,12 +214,11 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 2 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %48.1 | Eksik |
 | 3 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %42.1 | Eksik |
 | 4 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %37.9 | Eksik |
-| 5 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %34.5 | Eksik |
-| 6 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %34.1 | Eksik |
+| 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %34.1 | Eksik |
 
 </details>
 
-<details><summary>MS 1 &amp; 2.5 Üst • 6 aday</summary>
+<details><summary>MS 1 &amp; 2.5 Üst • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -229,38 +226,35 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 2 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %30.7 | Eksik |
 | 3 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %30.6 | Eksik |
 | 4 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %21.2 | Eksik |
-| 5 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %17.4 | Eksik |
-| 6 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %17.0 | Eksik |
+| 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %17.0 | Eksik |
 
 </details>
 
-<details><summary>MS X &amp; 2.5 Üst • 6 aday</summary>
+<details><summary>MS X &amp; 2.5 Üst • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %8.9 | Eksik |
 | 2 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %8.0 | Eksik |
-| 3 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %6.0 | Eksik |
-| 4 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %6.0 | Eksik |
-| 5 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %5.9 | Eksik |
-| 6 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %3.6 | Eksik |
+| 3 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %6.0 | Eksik |
+| 4 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %5.9 | Eksik |
+| 5 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %3.6 | Eksik |
 
 </details>
 
-<details><summary>MS 2 &amp; 2.5 Üst • 6 aday</summary>
+<details><summary>MS 2 &amp; 2.5 Üst • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %28.6 | Eksik |
 | 2 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %18.4 | Eksik |
 | 3 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %17.1 | Eksik |
-| 4 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %17.0 | Eksik |
-| 5 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %10.6 | Eksik |
-| 6 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %3.9 | Eksik |
+| 4 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %10.6 | Eksik |
+| 5 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %3.9 | Eksik |
 
 </details>
 
-<details><summary>İY 1 • 25 aday</summary>
+<details><summary>İY 1 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -277,7 +271,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY X • 25 aday</summary>
+<details><summary>İY X • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -287,14 +281,14 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 4 | 202612251400-al-ramtha-al-wehdat | 25.12 09.37 | 17.00 | %47.6 | Eksik |
 | 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %46.6 | Eksik |
 | 6 | 202612251230-delta-united-el-mansoura | 25.12 06.26 | 15.30 | %46.6 | Eksik |
-| 7 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %46.4 | Eksik |
-| 8 | 202612251230-dayrout-tersana-sc | 25.12 06.26 | 15.30 | %46.0 | Eksik |
-| 9 | 202612251300-stade-tunisien-js-omrane | 25.12 06.26 | 16.00 | %43.2 | Eksik |
-| 10 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %42.2 | Eksik |
+| 7 | 202612251230-dayrout-tersana-sc | 25.12 06.26 | 15.30 | %46.0 | Eksik |
+| 8 | 202612251300-stade-tunisien-js-omrane | 25.12 06.26 | 16.00 | %43.2 | Eksik |
+| 9 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %42.2 | Eksik |
+| 10 | 202612251200-chainat-hornbill-police-tero-f-c | 25.12 10.53 | 15.00 | %41.3 | Eksik |
 
 </details>
 
-<details><summary>İY 2 • 25 aday</summary>
+<details><summary>İY 2 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -311,7 +305,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY 1.5 Üst • 6 aday</summary>
+<details><summary>İY 1.5 Üst • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -319,12 +313,11 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 2 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %39.2 | Eksik |
 | 3 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %37.9 | Eksik |
 | 4 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %31.4 | Eksik |
-| 5 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %27.1 | Eksik |
-| 6 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %26.9 | Eksik |
+| 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %26.9 | Eksik |
 
 </details>
 
-<details><summary>İY KG Var • 6 aday</summary>
+<details><summary>İY KG Var • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -332,12 +325,11 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 2 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %22.8 | Eksik |
 | 3 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %19.3 | Eksik |
 | 4 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %17.8 | Eksik |
-| 5 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %16.6 | Eksik |
-| 6 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %16.4 | Eksik |
+| 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %16.4 | Eksik |
 
 </details>
 
-<details><summary>İki Yarıda KG Var • 6 aday</summary>
+<details><summary>İki Yarıda KG Var • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -345,12 +337,11 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 2 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %7.2 | Eksik |
 | 3 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %4.8 | Eksik |
 | 4 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %4.4 | Eksik |
-| 5 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %3.8 | Eksik |
-| 6 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %3.7 | Eksik |
+| 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %3.7 | Eksik |
 
 </details>
 
-<details><summary>5.5 Üst • 6 aday</summary>
+<details><summary>5.5 Üst • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -358,12 +349,11 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 2 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %8.3 | Eksik |
 | 3 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %7.6 | Eksik |
 | 4 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %4.3 | Eksik |
-| 5 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %2.8 | Eksik |
-| 6 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %2.8 | Eksik |
+| 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %2.8 | Eksik |
 
 </details>
 
-<details><summary>İY 1 &amp; İY 1.5 Üst • 6 aday</summary>
+<details><summary>İY 1 &amp; İY 1.5 Üst • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -371,38 +361,35 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 2 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %15.7 | Eksik |
 | 3 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %15.3 | Eksik |
 | 4 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %11.3 | Eksik |
-| 5 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %8.5 | Eksik |
-| 6 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %8.3 | Eksik |
+| 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %8.3 | Eksik |
 
 </details>
 
-<details><summary>İY X &amp; İY 1.5 Üst • 6 aday</summary>
+<details><summary>İY X &amp; İY 1.5 Üst • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %13.4 | Eksik |
 | 2 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %12.8 | Eksik |
 | 3 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %10.7 | Eksik |
-| 4 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %10.6 | Eksik |
-| 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %10.6 | Eksik |
-| 6 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %9.3 | Eksik |
+| 4 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %10.6 | Eksik |
+| 5 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %9.3 | Eksik |
 
 </details>
 
-<details><summary>İY 2 &amp; İY 1.5 Üst • 6 aday</summary>
+<details><summary>İY 2 &amp; İY 1.5 Üst • 5 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %14.5 | Eksik |
 | 2 | 202612251535-shabab-al-ahli-dubai-al-wahda-fc | 25.12 06.37 | 18.35 | %9.4 | Eksik |
 | 3 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %8.0 | Eksik |
-| 4 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %8.0 | Eksik |
-| 5 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %5.4 | Eksik |
-| 6 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %2.8 | Eksik |
+| 4 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %5.4 | Eksik |
+| 5 | 202612251250-al-jazira-al-dhafra-ssc | 25.12 06.26 | 15.50 | %2.8 | Eksik |
 
 </details>
 
-<details><summary>İY/MS 1/1 • 25 aday</summary>
+<details><summary>İY/MS 1/1 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -419,24 +406,24 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY/MS 1/0 • 25 aday</summary>
+<details><summary>İY/MS 1/0 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612251500-manama-club-al-najma | 25.12 10.53 | 18.00 | %6.1 | Eksik |
 | 2 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %6.0 | Eksik |
-| 3 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %6.0 | Eksik |
-| 4 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %6.0 | Eksik |
-| 5 | 202612251200-hapoel-jerusalem-hapoel-haifa | 25.12 09.37 | 15.00 | %5.9 | Eksik |
-| 6 | 202612251300-club-athletic-bizertin-sa-sakiet-eddaier | 25.12 08.37 | 16.00 | %5.9 | Eksik |
-| 7 | 202612251230-el-seka-elhadeed-pharco-fc | 25.12 06.26 | 15.30 | %5.8 | Eksik |
-| 8 | 202612251250-al-arabi-umm-al-quwain-forte-virtus-fc | 25.12 08.37 | 15.50 | %5.8 | Eksik |
-| 9 | 202612251230-proxy-work-club-el-dakhleya-sc | 25.12 06.26 | 15.30 | %5.8 | Eksik |
-| 10 | 202612251200-hapoel-kfar-shelem-hapoel-afula | 25.12 09.37 | 15.00 | %5.8 | Eksik |
+| 3 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %6.0 | Eksik |
+| 4 | 202612251200-hapoel-jerusalem-hapoel-haifa | 25.12 09.37 | 15.00 | %5.9 | Eksik |
+| 5 | 202612251300-club-athletic-bizertin-sa-sakiet-eddaier | 25.12 08.37 | 16.00 | %5.9 | Eksik |
+| 6 | 202612251230-el-seka-elhadeed-pharco-fc | 25.12 06.26 | 15.30 | %5.8 | Eksik |
+| 7 | 202612251250-al-arabi-umm-al-quwain-forte-virtus-fc | 25.12 08.37 | 15.50 | %5.8 | Eksik |
+| 8 | 202612251230-proxy-work-club-el-dakhleya-sc | 25.12 06.26 | 15.30 | %5.8 | Eksik |
+| 9 | 202612251200-hapoel-kfar-shelem-hapoel-afula | 25.12 09.37 | 15.00 | %5.8 | Eksik |
+| 10 | 202612251400-al-ramtha-al-wehdat | 25.12 09.37 | 17.00 | %5.8 | Eksik |
 
 </details>
 
-<details><summary>İY/MS 1/2 • 25 aday</summary>
+<details><summary>İY/MS 1/2 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -453,7 +440,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY/MS 0/1 • 25 aday</summary>
+<details><summary>İY/MS 0/1 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -470,7 +457,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY/MS 0/0 • 25 aday</summary>
+<details><summary>İY/MS 0/0 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -479,15 +466,15 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612251230-proxy-work-club-el-dakhleya-sc | 25.12 06.26 | 15.30 | %22.4 | Eksik |
 | 4 | 202612251400-al-ramtha-al-wehdat | 25.12 09.37 | 17.00 | %20.8 | Eksik |
 | 5 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %20.2 | Eksik |
-| 6 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %19.9 | Eksik |
-| 7 | 202612251230-delta-united-el-mansoura | 25.12 06.26 | 15.30 | %19.3 | Eksik |
-| 8 | 202612251230-dayrout-tersana-sc | 25.12 06.26 | 15.30 | %18.2 | Eksik |
-| 9 | 202612251300-stade-tunisien-js-omrane | 25.12 06.26 | 16.00 | %16.8 | Eksik |
-| 10 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %16.1 | Eksik |
+| 6 | 202612251230-delta-united-el-mansoura | 25.12 06.26 | 15.30 | %19.3 | Eksik |
+| 7 | 202612251230-dayrout-tersana-sc | 25.12 06.26 | 15.30 | %18.2 | Eksik |
+| 8 | 202612251300-stade-tunisien-js-omrane | 25.12 06.26 | 16.00 | %16.8 | Eksik |
+| 9 | 202612251500-al-ittifaq-maqaba-aali-club | 25.12 10.53 | 18.00 | %16.1 | Eksik |
+| 10 | 202612251200-hapoel-jerusalem-hapoel-haifa | 25.12 09.37 | 15.00 | %15.4 | Eksik |
 
 </details>
 
-<details><summary>İY/MS 0/2 • 25 aday</summary>
+<details><summary>İY/MS 0/2 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -504,7 +491,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY/MS 2/1 • 25 aday</summary>
+<details><summary>İY/MS 2/1 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -521,24 +508,24 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY/MS 2/0 • 25 aday</summary>
+<details><summary>İY/MS 2/0 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612251500-manama-club-al-najma | 25.12 10.53 | 18.00 | %5.9 | Eksik |
 | 2 | 202612251600-kawkab-marrakech-fus-de-rabat | 25.12 11.53 | 19.00 | %5.8 | Eksik |
 | 3 | 202612251245-emirates-club-dubba-al-husun | 25.12 10.53 | 15.45 | %5.8 | Eksik |
-| 4 | 202612252000-kawkab-ac-fath-union-sport | 25.12 11.53 | 23.00 | %5.7 | Eksik |
-| 5 | 202612251200-hapoel-jerusalem-hapoel-haifa | 25.12 09.37 | 15.00 | %5.7 | Eksik |
-| 6 | 202612251300-club-athletic-bizertin-sa-sakiet-eddaier | 25.12 08.37 | 16.00 | %5.6 | Eksik |
-| 7 | 202612251250-al-arabi-umm-al-quwain-forte-virtus-fc | 25.12 08.37 | 15.50 | %5.6 | Eksik |
-| 8 | 202612251230-el-seka-elhadeed-pharco-fc | 25.12 06.26 | 15.30 | %5.6 | Eksik |
-| 9 | 202612251230-proxy-work-club-el-dakhleya-sc | 25.12 06.26 | 15.30 | %5.6 | Eksik |
-| 10 | 202612251200-hapoel-kfar-shelem-hapoel-afula | 25.12 09.37 | 15.00 | %5.6 | Eksik |
+| 4 | 202612251200-hapoel-jerusalem-hapoel-haifa | 25.12 09.37 | 15.00 | %5.7 | Eksik |
+| 5 | 202612251300-club-athletic-bizertin-sa-sakiet-eddaier | 25.12 08.37 | 16.00 | %5.6 | Eksik |
+| 6 | 202612251250-al-arabi-umm-al-quwain-forte-virtus-fc | 25.12 08.37 | 15.50 | %5.6 | Eksik |
+| 7 | 202612251230-el-seka-elhadeed-pharco-fc | 25.12 06.26 | 15.30 | %5.6 | Eksik |
+| 8 | 202612251230-proxy-work-club-el-dakhleya-sc | 25.12 06.26 | 15.30 | %5.6 | Eksik |
+| 9 | 202612251200-hapoel-kfar-shelem-hapoel-afula | 25.12 09.37 | 15.00 | %5.6 | Eksik |
+| 10 | 202612251400-al-ramtha-al-wehdat | 25.12 09.37 | 17.00 | %5.5 | Eksik |
 
 </details>
 
-<details><summary>İY/MS 2/2 • 25 aday</summary>
+<details><summary>İY/MS 2/2 • 24 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
