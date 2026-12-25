@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-25T03:26:49+00:00.
-Maç öncesi tahmin 1524, doğrulanmış sonuç 1425.
+Son kayıt turu (UTC) 2026-12-25T03:37:17+00:00.
+Maç öncesi tahmin 1525, doğrulanmış sonuç 1425.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0304 / +0.0297, 177 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1243; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1244; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + 3.5 Üst | 10.95 | 15.65 | +42.92% |
-| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + KG Yok | 7.70 | 10.80 | +40.26% |
-| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + 2.5 Üst | 5.51 | 7.55 | +37.02% |
-| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + 2.5 Alt | 9.09 | 12.30 | +35.31% |
-| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 | 3.57 | 4.83 | +35.29% |
-| 2026-12-24 | Al-Jazeera Amman – Al-Arabi Irbid | MS 2 | 2.47 | 3.34 | +35.22% |
-| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + 3.5 Alt | 5.02 | 6.74 | +34.26% |
-| 2026-12-24 | Keciörengücü – Kocaelispor | MS 1 + KG Var | 6.21 | 8.33 | +34.14% |
-| 2026-12-24 | Al-Kuwait – Al Fahaheel FC | MS 2 + KG Var | 11.55 | 7.71 | -33.25% |
-| 2026-12-24 | Al-Kuwait – Al Fahaheel FC | MS 2 + 1.5 Üst | 8.56 | 5.81 | -32.13% |
+| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | MS 2 | 7.13 | 7.40 | +3.79% |
+| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | İY 2 | 6.56 | 6.75 | +2.90% |
+| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | 2Y 2 | 5.98 | 6.15 | +2.84% |
+| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | MS X | 4.70 | 4.77 | +1.49% |
+| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | İY X | 2.41 | 2.43 | +0.83% |
+| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | 2Y 1 | 1.39 | 1.38 | -0.72% |
+| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | 2Y X | 2.76 | 2.78 | +0.72% |
+| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | İY 1 | 1.47 | 1.46 | -0.68% |
