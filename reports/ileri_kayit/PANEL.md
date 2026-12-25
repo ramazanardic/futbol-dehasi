@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-25T06:53:47+00:00.
-Maç öncesi tahmin 1536, doğrulanmış sonuç 1425.
+Son kayıt turu (UTC) 2026-12-25T07:53:23+00:00.
+Maç öncesi tahmin 1541, doğrulanmış sonuç 1425.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0304 / +0.0297, 177 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1255; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1260; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + KG Yok | 20.65 | 23.60 | +14.29% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 2.5 Alt | 21.85 | 24.85 | +13.73% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 3.5 Alt | 12.70 | 14.30 | +12.60% |
+| 2026-12-25 | Al-Ramtha – Al-Wehdat | Hnd(+1) 2 | 3.74 | 4.14 | +10.70% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + KG Var | 18.50 | 20.35 | +10.00% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 2.5 Üst | 17.15 | 18.85 | +9.91% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 1.5 Üst | 13.65 | 15.00 | +9.89% |
 | 2026-12-25 | Al Jazira – Al Dhafra SSC | 6+ Gol | 5.95 | 5.37 | -9.75% |
 | 2026-12-25 | Al Jazira – Al Dhafra SSC | MS X + KG Yok | 21.10 | 23.15 | +9.72% |
 | 2026-12-25 | Al Jazira – Al Dhafra SSC | 0-1 Gol | 5.08 | 5.51 | +8.46% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 2.5 Alt | 21.85 | 23.60 | +8.01% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + KG Yok | 20.65 | 22.30 | +7.99% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | 2.5 Alt + KG Yok | 2.75 | 2.94 | +6.91% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | 4.5 Üst | 2.95 | 2.75 | -6.78% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | 2.5 Alt | 2.27 | 2.41 | +6.17% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 1 + 2.5 Alt | 3.45 | 3.64 | +5.51% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 3.5 Alt | 12.70 | 13.40 | +5.51% |
