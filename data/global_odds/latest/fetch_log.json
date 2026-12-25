@@ -1,12 +1,12 @@
 {
- "started_utc": "2026-12-25T13:06:49+00:00",
+ "started_utc": "2026-12-25T13:36:50+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 8,
-  "smarkets_markets": 617,
+  "smarkets_markets": 616,
   "smarkets_contracts": 806,
-  "smarkets_markets_illiquid": 192,
-  "smarkets_references": 6,
+  "smarkets_markets_illiquid": 191,
+  "smarkets_references": 5,
   "smarkets_references_ah": 0,
   "matchbook_events": 130,
   "matchbook_references": 5,
@@ -15,7 +15,7 @@
   "polymarket_references": 2,
   "the_odds_api_references": 0,
   "references_total": 472,
-  "usable_refreshed": 13
+  "usable_refreshed": 12
  },
  "samples": {
   "smarkets_event": {
@@ -29,8 +29,8 @@
    "full_slug": "/sport/football/jordan-premier-league/2026/12/25/14-00/al-ramtha-vs-al-wehdat",
    "hidden": false,
    "id": "45514296",
-   "inplay_enabled": false,
-   "modified": "2026-12-25T12:57:38.076002Z",
+   "inplay_enabled": true,
+   "modified": "2026-12-25T13:36:12.707663Z",
    "name": "Al-Ramtha vs Al-Wehdat",
    "parent_id": "45469198",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -163,19 +163,19 @@
     "bids": [
      {
       "price": 5000,
-      "quantity": 2825561
+      "quantity": 511745
      },
      {
       "price": 4950,
       "quantity": 496975
      },
      {
-      "price": 4854,
-      "quantity": 487687
+      "price": 4762,
+      "quantity": 83646
      },
      {
-      "price": 4762,
-      "quantity": 7024146
+      "price": 4717,
+      "quantity": 7468800
      },
      {
       "price": 4132,
@@ -185,23 +185,23 @@
     "offers": [
      {
       "price": 5076,
-      "quantity": 2243957
+      "quantity": 494208
      },
      {
-      "price": 5181,
-      "quantity": 83646
+      "price": 5102,
+      "quantity": 1452300
+     },
+     {
+      "price": 5208,
+      "quantity": 6472600
      },
      {
       "price": 5236,
-      "quantity": 5872800
+      "quantity": 83646
      },
      {
       "price": 5291,
       "quantity": 1911233
-     },
-     {
-      "price": 5525,
-      "quantity": 2011173
      }
     ]
    }
@@ -1057,7 +1057,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-25T12:46:04.533Z",
+     "last-price-update-time": "2026-12-25T13:31:18.918Z",
      "event-id": 35189550179300002,
      "id": 35189550187300002,
      "market-id": 35189550185900002,
@@ -1070,7 +1070,7 @@
     {
      "prices": [
       {
-       "available-amount": 28.28236,
+       "available-amount": 157.26202,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.36,
@@ -1088,7 +1088,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-25T12:46:04.533Z",
+     "last-price-update-time": "2026-12-25T13:31:18.918Z",
      "event-id": 35189550179300002,
      "id": 35189550187501002,
      "market-id": 35189550185900002,
@@ -1117,14 +1117,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-25T13:07:25+00:00",
+  "last_seen_utc": "2026-12-25T13:37:27+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 49,
+  "allowance": 50,
   "remaining": 154,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -1138,6 +1138,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-25T13:07:25+00:00",
+ "finished_utc": "2026-12-25T13:37:27+00:00",
  "refresh_status": "published"
 }
