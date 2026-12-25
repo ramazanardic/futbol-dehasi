@@ -1,24 +1,24 @@
 {
- "started_utc": "2026-12-25T16:59:56+00:00",
+ "started_utc": "2026-12-25T19:40:40+00:00",
  "errors": [],
  "counts": {
   "fixtures.csv": 96,
   "new_league_fixtures.csv": 25,
-  "matchbook_events": 132,
-  "matchbook_references": 103,
-  "matchbook_references_ah": 74,
-  "polymarket_events": 947,
+  "matchbook_events": 131,
+  "matchbook_references": 106,
+  "matchbook_references_ah": 80,
+  "polymarket_events": 956,
   "polymarket_references": 158,
   "the_odds_api_references": 0,
   "smarkets_events": 210,
-  "smarkets_markets": 19747,
-  "smarkets_contracts": 13186,
-  "smarkets_markets_illiquid": 3278,
-  "smarkets_references": 109,
-  "smarkets_references_ah": 24,
+  "smarkets_markets": 19861,
+  "smarkets_contracts": 13290,
+  "smarkets_markets_illiquid": 3289,
+  "smarkets_references": 111,
+  "smarkets_references_ah": 23,
   "usable_carried": 0,
-  "references_total": 490,
-  "usable_refreshed": 370,
+  "references_total": 495,
+  "usable_refreshed": 375,
   "season_2627_files": 22,
   "season_2627_rows": 3477,
   "new_league_files": 16,
@@ -1081,62 +1081,104 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35197952980700002,
-   "id": 35197954505900002,
+   "event-id": 35120376489500002,
+   "id": 35120377474400002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-25T17:00:00.000Z",
+   "start": "2026-12-26T08:40:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "+0.5/1.0",
+   "asian-handicap": "+0.0/0.5",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
+   "back-overround": 107.77778,
+   "lay-overround": 92.46376,
    "number-of-winners": 1,
    "runners": [
     {
-     "prices": [],
-     "last-price-update-time": "2026-12-25T09:49:38.863Z",
-     "event-id": 35197952980700002,
-     "id": 35197954510100002,
-     "market-id": 35197954505900002,
-     "name": "USM Alger (+0.5/1.0)",
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 503.24665,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.25,
+       "decimal-odds": 1.25,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 51.10605,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.38,
+       "decimal-odds": 1.38,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-25T19:37:30.824Z",
+     "event-id": 35120376489500002,
+     "id": 35120377476200002,
+     "market-id": 35120377474400002,
+     "name": "Western Sydney Wanderers (+0.0/0.5)",
      "status": "open",
-     "asian-handicap": "+0.5/1.0",
+     "asian-handicap": "+0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35197952984700002
+     "event-participant-id": 35120376492800002
     },
     {
-     "prices": [],
-     "last-price-update-time": "2026-12-25T09:49:38.863Z",
-     "event-id": 35197952980700002,
-     "id": 35197954510301002,
-     "market-id": 35197954505900002,
-     "name": "MC Alger (-0.5/1.0)",
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 39.08398,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 3.6,
+       "decimal-odds": 3.6,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 125.81166,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 5.0,
+       "decimal-odds": 5.0,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-25T19:37:30.824Z",
+     "event-id": 35120376489500002,
+     "id": 35120377476500002,
+     "market-id": 35120377474400002,
+     "name": "Newcastle United Jets (-0.0/0.5)",
      "status": "open",
-     "asian-handicap": "-0.5/1.0",
+     "asian-handicap": "-0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35197952985000002
+     "event-participant-id": 35120376493200002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 1338,
-   "total | Total": 768,
-   "total | 1st Half Total": 327,
-   "other | Match Result and Total Goals": 236,
-   "total | Away Team Total Goals": 117,
-   "total | Home Team Total Goals": 116,
-   "one_x_two | Match Odds": 110,
-   "both_to_score | Both Teams To Score": 110,
-   "correct_score | Correct Score": 110,
-   "other | Draw No Bet": 110,
-   "other | Double Chance": 110,
-   "other | Half-time Result": 110,
-   "half_time_full_time | Half Time/Full Time": 89,
-   "other | Match Result and Both Teams To Score": 86,
-   "other | Odd or Even Total": 86,
+   "handicap | Handicap": 1337,
+   "total | Total": 770,
+   "total | 1st Half Total": 328,
+   "other | Match Result and Total Goals": 240,
+   "total | Away Team Total Goals": 123,
+   "total | Home Team Total Goals": 122,
+   "one_x_two | Match Odds": 111,
+   "both_to_score | Both Teams To Score": 111,
+   "correct_score | Correct Score": 111,
+   "other | Draw No Bet": 111,
+   "other | Half-time Result": 111,
+   "other | Double Chance": 111,
+   "half_time_full_time | Half Time/Full Time": 91,
+   "other | Match Result and Both Teams To Score": 88,
+   "other | Odd or Even Total": 88,
    "correct_score | Half-time Correct Score": 20,
    "other | Home Team To Win To Nil": 12,
    "other | Away Team To Win To Nil": 12,
@@ -1157,33 +1199,29 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-22T10:46:40.895359Z",
-   "description": "",
+   "created": "2026-12-22T08:43:14.670198Z",
+   "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/algeria-ligue-professionnelle-1/2026/12/25/17-00/usm-alger-vs-mc-alger",
+   "full_slug": "/sport/football/indonesia-super-league/2026/12/26/08-30/java-united-fc-vs-dewa-united",
    "hidden": false,
-   "id": "45515681",
-   "inplay_enabled": true,
-   "modified": "2026-12-25T16:48:41.742432Z",
-   "name": "USM Alger vs MC Alger",
-   "parent_id": "41615151",
+   "id": "45515227",
+   "inplay_enabled": false,
+   "modified": "2026-12-25T15:40:25.588878Z",
+   "name": "Java United FC vs Dewa United",
+   "parent_id": "44550616",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "USM vs. MCA",
-   "slug": "usm-alger-vs-mc-alger",
-   "special_rules": "",
-   "start_date": "2026-12-25",
-   "start_datetime": "2026-12-25T17:00:00Z",
+   "short_name": "JAV vs. DEW",
+   "slug": "java-united-fc-vs-dewa-united",
+   "special_rules": null,
+   "start_date": "2026-12-26",
+   "start_datetime": "2026-12-26T08:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "city": "Algeria",
-    "country_code": "DZA",
-    "country_name": "Algeria",
-    "latitude": 36.8012538,
-    "longitude": 3.0457289,
-    "name": "Stade Omar Hamadi",
+    "country_code": "IDN",
+    "country_name": "Indonesia",
     "neutral": false
    }
   },
@@ -1234,7 +1272,7 @@
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 208,
    "DOUBLE_CHANCE | Double chance": 208,
    "WINNER_DNB | Draw No Bet": 208,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 184,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 185,
    "HALF_FULL | Half-time/full-time": 182,
    "SCORE_RANGE | Goal range": 182,
    "HIGHEST_SCORING_HALF | Highest scoring half": 182,
@@ -1251,34 +1289,34 @@
    "SECOND_HALF_ODD_EVEN | Second half odd or even score": 182,
    "BTTS_FIRST_HALF | Both teams to score in First Half": 182,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 182,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 171,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 171,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 171,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 170,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 172,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 172,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 172,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 171,
    "WINNER_AND_OVER | Winner and over/under 3.5": 161,
    "WINNER_AND_OVER | Winner and over/under 1.5": 158,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 127,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 128,
    "FIRST_HALF_EXACT_GOALS | First half exact goals": 126,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 126,
-   "EXACT_GOALS | Exact goals": 105,
-   "ANYTIME_GOALSCORER | Anytime goalscorer": 96,
-   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 96,
-   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 96,
+   "EXACT_GOALS | Exact goals": 106,
+   "ANYTIME_GOALSCORER | Anytime goalscorer": 97,
+   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 97,
+   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 97,
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 85,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 85,
    "WIN_MARGIN | Winning margin": 84,
    "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 84,
    "WHICH_TEAM_TO_SCORE | Which team to score": 84,
    "LAST_TEAM_TO_SCORE | Last team to score": 84,
    "NEXT_TEAM_TO_SCORE | Team to score first goal": 84,
    "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 84,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 83,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 83,
    "FIRST_GOALSCORER | First goalscorer": 75,
    "LAST_GOALSCORER | Last goalscorer": 75,
    "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 75,
    "CORNER_RANGE | Total corners in range": 74,
    "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Header": 68,
    "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Outside the Box": 68,
-   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 67
+   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 68
   },
   "smarkets_contract": {
    "competitor_id": 198360,
@@ -1301,38 +1339,42 @@
    "509741737": {
     "bids": [
      {
-      "price": 3472,
-      "quantity": 789353
+      "price": 3571,
+      "quantity": 2862338
      },
      {
-      "price": 3401,
-      "quantity": 8342900
+      "price": 3472,
+      "quantity": 384263
+     },
+     {
+      "price": 3448,
+      "quantity": 8285700
+     },
+     {
+      "price": 3356,
+      "quantity": 3000176
      },
      {
       "price": 3333,
-      "quantity": 22772
-     },
-     {
-      "price": 3175,
-      "quantity": 3149606
+      "quantity": 3000300
      }
     ],
     "offers": [
      {
       "price": 3704,
-      "quantity": 441492
+      "quantity": 294027
      },
      {
-      "price": 3759,
-      "quantity": 4630558
+      "price": 3788,
+      "quantity": 4599300
      },
      {
-      "price": 3846,
-      "quantity": 77699
+      "price": 3817,
+      "quantity": 40759
      },
      {
-      "price": 3906,
-      "quantity": 1640958
+      "price": 3937,
+      "quantity": 1649349
      }
     ]
    }
@@ -1340,14 +1382,14 @@
  },
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-25T17:00:38+00:00",
+  "last_seen_utc": "2026-12-25T19:41:22+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 52,
+  "allowance": 54,
   "remaining": 154,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -1361,6 +1403,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-25T17:02:50+00:00",
+ "finished_utc": "2026-12-25T19:43:36+00:00",
  "refresh_status": "published"
 }
