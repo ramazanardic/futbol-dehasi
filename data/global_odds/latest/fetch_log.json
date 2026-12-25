@@ -1,5 +1,5 @@
 {
- "started_utc": "2026-12-25T16:36:50+00:00",
+ "started_utc": "2026-12-25T16:42:42+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45515681",
    "inplay_enabled": true,
-   "modified": "2026-12-25T16:13:00.743443Z",
+   "modified": "2026-12-25T16:40:26.135248Z",
    "name": "USM Alger vs MC Alger",
    "parent_id": "41615151",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -1056,10 +1056,10 @@
    "other | Half-time Result": 1
   }
  },
- "mode": "light (8 h)",
+ "mode": "light (4 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-25T16:37:23+00:00",
+  "last_seen_utc": "2026-12-25T16:43:06+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -1080,6 +1080,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-25T16:37:23+00:00",
+ "finished_utc": "2026-12-25T16:43:08+00:00",
  "refresh_status": "published"
 }
