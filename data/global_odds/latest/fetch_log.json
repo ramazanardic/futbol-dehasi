@@ -1,50 +1,50 @@
 {
- "started_utc": "2026-12-25T13:36:50+00:00",
+ "started_utc": "2026-12-25T14:06:50+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 8,
-  "smarkets_markets": 616,
-  "smarkets_contracts": 806,
-  "smarkets_markets_illiquid": 191,
-  "smarkets_references": 5,
-  "smarkets_references_ah": 0,
-  "matchbook_events": 130,
-  "matchbook_references": 5,
-  "matchbook_references_ah": 4,
+  "smarkets_events": 7,
+  "smarkets_markets": 526,
+  "smarkets_contracts": 693,
+  "smarkets_markets_illiquid": 168,
+  "smarkets_references": 4,
+  "smarkets_references_ah": 1,
+  "matchbook_events": 126,
+  "matchbook_references": 4,
+  "matchbook_references_ah": 3,
   "polymarket_events": 12,
   "polymarket_references": 2,
   "the_odds_api_references": 0,
   "references_total": 472,
-  "usable_refreshed": 12
+  "usable_refreshed": 10
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-21T11:26:12.996363Z",
+   "created": "2026-12-21T11:06:26.573033Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/jordan-premier-league/2026/12/25/14-00/al-ramtha-vs-al-wehdat",
+   "full_slug": "/sport/football/bahrain-premier-league/2026/12/25/15-00/manama-club-vs-al-najma",
    "hidden": false,
-   "id": "45514296",
-   "inplay_enabled": true,
-   "modified": "2026-12-25T13:36:12.707663Z",
-   "name": "Al-Ramtha vs Al-Wehdat",
-   "parent_id": "45469198",
+   "id": "45514157",
+   "inplay_enabled": false,
+   "modified": "2026-12-25T14:06:38.063982Z",
+   "name": "Manama Club vs Al-Najma",
+   "parent_id": "41615497",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ALR vs. ALW",
-   "slug": "al-ramtha-vs-al-wehdat",
+   "short_name": "MAN vs. ALN",
+   "slug": "manama-club-vs-al-najma",
    "special_rules": "",
    "start_date": "2026-12-25",
-   "start_datetime": "2026-12-25T14:00:00Z",
+   "start_datetime": "2026-12-25T15:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "JOR",
-    "country_name": "Jordan",
+    "country_code": "BHR",
+    "country_name": "Bahrain",
     "neutral": false
    }
   },
@@ -80,55 +80,54 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 8,
-   "CORRECT_SCORE | Correct score": 8,
-   "BTTS | Both teams to score": 8,
-   "OVER_UNDER | Over/under 0.5": 8,
-   "OVER_UNDER | Over/under 1.5": 8,
-   "OVER_UNDER | Over/under 2.5": 8,
-   "OVER_UNDER | Over/under 3.5": 8,
-   "OVER_UNDER | Over/under 4.5": 8,
-   "OVER_UNDER | Over/under 5.5": 8,
-   "OVER_UNDER | Over/under 6.5": 8,
-   "WINNER_AND_BTTS | Winner and both teams to score": 8,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 8,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 8,
-   "DOUBLE_CHANCE | Double chance": 8,
-   "SCORE_RANGE | Goal range": 8,
-   "WINNER_DNB | Draw No Bet": 8,
-   "EXACT_GOALS | Exact goals": 8,
-   "ODD_EVEN | Odd or even score": 8,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 7,
-   "HALF_FULL | Half-time/full-time": 6,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 6,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 6,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 6,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 6,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 6,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 6,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 6,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 6,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 6,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 6,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 6,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 6,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 6,
+   "WINNER_3_WAY | Full-time result": 7,
+   "CORRECT_SCORE | Correct score": 7,
+   "BTTS | Both teams to score": 7,
+   "OVER_UNDER | Over/under 0.5": 7,
+   "OVER_UNDER | Over/under 1.5": 7,
+   "OVER_UNDER | Over/under 2.5": 7,
+   "OVER_UNDER | Over/under 3.5": 7,
+   "OVER_UNDER | Over/under 4.5": 7,
+   "OVER_UNDER | Over/under 5.5": 7,
+   "OVER_UNDER | Over/under 6.5": 7,
+   "WINNER_AND_BTTS | Winner and both teams to score": 7,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 7,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 7,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 7,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 7,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 7,
+   "DOUBLE_CHANCE | Double chance": 7,
+   "SCORE_RANGE | Goal range": 7,
+   "WINNER_DNB | Draw No Bet": 7,
+   "EXACT_GOALS | Exact goals": 7,
+   "ODD_EVEN | Odd or even score": 7,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 6,
+   "HALF_FULL | Half-time/full-time": 5,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 5,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 5,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 5,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 5,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 5,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 5,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 5,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 5,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 5,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 5,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 5,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 5,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 5,
    "ASIAN_HANDICAP | Asian Handicap Shabab Al-Ahli Dubai FC -2.0 / Al-Wahda Abu Dhabi +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Shabab Al-Ahli Dubai FC -1.5 / Al-Wahda Abu Dhabi +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Shabab Al-Ahli Dubai FC -1.0 / Al-Wahda Abu Dhabi +1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Shabab Al-Ahli Dubai FC -0.5 / Al-Wahda Abu Dhabi +0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Shabab Al-Ahli Dubai FC +0.5 / Al-Wahda Abu Dhabi -0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Shabab Al-Ahli Dubai FC +1.0 / Al-Wahda Abu Dhabi -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Shabab Al-Ahli Dubai FC +1.5 / Al-Wahda Abu Dhabi -1.5": 1,
    "HANDICAP_3_WAY | Handicap Shabab Al-Ahli Dubai FC -1.0 / Al-Wahda Abu Dhabi +1.0 (3-way)": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Shabab Al-Ahli Dubai FC -1.0 / Al-Wahda Abu Dhabi +1.0": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Shabab Al-Ahli Dubai FC -0.5 / Al-Wahda Abu Dhabi +0.5": 1,
@@ -139,7 +138,8 @@
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Shabab Al-Ahli Dubai FC +2.0 / Al-Wahda Abu Dhabi -2.0 (3-way)": 1,
    "HOME_TEAM_OVER_UNDER | Shabab Al-Ahli Dubai FC over/under 0.5 goals": 1,
    "HOME_TEAM_OVER_UNDER | Shabab Al-Ahli Dubai FC over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Shabab Al-Ahli Dubai FC over/under 2.5 goals": 1
+   "HOME_TEAM_OVER_UNDER | Shabab Al-Ahli Dubai FC over/under 2.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Shabab Al-Ahli Dubai FC over/under 3.5 goals": 1
   },
   "smarkets_contract": {
    "competitor_id": 185452,
@@ -162,46 +162,42 @@
    "512900064": {
     "bids": [
      {
-      "price": 5000,
-      "quantity": 511745
+      "price": 5128,
+      "quantity": 383979
      },
      {
-      "price": 4950,
-      "quantity": 496975
+      "price": 4854,
+      "quantity": 6273500
      },
      {
       "price": 4762,
       "quantity": 83646
      },
      {
-      "price": 4717,
-      "quantity": 7468800
+      "price": 4310,
+      "quantity": 2088167
      },
      {
-      "price": 4132,
-      "quantity": 2178121
+      "price": 4032,
+      "quantity": 2232142
      }
     ],
     "offers": [
      {
-      "price": 5076,
-      "quantity": 494208
+      "price": 5181,
+      "quantity": 270097
      },
      {
-      "price": 5102,
-      "quantity": 1452300
+      "price": 5319,
+      "quantity": 6792546
      },
      {
-      "price": 5208,
-      "quantity": 6472600
+      "price": 5495,
+      "quantity": 1997780
      },
      {
-      "price": 5236,
-      "quantity": 83646
-     },
-     {
-      "price": 5291,
-      "quantity": 1911233
+      "price": 5525,
+      "quantity": 2011173
      }
     ]
    }
@@ -1020,11 +1016,11 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35189550179300002,
-   "id": 35189550185900002,
+   "event-id": 35189442148300002,
+   "id": 35189442413700002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-25T14:00:00.000Z",
+   "start": "2026-12-25T15:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
@@ -1032,92 +1028,91 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 110.56646,
-   "lay-overround": 89.55974,
+   "back-overround": 104.70809,
+   "lay-overround": 95.28688,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 30.09878,
+       "available-amount": 123.26173,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.7,
-       "decimal-odds": 2.7,
+       "odds": 1.49,
+       "decimal-odds": 1.49,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 5.11666,
+       "available-amount": 68.61519,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.75,
-       "decimal-odds": 3.75,
+       "odds": 1.6,
+       "decimal-odds": 1.6,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-25T13:31:18.918Z",
-     "event-id": 35189550179300002,
-     "id": 35189550187300002,
-     "market-id": 35189550185900002,
-     "name": "Al-Ramtha (-0.0/0.5)",
+     "last-price-update-time": "2026-12-25T14:04:18.519Z",
+     "event-id": 35189442148300002,
+     "id": 35189442415400002,
+     "market-id": 35189442413700002,
+     "name": "Al-Ittifaq Maqaba (-0.0/0.5)",
      "status": "open",
      "asian-handicap": "-0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35189550184800002
+     "event-participant-id": 35189442151700002
     },
     {
      "prices": [
       {
-       "available-amount": 157.26202,
+       "available-amount": 41.16911,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.36,
-       "decimal-odds": 1.36,
+       "odds": 2.66,
+       "decimal-odds": 2.66,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 102.33457,
+       "available-amount": 120.77552,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.59,
-       "decimal-odds": 1.59,
+       "odds": 3.05,
+       "decimal-odds": 3.05,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-25T13:31:18.918Z",
-     "event-id": 35189550179300002,
-     "id": 35189550187501002,
-     "market-id": 35189550185900002,
-     "name": "Al-Wehdat (+0.0/0.5)",
+     "last-price-update-time": "2026-12-25T14:04:18.519Z",
+     "event-id": 35189442148300002,
+     "id": 35189442415601002,
+     "market-id": 35189442413700002,
+     "name": "Aali Club (+0.0/0.5)",
      "status": "open",
      "asian-handicap": "+0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35189550185200002
+     "event-participant-id": 35189442153000002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 92,
-   "total | Total": 47,
-   "total | 1st Half Total": 18,
-   "one_x_two | Match Odds": 6,
-   "both_to_score | Both Teams To Score": 6,
-   "correct_score | Correct Score": 6,
-   "other | Draw No Bet": 6,
-   "other | Double Chance": 6,
+   "handicap | Handicap": 76,
+   "total | Total": 39,
+   "total | 1st Half Total": 15,
+   "one_x_two | Match Odds": 5,
+   "both_to_score | Both Teams To Score": 5,
+   "correct_score | Correct Score": 5,
+   "other | Draw No Bet": 5,
+   "other | Double Chance": 5,
    "other | Half-time Result": 5,
-   "half_time_full_time | Half Time/Full Time": 2,
-   "other | Half Time Result": 1
+   "half_time_full_time | Half Time/Full Time": 2
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-25T13:37:27+00:00",
+  "last_seen_utc": "2026-12-25T14:07:28+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -1138,6 +1133,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-25T13:37:27+00:00",
+ "finished_utc": "2026-12-25T14:07:28+00:00",
  "refresh_status": "published"
 }
