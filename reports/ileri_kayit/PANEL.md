@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-25T11:10:15+00:00.
+Son kayıt turu (UTC) 2026-12-25T11:53:18+00:00.
 Maç öncesi tahmin 1546, doğrulanmış sonuç 1425.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-25 | Dayrout – Tersana SC | MS 1 | 6.35 | 4.45 | -29.92% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + KG Yok | 20.65 | 26.00 | +25.91% |
+| 2026-12-25 | Dayrout – Tersana SC | Hnd(+1) 2 | 2.22 | 2.77 | +24.77% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 2.5 Alt | 21.85 | 27.00 | +23.57% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 3.5 Alt | 12.70 | 15.65 | +23.23% |
 | 2026-12-25 | Al-Ittifaq Maqaba – Aali Club | Hnd(-1) 1 | 2.72 | 3.34 | +22.79% |
 | 2026-12-25 | Al-Ittifaq Maqaba – Aali Club | MS 1 + KG Yok | 2.54 | 3.10 | +22.05% |
+| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | MS 2 | 7.13 | 8.70 | +22.02% |
 | 2026-12-25 | Al-Ittifaq Maqaba – Aali Club | MS 2 + KG Var | 7.76 | 6.17 | -20.49% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + KG Yok | 20.65 | 24.85 | +20.34% |
 | 2026-12-25 | Al-Ittifaq Maqaba – Aali Club | 2.5 Üst + KG Yok | 7.71 | 9.18 | +19.07% |
-| 2026-12-25 | Al-Ittifaq Maqaba – Aali Club | MS 2 | 3.61 | 2.96 | -18.01% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 3.5 Alt | 12.70 | 14.95 | +17.72% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 2.5 Alt | 21.85 | 25.50 | +16.70% |
-| 2026-12-25 | Al-Ittifaq Maqaba – Aali Club | MS 1 | 1.56 | 1.82 | +16.67% |
-| 2026-12-25 | Al-Ittifaq Maqaba – Aali Club | MS 2 + KG Yok | 6.30 | 5.25 | -16.67% |
