@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-25T03:37:17+00:00.
-Maç öncesi tahmin 1525, doğrulanmış sonuç 1425.
+Son kayıt turu (UTC) 2026-12-25T04:36:58+00:00.
+Maç öncesi tahmin 1527, doğrulanmış sonuç 1425.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0304 / +0.0297, 177 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1244; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1246; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 110.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,11 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | MS 2 | 7.13 | 7.40 | +3.79% |
-| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | İY 2 | 6.56 | 6.75 | +2.90% |
-| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | 2Y 2 | 5.98 | 6.15 | +2.84% |
-| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | MS X | 4.70 | 4.77 | +1.49% |
-| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | İY X | 2.41 | 2.43 | +0.83% |
-| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | 2Y 1 | 1.39 | 1.38 | -0.72% |
-| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | 2Y X | 2.76 | 2.78 | +0.72% |
-| 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | İY 1 | 1.47 | 1.46 | -0.68% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | 6+ Gol | 5.95 | 5.37 | -9.75% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS X + KG Yok | 21.10 | 23.15 | +9.72% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | 0-1 Gol | 5.08 | 5.51 | +8.46% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 2.5 Alt | 21.85 | 23.60 | +8.01% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + KG Yok | 20.65 | 22.30 | +7.99% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | 2.5 Alt + KG Yok | 2.75 | 2.94 | +6.91% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | 4.5 Üst | 2.95 | 2.75 | -6.78% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | 2.5 Alt | 2.27 | 2.41 | +6.17% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 1 + 2.5 Alt | 3.45 | 3.64 | +5.51% |
+| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 3.5 Alt | 12.70 | 13.40 | +5.51% |
