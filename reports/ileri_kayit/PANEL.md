@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-25T14:09:15+00:00.
-Maç öncesi tahmin 1546, doğrulanmış sonuç 1430.
+Son kayıt turu (UTC) 2026-12-25T15:08:43+00:00.
+Maç öncesi tahmin 1546, doğrulanmış sonuç 1440.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-25 | Al Tadamun – Al-Shabab Club | MS 1 | 5.38 | 7.13 | +32.53% |
 | 2026-12-25 | Dayrout – Tersana SC | MS 1 | 6.35 | 4.60 | -27.56% |
 | 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + KG Yok | 20.65 | 26.00 | +25.91% |
 | 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 2.5 Alt | 21.85 | 27.00 | +23.57% |
 | 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 3.5 Alt | 12.70 | 15.65 | +23.23% |
 | 2026-12-25 | Cong An Ha Noi – Bac Ninh FC | MS 2 | 7.13 | 8.70 | +22.02% |
 | 2026-12-25 | Dayrout – Tersana SC | Hnd(+1) 2 | 2.22 | 2.70 | +21.62% |
+| 2026-12-25 | Al Tadamun – Al-Shabab Club | MS X | 3.91 | 4.67 | +19.44% |
 | 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 2.5 Üst | 17.15 | 20.30 | +18.37% |
 | 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + KG Var | 18.50 | 21.85 | +18.11% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS 2 + 1.5 Üst | 13.65 | 16.10 | +17.95% |
-| 2026-12-25 | Al Jazira – Al Dhafra SSC | MS X + KG Yok | 21.10 | 24.85 | +17.77% |
