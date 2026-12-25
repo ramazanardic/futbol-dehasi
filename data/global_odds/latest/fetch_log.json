@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-25T10:21:08+00:00",
+ "started_utc": "2026-12-25T10:51:08+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 26,
-  "smarkets_markets": 1863,
+  "smarkets_markets": 1864,
   "smarkets_contracts": 2495,
-  "smarkets_markets_illiquid": 619,
-  "smarkets_references": 24,
+  "smarkets_markets_illiquid": 624,
+  "smarkets_references": 23,
   "smarkets_references_ah": 1,
-  "matchbook_events": 128,
+  "matchbook_events": 127,
   "matchbook_references": 12,
   "matchbook_references_ah": 11,
   "polymarket_events": 12,
   "polymarket_references": 2,
   "the_odds_api_references": 0,
   "references_total": 466,
-  "usable_refreshed": 38
+  "usable_refreshed": 37
  },
  "samples": {
   "smarkets_event": {
@@ -162,34 +162,26 @@
    "512855895": {
     "bids": [
      {
+      "price": 8403,
+      "quantity": 10950
+     },
+     {
       "price": 8333,
-      "quantity": 414243
+      "quantity": 12299016
      },
      {
       "price": 8264,
-      "quantity": 10393799
-     },
-     {
-      "price": 8197,
-      "quantity": 48779
-     },
-     {
-      "price": 7519,
-      "quantity": 56979
+      "quantity": 925121
      }
     ],
     "offers": [
      {
-      "price": 8475,
-      "quantity": 2356495
-     },
-     {
       "price": 8547,
-      "quantity": 83646
+      "quantity": 293597
      },
      {
-      "price": 8621,
-      "quantity": 21370833
+      "price": 8696,
+      "quantity": 20235585
      }
     ]
    }
@@ -1089,7 +1081,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 334,
+   "handicap | Handicap": 335,
    "total | Total": 164,
    "total | 1st Half Total": 63,
    "one_x_two | Match Odds": 21,
@@ -1106,7 +1098,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-25T10:21:48+00:00",
+  "last_seen_utc": "2026-12-25T10:51:48+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -1127,6 +1119,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-25T10:21:48+00:00",
+ "finished_utc": "2026-12-25T10:51:49+00:00",
  "refresh_status": "published"
 }
