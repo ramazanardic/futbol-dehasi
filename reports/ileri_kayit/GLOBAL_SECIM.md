@@ -1,14 +1,14 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 26.12 19:43 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 26.12 19:58 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
-- 11 seçim sonuçlandı, 6 tuttu (%54,5). Ortalama oran 1,59. Getiri -15,7% (± 48,7 puan), toplam -1,73 birim.
-- MS: 11 seçim, isabet %54,5, oran 1,59, getiri -15,7%.
+- 13 seçim sonuçlandı, 7 tuttu (%53,8). Ortalama oran 1,62. Getiri -14,9% (± 45,5 puan), toplam -1,94 birim.
+- MS: 13 seçim, isabet %53,8, oran 1,62, getiri -14,9%.
 - Örnek küçük: birkaç yüz seçim olmadan getiri şanstan ayrılmaz.
 - Arşiv beklentisi: 4414 seçim, isabet %64,1, oran 1,62, getiri +3,1% (± 2,3 puan).
-- Sonucu beklenen seçim: 2.
+- Sonucu beklenen seçim: 0.
 
 ## Önümüzdeki 24 saat
 
@@ -16,6 +16,8 @@ Güncelleme: 26.12 19:43 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 
 ## Son sonuçlananlar
 
+- 26.12 18:00 Ipswich - Brentford: MS 2 1,78, tutmadı
+- 26.12 18:00 Fulham - Brighton: MS 2 1,79, tuttu
 - 19.12 18:00 AFC Bournemouth - Coventry City FC: MS 1 1,46, tutmadı
 - 19.12 18:00 SK Beveren - KV Mechelen: MS 1 1,82, tutmadı
 - 19.12 17:30 Bayer Leverkusen - Eintracht Frankfurt: MS 1 1,47, tuttu

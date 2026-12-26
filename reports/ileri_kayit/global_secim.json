@@ -1,33 +1,33 @@
 {
- "uretim_utc": "2026-12-26T16:43:53+00:00",
+ "uretim_utc": "2026-12-26T16:58:32+00:00",
  "kural": {
   "min_olasilik": 0.55,
   "taban_oran": 1.3
  },
  "toplam": {
-  "secim": 11,
-  "tuttu": 6,
-  "isabet": 0.5455,
-  "oran": 1.592,
-  "getiri": -0.1573,
-  "aralik": 0.4869,
-  "kar_birim": -1.73
+  "secim": 13,
+  "tuttu": 7,
+  "isabet": 0.5385,
+  "oran": 1.622,
+  "getiri": -0.1492,
+  "aralik": 0.4546,
+  "kar_birim": -1.94
  },
  "pazar": {
   "MS": {
-   "secim": 11,
-   "tuttu": 6,
-   "isabet": 0.5455,
-   "oran": 1.592,
-   "getiri": -0.1573,
-   "aralik": 0.4869,
-   "kar_birim": -1.73
+   "secim": 13,
+   "tuttu": 7,
+   "isabet": 0.5385,
+   "oran": 1.622,
+   "getiri": -0.1492,
+   "aralik": 0.4546,
+   "kar_birim": -1.94
   },
   "2.5": {
    "secim": 0
   }
  },
- "sonuc_bekleyen": 2,
+ "sonuc_bekleyen": 0,
  "yakin": [],
  "son": [
   {
@@ -215,6 +215,40 @@
    "oran": 1.46,
    "pinnacle_oran": 1.42,
    "secim": "MS 1",
+   "tuttu": 0
+  },
+  {
+   "adil_p": 0.56552,
+   "away": "Brighton",
+   "buro": "onexbet",
+   "fark": 0.01228,
+   "fetched_utc": "2026-12-26T14:27:57+00:00",
+   "home": "Fulham",
+   "id": "202612261500-fulham-brighton",
+   "kayit_utc": "2026-12-26T14:30:05+00:00",
+   "kickoff_utc": "2026-12-26T15:00:00+00:00",
+   "kural": "p>=0.55, oran>=1.30, oran>adil",
+   "lig": "E0",
+   "oran": 1.79,
+   "pinnacle_oran": 1.74,
+   "secim": "MS 2",
+   "tuttu": 1
+  },
+  {
+   "adil_p": 0.57491,
+   "away": "Brentford",
+   "buro": "onexbet",
+   "fark": 0.02335,
+   "fetched_utc": "2026-12-26T14:27:57+00:00",
+   "home": "Ipswich",
+   "id": "202612261500-ipswich-brentford",
+   "kayit_utc": "2026-12-26T14:30:05+00:00",
+   "kickoff_utc": "2026-12-26T15:00:00+00:00",
+   "kural": "p>=0.55, oran>=1.30, oran>adil",
+   "lig": "E0",
+   "oran": 1.78,
+   "pinnacle_oran": 1.71,
+   "secim": "MS 2",
    "tuttu": 0
   }
  ],
