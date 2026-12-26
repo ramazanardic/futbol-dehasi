@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T22:42:51+00:00.
+Son kayıt turu (UTC) 2026-12-26T23:42:25+00:00.
 Maç öncesi tahmin 1694, doğrulanmış sonuç 1582.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 3.5 Üst | 8.75 | 9.48 | +8.34% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 1.5 Üst | 3.58 | 3.81 | +6.42% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 2.5 Üst | 4.45 | 4.73 | +6.29% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + KG Var | 5.16 | 5.45 | +5.62% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | MS 2 | 3.09 | 2.92 | -5.50% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + KG Yok | 3.38 | 3.20 | -5.33% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 | 2.84 | 2.99 | +5.28% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | Hnd(-1) 1 | 3.06 | 2.90 | -5.23% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | 2.5 Üst | 2.00 | 2.10 | +5.00% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + KG Yok | 5.78 | 6.06 | +4.84% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + KG Yok | 5.78 | 6.45 | +11.59% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + 3.5 Üst | 4.60 | 4.07 | -11.52% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 2.5 Alt | 7.04 | 7.79 | +10.65% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | Ev 2.5 Üst | 3.23 | 2.93 | -9.29% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | Hnd(-1) 1 | 3.06 | 2.78 | -9.15% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 3.5 Alt | 3.97 | 4.33 | +9.07% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + 2.5 Üst | 2.61 | 2.38 | -8.81% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | 6+ Gol | 10.10 | 9.22 | -8.71% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS X + KG Yok | 12.25 | 13.25 | +8.16% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 | 2.84 | 3.07 | +8.10% |
