@@ -1,14 +1,14 @@
 {
- "started_utc": "2026-12-26T03:38:02+00:00",
+ "started_utc": "2026-12-26T03:53:38+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 10,
   "smarkets_markets": 795,
   "smarkets_contracts": 1030,
-  "smarkets_markets_illiquid": 221,
+  "smarkets_markets_illiquid": 224,
   "smarkets_references": 3,
   "smarkets_references_ah": 2,
-  "matchbook_events": 172,
+  "matchbook_events": 173,
   "matchbook_references": 5,
   "matchbook_references_ah": 5,
   "polymarket_events": 69,
@@ -183,7 +183,7 @@
      },
      {
       "price": 5495,
-      "quantity": 7374300
+      "quantity": 7359200
      }
     ],
     "offers": [
@@ -1061,7 +1061,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-26T03:31:47.192Z",
+     "last-price-update-time": "2026-12-26T03:49:31.702Z",
      "event-id": 35198469595100002,
      "id": 35198471517401002,
      "market-id": 35198471513500002,
@@ -1074,11 +1074,11 @@
     {
      "prices": [
       {
-       "available-amount": 20.46777,
+       "available-amount": 20.88992,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.5,
-       "decimal-odds": 3.5,
+       "odds": 3.45,
+       "decimal-odds": 3.45,
        "side": "back",
        "exchange-type": "back-lay"
       },
@@ -1092,7 +1092,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-26T03:31:47.192Z",
+     "last-price-update-time": "2026-12-26T03:49:31.702Z",
      "event-id": 35198469595100002,
      "id": 35198471517700002,
      "market-id": 35198471513500002,
@@ -1125,7 +1125,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-26T03:38:31+00:00",
+  "last_seen_utc": "2026-12-26T03:54:16+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -1146,6 +1146,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-26T03:38:31+00:00",
+ "finished_utc": "2026-12-26T03:54:22+00:00",
  "refresh_status": "published"
 }
