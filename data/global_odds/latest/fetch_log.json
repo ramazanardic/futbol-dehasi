@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-26T03:08:00+00:00",
+ "started_utc": "2026-12-26T03:12:12+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 8,
-  "smarkets_markets": 667,
-  "smarkets_contracts": 853,
-  "smarkets_markets_illiquid": 194,
-  "smarkets_references": 4,
-  "smarkets_references_ah": 3,
+  "smarkets_events": 1,
+  "smarkets_markets": 85,
+  "smarkets_contracts": 111,
+  "smarkets_markets_illiquid": 21,
+  "smarkets_references": 1,
+  "smarkets_references_ah": 1,
   "matchbook_events": 170,
-  "matchbook_references": 4,
-  "matchbook_references_ah": 4,
-  "polymarket_events": 36,
-  "polymarket_references": 4,
+  "matchbook_references": 0,
+  "matchbook_references_ah": 0,
+  "polymarket_events": 0,
+  "polymarket_references": 0,
   "the_odds_api_references": 0,
   "references_total": 518,
-  "usable_refreshed": 12
+  "usable_refreshed": 1
  },
  "samples": {
   "smarkets_event": {
@@ -63,149 +63,125 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-13T11:17:16.180Z",
+   "created": "2026-12-24T07:00:06.294Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45500101",
+   "event_id": "45517919",
    "hidden": false,
-   "id": "185416454",
+   "id": "187628259",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": false,
+   "inplay_enabled": true,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-16T08:40:18.620Z",
+   "modified": "2026-12-24T08:37:16.858Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 8,
-   "CORRECT_SCORE | Correct score": 8,
-   "BTTS | Both teams to score": 8,
-   "OVER_UNDER | Over/under 0.5": 8,
-   "OVER_UNDER | Over/under 1.5": 8,
-   "OVER_UNDER | Over/under 2.5": 8,
-   "OVER_UNDER | Over/under 3.5": 8,
-   "OVER_UNDER | Over/under 4.5": 8,
-   "OVER_UNDER | Over/under 5.5": 8,
-   "OVER_UNDER | Over/under 6.5": 8,
-   "WINNER_AND_BTTS | Winner and both teams to score": 8,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 8,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 8,
-   "DOUBLE_CHANCE | Double chance": 8,
-   "SCORE_RANGE | Goal range": 8,
-   "WINNER_DNB | Draw No Bet": 8,
-   "EXACT_GOALS | Exact goals": 8,
-   "ODD_EVEN | Odd or even score": 8,
-   "HALF_FULL | Half-time/full-time": 7,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 7,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 7,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 7,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 7,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 7,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 7,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 7,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 7,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 7,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 7,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 7,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 7,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 7,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 7,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 7,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 7,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 7,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 7,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 7,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 6,
-   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -2.5 / Newcastle United Jets +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -2.0 / Newcastle United Jets +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -1.5 / Newcastle United Jets +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -1.0 / Newcastle United Jets +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -0.5 / Newcastle United Jets +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers +0.5 / Newcastle United Jets -0.5": 1,
-   "HANDICAP_3_WAY | Handicap Western Sydney Wanderers -2.0 / Newcastle United Jets +2.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Western Sydney Wanderers -1.0 / Newcastle United Jets +1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Western Sydney Wanderers +1.0 / Newcastle United Jets -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Western Sydney Wanderers +2.0 / Newcastle United Jets -2.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Western Sydney Wanderers -1.5 / Newcastle United Jets +1.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Western Sydney Wanderers -1.0 / Newcastle United Jets +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Western Sydney Wanderers -0.5 / Newcastle United Jets +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Western Sydney Wanderers +0.5 / Newcastle United Jets -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Western Sydney Wanderers -2.0 / Newcastle United Jets +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Western Sydney Wanderers -1.0 / Newcastle United Jets +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Western Sydney Wanderers +1.0 / Newcastle United Jets -1.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Western Sydney Wanderers over/under 0.5 goals": 1
+   "WINNER_3_WAY | Full-time result": 1,
+   "CORRECT_SCORE | Correct score": 1,
+   "BTTS | Both teams to score": 1,
+   "OVER_UNDER | Over/under 0.5": 1,
+   "OVER_UNDER | Over/under 1.5": 1,
+   "OVER_UNDER | Over/under 2.5": 1,
+   "OVER_UNDER | Over/under 3.5": 1,
+   "OVER_UNDER | Over/under 4.5": 1,
+   "OVER_UNDER | Over/under 5.5": 1,
+   "OVER_UNDER | Over/under 6.5": 1,
+   "TO_QUALIFY | To qualify": 1,
+   "METHOD_OF_QUALIFICATION | Method of qualification": 1,
+   "WINNER_AND_BTTS | Winner and both teams to score": 1,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 1,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 1,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 1,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 1,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -3.5 / Kowloon City +3.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -2.5 / Kowloon City +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -2.0 / Kowloon City +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -1.5 / Kowloon City +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -1.0 / Kowloon City +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -0.5 / Kowloon City +0.5": 1,
+   "DOUBLE_CHANCE | Double chance": 1,
+   "HALF_FULL | Half-time/full-time": 1,
+   "HANDICAP_3_WAY | Handicap Lee Man FC -2.0 / Kowloon City +2.0 (3-way)": 1,
+   "SCORE_RANGE | Goal range": 1,
+   "WINNER_DNB | Draw No Bet": 1,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 1,
+   "EXACT_GOALS | Exact goals": 1,
+   "ODD_EVEN | Odd or even score": 1,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Lee Man FC -2.0 / Kowloon City +2.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Lee Man FC -1.5 / Kowloon City +1.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Lee Man FC -1.0 / Kowloon City +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Lee Man FC -0.5 / Kowloon City +0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Lee Man FC -2.0 / Kowloon City +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Lee Man FC -1.0 / Kowloon City +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Lee Man FC +1.0 / Kowloon City -1.0 (3-way)": 1,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 1,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 1,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 1,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
+   "HOME_TEAM_OVER_UNDER | Lee Man FC over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Lee Man FC over/under 2.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Lee Man FC over/under 3.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Kowloon City over/under 0.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Kowloon City over/under 1.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Kowloon City over/under 2.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 202945,
+   "competitor_id": 2017679,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-13T11:17:16.231Z",
+   "created": "2026-12-24T07:00:06.334Z",
    "display_order": 0,
    "hidden": false,
-   "id": "510327499",
+   "id": "515790465",
    "info": {},
-   "market_id": "185416454",
-   "modified": "2026-12-13T11:17:16.231Z",
-   "name": "Western Sydney Wanderers",
+   "market_id": "187628259",
+   "modified": "2026-12-24T07:00:06.334Z",
+   "name": "Lee Man FC",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "510327499": {
+   "515790465": {
     "bids": [
      {
-      "price": 5650,
-      "quantity": 202831
-     },
-     {
-      "price": 5618,
-      "quantity": 203986
-     },
-     {
-      "price": 5587,
-      "quantity": 441518
-     },
-     {
-      "price": 5556,
-      "quantity": 1986411
-     },
-     {
-      "price": 5495,
-      "quantity": 7374300
+      "price": 8130,
+      "quantity": 1240991
      }
     ],
     "offers": [
      {
-      "price": 5714,
-      "quantity": 19857951
+      "price": 8403,
+      "quantity": 4889968
      },
      {
-      "price": 5747,
-      "quantity": 12502100
+      "price": 8547,
+      "quantity": 6663565
      },
      {
-      "price": 5780,
-      "quantity": 2352183
-     },
-     {
-      "price": 5814,
-      "quantity": 11534500
-     },
-     {
-      "price": 6061,
-      "quantity": 9460526
+      "price": 8621,
+      "quantity": 4155000
      }
     ]
    }
@@ -1022,110 +998,12 @@
     }
    ]
   },
-  "matchbook_handicap_market": {
-   "live": false,
-   "event-id": 35198469595100002,
-   "id": 35198471513500002,
-   "name": "Handicap",
-   "product": "EXCHANGE",
-   "start": "2026-12-26T08:30:00.000Z",
-   "status": "open",
-   "market-type": "handicap",
-   "type": "binary",
-   "handicap": 0,
-   "in-running-flag": false,
-   "allow-live-betting": false,
-   "volume": 0.0,
-   "back-overround": 107.77778,
-   "lay-overround": 92.46376,
-   "number-of-winners": 1,
-   "runners": [
-    {
-     "prices": [
-      {
-       "available-amount": 40.93448,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.25,
-       "decimal-odds": 1.25,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 5.11835,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.38,
-       "decimal-odds": 1.38,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-26T02:49:01.965Z",
-     "event-id": 35198469595100002,
-     "id": 35198471517401002,
-     "market-id": 35198471513500002,
-     "name": "Bali United +0.0",
-     "status": "open",
-     "handicap": 0,
-     "volume": 0.0,
-     "event-participant-id": 35198469599700002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 20.46681,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 3.5,
-       "decimal-odds": 3.5,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 10.23362,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 5.0,
-       "decimal-odds": 5.0,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-26T02:49:01.965Z",
-     "event-id": 35198469595100002,
-     "id": 35198471517700002,
-     "market-id": 35198471513500002,
-     "name": "Persebaya Surabaya -0.0",
-     "status": "open",
-     "handicap": 0,
-     "volume": 0.0,
-     "event-participant-id": 35198469600001002
-    }
-   ]
-  },
-  "matchbook_market_names": {
-   "handicap | Handicap": 89,
-   "total | Total": 48,
-   "total | 1st Half Total": 18,
-   "one_x_two | Match Odds": 6,
-   "both_to_score | Both Teams To Score": 6,
-   "correct_score | Correct Score": 6,
-   "other | Double Chance": 6,
-   "other | Half-time Result": 6,
-   "other | Draw No Bet": 6,
-   "half_time_full_time | Half Time/Full Time": 4,
-   "total | Home Team Total Goals": 3,
-   "total | Away Team Total Goals": 3,
-   "other | Match Result and Total Goals": 2,
-   "other | Match Result and Both Teams To Score": 1,
-   "other | Odd or Even Total": 1
-  }
+  "matchbook_market_names": {}
  },
- "mode": "light (8 h)",
+ "mode": "light (4 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-26T03:08:28+00:00",
+  "last_seen_utc": "2026-12-26T03:12:37+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -1146,6 +1024,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-26T03:08:28+00:00",
+ "finished_utc": "2026-12-26T03:12:40+00:00",
  "refresh_status": "published"
 }
