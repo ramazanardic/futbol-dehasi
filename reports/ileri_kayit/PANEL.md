@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T10:14:04+00:00.
-Maç öncesi tahmin 1686, doğrulanmış sonuç 1447.
+Son kayıt turu (UTC) 2026-12-26T10:41:16+00:00.
+Maç öncesi tahmin 1686, doğrulanmış sonuç 1449.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-26 | Glentoran FC – Linfield FC | Skor 3-3 | 57.00 | 90.00 | +57.89% |
 | 2026-12-26 | Glentoran FC – Linfield FC | MS 1 + 4.5 Üst | 22.70 | 34.50 | +51.98% |
-| 2026-12-26 | Glentoran FC – Linfield FC | MS 1 + 3.5 Üst | 13.45 | 19.55 | +45.35% |
-| 2026-12-26 | Glentoran FC – Linfield FC | 6+ Gol | 13.25 | 19.05 | +43.77% |
+| 2026-12-26 | Glentoran FC – Linfield FC | Skor 3-3 | 57.00 | 83.00 | +45.61% |
+| 2026-12-26 | Glentoran FC – Linfield FC | MS 1 + 3.5 Üst | 13.45 | 19.40 | +44.24% |
+| 2026-12-26 | Glentoran FC – Linfield FC | 6+ Gol | 13.25 | 18.75 | +41.51% |
 | 2026-12-26 | Glentoran FC – Linfield FC | Skor 3-2 | 34.50 | 48.00 | +39.13% |
 | 2026-12-26 | Glentoran FC – Linfield FC | Skor 3-1 | 28.50 | 38.00 | +33.33% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | Hnd(-1) 1 | 2.32 | 3.08 | +32.76% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 + 3.5 Üst | 8.28 | 5.57 | -32.73% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 1 + KG Yok | 3.34 | 4.43 | +32.63% |
 | 2026-12-26 | Glentoran FC – Linfield FC | Skor 2-4 | 51.00 | 67.00 | +31.37% |
-| 2026-12-26 | Glentoran FC – Linfield FC | İY Skor 2-1 | 33.00 | 43.00 | +30.30% |
-| 2026-12-26 | Glentoran FC – Linfield FC | MS X + 2.5 Üst | 11.90 | 15.35 | +28.99% |
-| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 1 + KG Yok | 3.34 | 4.30 | +28.74% |
