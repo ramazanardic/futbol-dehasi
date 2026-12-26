@@ -1,7 +1,7 @@
 {
- "gun": "2026-12-25",
+ "gun": "2026-12-26",
  "gun_sayisi": 30,
- "mac": 1633,
- "gercek": 4810,
- "beklenen": 4740.0
+ "mac": 1600,
+ "gercek": 4719,
+ "beklenen": 4642.2
 }
