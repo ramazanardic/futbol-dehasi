@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T09:04:24+00:00.
-Maç öncesi tahmin 1672, doğrulanmış sonuç 1447.
+Son kayıt turu (UTC) 2026-12-26T09:14:24+00:00.
+Maç öncesi tahmin 1684, doğrulanmış sonuç 1447.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0304 / +0.0297, 177 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1344; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 157.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1353; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 160.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-26 | Dorking Wanderers – Horsham FC | Hnd(-1) 1 | 2.32 | 3.17 | +36.64% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 1 + KG Yok | 3.34 | 4.55 | +36.23% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 + KG Var | 5.27 | 3.79 | -28.08% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 + KG Yok | 8.62 | 6.22 | -27.84% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 | 3.40 | 2.46 | -27.65% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 1 | 1.49 | 1.89 | +26.85% |
 | 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 + 3.5 Üst | 8.28 | 6.20 | -25.12% |
 | 2026-12-26 | Huddersfield – Blackpool | Skor 3-3 | 72.00 | 90.00 | +25.00% |
-| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 1 + KG Yok | 3.34 | 4.08 | +22.16% |
-| 2026-12-26 | Dorking Wanderers – Horsham FC | Hnd(-1) 1 | 2.32 | 2.82 | +21.55% |
-| 2026-12-26 | Huddersfield – Blackpool | Skor 2-3 | 57.00 | 69.00 | +21.05% |
-| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 + KG Var | 5.27 | 4.21 | -20.11% |
-| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 | 3.40 | 2.74 | -19.41% |
-| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 + KG Yok | 8.62 | 6.96 | -19.26% |
-| 2026-12-26 | Everton – Sunderland | Skor 5-0 | 105.00 | 125.00 | +19.05% |
-| 2026-12-26 | Oxford Utd – Plymouth | Skor 3-3 | 39.50 | 32.00 | -18.99% |
+| 2026-12-26 | Milton Keynes Dons FC – Leyton Orient FC | Skor 1-4 | 110.00 | 84.00 | -23.64% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | 2.5 Üst + KG Yok | 6.79 | 8.38 | +23.42% |
