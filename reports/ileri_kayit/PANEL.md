@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T06:56:34+00:00.
-Maç öncesi tahmin 1659, doğrulanmış sonuç 1447.
+Son kayıt turu (UTC) 2026-12-26T07:58:59+00:00.
+Maç öncesi tahmin 1672, doğrulanmış sonuç 1447.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0304 / +0.0297, 177 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1332; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 156.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1344; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 157.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-26 | Huddersfield – Blackpool | Skor 3-3 | 72.00 | 83.00 | +15.28% |
-| 2026-12-26 | Huddersfield – Blackpool | MS 2 + 3.5 Üst | 29.00 | 33.00 | +13.79% |
-| 2026-12-26 | Huddersfield – Blackpool | Skor 2-3 | 57.00 | 64.00 | +12.28% |
-| 2026-12-26 | Milton Keynes Dons FC – Leyton Orient FC | Skor 5-1 | 53.00 | 47.00 | -11.32% |
-| 2026-12-26 | Mansfield – Barnsley | MS X + 4.5 Üst | 32.00 | 28.50 | -10.94% |
-| 2026-12-26 | Huddersfield – Blackpool | İY Skor 1-2 | 47.00 | 52.00 | +10.64% |
-| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 | 3.40 | 3.05 | -10.29% |
-| 2026-12-26 | Mansfield – Barnsley | 6+ Gol | 7.09 | 6.39 | -9.87% |
-| 2026-12-26 | Huddersfield – Blackpool | Skor 1-3 | 71.00 | 78.00 | +9.86% |
-| 2026-12-26 | Huddersfield – Blackpool | Skor 4-2 | 30.50 | 33.50 | +9.84% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 + 3.5 Üst | 8.28 | 6.20 | -25.12% |
+| 2026-12-26 | Huddersfield – Blackpool | Skor 3-3 | 72.00 | 90.00 | +25.00% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 1 + KG Yok | 3.34 | 4.08 | +22.16% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | Hnd(-1) 1 | 2.32 | 2.82 | +21.55% |
+| 2026-12-26 | Huddersfield – Blackpool | Skor 2-3 | 57.00 | 69.00 | +21.05% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 + KG Var | 5.27 | 4.21 | -20.11% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 | 3.40 | 2.74 | -19.41% |
+| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 + KG Yok | 8.62 | 6.96 | -19.26% |
+| 2026-12-26 | Everton – Sunderland | Skor 5-0 | 105.00 | 125.00 | +19.05% |
+| 2026-12-26 | Oxford Utd – Plymouth | Skor 3-3 | 39.50 | 32.00 | -18.99% |
