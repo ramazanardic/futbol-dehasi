@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T10:41:16+00:00.
-Maç öncesi tahmin 1686, doğrulanmış sonuç 1449.
+Son kayıt turu (UTC) 2026-12-26T11:14:43+00:00.
+Maç öncesi tahmin 1689, doğrulanmış sonuç 1449.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0079, gün kümeli bootstrap 95% aralığı -0.0304 / +0.0297, 177 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1355; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 160.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1358; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 160.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-26 | Glentoran FC – Linfield FC | MS 1 + 4.5 Üst | 22.70 | 34.50 | +51.98% |
-| 2026-12-26 | Glentoran FC – Linfield FC | Skor 3-3 | 57.00 | 83.00 | +45.61% |
-| 2026-12-26 | Glentoran FC – Linfield FC | MS 1 + 3.5 Üst | 13.45 | 19.40 | +44.24% |
-| 2026-12-26 | Glentoran FC – Linfield FC | 6+ Gol | 13.25 | 18.75 | +41.51% |
-| 2026-12-26 | Glentoran FC – Linfield FC | Skor 3-2 | 34.50 | 48.00 | +39.13% |
-| 2026-12-26 | Glentoran FC – Linfield FC | Skor 3-1 | 28.50 | 38.00 | +33.33% |
-| 2026-12-26 | Dorking Wanderers – Horsham FC | Hnd(-1) 1 | 2.32 | 3.08 | +32.76% |
-| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 2 + 3.5 Üst | 8.28 | 5.57 | -32.73% |
-| 2026-12-26 | Dorking Wanderers – Horsham FC | MS 1 + KG Yok | 3.34 | 4.43 | +32.63% |
-| 2026-12-26 | Glentoran FC – Linfield FC | Skor 2-4 | 51.00 | 67.00 | +31.37% |
+| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + 3.5 Üst | 10.20 | 15.95 | +56.37% |
+| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + KG Yok | 6.64 | 10.15 | +52.86% |
+| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + 2.5 Üst | 5.08 | 7.52 | +48.03% |
+| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + 2.5 Alt | 7.89 | 11.55 | +46.39% |
+| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 | 3.22 | 4.70 | +45.96% |
+| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + 3.5 Alt | 4.44 | 6.42 | +44.59% |
+| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + KG Var | 5.79 | 8.31 | +43.52% |
+| 2026-12-26 | Glentoran FC – Linfield FC | MS 1 + 4.5 Üst | 22.70 | 32.50 | +43.17% |
+| 2026-12-26 | Glentoran FC – Linfield FC | MS 1 + 3.5 Üst | 13.45 | 18.65 | +38.66% |
+| 2026-12-26 | Glentoran FC – Linfield FC | Skor 3-3 | 57.00 | 78.00 | +36.84% |
