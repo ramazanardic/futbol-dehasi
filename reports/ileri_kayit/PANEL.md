@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T18:26:36+00:00.
-Maç öncesi tahmin 1691, doğrulanmış sonuç 1572.
+Son kayıt turu (UTC) 2026-12-26T19:27:01+00:00.
+Maç öncesi tahmin 1693, doğrulanmış sonuç 1575.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,14 +12,14 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 223 | %52.5 | 0.6015 | 1.0038 |
-| Kapanış | 223 | %50.2 | 0.5956 | 0.9969 |
-| Öğrenen karışım | 223 | %50.7 | 0.5968 | 0.9982 |
-| Log-Pool karışım | 223 | %50.7 | 0.5955 | 0.9965 |
+| Pro | 224 | %52.2 | 0.6021 | 1.0048 |
+| Kapanış | 224 | %50.0 | 0.5979 | 0.9998 |
+| Öğrenen karışım | 224 | %50.4 | 0.5987 | 1.0006 |
+| Log-Pool karışım | 224 | %50.4 | 0.5974 | 0.9990 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0069, gün kümeli bootstrap 95% aralığı -0.0211 / +0.0240, 223 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0050, gün kümeli bootstrap 95% aralığı -0.0223 / +0.0233, 224 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1360; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 160.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1362; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 160.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 143 | 113/30 | 113/30 | 0.5235 / 0.5270 |
-| 2.5 Üst | 143 | 85/58 | 85/58 | 0.6843 / 0.6755 |
-| 3.5 Üst | 143 | 92/51 | 92/51 | 0.6286 / 0.6275 |
-| 4.5 Üst | 143 | 113/30 | 113/30 | 0.4991 / 0.4939 |
-| KG Var | 143 | 83/60 | 90/53 | 0.6752 / 0.6637 |
-| Ev 1.5 Üst | 143 | 81/62 | 84/59 | 0.6711 / 0.6803 |
-| Dep 1.5 Üst | 143 | 93/50 | 90/53 | 0.6279 / 0.6331 |
+| 1.5 Üst | 144 | 114/30 | 114/30 | 0.5221 / 0.5243 |
+| 2.5 Üst | 144 | 86/58 | 85/59 | 0.6840 / 0.6787 |
+| 3.5 Üst | 144 | 93/51 | 93/51 | 0.6261 / 0.6275 |
+| 4.5 Üst | 144 | 114/30 | 114/30 | 0.4963 / 0.4927 |
+| KG Var | 144 | 84/60 | 91/53 | 0.6749 / 0.6625 |
+| Ev 1.5 Üst | 144 | 82/62 | 85/59 | 0.6694 / 0.6781 |
+| Dep 1.5 Üst | 144 | 94/50 | 90/54 | 0.6268 / 0.6370 |
 
 ## Nesine oran hareketleri
 

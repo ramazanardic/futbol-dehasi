@@ -1,14 +1,14 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 26.12 21:27 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 26.12 22:28 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
-- 13 seçim sonuçlandı, 7 tuttu (%53,8). Ortalama oran 1,62. Getiri -14,9% (± 45,5 puan), toplam -1,94 birim.
-- MS: 13 seçim, isabet %53,8, oran 1,62, getiri -14,9%.
+- 14 seçim sonuçlandı, 7 tuttu (%50,0). Ortalama oran 1,62. Getiri -21,0% (± 43,7 puan), toplam -2,94 birim.
+- MS: 14 seçim, isabet %50,0, oran 1,62, getiri -21,0%.
 - Örnek küçük: birkaç yüz seçim olmadan getiri şanstan ayrılmaz.
 - Arşiv beklentisi: 4414 seçim, isabet %64,1, oran 1,62, getiri +3,1% (± 2,3 puan).
-- Sonucu beklenen seçim: 1.
+- Sonucu beklenen seçim: 0.
 
 ## Önümüzdeki 24 saat
 
@@ -16,6 +16,7 @@ Güncelleme: 26.12 21:27 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 
 ## Son sonuçlananlar
 
+- 26.12 20:30 Hull - Liverpool: MS 2 1,65, tutmadı
 - 26.12 18:00 Ipswich - Brentford: MS 2 1,78, tutmadı
 - 26.12 18:00 Fulham - Brighton: MS 2 1,79, tuttu
 - 19.12 18:00 AFC Bournemouth - Coventry City FC: MS 1 1,46, tutmadı
