@@ -1,16 +1,16 @@
 {
  "motorlar": {
   "Kapanış · MS": {
-   "mac": 1554,
-   "yanlis": 722,
-   "gercek_x": 392,
-   "kacan_x": 389,
-   "beklenen_x": 370.97,
+   "mac": 1569,
+   "yanlis": 727,
+   "gercek_x": 394,
+   "kacan_x": 391,
+   "beklenen_x": 374.5,
    "karisim_matrisi": [
     [
-     547,
-     243,
-     211
+     555,
+     245,
+     212
     ],
     [
      2,
@@ -18,46 +18,46 @@
      0
     ],
     [
-     120,
+     122,
      146,
-     282
+     284
     ]
    ]
   },
   "Yarı · İY": {
-   "mac": 1535,
-   "yanlis": 812,
-   "gercek_x": 588,
-   "kacan_x": 223,
-   "beklenen_x": 595.61,
+   "mac": 1550,
+   "yanlis": 821,
+   "gercek_x": 593,
+   "kacan_x": 227,
+   "beklenen_x": 601.31,
    "karisim_matrisi": [
     [
-     256,
-     154,
-     72
+     259,
+     157,
+     73
     ],
     [
-     245,
-     365,
-     246
+     248,
+     366,
+     247
     ],
     [
      26,
-     69,
-     102
+     70,
+     104
     ]
    ]
   },
   "Pro · MS": {
-   "mac": 324,
-   "yanlis": 157,
-   "gercek_x": 84,
-   "kacan_x": 84,
-   "beklenen_x": 80.85,
+   "mac": 326,
+   "yanlis": 158,
+   "gercek_x": 85,
+   "kacan_x": 85,
+   "beklenen_x": 81.41,
    "karisim_matrisi": [
     [
-     115,
-     60,
+     116,
+     61,
      47
     ],
     [
@@ -73,16 +73,16 @@
    ]
   },
   "Yarı · 2Y": {
-   "mac": 1323,
-   "yanlis": 704,
-   "gercek_x": 416,
-   "kacan_x": 306,
-   "beklenen_x": 437.26,
+   "mac": 1338,
+   "yanlis": 711,
+   "gercek_x": 420,
+   "kacan_x": 310,
+   "beklenen_x": 442.15,
    "karisim_matrisi": [
     [
-     326,
-     187,
-     131
+     333,
+     190,
+     132
     ],
     [
      93,
@@ -90,9 +90,9 @@
      85
     ],
     [
-     89,
-     119,
-     183
+     91,
+     120,
+     184
     ]
    ]
   }
@@ -418,15 +418,15 @@
  "min_n": 30,
  "pas": {
   "secim": 1559,
-  "sonuclanan": 1514,
-  "tutan": 822,
-  "kar": -284.58,
-  "roi": -0.18796565389696168,
-  "beklenen_tutan": 833.02,
-  "z": -0.59,
-  "clv": -0.17675475252842143,
+  "sonuclanan": 1533,
+  "tutan": 835,
+  "kar": -285.29,
+  "roi": -0.18609915198956295,
+  "beklenen_tutan": 843.95,
+  "z": -0.47,
+  "clv": -0.17674965573147036,
   "clv_n": 1434,
-  "clv_ust": -0.17382553491491723,
-  "kayip": 692
+  "clv_ust": -0.17382015546333648,
+  "kayip": 698
  }
 }

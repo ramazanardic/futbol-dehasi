@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T16:57:10+00:00.
-Maç öncesi tahmin 1691, doğrulanmış sonuç 1554.
+Son kayıt turu (UTC) 2026-12-26T17:26:49+00:00.
+Maç öncesi tahmin 1691, doğrulanmış sonuç 1569.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 221 | %52.5 | 0.6011 | 1.0034 |
-| Kapanış | 221 | %50.2 | 0.5958 | 0.9972 |
-| Öğrenen karışım | 221 | %50.7 | 0.5969 | 0.9984 |
-| Log-Pool karışım | 221 | %50.7 | 0.5956 | 0.9967 |
+| Pro | 223 | %52.5 | 0.6015 | 1.0038 |
+| Kapanış | 223 | %50.2 | 0.5956 | 0.9969 |
+| Öğrenen karışım | 223 | %50.7 | 0.5968 | 0.9982 |
+| Log-Pool karışım | 223 | %50.7 | 0.5955 | 0.9965 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0062, gün kümeli bootstrap 95% aralığı -0.0217 / +0.0237, 221 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0069, gün kümeli bootstrap 95% aralığı -0.0211 / +0.0240, 223 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1360; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 160.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 141 | 111/30 | 111/30 | 0.5268 / 0.5309 |
-| 2.5 Üst | 141 | 83/58 | 84/57 | 0.6843 / 0.6756 |
-| 3.5 Üst | 141 | 91/50 | 91/50 | 0.6261 / 0.6260 |
-| 4.5 Üst | 141 | 111/30 | 111/30 | 0.5043 / 0.4985 |
-| KG Var | 141 | 81/60 | 88/53 | 0.6759 / 0.6646 |
-| Ev 1.5 Üst | 141 | 80/61 | 82/59 | 0.6702 / 0.6809 |
-| Dep 1.5 Üst | 141 | 91/50 | 88/53 | 0.6317 / 0.6375 |
+| 1.5 Üst | 143 | 113/30 | 113/30 | 0.5235 / 0.5270 |
+| 2.5 Üst | 143 | 85/58 | 85/58 | 0.6843 / 0.6755 |
+| 3.5 Üst | 143 | 92/51 | 92/51 | 0.6286 / 0.6275 |
+| 4.5 Üst | 143 | 113/30 | 113/30 | 0.4991 / 0.4939 |
+| KG Var | 143 | 83/60 | 90/53 | 0.6752 / 0.6637 |
+| Ev 1.5 Üst | 143 | 81/62 | 84/59 | 0.6711 / 0.6803 |
+| Dep 1.5 Üst | 143 | 93/50 | 90/53 | 0.6279 / 0.6331 |
 
 ## Nesine oran hareketleri
 

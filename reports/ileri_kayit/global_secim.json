@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-26T16:58:32+00:00",
+ "uretim_utc": "2026-12-26T17:28:08+00:00",
  "kural": {
   "min_olasilik": 0.55,
   "taban_oran": 1.3
@@ -27,8 +27,25 @@
    "secim": 0
   }
  },
- "sonuc_bekleyen": 0,
- "yakin": [],
+ "sonuc_bekleyen": 1,
+ "yakin": [
+  {
+   "adil_p": 0.61604,
+   "away": "Liverpool",
+   "buro": "onexbet",
+   "fark": 0.01647,
+   "fetched_utc": "2026-12-26T17:25:32+00:00",
+   "home": "Hull",
+   "id": "202612261730-hull-liverpool",
+   "kayit_utc": "2026-12-26T17:26:40+00:00",
+   "kickoff_utc": "2026-12-26T17:30:00+00:00",
+   "kural": "p>=0.55, oran>=1.30, oran>adil",
+   "lig": "E0",
+   "oran": 1.65,
+   "pinnacle_oran": 1.6,
+   "secim": "MS 2"
+  }
+ ],
  "son": [
   {
    "adil_p": 0.56586,
