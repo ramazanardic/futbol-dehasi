@@ -1,6 +1,6 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 26.12 17:15 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 26.12 17:32 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
@@ -8,11 +8,12 @@ Güncelleme: 26.12 17:15 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 - MS: 11 seçim, isabet %54,5, oran 1,59, getiri -15,7%.
 - Örnek küçük: birkaç yüz seçim olmadan getiri şanstan ayrılmaz.
 - Arşiv beklentisi: 4414 seçim, isabet %64,1, oran 1,62, getiri +3,1% (± 2,3 puan).
-- Sonucu beklenen seçim: 0.
+- Sonucu beklenen seçim: 2.
 
 ## Önümüzdeki 24 saat
 
-- Şu an kayıtlı seçim yok. Fiyatlar maçtan en çok 45 dakika önce alınır, liste yalnız yaklaşan maçları gösterir.
+- 26.12 18:00 Ipswich - Brentford: MS 2, en yüksek oran 1,78 (onexbet), Pinnacle 1,71, ihtimal %57,5
+- 26.12 18:00 Fulham - Brighton: MS 2, en yüksek oran 1,79 (onexbet), Pinnacle 1,74, ihtimal %56,6
 
 ## Son sonuçlananlar
 
