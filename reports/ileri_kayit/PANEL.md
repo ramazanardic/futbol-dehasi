@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T21:42:31+00:00.
-Maç öncesi tahmin 1694, doğrulanmış sonuç 1580.
+Son kayıt turu (UTC) 2026-12-26T22:42:51+00:00.
+Maç öncesi tahmin 1694, doğrulanmış sonuç 1582.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 225 | %52.4 | 0.6002 | 1.0022 |
-| Kapanış | 225 | %50.2 | 0.5957 | 0.9967 |
-| Öğrenen karışım | 225 | %50.7 | 0.5965 | 0.9976 |
-| Log-Pool karışım | 225 | %50.7 | 0.5953 | 0.9959 |
+| Pro | 226 | %52.7 | 0.6000 | 1.0017 |
+| Kapanış | 226 | %50.4 | 0.5949 | 0.9955 |
+| Öğrenen karışım | 226 | %50.9 | 0.5958 | 0.9966 |
+| Log-Pool karışım | 226 | %50.9 | 0.5945 | 0.9949 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0055, gün kümeli bootstrap 95% aralığı -0.0220 / +0.0234, 225 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0062, gün kümeli bootstrap 95% aralığı -0.0211 / +0.0236, 226 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1363; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 160.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 145 | 115/30 | 115/30 | 0.5199 / 0.5217 |
-| 2.5 Üst | 145 | 87/58 | 86/59 | 0.6830 / 0.6769 |
-| 3.5 Üst | 145 | 93/52 | 93/52 | 0.6284 / 0.6288 |
-| 4.5 Üst | 145 | 114/31 | 114/31 | 0.5033 / 0.4987 |
-| KG Var | 145 | 85/60 | 92/53 | 0.6744 / 0.6622 |
-| Ev 1.5 Üst | 145 | 83/62 | 86/59 | 0.6668 / 0.6750 |
-| Dep 1.5 Üst | 145 | 95/50 | 91/54 | 0.6256 / 0.6348 |
+| 1.5 Üst | 146 | 116/30 | 116/30 | 0.5179 / 0.5194 |
+| 2.5 Üst | 146 | 88/58 | 87/59 | 0.6824 / 0.6755 |
+| 3.5 Üst | 146 | 94/52 | 94/52 | 0.6270 / 0.6280 |
+| 4.5 Üst | 146 | 115/31 | 115/31 | 0.5012 / 0.4970 |
+| KG Var | 146 | 86/60 | 93/53 | 0.6736 / 0.6608 |
+| Ev 1.5 Üst | 146 | 84/62 | 87/59 | 0.6657 / 0.6739 |
+| Dep 1.5 Üst | 146 | 95/51 | 92/54 | 0.6266 / 0.6345 |
 
 ## Nesine oran hareketleri
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | Dep 0.5 Alt | 1.91 | 2.03 | +6.28% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | KG Var | 1.87 | 1.77 | -5.35% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | İY 2 | 3.93 | 3.75 | -4.58% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | İY 0.5 Alt | 1.98 | 2.07 | +4.55% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | KG Yok | 1.41 | 1.47 | +4.26% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | 2Y 2 | 3.36 | 3.22 | -4.17% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 3.5 Üst | 8.75 | 9.09 | +3.89% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | MS 2 | 3.09 | 2.97 | -3.88% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | Ev 1.5 Üst | 2.20 | 2.12 | -3.64% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | Dep 0.5 Üst | 1.38 | 1.33 | -3.62% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 3.5 Üst | 8.75 | 9.48 | +8.34% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 1.5 Üst | 3.58 | 3.81 | +6.42% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 2.5 Üst | 4.45 | 4.73 | +6.29% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + KG Var | 5.16 | 5.45 | +5.62% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | MS 2 | 3.09 | 2.92 | -5.50% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + KG Yok | 3.38 | 3.20 | -5.33% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 | 2.84 | 2.99 | +5.28% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | Hnd(-1) 1 | 3.06 | 2.90 | -5.23% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | 2.5 Üst | 2.00 | 2.10 | +5.00% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + KG Yok | 5.78 | 6.06 | +4.84% |
