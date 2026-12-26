@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-25T23:40:13+00:00.
+Son kayıt turu (UTC) 2026-12-26T00:39:56+00:00.
 Maç öncesi tahmin 1550, doğrulanmış sonuç 1447.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,12 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-26 | Bali United – Persebaya Surabaya | MS 2 | 4.12 | 4.37 | +6.07% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | 2Y 2 | 3.89 | 4.07 | +4.63% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | İY 2 | 4.35 | 4.55 | +4.60% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | 2Y 1 | 1.70 | 1.65 | -2.94% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | İY 1 | 1.81 | 1.76 | -2.76% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | MS X | 3.54 | 3.63 | +2.54% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | MS 1 | 1.38 | 1.35 | -2.17% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | İY X | 2.16 | 2.18 | +0.93% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | 2Y X | 2.50 | 2.51 | +0.40% |
+| 2026-12-26 | Bali United – Persebaya Surabaya | Hnd(-1) 2 | 1.89 | 1.87 | -1.06% |
+| 2026-12-26 | Bali United – Persebaya Surabaya | İY 2 | 4.35 | 4.31 | -0.92% |
+| 2026-12-26 | Bali United – Persebaya Surabaya | MS X | 3.54 | 3.51 | -0.85% |
+| 2026-12-26 | Bali United – Persebaya Surabaya | 2Y 2 | 3.89 | 3.86 | -0.77% |
+| 2026-12-26 | Bali United – Persebaya Surabaya | MS 1 | 1.38 | 1.39 | +0.72% |
+| 2026-12-26 | Bali United – Persebaya Surabaya | Çift | 1.58 | 1.57 | -0.63% |
+| 2026-12-26 | Bali United – Persebaya Surabaya | Hnd(-1) X | 3.25 | 3.27 | +0.62% |
+| 2026-12-26 | Bali United – Persebaya Surabaya | Tek | 1.63 | 1.64 | +0.61% |
+| 2026-12-26 | Bali United – Persebaya Surabaya | 2Y 1 | 1.70 | 1.71 | +0.59% |
+| 2026-12-26 | Bali United – Persebaya Surabaya | KG Yok | 1.85 | 1.86 | +0.54% |
