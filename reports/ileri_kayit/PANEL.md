@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T03:40:44+00:00.
+Son kayıt turu (UTC) 2026-12-26T03:55:54+00:00.
 Maç öncesi tahmin 1646, doğrulanmış sonuç 1447.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -45,10 +45,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-26 | Huddersfield – Blackpool | Skor 3-3 | 72.00 | 83.00 | +15.28% |
 | 2026-12-26 | Huddersfield – Blackpool | MS 2 + 3.5 Üst | 29.00 | 33.00 | +13.79% |
 | 2026-12-26 | Huddersfield – Blackpool | Skor 2-3 | 57.00 | 64.00 | +12.28% |
+| 2026-12-26 | Milton Keynes Dons FC – Leyton Orient FC | Skor 5-1 | 53.00 | 47.00 | -11.32% |
 | 2026-12-26 | Mansfield – Barnsley | MS X + 4.5 Üst | 32.00 | 28.50 | -10.94% |
 | 2026-12-26 | Huddersfield – Blackpool | İY Skor 1-2 | 47.00 | 52.00 | +10.64% |
 | 2026-12-26 | Mansfield – Barnsley | 6+ Gol | 7.09 | 6.39 | -9.87% |
 | 2026-12-26 | Huddersfield – Blackpool | Skor 1-3 | 71.00 | 78.00 | +9.86% |
 | 2026-12-26 | Huddersfield – Blackpool | Skor 4-2 | 30.50 | 33.50 | +9.84% |
 | 2026-12-26 | Huddersfield – Blackpool | MS X + 2.5 Üst | 16.10 | 17.60 | +9.32% |
-| 2026-12-26 | Huddersfield – Blackpool | MS X + 3.5 Üst | 16.30 | 17.80 | +9.20% |
