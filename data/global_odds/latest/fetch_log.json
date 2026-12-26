@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-26T00:38:00+00:00",
+ "started_utc": "2026-12-26T01:08:01+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 5,
-  "smarkets_markets": 438,
-  "smarkets_contracts": 563,
-  "smarkets_markets_illiquid": 126,
+  "smarkets_events": 6,
+  "smarkets_markets": 538,
+  "smarkets_contracts": 676,
+  "smarkets_markets_illiquid": 141,
   "smarkets_references": 3,
   "smarkets_references_ah": 2,
-  "matchbook_events": 146,
-  "matchbook_references": 2,
-  "matchbook_references_ah": 2,
+  "matchbook_events": 153,
+  "matchbook_references": 3,
+  "matchbook_references_ah": 3,
   "polymarket_events": 12,
-  "polymarket_references": 2,
+  "polymarket_references": 3,
   "the_odds_api_references": 0,
   "references_total": 498,
-  "usable_refreshed": 7
+  "usable_refreshed": 9
  },
  "samples": {
   "smarkets_event": {
@@ -63,13 +63,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-22T08:43:14.812Z",
+   "created": "2026-12-13T11:17:16.180Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45515227",
+   "event_id": "45500101",
    "hidden": false,
-   "id": "187291443",
+   "id": "185416454",
    "info": {
     "reason": ""
    },
@@ -77,127 +77,135 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-22T08:44:05.780Z",
+   "modified": "2026-12-16T08:40:18.620Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 5,
-   "CORRECT_SCORE | Correct score": 5,
-   "BTTS | Both teams to score": 5,
-   "OVER_UNDER | Over/under 0.5": 5,
-   "OVER_UNDER | Over/under 1.5": 5,
-   "OVER_UNDER | Over/under 2.5": 5,
-   "OVER_UNDER | Over/under 3.5": 5,
-   "OVER_UNDER | Over/under 4.5": 5,
-   "OVER_UNDER | Over/under 5.5": 5,
-   "OVER_UNDER | Over/under 6.5": 5,
-   "WINNER_AND_BTTS | Winner and both teams to score": 5,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 5,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 5,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 5,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 5,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 5,
-   "DOUBLE_CHANCE | Double chance": 5,
-   "HALF_FULL | Half-time/full-time": 5,
-   "SCORE_RANGE | Goal range": 5,
-   "WINNER_DNB | Draw No Bet": 5,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 5,
-   "EXACT_GOALS | Exact goals": 5,
-   "ODD_EVEN | Odd or even score": 5,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 5,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 5,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 5,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 5,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 5,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 5,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 5,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 5,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 5,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 5,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 5,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 5,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 5,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 5,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 5,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 5,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 5,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 5,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 4,
-   "ASIAN_HANDICAP | Asian Handicap Java United FC -1.0 / Dewa United +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Java United FC -0.5 / Dewa United +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Java United FC +0.5 / Dewa United -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Java United FC +1.0 / Dewa United -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Java United FC +1.5 / Dewa United -1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Java United FC +2.0 / Dewa United -2.0": 1,
-   "HANDICAP_3_WAY | Handicap Java United FC +1.0 / Dewa United -1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Java United FC -0.5 / Dewa United +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Java United FC +0.5 / Dewa United -0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Java United FC +1.0 / Dewa United -1.0": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Java United FC -2.0 / Dewa United +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Java United FC -1.0 / Dewa United +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Java United FC +1.0 / Dewa United -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Java United FC +2.0 / Dewa United -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Java United FC over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Java United FC over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Java United FC over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Java United FC over/under 3.5 goals": 1
+   "WINNER_3_WAY | Full-time result": 6,
+   "CORRECT_SCORE | Correct score": 6,
+   "BTTS | Both teams to score": 6,
+   "OVER_UNDER | Over/under 0.5": 6,
+   "OVER_UNDER | Over/under 1.5": 6,
+   "OVER_UNDER | Over/under 2.5": 6,
+   "OVER_UNDER | Over/under 3.5": 6,
+   "OVER_UNDER | Over/under 4.5": 6,
+   "OVER_UNDER | Over/under 5.5": 6,
+   "OVER_UNDER | Over/under 6.5": 6,
+   "WINNER_AND_BTTS | Winner and both teams to score": 6,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 6,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 6,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 6,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 6,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 6,
+   "DOUBLE_CHANCE | Double chance": 6,
+   "HALF_FULL | Half-time/full-time": 6,
+   "SCORE_RANGE | Goal range": 6,
+   "WINNER_DNB | Draw No Bet": 6,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 6,
+   "EXACT_GOALS | Exact goals": 6,
+   "ODD_EVEN | Odd or even score": 6,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 6,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 6,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 6,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 6,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 6,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 6,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 6,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 6,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 6,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 6,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 6,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 6,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 6,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 6,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 6,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 6,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 6,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 6,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 5,
+   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -2.5 / Newcastle United Jets +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -2.0 / Newcastle United Jets +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -1.5 / Newcastle United Jets +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -1.0 / Newcastle United Jets +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -0.5 / Newcastle United Jets +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers +0.5 / Newcastle United Jets -0.5": 1,
+   "HANDICAP_3_WAY | Handicap Western Sydney Wanderers -2.0 / Newcastle United Jets +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Western Sydney Wanderers -1.0 / Newcastle United Jets +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Western Sydney Wanderers +1.0 / Newcastle United Jets -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Western Sydney Wanderers +2.0 / Newcastle United Jets -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Western Sydney Wanderers -1.5 / Newcastle United Jets +1.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Western Sydney Wanderers -1.0 / Newcastle United Jets +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Western Sydney Wanderers -0.5 / Newcastle United Jets +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Western Sydney Wanderers +0.5 / Newcastle United Jets -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Western Sydney Wanderers -2.0 / Newcastle United Jets +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Western Sydney Wanderers -1.0 / Newcastle United Jets +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Western Sydney Wanderers +1.0 / Newcastle United Jets -1.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Western Sydney Wanderers over/under 0.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 21779192,
+   "competitor_id": 202945,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-22T08:43:14.849Z",
+   "created": "2026-12-13T11:17:16.231Z",
    "display_order": 0,
    "hidden": false,
-   "id": "514979259",
+   "id": "510327499",
    "info": {},
-   "market_id": "187291443",
-   "modified": "2026-12-22T08:43:14.849Z",
-   "name": "Java United FC",
+   "market_id": "185416454",
+   "modified": "2026-12-13T11:17:16.231Z",
+   "name": "Western Sydney Wanderers",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "514979259": {
+   "510327499": {
     "bids": [
      {
-      "price": 2632,
-      "quantity": 2341038
+      "price": 5618,
+      "quantity": 119437
      },
      {
-      "price": 2439,
-      "quantity": 4100041
+      "price": 5587,
+      "quantity": 2051831
      },
      {
-      "price": 2273,
-      "quantity": 5491000
+      "price": 5525,
+      "quantity": 7350501
+     },
+     {
+      "price": 5435,
+      "quantity": 36798
+     },
+     {
+      "price": 5291,
+      "quantity": 6750000
      }
     ],
     "offers": [
      {
-      "price": 2817,
-      "quantity": 141934
+      "price": 5714,
+      "quantity": 174641
      },
      {
-      "price": 2857,
-      "quantity": 215087
+      "price": 5747,
+      "quantity": 18800994
      },
      {
-      "price": 2899,
-      "quantity": 342204
+      "price": 5814,
+      "quantity": 2371288
      },
      {
-      "price": 2985,
-      "quantity": 1425517
+      "price": 5848,
+      "quantity": 9747300
      },
      {
-      "price": 3226,
-      "quantity": 10544500
+      "price": 6061,
+      "quantity": 9460526
      }
     ]
    }
@@ -1028,8 +1036,8 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 108.57143,
-   "lay-overround": 91.42857,
+   "back-overround": 107.77778,
+   "lay-overround": 92.46376,
    "number-of-winners": 1,
    "runners": [
     {
@@ -1044,16 +1052,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 102.3671,
+       "available-amount": 5.11835,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.4,
-       "decimal-odds": 1.4,
+       "odds": 1.38,
+       "decimal-odds": 1.38,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-26T00:28:53.405Z",
+     "last-price-update-time": "2026-12-26T00:58:54.036Z",
      "event-id": 35198469595100002,
      "id": 35198471517401002,
      "market-id": 35198471513500002,
@@ -1066,7 +1074,7 @@
     {
      "prices": [
       {
-       "available-amount": 40.94684,
+       "available-amount": 20.47342,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 3.5,
@@ -1084,7 +1092,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-26T00:28:53.405Z",
+     "last-price-update-time": "2026-12-26T00:58:54.036Z",
      "event-id": 35198469595100002,
      "id": 35198471517700002,
      "market-id": 35198471513500002,
@@ -1097,22 +1105,27 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 47,
-   "total | Total": 26,
-   "total | 1st Half Total": 10,
-   "one_x_two | Match Odds": 4,
-   "both_to_score | Both Teams To Score": 4,
-   "correct_score | Correct Score": 4,
-   "other | Double Chance": 4,
-   "other | Half-time Result": 4,
-   "other | Draw No Bet": 4,
-   "half_time_full_time | Half Time/Full Time": 2
+   "handicap | Handicap": 62,
+   "total | Total": 34,
+   "total | 1st Half Total": 13,
+   "one_x_two | Match Odds": 5,
+   "both_to_score | Both Teams To Score": 5,
+   "correct_score | Correct Score": 5,
+   "other | Double Chance": 5,
+   "other | Half-time Result": 5,
+   "other | Draw No Bet": 5,
+   "half_time_full_time | Half Time/Full Time": 3,
+   "total | Home Team Total Goals": 3,
+   "total | Away Team Total Goals": 3,
+   "other | Match Result and Total Goals": 2,
+   "other | Match Result and Both Teams To Score": 1,
+   "other | Odd or Even Total": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-26T00:38:25+00:00",
+  "last_seen_utc": "2026-12-26T01:08:27+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
@@ -1133,6 +1146,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-26T00:38:27+00:00",
+ "finished_utc": "2026-12-26T01:08:27+00:00",
  "refresh_status": "published"
 }
