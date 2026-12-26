@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T20:42:14+00:00.
-Maç öncesi tahmin 1694, doğrulanmış sonuç 1578.
+Son kayıt turu (UTC) 2026-12-26T21:42:31+00:00.
+Maç öncesi tahmin 1694, doğrulanmış sonuç 1580.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | Dep 0.5 Alt | 1.91 | 2.06 | +7.85% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | KG Var | 1.87 | 1.74 | -6.95% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | İY 2 | 3.93 | 3.71 | -5.60% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | İY 0.5 Alt | 1.98 | 2.09 | +5.56% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | Dep 0.5 Üst | 1.38 | 1.31 | -5.07% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | Ev 1.5 Üst | 2.20 | 2.09 | -5.00% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | KG Yok | 1.41 | 1.48 | +4.96% |
-| 2026-12-27 | C.S. Cartaginés – Alajuelense | İY 0.5 Üst | 1.35 | 1.29 | -4.44% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | Dep 0.5 Alt | 1.91 | 2.03 | +6.28% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | KG Var | 1.87 | 1.77 | -5.35% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | İY 2 | 3.93 | 3.75 | -4.58% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | İY 0.5 Alt | 1.98 | 2.07 | +4.55% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | KG Yok | 1.41 | 1.47 | +4.26% |
 | 2026-12-27 | C.S. Cartaginés – Alajuelense | 2Y 2 | 3.36 | 3.22 | -4.17% |
 | 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 3.5 Üst | 8.75 | 9.09 | +3.89% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | MS 2 | 3.09 | 2.97 | -3.88% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | Ev 1.5 Üst | 2.20 | 2.12 | -3.64% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | Dep 0.5 Üst | 1.38 | 1.33 | -3.62% |
