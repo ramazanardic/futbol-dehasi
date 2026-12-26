@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T03:28:06+00:00.
+Son kayıt turu (UTC) 2026-12-26T03:40:44+00:00.
 Maç öncesi tahmin 1646, doğrulanmış sonuç 1447.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,12 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-26 | Bali United – Persebaya Surabaya | MS 2 | 4.12 | 4.06 | -1.46% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | İY 2 | 4.35 | 4.30 | -1.15% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | Hnd(-1) 2 | 1.89 | 1.87 | -1.06% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | 2Y 2 | 3.89 | 3.86 | -0.77% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | MS 1 | 1.38 | 1.39 | +0.72% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | İY 1 | 1.81 | 1.82 | +0.55% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | Hnd(-1) 1 | 2.14 | 2.15 | +0.47% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | İY X | 2.16 | 2.15 | -0.46% |
-| 2026-12-26 | Bali United – Persebaya Surabaya | 2Y KG Var | 2.60 | 2.59 | -0.38% |
+| 2026-12-26 | Huddersfield – Blackpool | Skor 3-3 | 72.00 | 83.00 | +15.28% |
+| 2026-12-26 | Huddersfield – Blackpool | MS 2 + 3.5 Üst | 29.00 | 33.00 | +13.79% |
+| 2026-12-26 | Huddersfield – Blackpool | Skor 2-3 | 57.00 | 64.00 | +12.28% |
+| 2026-12-26 | Mansfield – Barnsley | MS X + 4.5 Üst | 32.00 | 28.50 | -10.94% |
+| 2026-12-26 | Huddersfield – Blackpool | İY Skor 1-2 | 47.00 | 52.00 | +10.64% |
+| 2026-12-26 | Mansfield – Barnsley | 6+ Gol | 7.09 | 6.39 | -9.87% |
+| 2026-12-26 | Huddersfield – Blackpool | Skor 1-3 | 71.00 | 78.00 | +9.86% |
+| 2026-12-26 | Huddersfield – Blackpool | Skor 4-2 | 30.50 | 33.50 | +9.84% |
+| 2026-12-26 | Huddersfield – Blackpool | MS X + 2.5 Üst | 16.10 | 17.60 | +9.32% |
+| 2026-12-26 | Huddersfield – Blackpool | MS X + 3.5 Üst | 16.30 | 17.80 | +9.20% |
