@@ -1,6 +1,6 @@
 # Pro: xG katkısı
 
-89 maç önü kontrol kaydı; 89 tamamlanan ortak maç.
+125 maç önü kontrol kaydı; 89 tamamlanan ortak maç.
 
 Aynı Pro yapısı ve geçmiş skorlar; kontrolde yalnız geçmiş xG sütunları çıkarıldı. Arşivdeki HxG/AxG kullanılır; bu deney tek başına Understat etkisini ölçmez.
 Tahminler maçtan en az 60 dakika önce ve birbirinden en fazla 5 dakika arayla dondurulur. Eski maçlara tahmin üretilmez; sonuçlar yalnız 90 dakika içindir.
