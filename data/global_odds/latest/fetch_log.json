@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-26T14:09:12+00:00",
+ "started_utc": "2026-12-26T14:25:01+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 112,
-  "smarkets_markets": 12284,
-  "smarkets_contracts": 13050,
-  "smarkets_markets_illiquid": 2830,
-  "smarkets_references": 89,
-  "smarkets_references_ah": 43,
-  "matchbook_events": 185,
+  "smarkets_markets": 12206,
+  "smarkets_contracts": 12977,
+  "smarkets_markets_illiquid": 2788,
+  "smarkets_references": 88,
+  "smarkets_references_ah": 47,
+  "matchbook_events": 177,
   "matchbook_references": 80,
   "matchbook_references_ah": 78,
-  "polymarket_events": 381,
+  "polymarket_events": 385,
   "polymarket_references": 77,
-  "the_odds_api_references": 0,
-  "references_total": 572,
-  "usable_refreshed": 246
+  "the_odds_api_references": 31,
+  "references_total": 606,
+  "usable_refreshed": 276
  },
  "samples": {
   "smarkets_event": {
@@ -96,33 +96,33 @@
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 109,
    "DOUBLE_CHANCE | Double chance": 109,
    "WINNER_DNB | Draw No Bet": 109,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 108,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 108,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 108,
-   "HALF_FULL | Half-time/full-time": 108,
-   "SCORE_RANGE | Goal range": 108,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 108,
-   "EXACT_GOALS | Exact goals": 108,
-   "ODD_EVEN | Odd or even score": 108,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 108,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 108,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 108,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 108,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 108,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 108,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 108,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 108,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 108,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 108,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 108,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 108,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 108,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 108,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 108,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 108,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 108,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 108,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 107,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 107,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 107,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 107,
+   "HALF_FULL | Half-time/full-time": 107,
+   "SCORE_RANGE | Goal range": 107,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 107,
+   "EXACT_GOALS | Exact goals": 107,
+   "ODD_EVEN | Odd or even score": 107,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 107,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 107,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 107,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 107,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 107,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 107,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 107,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 107,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 107,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 107,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 107,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 107,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 107,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 107,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 107,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 107,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 107,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 107,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 106,
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 49,
    "BTTS_AND_OVER | Both teams to score and over/under 4.5": 49,
    "WIN_MARGIN | Winning margin": 49,
@@ -163,26 +163,26 @@
    "509741737": {
     "bids": [
      {
-      "price": 3676,
-      "quantity": 694232
+      "price": 3521,
+      "quantity": 2386045
      },
      {
-      "price": 3650,
-      "quantity": 918846
+      "price": 3401,
+      "quantity": 2463000
      },
      {
-      "price": 3546,
-      "quantity": 2362285
+      "price": 3378,
+      "quantity": 13034300
      }
     ],
     "offers": [
      {
-      "price": 3817,
-      "quantity": 9736180
+      "price": 3759,
+      "quantity": 89235
      },
      {
-      "price": 3876,
-      "quantity": 1367842
+      "price": 3788,
+      "quantity": 18663165
      }
     ]
    }
@@ -1082,8 +1082,8 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 1369,
-   "total | Total": 734,
+   "handicap | Handicap": 1377,
+   "total | Total": 735,
    "total | 1st Half Total": 280,
    "other | Match Result and Total Goals": 132,
    "one_x_two | Match Odds": 91,
@@ -1117,19 +1117,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-26T14:12:04+00:00",
-  "last_used": 355,
-  "last_remaining": 145
+  "last_seen_utc": "2026-12-26T14:27:58+00:00",
+  "last_used": 366,
+  "last_remaining": 134
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 0,
+  "credits_spent": 11,
   "allowance": 57,
-  "remaining": 145,
-  "markets": "h2h,totals",
-  "leagues_due": 0,
-  "leagues_priced": 0,
-  "matches_priced": 0,
+  "remaining": 134,
+  "markets": "h2h,totals,spreads",
+  "leagues_due": 5,
+  "leagues_priced": 5,
+  "matches_priced": 31,
   "window_min": [
    2.0,
    45.0
@@ -1138,6 +1138,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-26T14:12:08+00:00",
+ "finished_utc": "2026-12-26T14:27:58+00:00",
  "refresh_status": "published"
 }
