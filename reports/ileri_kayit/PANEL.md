@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-26T19:42:23+00:00.
-Maç öncesi tahmin 1693, doğrulanmış sonuç 1576.
+Son kayıt turu (UTC) 2026-12-26T20:31:16+00:00.
+Maç öncesi tahmin 1694, doğrulanmış sonuç 1578.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0055, gün kümeli bootstrap 95% aralığı -0.0220 / +0.0234, 225 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1362; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 160.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1363; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 160.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + 2.5 Üst | 5.08 | 20.30 | +299.61% |
-| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + 1.5 Üst | 4.10 | 16.00 | +290.24% |
-| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + KG Var | 5.79 | 21.85 | +277.37% |
-| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + KG Yok | 6.64 | 22.70 | +241.87% |
-| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + 3.5 Üst | 10.20 | 34.50 | +238.24% |
-| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + 3.5 Alt | 4.44 | 14.10 | +217.57% |
-| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS 1 + 2.5 Alt | 7.89 | 23.60 | +199.11% |
-| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | 2Y 1 | 3.30 | 8.21 | +148.79% |
-| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS X + 3.5 Üst | 10.45 | 23.15 | +121.53% |
-| 2026-12-26 | Al Waab Sports Club – Al-Duhail SC | MS X + 2.5 Üst | 10.45 | 22.70 | +117.22% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | Dep 0.5 Alt | 1.91 | 2.06 | +7.85% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | KG Var | 1.87 | 1.74 | -6.95% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | İY 2 | 3.93 | 3.71 | -5.60% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | İY 0.5 Alt | 1.98 | 2.09 | +5.56% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | Dep 0.5 Üst | 1.38 | 1.31 | -5.07% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | Ev 1.5 Üst | 2.20 | 2.09 | -5.00% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | KG Yok | 1.41 | 1.48 | +4.96% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | İY 0.5 Üst | 1.35 | 1.29 | -4.44% |
+| 2026-12-27 | C.S. Cartaginés – Alajuelense | 2Y 2 | 3.36 | 3.22 | -4.17% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 3.5 Üst | 8.75 | 9.09 | +3.89% |
