@@ -1,48 +1,55 @@
 {
- "started_utc": "2026-12-26T12:39:12+00:00",
+ "started_utc": "2026-12-26T13:09:12+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 123,
-  "smarkets_markets": 13398,
-  "smarkets_contracts": 14492,
-  "smarkets_markets_illiquid": 3249,
-  "smarkets_references": 103,
-  "smarkets_references_ah": 47,
-  "matchbook_events": 187,
-  "matchbook_references": 86,
-  "matchbook_references_ah": 83,
+  "smarkets_events": 111,
+  "smarkets_markets": 12347,
+  "smarkets_contracts": 13123,
+  "smarkets_markets_illiquid": 2889,
+  "smarkets_references": 94,
+  "smarkets_references_ah": 44,
+  "matchbook_events": 191,
+  "matchbook_references": 81,
+  "matchbook_references_ah": 79,
   "polymarket_events": 389,
-  "polymarket_references": 81,
+  "polymarket_references": 78,
   "the_odds_api_references": 0,
   "references_total": 571,
-  "usable_refreshed": 270
+  "usable_refreshed": 253
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-22T10:12:01.802235Z",
-   "description": "",
-   "display_order": 30,
+   "created": "2026-12-20T12:24:40.434283Z",
+   "description": null,
+   "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/wales-premier-league/2026/12/26/12-45/trefelin-vs-briton-ferry",
+   "full_slug": "/sport/football/england-national-league-south/2026/12/26/14-00/hemel-hempstead-town-vs-chesham-united",
    "hidden": false,
-   "id": "45515455",
-   "inplay_enabled": true,
-   "modified": "2026-12-26T12:11:31.494816Z",
-   "name": "Trefelin vs Briton Ferry",
-   "parent_id": "28953177",
+   "id": "45512986",
+   "inplay_enabled": false,
+   "modified": "2026-12-26T02:01:58.280092Z",
+   "name": "Hemel Hempstead Town vs Chesham United",
+   "parent_id": "29326976",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "TRE vs. BRI",
-   "slug": "trefelin-vs-briton-ferry",
-   "special_rules": "",
+   "short_name": "HEM vs. CHE",
+   "slug": "hemel-hempstead-town-vs-chesham-united",
+   "special_rules": null,
    "start_date": "2026-12-26",
-   "start_datetime": "2026-12-26T12:45:00Z",
+   "start_datetime": "2026-12-26T14:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
+    "capacity": 3152,
+    "city": "England",
+    "country_code": "GB-ENG",
+    "country_name": "England",
+    "latitude": 51.7538582,
+    "longitude": -0.444422,
+    "name": "Vauxhall Road",
     "neutral": false
    }
   },
@@ -78,48 +85,48 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 122,
-   "CORRECT_SCORE | Correct score": 122,
-   "BTTS | Both teams to score": 122,
-   "OVER_UNDER | Over/under 0.5": 122,
-   "OVER_UNDER | Over/under 1.5": 122,
-   "OVER_UNDER | Over/under 2.5": 122,
-   "OVER_UNDER | Over/under 3.5": 122,
-   "OVER_UNDER | Over/under 4.5": 122,
-   "OVER_UNDER | Over/under 5.5": 122,
-   "OVER_UNDER | Over/under 6.5": 122,
-   "WINNER_AND_BTTS | Winner and both teams to score": 122,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 122,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 122,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 122,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 122,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 122,
-   "DOUBLE_CHANCE | Double chance": 122,
-   "SCORE_RANGE | Goal range": 122,
-   "WINNER_DNB | Draw No Bet": 122,
-   "EXACT_GOALS | Exact goals": 122,
-   "ODD_EVEN | Odd or even score": 122,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 122,
-   "HALF_FULL | Half-time/full-time": 120,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 120,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 120,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 120,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 120,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 120,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 120,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 120,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 120,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 120,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 120,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 120,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 120,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 120,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 120,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 120,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 120,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 120,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 120,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 118,
+   "WINNER_3_WAY | Full-time result": 109,
+   "CORRECT_SCORE | Correct score": 109,
+   "BTTS | Both teams to score": 109,
+   "OVER_UNDER | Over/under 0.5": 109,
+   "OVER_UNDER | Over/under 1.5": 109,
+   "OVER_UNDER | Over/under 2.5": 109,
+   "OVER_UNDER | Over/under 3.5": 109,
+   "OVER_UNDER | Over/under 4.5": 109,
+   "OVER_UNDER | Over/under 5.5": 109,
+   "OVER_UNDER | Over/under 6.5": 109,
+   "WINNER_AND_BTTS | Winner and both teams to score": 109,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 109,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 109,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 109,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 109,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 109,
+   "DOUBLE_CHANCE | Double chance": 109,
+   "HALF_FULL | Half-time/full-time": 109,
+   "SCORE_RANGE | Goal range": 109,
+   "WINNER_DNB | Draw No Bet": 109,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 109,
+   "EXACT_GOALS | Exact goals": 109,
+   "ODD_EVEN | Odd or even score": 109,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 109,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 109,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 109,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 109,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 109,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 109,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 109,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 109,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 109,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 109,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 109,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 109,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 109,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 109,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 109,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 109,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 109,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 109,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 108,
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 49,
    "BTTS_AND_OVER | Both teams to score and over/under 4.5": 49,
    "WIN_MARGIN | Winning margin": 49,
@@ -161,11 +168,7 @@
     "bids": [
      {
       "price": 3704,
-      "quantity": 76781
-     },
-     {
-      "price": 3676,
-      "quantity": 6293796
+      "quantity": 3821585
      },
      {
       "price": 3650,
@@ -176,30 +179,34 @@
       "quantity": 7885700
      },
      {
+      "price": 3597,
+      "quantity": 2328792
+     },
+     {
       "price": 3546,
-      "quantity": 13090485
+      "quantity": 10728200
      }
     ],
     "offers": [
      {
       "price": 3731,
-      "quantity": 40963194
+      "quantity": 30238690
      },
      {
       "price": 3759,
-      "quantity": 2957135
+      "quantity": 398539
      },
      {
       "price": 3788,
-      "quantity": 3466874
+      "quantity": 5900730
      },
      {
       "price": 3817,
-      "quantity": 1023600
+      "quantity": 132621
      },
      {
-      "price": 3876,
-      "quantity": 1367842
+      "price": 3906,
+      "quantity": 1374576
      }
     ]
    }
@@ -1018,11 +1025,11 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35197745060100002,
-   "id": 35197746899200002,
+   "event-id": 35197893723400002,
+   "id": 35197896004800002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-26T12:45:00.000Z",
+   "start": "2026-12-26T14:30:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
@@ -1030,94 +1037,93 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 104.26066,
-   "lay-overround": 95.83333,
+   "back-overround": 108.97437,
+   "lay-overround": 91.02322,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 249.81388,
+       "available-amount": 506.55629,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.5,
-       "decimal-odds": 1.5,
+       "odds": 1.2,
+       "decimal-odds": 1.2,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 21.92202,
+       "available-amount": 102.3231,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.6,
-       "decimal-odds": 1.6,
+       "odds": 1.35,
+       "decimal-odds": 1.35,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-26T12:05:17.421Z",
-     "event-id": 35197745060100002,
-     "id": 35197746907601002,
-     "market-id": 35197746899200002,
-     "name": "Trefelin +1.5",
+     "last-price-update-time": "2026-12-26T13:04:22.753Z",
+     "event-id": 35197893723400002,
+     "id": 35197896006500002,
+     "market-id": 35197896004800002,
+     "name": "Cambrian United F.C +1.5",
      "status": "open",
      "handicap": 1.5,
      "volume": 0.0,
-     "event-participant-id": 35197745063700002
+     "event-participant-id": 35197893727400002
     },
     {
      "prices": [
       {
-       "available-amount": 13.15321,
+       "available-amount": 17.63993,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.66,
-       "decimal-odds": 2.66,
+       "odds": 3.9,
+       "decimal-odds": 3.9,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 124.90694,
+       "available-amount": 51.1673,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.0,
-       "decimal-odds": 3.0,
+       "odds": 5.9,
+       "decimal-odds": 5.9,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-26T12:05:17.421Z",
-     "event-id": 35197745060100002,
-     "id": 35197746907801002,
-     "market-id": 35197746899200002,
-     "name": "Briton Ferry -1.5",
+     "last-price-update-time": "2026-12-26T13:04:22.753Z",
+     "event-id": 35197893723400002,
+     "id": 35197896006701002,
+     "market-id": 35197896004800002,
+     "name": "Cardiff Metropolitan -1.5",
      "status": "open",
      "handicap": -1.5,
      "volume": 0.0,
-     "event-participant-id": 35197745064001002
+     "event-participant-id": 35197893727800002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 1504,
-   "total | Total": 795,
-   "total | 1st Half Total": 304,
+   "handicap | Handicap": 1367,
+   "total | Total": 733,
+   "total | 1st Half Total": 280,
    "other | Match Result and Total Goals": 132,
-   "one_x_two | Match Odds": 99,
-   "both_to_score | Both Teams To Score": 99,
-   "correct_score | Correct Score": 99,
-   "other | Double Chance": 99,
-   "other | Draw No Bet": 99,
-   "other | Half-time Result": 96,
+   "one_x_two | Match Odds": 91,
+   "both_to_score | Both Teams To Score": 91,
+   "correct_score | Correct Score": 91,
+   "other | Double Chance": 91,
+   "other | Draw No Bet": 91,
+   "other | Half-time Result": 89,
+   "total | Home Team Total Goals": 69,
    "total | Away Team Total Goals": 69,
-   "total | Home Team Total Goals": 68,
    "half_time_full_time | Half Time/Full Time": 55,
    "other | Odd or Even Total": 50,
    "other | Match Result and Both Teams To Score": 50,
    "other | Away Team To Win To Nil": 10,
    "other | Home Team To Win To Nil": 10,
    "correct_score | Half-time Correct Score": 6,
-   "to_qualify | To Qualify": 3,
    "total | Sunderland Goals Over / Under": 3,
    "total | Everton Goals Over / Under": 3,
    "total | Brighton & Hove Albion Goals Over / Under": 3,
@@ -1128,20 +1134,21 @@
    "total | Tottenham Hotspur Goals Over / Under": 3,
    "total | Liverpool Goals Over / Under": 3,
    "total | Hull City Goals Over / Under": 3,
-   "total | Manchester City Goals Over / Under": 3
+   "total | Manchester City Goals Over / Under": 3,
+   "total | Newcastle United Goals Over / Under": 3
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-26T12:42:08+00:00",
+  "last_seen_utc": "2026-12-26T13:12:08+00:00",
   "last_used": 355,
   "last_remaining": 145
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 56,
+  "allowance": 57,
   "remaining": 145,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -1155,6 +1162,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-26T12:42:08+00:00",
+ "finished_utc": "2026-12-26T13:12:08+00:00",
  "refresh_status": "published"
 }
