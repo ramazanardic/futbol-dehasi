@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-25T23:08:01+00:00",
+ "started_utc": "2026-12-26T00:38:00+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 1,
-  "smarkets_markets": 85,
-  "smarkets_contracts": 111,
-  "smarkets_markets_illiquid": 31,
-  "smarkets_references": 1,
-  "smarkets_references_ah": 0,
-  "matchbook_events": 136,
-  "matchbook_references": 0,
-  "matchbook_references_ah": 0,
-  "polymarket_events": 0,
-  "polymarket_references": 0,
+  "smarkets_events": 5,
+  "smarkets_markets": 438,
+  "smarkets_contracts": 563,
+  "smarkets_markets_illiquid": 126,
+  "smarkets_references": 3,
+  "smarkets_references_ah": 2,
+  "matchbook_events": 146,
+  "matchbook_references": 2,
+  "matchbook_references_ah": 2,
+  "polymarket_events": 12,
+  "polymarket_references": 2,
   "the_odds_api_references": 0,
-  "references_total": 496,
-  "usable_refreshed": 1
+  "references_total": 498,
+  "usable_refreshed": 7
  },
  "samples": {
   "smarkets_event": {
@@ -63,125 +63,141 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-24T07:00:06.294Z",
+   "created": "2026-12-22T08:43:14.812Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45517919",
+   "event_id": "45515227",
    "hidden": false,
-   "id": "187628259",
+   "id": "187291443",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-24T08:37:16.858Z",
+   "modified": "2026-12-22T08:44:05.780Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 1,
-   "CORRECT_SCORE | Correct score": 1,
-   "BTTS | Both teams to score": 1,
-   "OVER_UNDER | Over/under 0.5": 1,
-   "OVER_UNDER | Over/under 1.5": 1,
-   "OVER_UNDER | Over/under 2.5": 1,
-   "OVER_UNDER | Over/under 3.5": 1,
-   "OVER_UNDER | Over/under 4.5": 1,
-   "OVER_UNDER | Over/under 5.5": 1,
-   "OVER_UNDER | Over/under 6.5": 1,
-   "TO_QUALIFY | To qualify": 1,
-   "METHOD_OF_QUALIFICATION | Method of qualification": 1,
-   "WINNER_AND_BTTS | Winner and both teams to score": 1,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 1,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -3.5 / Kowloon City +3.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -2.5 / Kowloon City +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -2.0 / Kowloon City +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -1.5 / Kowloon City +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -1.0 / Kowloon City +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Lee Man FC -0.5 / Kowloon City +0.5": 1,
-   "DOUBLE_CHANCE | Double chance": 1,
-   "HALF_FULL | Half-time/full-time": 1,
-   "HANDICAP_3_WAY | Handicap Lee Man FC -2.0 / Kowloon City +2.0 (3-way)": 1,
-   "SCORE_RANGE | Goal range": 1,
-   "WINNER_DNB | Draw No Bet": 1,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 1,
-   "EXACT_GOALS | Exact goals": 1,
-   "ODD_EVEN | Odd or even score": 1,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Lee Man FC -2.0 / Kowloon City +2.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Lee Man FC -1.5 / Kowloon City +1.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Lee Man FC -1.0 / Kowloon City +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Lee Man FC -0.5 / Kowloon City +0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Lee Man FC -2.0 / Kowloon City +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Lee Man FC -1.0 / Kowloon City +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Lee Man FC +1.0 / Kowloon City -1.0 (3-way)": 1,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 1,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
-   "HOME_TEAM_OVER_UNDER | Lee Man FC over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Lee Man FC over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Lee Man FC over/under 3.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Kowloon City over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Kowloon City over/under 1.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Kowloon City over/under 2.5 goals": 1
+   "WINNER_3_WAY | Full-time result": 5,
+   "CORRECT_SCORE | Correct score": 5,
+   "BTTS | Both teams to score": 5,
+   "OVER_UNDER | Over/under 0.5": 5,
+   "OVER_UNDER | Over/under 1.5": 5,
+   "OVER_UNDER | Over/under 2.5": 5,
+   "OVER_UNDER | Over/under 3.5": 5,
+   "OVER_UNDER | Over/under 4.5": 5,
+   "OVER_UNDER | Over/under 5.5": 5,
+   "OVER_UNDER | Over/under 6.5": 5,
+   "WINNER_AND_BTTS | Winner and both teams to score": 5,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 5,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 5,
+   "DOUBLE_CHANCE | Double chance": 5,
+   "HALF_FULL | Half-time/full-time": 5,
+   "SCORE_RANGE | Goal range": 5,
+   "WINNER_DNB | Draw No Bet": 5,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 5,
+   "EXACT_GOALS | Exact goals": 5,
+   "ODD_EVEN | Odd or even score": 5,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 5,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 5,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 5,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 5,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 5,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 5,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 5,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 5,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 5,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 5,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 5,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 5,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 4,
+   "ASIAN_HANDICAP | Asian Handicap Java United FC -1.0 / Dewa United +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Java United FC -0.5 / Dewa United +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Java United FC +0.5 / Dewa United -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Java United FC +1.0 / Dewa United -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Java United FC +1.5 / Dewa United -1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Java United FC +2.0 / Dewa United -2.0": 1,
+   "HANDICAP_3_WAY | Handicap Java United FC +1.0 / Dewa United -1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Java United FC -0.5 / Dewa United +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Java United FC +0.5 / Dewa United -0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Java United FC +1.0 / Dewa United -1.0": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Java United FC -2.0 / Dewa United +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Java United FC -1.0 / Dewa United +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Java United FC +1.0 / Dewa United -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Java United FC +2.0 / Dewa United -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Java United FC over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Java United FC over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Java United FC over/under 2.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Java United FC over/under 3.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 2017679,
+   "competitor_id": 21779192,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-24T07:00:06.334Z",
+   "created": "2026-12-22T08:43:14.849Z",
    "display_order": 0,
    "hidden": false,
-   "id": "515790465",
+   "id": "514979259",
    "info": {},
-   "market_id": "187628259",
-   "modified": "2026-12-24T07:00:06.334Z",
-   "name": "Lee Man FC",
+   "market_id": "187291443",
+   "modified": "2026-12-22T08:43:14.849Z",
+   "name": "Java United FC",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "515790465": {
+   "514979259": {
     "bids": [
      {
-      "price": 8000,
-      "quantity": 561232
+      "price": 2632,
+      "quantity": 2341038
      },
      {
-      "price": 7874,
-      "quantity": 1092344
+      "price": 2439,
+      "quantity": 4100041
+     },
+     {
+      "price": 2273,
+      "quantity": 5491000
      }
     ],
     "offers": [
      {
-      "price": 8333,
-      "quantity": 4815188
+      "price": 2817,
+      "quantity": 141934
      },
      {
-      "price": 8403,
-      "quantity": 5766569
+      "price": 2857,
+      "quantity": 215087
+     },
+     {
+      "price": 2899,
+      "quantity": 342204
+     },
+     {
+      "price": 2985,
+      "quantity": 1425517
+     },
+     {
+      "price": 3226,
+      "quantity": 10544500
      }
     ]
    }
@@ -998,19 +1014,112 @@
     }
    ]
   },
-  "matchbook_market_names": {}
+  "matchbook_handicap_market": {
+   "live": false,
+   "event-id": 35198469595100002,
+   "id": 35198471513500002,
+   "name": "Handicap",
+   "product": "EXCHANGE",
+   "start": "2026-12-26T08:30:00.000Z",
+   "status": "open",
+   "market-type": "handicap",
+   "type": "binary",
+   "handicap": 0,
+   "in-running-flag": false,
+   "allow-live-betting": false,
+   "volume": 0.0,
+   "back-overround": 108.57143,
+   "lay-overround": 91.42857,
+   "number-of-winners": 1,
+   "runners": [
+    {
+     "prices": [
+      {
+       "available-amount": 40.93448,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.25,
+       "decimal-odds": 1.25,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 102.3671,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.4,
+       "decimal-odds": 1.4,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-26T00:28:53.405Z",
+     "event-id": 35198469595100002,
+     "id": 35198471517401002,
+     "market-id": 35198471513500002,
+     "name": "Bali United +0.0",
+     "status": "open",
+     "handicap": 0,
+     "volume": 0.0,
+     "event-participant-id": 35198469599700002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 40.94684,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 3.5,
+       "decimal-odds": 3.5,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 10.23362,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 5.0,
+       "decimal-odds": 5.0,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-26T00:28:53.405Z",
+     "event-id": 35198469595100002,
+     "id": 35198471517700002,
+     "market-id": 35198471513500002,
+     "name": "Persebaya Surabaya -0.0",
+     "status": "open",
+     "handicap": 0,
+     "volume": 0.0,
+     "event-participant-id": 35198469600001002
+    }
+   ]
+  },
+  "matchbook_market_names": {
+   "handicap | Handicap": 47,
+   "total | Total": 26,
+   "total | 1st Half Total": 10,
+   "one_x_two | Match Odds": 4,
+   "both_to_score | Both Teams To Score": 4,
+   "correct_score | Correct Score": 4,
+   "other | Double Chance": 4,
+   "other | Half-time Result": 4,
+   "other | Draw No Bet": 4,
+   "half_time_full_time | Half Time/Full Time": 2
+  }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-25T23:08:22+00:00",
+  "last_seen_utc": "2026-12-26T00:38:25+00:00",
   "last_used": 346,
   "last_remaining": 154
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 56,
+  "allowance": 57,
   "remaining": 154,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -1024,6 +1133,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-25T23:08:22+00:00",
+ "finished_utc": "2026-12-26T00:38:27+00:00",
  "refresh_status": "published"
 }
