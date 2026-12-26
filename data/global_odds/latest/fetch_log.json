@@ -1,50 +1,52 @@
 {
- "started_utc": "2026-12-26T17:54:58+00:00",
+ "started_utc": "2026-12-26T18:24:58+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 7,
-  "smarkets_markets": 710,
-  "smarkets_contracts": 742,
-  "smarkets_markets_illiquid": 145,
-  "smarkets_references": 6,
-  "smarkets_references_ah": 4,
-  "matchbook_events": 115,
-  "matchbook_references": 5,
+  "smarkets_events": 6,
+  "smarkets_markets": 615,
+  "smarkets_contracts": 629,
+  "smarkets_markets_illiquid": 119,
+  "smarkets_references": 5,
+  "smarkets_references_ah": 3,
+  "matchbook_events": 116,
+  "matchbook_references": 4,
   "matchbook_references_ah": 4,
-  "polymarket_events": 235,
-  "polymarket_references": 5,
+  "polymarket_events": 47,
+  "polymarket_references": 4,
   "the_odds_api_references": 0,
   "references_total": 338,
-  "usable_refreshed": 16
+  "usable_refreshed": 13
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-22T14:39:38.536754Z",
-   "description": "",
+   "created": "2026-12-19T20:17:41.346018Z",
+   "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/morocco-botola/2026/12/26/18-00/moghreb-athletic-tetouan-vs-far-rabat",
+   "full_slug": "/sport/football/belgium-first-division-a/2026/12/26/19-45/raal-la-louviere-vs-sk-beveren",
    "hidden": false,
-   "id": "45516012",
-   "inplay_enabled": true,
-   "modified": "2026-12-26T17:15:25.779428Z",
-   "name": "Moghreb Athletic Tétouan vs FAR Rabat",
-   "parent_id": "29293589",
+   "id": "45511821",
+   "inplay_enabled": false,
+   "modified": "2026-12-26T18:20:01.140259Z",
+   "name": "RAAL La Louviere vs Waasland-Beveren",
+   "parent_id": "28921235",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "MOG vs. FAR",
-   "slug": "moghreb-athletic-tetouan-vs-far-rabat",
-   "special_rules": "",
+   "short_name": "RAA vs. SKB",
+   "slug": "raal-la-louviere-vs-sk-beveren",
+   "special_rules": null,
    "start_date": "2026-12-26",
-   "start_datetime": "2026-12-26T18:00:00Z",
+   "start_datetime": "2026-12-26T19:45:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "MAR",
-    "country_name": "Morocco",
+    "city": "Belgium",
+    "country_code": "BEL",
+    "country_name": "Belgium",
+    "name": "Stade de la RAAL",
     "neutral": false
    }
   },
@@ -80,48 +82,48 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 6,
-   "CORRECT_SCORE | Correct score": 6,
-   "BTTS | Both teams to score": 6,
-   "OVER_UNDER | Over/under 0.5": 6,
-   "OVER_UNDER | Over/under 1.5": 6,
-   "OVER_UNDER | Over/under 2.5": 6,
-   "OVER_UNDER | Over/under 3.5": 6,
-   "OVER_UNDER | Over/under 4.5": 6,
-   "OVER_UNDER | Over/under 5.5": 6,
-   "OVER_UNDER | Over/under 6.5": 6,
-   "WINNER_AND_BTTS | Winner and both teams to score": 6,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 6,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 6,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 6,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 6,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 6,
-   "DOUBLE_CHANCE | Double chance": 6,
-   "HALF_FULL | Half-time/full-time": 6,
-   "SCORE_RANGE | Goal range": 6,
-   "WINNER_DNB | Draw No Bet": 6,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 6,
-   "EXACT_GOALS | Exact goals": 6,
-   "ODD_EVEN | Odd or even score": 6,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 6,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 6,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 6,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 6,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 6,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 6,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 6,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 6,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 6,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 6,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 6,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 6,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 6,
+   "WINNER_3_WAY | Full-time result": 5,
+   "CORRECT_SCORE | Correct score": 5,
+   "BTTS | Both teams to score": 5,
+   "OVER_UNDER | Over/under 0.5": 5,
+   "OVER_UNDER | Over/under 1.5": 5,
+   "OVER_UNDER | Over/under 2.5": 5,
+   "OVER_UNDER | Over/under 3.5": 5,
+   "OVER_UNDER | Over/under 4.5": 5,
+   "OVER_UNDER | Over/under 5.5": 5,
+   "OVER_UNDER | Over/under 6.5": 5,
+   "WINNER_AND_BTTS | Winner and both teams to score": 5,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 5,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 5,
+   "DOUBLE_CHANCE | Double chance": 5,
+   "HALF_FULL | Half-time/full-time": 5,
+   "SCORE_RANGE | Goal range": 5,
+   "WINNER_DNB | Draw No Bet": 5,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 5,
+   "EXACT_GOALS | Exact goals": 5,
+   "ODD_EVEN | Odd or even score": 5,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 5,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 5,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 5,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 5,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 5,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 5,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 5,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 5,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 5,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 5,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 5,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 5,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 5,
    "WIN_MARGIN | Winning margin": 3,
    "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 3,
    "WHICH_TEAM_TO_SCORE | Which team to score": 3,
@@ -162,16 +164,12 @@
    "509844836": {
     "bids": [
      {
-      "price": 2532,
-      "quantity": 57067458
-     },
-     {
       "price": 2500,
-      "quantity": 9094584
+      "quantity": 52935504
      },
      {
       "price": 2439,
-      "quantity": 52987283
+      "quantity": 15214649
      },
      {
       "price": 2381,
@@ -179,17 +177,17 @@
      },
      {
       "price": 2326,
-      "quantity": 26334592
+      "quantity": 27703992
      }
     ],
     "offers": [
      {
       "price": 2564,
-      "quantity": 1981553
+      "quantity": 1084391
      },
      {
       "price": 2597,
-      "quantity": 148681799
+      "quantity": 71505964
      },
      {
       "price": 2703,
@@ -234,6 +232,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022032900002,
      "market-id": 35068022032700002,
@@ -255,6 +254,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022033300002,
      "market-id": 35068022032700002,
@@ -276,6 +276,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022033601002,
      "market-id": 35068022032700002,
@@ -297,6 +298,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022033801002,
      "market-id": 35068022032700002,
@@ -318,6 +320,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022034100002,
      "market-id": 35068022032700002,
@@ -339,6 +342,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-19T20:37:46.103Z",
      "event-id": 35067934936600002,
      "id": 35068022034301002,
      "market-id": 35068022032700002,
@@ -361,6 +365,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:39.006Z",
      "event-id": 35067934936600002,
      "id": 35068022034800002,
      "market-id": 35068022032700002,
@@ -383,6 +388,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:36.623Z",
      "event-id": 35067934936600002,
      "id": 35068022035201002,
      "market-id": 35068022032700002,
@@ -394,6 +400,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:14.408Z",
      "event-id": 35067934936600002,
      "id": 35068022035401002,
      "market-id": 35068022032700002,
@@ -405,6 +412,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:46.439Z",
      "event-id": 35067934936600002,
      "id": 35068022035601002,
      "market-id": 35068022032700002,
@@ -416,6 +424,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:19.441Z",
      "event-id": 35067934936600002,
      "id": 35068022035801002,
      "market-id": 35068022032700002,
@@ -427,6 +436,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:18.003Z",
      "event-id": 35067934936600002,
      "id": 35068022036001002,
      "market-id": 35068022032700002,
@@ -438,6 +448,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:07.367Z",
      "event-id": 35067934936600002,
      "id": 35068022036300002,
      "market-id": 35068022032700002,
@@ -449,6 +460,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:01.625Z",
      "event-id": 35067934936600002,
      "id": 35068022036500002,
      "market-id": 35068022032700002,
@@ -460,6 +472,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:21.350Z",
      "event-id": 35067934936600002,
      "id": 35068022036700002,
      "market-id": 35068022032700002,
@@ -471,6 +484,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:13.103Z",
      "event-id": 35067934936600002,
      "id": 35068022036900002,
      "market-id": 35068022032700002,
@@ -482,6 +496,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:22.370Z",
      "event-id": 35067934936600002,
      "id": 35068022037101002,
      "market-id": 35068022032700002,
@@ -504,6 +519,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:24.340Z",
      "event-id": 35067934936600002,
      "id": 35068022037501002,
      "market-id": 35068022032700002,
@@ -515,6 +531,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:01:58.351Z",
      "event-id": 35067934936600002,
      "id": 35068022037701002,
      "market-id": 35068022032700002,
@@ -526,6 +543,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:16.847Z",
      "event-id": 35067934936600002,
      "id": 35068022037901002,
      "market-id": 35068022032700002,
@@ -548,6 +566,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:06.683Z",
      "event-id": 35067934936600002,
      "id": 35068022038301002,
      "market-id": 35068022032700002,
@@ -559,6 +578,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:50.148Z",
      "event-id": 35067934936600002,
      "id": 35068022038501002,
      "market-id": 35068022032700002,
@@ -570,6 +590,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:02.727Z",
      "event-id": 35067934936600002,
      "id": 35068022038701002,
      "market-id": 35068022032700002,
@@ -581,6 +602,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:05.151Z",
      "event-id": 35067934936600002,
      "id": 35068022038901002,
      "market-id": 35068022032700002,
@@ -592,6 +614,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:37.874Z",
      "event-id": 35067934936600002,
      "id": 35068022039101002,
      "market-id": 35068022032700002,
@@ -603,6 +626,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:07.968Z",
      "event-id": 35067934936600002,
      "id": 35068022039301002,
      "market-id": 35068022032700002,
@@ -614,6 +638,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:25.925Z",
      "event-id": 35067934936600002,
      "id": 35068022039501002,
      "market-id": 35068022032700002,
@@ -625,6 +650,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:20.589Z",
      "event-id": 35067934936600002,
      "id": 35068022039701002,
      "market-id": 35068022032700002,
@@ -636,6 +662,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:00.545Z",
      "event-id": 35067934936600002,
      "id": 35068022039900002,
      "market-id": 35068022032700002,
@@ -647,6 +674,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:48.767Z",
      "event-id": 35067934936600002,
      "id": 35068022040101002,
      "market-id": 35068022032700002,
@@ -658,6 +686,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-19T20:02:06.000Z",
      "event-id": 35067934936600002,
      "id": 35068022040300002,
      "market-id": 35068022032700002,
@@ -989,114 +1018,112 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35207133048400002,
-   "id": 35207133964500002,
+   "event-id": 35175459029600002,
+   "id": 35175460704400002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-26T18:00:00.000Z",
+   "start": "2026-12-26T19:45:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": -1,
+   "asian-handicap": "+1.0/1.5",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 106.97941,
-   "lay-overround": 93.04136,
+   "back-overround": 101.58731,
+   "lay-overround": 97.92753,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 12.3527,
+       "available-amount": 53.75177,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.84,
-       "decimal-odds": 1.84,
+       "odds": 1.26,
+       "decimal-odds": 1.26,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 72.35092,
+       "available-amount": 288.65678,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.12,
-       "decimal-odds": 2.12,
+       "odds": 1.29,
+       "decimal-odds": 1.29,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-26T17:48:28.062Z",
-     "event-id": 35207133048400002,
-     "id": 35207133965800002,
-     "market-id": 35207133964500002,
-     "name": "Beitar Jerusalem -1.0",
+     "last-price-update-time": "2026-12-26T18:24:33.241Z",
+     "event-id": 35175459029600002,
+     "id": 35175460705901002,
+     "market-id": 35175460704400002,
+     "name": "RAAL La Louviere (+1.0/1.5)",
      "status": "open",
-     "handicap": -1,
+     "asian-handicap": "+1.0/1.5",
      "volume": 0.0,
-     "event-participant-id": 35207133055000002
+     "event-participant-id": 35175459032900002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 68.65883,
+       "available-amount": 21.06476,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.9,
-       "decimal-odds": 1.9,
+       "odds": 4.5,
+       "decimal-odds": 4.5,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 10.46839,
+       "available-amount": 70.20606,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.18,
-       "decimal-odds": 2.18,
+       "odds": 4.9,
+       "decimal-odds": 4.9,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-26T17:48:28.062Z",
-     "event-id": 35207133048400002,
-     "id": 35207133966101002,
-     "market-id": 35207133964500002,
-     "name": "FC Ashdod +1.0",
+     "last-price-update-time": "2026-12-26T18:24:33.241Z",
+     "event-id": 35175459029600002,
+     "id": 35175460706201002,
+     "market-id": 35175460704400002,
+     "name": "SK Beveren (-1.0/1.5)",
      "status": "open",
-     "handicap": 1,
+     "asian-handicap": "-1.0/1.5",
      "volume": 0.0,
-     "event-participant-id": 35207133055500002
+     "event-participant-id": 35175459033201002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 95,
-   "total | Total": 48,
-   "total | 1st Half Total": 18,
+   "handicap | Handicap": 75,
+   "total | Total": 40,
+   "total | 1st Half Total": 15,
    "other | Match Result and Total Goals": 8,
-   "one_x_two | Match Odds": 6,
-   "both_to_score | Both Teams To Score": 6,
-   "correct_score | Correct Score": 6,
-   "other | Double Chance": 6,
-   "other | Draw No Bet": 6,
-   "other | Half-time Result": 6,
+   "one_x_two | Match Odds": 5,
+   "both_to_score | Both Teams To Score": 5,
+   "correct_score | Correct Score": 5,
+   "other | Draw No Bet": 5,
+   "other | Double Chance": 5,
+   "other | Half-time Result": 5,
    "half_time_full_time | Half Time/Full Time": 3,
    "other | Match Result and Both Teams To Score": 3,
    "other | Odd or Even Total": 3,
    "total | Manchester City Goals Over / Under": 3,
    "total | Newcastle United Goals Over / Under": 3,
-   "to_qualify | To Qualify": 1,
    "correct_score | Half-time Correct Score": 1,
    "other | Manchester City To Win To Nil": 1,
-   "other | Newcastle United To Win To Nil": 1
+   "other | Newcastle United To Win To Nil": 1,
+   "to_qualify | To Qualify": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-26T17:55:30+00:00",
+  "last_seen_utc": "2026-12-26T18:25:25+00:00",
   "last_used": 375,
   "last_remaining": 125
  },
@@ -1117,6 +1144,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-26T17:55:30+00:00",
+ "finished_utc": "2026-12-26T18:25:25+00:00",
  "refresh_status": "published"
 }
