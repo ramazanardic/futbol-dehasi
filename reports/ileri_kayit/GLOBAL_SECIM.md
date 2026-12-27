@@ -1,14 +1,14 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 27.12 23:46 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 28.12 00:47 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
-- 15 seçim sonuçlandı, 8 tuttu (%53,3). Ortalama oran 1,63. Getiri -15,1% (± 42,4 puan), toplam -2,26 birim.
-- MS: 15 seçim, isabet %53,3, oran 1,63, getiri -15,1%.
+- 16 seçim sonuçlandı, 8 tuttu (%50,0). Ortalama oran 1,62. Getiri -20,4% (± 41,0 puan), toplam -3,26 birim.
+- MS: 16 seçim, isabet %50,0, oran 1,62, getiri -20,4%.
 - Örnek küçük: birkaç yüz seçim olmadan getiri şanstan ayrılmaz.
 - Arşiv beklentisi: 4414 seçim, isabet %64,1, oran 1,62, getiri +3,1% (± 2,3 puan).
-- Sonucu beklenen seçim: 1.
+- Sonucu beklenen seçim: 0.
 
 ## Önümüzdeki 24 saat
 
@@ -16,6 +16,7 @@ Güncelleme: 27.12 23:46 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 
 ## Son sonuçlananlar
 
+- 27.12 22:00 Crystal Palace - Arsenal: MS 2 1,49, tutmadı
 - 27.12 17:00 Coventry - Chelsea: MS 2 1,68, tuttu
 - 26.12 20:30 Hull - Liverpool: MS 2 1,65, tutmadı
 - 26.12 18:00 Ipswich - Brentford: MS 2 1,78, tutmadı
@@ -30,4 +31,3 @@ Güncelleme: 27.12 23:46 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 - 18.12 22:45 Lecce - Inter Milan: MS 2 1,30, tuttu
 - 18.12 22:30 Bayern Munich - Werder Bremen: MS 1 1,30, tuttu
 - 18.12 20:00 Kasimpasa - Fenerbahçe: MS 2 1,43, tutmadı
-- 18.12 20:00 Stade Reims - FC Rouen: MS 1 1,78, tutmadı
