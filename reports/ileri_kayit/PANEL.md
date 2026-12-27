@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-27T05:58:25+00:00.
-Maç öncesi tahmin 1724, doğrulanmış sonuç 1583.
+Son kayıt turu (UTC) 2026-12-27T06:14:21+00:00.
+Maç öncesi tahmin 1724, doğrulanmış sonuç 1584.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-27 | Coventry – Chelsea | MS 1 + 4.5 Üst | 19.20 | 25.50 | +32.81% |
 | 2026-12-27 | Kashima Antlers – Yokohama FC | 6+ Gol | 9.00 | 11.80 | +31.11% |
+| 2026-12-27 | Coventry – Chelsea | 6+ Gol | 7.73 | 9.99 | +29.24% |
+| 2026-12-27 | Coventry – Chelsea | Skor 3-3 | 44.50 | 57.00 | +28.09% |
+| 2026-12-27 | Coventry – Chelsea | MS 1 + 3.5 Üst | 12.50 | 15.70 | +25.60% |
+| 2026-12-27 | Coventry – Chelsea | Skor 2-4 | 34.50 | 43.00 | +24.64% |
+| 2026-12-27 | Coventry – Chelsea | Skor 3-2 | 32.50 | 40.50 | +24.62% |
 | 2026-12-27 | Kashima Antlers – Yokohama FC | MS 1 + 3.5 Üst | 3.25 | 4.05 | +24.62% |
 | 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Skor 1-4 | 69.00 | 85.00 | +23.19% |
 | 2026-12-27 | Kashima Antlers – Yokohama FC | MS X + KG Yok | 13.80 | 11.15 | -19.20% |
-| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Skor 0-3 | 49.50 | 59.00 | +19.19% |
-| 2026-12-27 | Kashima Antlers – Yokohama FC | Ev 2.5 Üst | 2.43 | 2.89 | +18.93% |
-| 2026-12-27 | Kashima Antlers – Yokohama FC | MS 2 + KG Yok | 8.75 | 7.15 | -18.29% |
-| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Skor 2-4 | 66.00 | 78.00 | +18.18% |
-| 2026-12-27 | Kashima Antlers – Yokohama FC | MS 2 + 2.5 Alt | 9.99 | 8.18 | -18.12% |
-| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Skor 5-0 | 64.00 | 53.00 | -17.19% |
