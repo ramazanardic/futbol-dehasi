@@ -1,12 +1,12 @@
 # Haftalık karne
 
-Üretildi: 2026-12-28 00:45 TSİ
+Üretildi: 2026-12-28 01:01 TSİ
 Kapsam: 21 Aralık 2026 pazartesi – 27 Aralık 2026 pazar (maç başlama saati, TSİ)
 Kaynak: data/ileri_kayit (maç öncesi kaydedilen tahmin ve seçimler). Üreten: scripts/haftalik_karne.py.
 
 ## Veri durumu
 
-- Kayıtlı maç: 434; sonucu doğrulanan 386, sonuç bekleyen ya da ESPN'de bulunamayan 48.
+- Kayıtlı maç: 434; sonucu doğrulanan 390, sonuç bekleyen ya da ESPN'de bulunamayan 44.
 - Kayıt çalışması: 225; Nesine okunamayan 0, ESPN günü okunamayan 0.
 
 ## Bu hafta: değerli seçimler
@@ -31,7 +31,7 @@ Kaynak: data/ileri_kayit (maç öncesi kaydedilen tahmin ve seçimler). Üreten:
 
 ## Pas tercihleri (bu hafta, oynanmaz)
 
-- Maç başına en olası seçenek (bilgi): 434 seçim, 427 sonuçlandı (253 tuttu, 174 kaybetti), 7 sonuç bekliyor, birim kâr −61,62 (getiri −%14,4), CLV −%16,98 (n 413).
+- Maç başına en olası seçenek (bilgi): 434 seçim, 429 sonuçlandı (254 tuttu, 175 kaybetti), 5 sonuç bekliyor, birim kâr −62,57 (getiri −%14,6), CLV −%16,98 (n 413).
 - Bunlar değer değil, değerli seçimi olmayan maçta en olası seçenek; raporda Pas yazar. Nesine marjıyla alındığı için CLV'si doğal olarak eksidir; yukarıdaki motor ve değerli seçim sayılarına girmez.
 
 ## Lig karnesi (başlangıçtan bugüne, değer listesi + uyarılar)
