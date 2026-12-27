@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-27T02:58:18+00:00.
-Maç öncesi tahmin 1715, doğrulanmış sonuç 1582.
+Son kayıt turu (UTC) 2026-12-27T03:58:08+00:00.
+Maç öncesi tahmin 1716, doğrulanmış sonuç 1582.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0062, gün kümeli bootstrap 95% aralığı -0.0211 / +0.0236, 226 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1377; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 167.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1377; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 168.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | 6+ Gol | 10.10 | 8.88 | -12.08% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS X + KG Yok | 12.25 | 13.70 | +11.84% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + 3.5 Üst | 4.60 | 4.08 | -11.30% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 2.5 Alt | 7.04 | 7.73 | +9.80% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + KG Yok | 5.78 | 6.34 | +9.69% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | Ev 2.5 Üst | 3.23 | 2.93 | -9.29% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | 0-1 Gol | 3.55 | 3.84 | +8.17% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + 2.5 Üst | 2.61 | 2.40 | -8.05% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + KG Var | 3.32 | 3.07 | -7.53% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | Hnd(-1) 1 | 3.06 | 2.83 | -7.52% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 3.5 Üst | 8.75 | 7.41 | -15.31% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | 6+ Gol | 10.10 | 8.79 | -12.97% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + 2.5 Alt | 4.70 | 5.21 | +10.85% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 2.5 Üst | 4.45 | 3.97 | -10.79% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS X + KG Yok | 12.25 | 13.55 | +10.61% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + KG Var | 5.16 | 4.62 | -10.47% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + KG Yok | 3.38 | 3.73 | +10.36% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | Skor 1-4 | 86.00 | 94.00 | +9.30% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | Dep 0.5 Alt | 2.64 | 2.88 | +9.09% |
+| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | 0-1 Gol | 3.55 | 3.87 | +9.01% |
