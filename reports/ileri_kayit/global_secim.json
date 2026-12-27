@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-27T18:16:42+00:00",
+ "uretim_utc": "2026-12-27T18:47:23+00:00",
  "kural": {
   "min_olasilik": 0.55,
   "taban_oran": 1.3
@@ -27,8 +27,25 @@
    "secim": 0
   }
  },
- "sonuc_bekleyen": 0,
- "yakin": [],
+ "sonuc_bekleyen": 1,
+ "yakin": [
+  {
+   "adil_p": 0.68659,
+   "away": "Arsenal",
+   "buro": "onexbet",
+   "fark": 0.02301,
+   "fetched_utc": "2026-12-27T18:43:52+00:00",
+   "home": "Crystal Palace",
+   "id": "202612271900-crystal-palace-arsenal",
+   "kayit_utc": "2026-12-27T18:45:20+00:00",
+   "kickoff_utc": "2026-12-27T19:00:00+00:00",
+   "kural": "p>=0.55, oran>=1.30, oran>adil",
+   "lig": "E0",
+   "oran": 1.49,
+   "pinnacle_oran": 1.44,
+   "secim": "MS 2"
+  }
+ ],
  "son": [
   {
    "adil_p": 0.56586,

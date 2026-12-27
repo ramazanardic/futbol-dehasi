@@ -1,6 +1,6 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 27.12 21:16 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 27.12 21:47 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
@@ -8,11 +8,11 @@ Güncelleme: 27.12 21:16 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 - MS: 15 seçim, isabet %53,3, oran 1,63, getiri -15,1%.
 - Örnek küçük: birkaç yüz seçim olmadan getiri şanstan ayrılmaz.
 - Arşiv beklentisi: 4414 seçim, isabet %64,1, oran 1,62, getiri +3,1% (± 2,3 puan).
-- Sonucu beklenen seçim: 0.
+- Sonucu beklenen seçim: 1.
 
 ## Önümüzdeki 24 saat
 
-- Şu an kayıtlı seçim yok. Fiyatlar maçtan en çok 45 dakika önce alınır, liste yalnız yaklaşan maçları gösterir.
+- 27.12 22:00 Crystal Palace - Arsenal: MS 2, en yüksek oran 1,49 (onexbet), Pinnacle 1,44, ihtimal %68,7
 
 ## Son sonuçlananlar
 
