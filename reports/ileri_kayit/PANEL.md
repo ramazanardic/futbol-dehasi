@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-27T13:30:02+00:00.
-Maç öncesi tahmin 1750, doğrulanmış sonuç 1596.
+Son kayıt turu (UTC) 2026-12-27T14:03:20+00:00.
+Maç öncesi tahmin 1751, doğrulanmış sonuç 1600.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,14 +12,14 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 226 | %52.7 | 0.6000 | 1.0017 |
-| Kapanış | 226 | %50.4 | 0.5949 | 0.9955 |
-| Öğrenen karışım | 226 | %50.9 | 0.5958 | 0.9966 |
-| Log-Pool karışım | 226 | %50.9 | 0.5945 | 0.9949 |
+| Pro | 227 | %52.9 | 0.5983 | 0.9995 |
+| Kapanış | 227 | %50.7 | 0.5932 | 0.9932 |
+| Öğrenen karışım | 227 | %51.1 | 0.5941 | 0.9943 |
+| Log-Pool karışım | 227 | %51.1 | 0.5928 | 0.9926 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0062, gün kümeli bootstrap 95% aralığı -0.0211 / +0.0236, 226 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0062, gün kümeli bootstrap 95% aralığı -0.0220 / +0.0246, 227 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1405; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 174.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1406; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 174.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 146 | 116/30 | 116/30 | 0.5179 / 0.5194 |
-| 2.5 Üst | 146 | 88/58 | 87/59 | 0.6824 / 0.6755 |
-| 3.5 Üst | 146 | 94/52 | 94/52 | 0.6270 / 0.6280 |
-| 4.5 Üst | 146 | 115/31 | 115/31 | 0.5012 / 0.4970 |
-| KG Var | 146 | 86/60 | 93/53 | 0.6736 / 0.6608 |
-| Ev 1.5 Üst | 146 | 84/62 | 87/59 | 0.6657 / 0.6739 |
-| Dep 1.5 Üst | 146 | 95/51 | 92/54 | 0.6266 / 0.6345 |
+| 1.5 Üst | 147 | 116/31 | 116/31 | 0.5260 / 0.5274 |
+| 2.5 Üst | 147 | 88/59 | 87/60 | 0.6839 / 0.6770 |
+| 3.5 Üst | 147 | 95/52 | 95/52 | 0.6261 / 0.6269 |
+| 4.5 Üst | 147 | 116/31 | 116/31 | 0.4995 / 0.4951 |
+| KG Var | 147 | 86/61 | 93/54 | 0.6748 / 0.6618 |
+| Ev 1.5 Üst | 147 | 84/63 | 87/60 | 0.6677 / 0.6759 |
+| Dep 1.5 Üst | 147 | 96/51 | 93/54 | 0.6247 / 0.6321 |
 
 ## Nesine oran hareketleri
 
@@ -46,9 +46,9 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-27 | Melbourne City FC – Auckland FC | Skor 0-3 | 41.00 | 68.00 | +65.85% |
 | 2026-12-27 | Al-Gharafa SC – Al-Ahli | 2Y 1 | 4.41 | 7.01 | +58.96% |
 | 2026-12-27 | Melbourne City FC – Auckland FC | Skor 1-4 | 86.00 | 130.00 | +51.16% |
-| 2026-12-27 | Al-Nassr Riyadh – Al-Wasl | Skor 4-0 | 49.50 | 74.00 | +49.49% |
 | 2026-12-27 | Melbourne City FC – Auckland FC | Skor 5-0 | 115.00 | 65.00 | -43.48% |
 | 2026-12-27 | Al-Gharafa SC – Al-Ahli | İY 1 | 4.79 | 6.87 | +43.42% |
 | 2026-12-27 | Melbourne City FC – Auckland FC | Skor 1-3 | 25.50 | 36.50 | +43.14% |
 | 2026-12-27 | Melbourne City FC – Auckland FC | Skor 0-2 | 16.25 | 23.15 | +42.46% |
-| 2026-12-27 | Al-Nassr Riyadh – Al-Wasl | Skor 5-1 | 74.00 | 105.00 | +41.89% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | MS 2 + 3.5 Üst | 10.55 | 14.80 | +40.28% |
+| 2026-12-27 | Al-Nassr Riyadh – Al-Wasl | Skor 4-0 | 49.50 | 68.00 | +37.37% |
