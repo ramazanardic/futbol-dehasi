@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-27T22:01:03+00:00.
-Maç öncesi tahmin 1754, doğrulanmış sonuç 1640.
+Son kayıt turu (UTC) 2026-12-27T23:01:05+00:00.
+Maç öncesi tahmin 1754, doğrulanmış sonuç 1642.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-28 | Montego Bay United – Racing United FC | MS 2 | 7.94 | 7.13 | -10.20% |
-| 2026-12-28 | Montego Bay United – Racing United FC | İY 2 | 6.89 | 6.35 | -7.84% |
-| 2026-12-28 | Montego Bay United – Racing United FC | 2Y 2 | 6.39 | 5.90 | -7.67% |
-| 2026-12-28 | Montego Bay United – Racing United FC | Hnd(-2) 1 | 2.22 | 2.34 | +5.41% |
-| 2026-12-28 | Montego Bay United – Racing United FC | Hnd(-2) 2 | 1.76 | 1.67 | -5.11% |
-| 2026-12-28 | Montego Bay United – Racing United FC | Dep 0.5 Alt | 1.82 | 1.90 | +4.40% |
-| 2026-12-28 | Montego Bay United – Racing United FC | MS X | 5.27 | 5.04 | -4.36% |
-| 2026-12-28 | Montego Bay United – Racing United FC | 2Y KG Var | 2.73 | 2.63 | -3.66% |
-| 2026-12-28 | Montego Bay United – Racing United FC | KG Yok | 1.68 | 1.74 | +3.57% |
-| 2026-12-28 | Montego Bay United – Racing United FC | Dep 0.5 Üst | 1.43 | 1.38 | -3.50% |
+| 2026-12-28 | Sydney FC – Macarthur FC | İY/MS 2/2 | 5.81 | 6.08 | +4.65% |
+| 2026-12-28 | Sydney FC – Macarthur FC | MS 2 | 3.40 | 3.55 | +4.41% |
+| 2026-12-28 | Sydney FC – Macarthur FC | İY/MS 0/2 | 7.96 | 8.24 | +3.52% |
+| 2026-12-28 | Montego Bay United – Racing United FC | İY KG Var | 3.38 | 3.27 | -3.25% |
+| 2026-12-28 | Sydney FC – Macarthur FC | İY 2 | 3.88 | 3.99 | +2.84% |
+| 2026-12-28 | Montego Bay United – Racing United FC | MS 2 | 7.94 | 8.16 | +2.77% |
+| 2026-12-28 | Sydney FC – Macarthur FC | 2Y 2 | 3.44 | 3.53 | +2.62% |
+| 2026-12-28 | Montego Bay United – Racing United FC | 2Y 2 | 6.39 | 6.55 | +2.50% |
+| 2026-12-28 | Sydney FC – Macarthur FC | İY/MS 1/1 | 2.49 | 2.43 | -2.41% |
+| 2026-12-28 | Montego Bay United – Racing United FC | İY 2 | 6.89 | 7.05 | +2.32% |
