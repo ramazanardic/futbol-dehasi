@@ -1,14 +1,14 @@
 {
- "started_utc": "2026-12-27T21:43:12+00:00",
+ "started_utc": "2026-12-27T21:58:59+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
   "smarkets_markets": 86,
   "smarkets_contracts": 113,
-  "smarkets_markets_illiquid": 23,
+  "smarkets_markets_illiquid": 24,
   "smarkets_references": 1,
   "smarkets_references_ah": 0,
-  "matchbook_events": 151,
+  "matchbook_events": 149,
   "matchbook_references": 1,
   "matchbook_references_ah": 1,
   "polymarket_events": 7,
@@ -188,89 +188,99 @@
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35227193628400002,
-   "id": 35232648050700002,
+   "event-id": 35199692604801002,
+   "id": 35199692608300002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-27T20:01:00.000Z",
+   "start": "2026-12-27T20:02:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 2964.136019999999,
+   "volume": 514.9934300000002,
+   "back-overround": 108.45795,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 2.55957,
+       "available-amount": 3.83936,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 210.0,
-       "decimal-odds": 210.0,
+       "odds": 20.0,
+       "decimal-odds": 20.0,
        "side": "back",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-27T21:42:39.109Z",
-     "event-id": 35227193628400002,
-     "id": 35232648051501002,
-     "market-id": 35232648050700002,
-     "name": "Humble Lion FC",
+     "last-price-update-time": "2026-12-27T21:58:57.006Z",
+     "event-id": 35199692604801002,
+     "id": 35199692608700002,
+     "market-id": 35199692608300002,
+     "name": "Difaa El Jadida",
      "status": "open",
-     "volume": 2551.1757199999997,
-     "event-participant-id": 35227193630700002
+     "volume": 116.61216000000002,
+     "event-participant-id": 35199692607601002
     },
     {
      "prices": [
       {
-       "available-amount": 478.63987,
+       "available-amount": 5.11914,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.01,
-       "decimal-odds": 1.01,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-27T21:42:07.196Z",
-     "event-id": 35227193628400002,
-     "id": 35232648051701002,
-     "market-id": 35232648050700002,
-     "name": "Portmore United FC",
-     "status": "open",
-     "volume": 162.54672,
-     "event-participant-id": 35227193631000002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 6.39893,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 55.0,
-       "decimal-odds": 55.0,
+       "odds": 10.0,
+       "decimal-odds": 10.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 4.93997,
+       "available-amount": 48.34103,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 510.0,
-       "decimal-odds": 510.0,
+       "odds": 55.0,
+       "decimal-odds": 55.0,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-27T21:42:56.891Z",
-     "event-id": 35227193628400002,
-     "id": 35232648052000002,
-     "market-id": 35232648050700002,
+     "last-price-update-time": "2026-12-27T21:58:59.657Z",
+     "event-id": 35199692604801002,
+     "id": 35199692608903002,
+     "market-id": 35199692608300002,
+     "name": "Renaissance de Berkane",
+     "status": "open",
+     "volume": 251.71857000000003,
+     "event-participant-id": 35199692607802002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 61.42972,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.07,
+       "decimal-odds": 1.07,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 7.67871,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.13,
+       "decimal-odds": 1.13,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-27T21:58:59.198Z",
+     "event-id": 35199692604801002,
+     "id": 35199692609103002,
+     "market-id": 35199692608300002,
      "name": "Draw",
      "status": "open",
-     "volume": 250.41357999999997
+     "volume": 146.66270000000003
     }
    ]
   },
@@ -372,14 +382,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-27T21:43:46+00:00",
+  "last_seen_utc": "2026-12-27T21:59:19+00:00",
   "last_used": 409,
   "last_remaining": 91
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 24,
+  "allowance": 25,
   "remaining": 91,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -393,6 +403,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-27T21:43:50+00:00",
+ "finished_utc": "2026-12-27T21:59:21+00:00",
  "refresh_status": "published"
 }
