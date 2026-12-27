@@ -98,7 +98,7 @@
   }
  },
  "toplam": {
-  "secim": 5,
+  "secim": 6,
   "sonuclanan": 5,
   "tutan": 1,
   "kar": -2.95,
@@ -170,7 +170,7 @@
   {
    "boyut": "pazar",
    "deger": "MS",
-   "secim": 4,
+   "secim": 5,
    "sonuclanan": 4,
    "tutan": 1,
    "kar": -1.95,
@@ -201,7 +201,7 @@
   {
    "boyut": "tur",
    "deger": "deger",
-   "secim": 4,
+   "secim": 5,
    "sonuclanan": 4,
    "tutan": 1,
    "kar": -1.95,
@@ -217,7 +217,7 @@
   {
    "boyut": "tur",
    "deger": "motor_deger",
-   "secim": 4,
+   "secim": 5,
    "sonuclanan": 4,
    "tutan": 1,
    "kar": -1.95,
@@ -277,6 +277,16 @@
    "isaret": []
   },
   {
+   "boyut": "lig",
+   "deger": "Avustralya A-Ligi",
+   "secim": 1,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
    "boyut": "oran_bandi",
    "deger": "2.00–3.00",
    "secim": 3,
@@ -308,6 +318,16 @@
    "isaret": []
   },
   {
+   "boyut": "oran_bandi",
+   "deger": "3.00–5.00",
+   "secim": 1,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
    "boyut": "fiyat_yasi",
    "deger": "> 2 sa",
    "secim": 2,
@@ -325,7 +345,7 @@
   {
    "boyut": "fiyat_yasi",
    "deger": "≤ 2 sa",
-   "secim": 3,
+   "secim": 4,
    "sonuclanan": 3,
    "tutan": 0,
    "kar": -3.0,
@@ -383,6 +403,16 @@
    "isaret": []
   },
   {
+   "boyut": "keskin",
+   "deger": "Polymarket (borsa)",
+   "secim": 1,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
    "boyut": "ev_bandi",
    "deger": "EV ≥ %5",
    "secim": 4,
@@ -401,7 +431,7 @@
   {
    "boyut": "ev_bandi",
    "deger": "EV 0–%5",
-   "secim": 1,
+   "secim": 2,
    "sonuclanan": 1,
    "tutan": 0,
    "kar": -1.0,

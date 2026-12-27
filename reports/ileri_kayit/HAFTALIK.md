@@ -1,6 +1,6 @@
 # Haftalık karne
 
-Üretildi: 2026-12-24 14:51 TSİ
+Üretildi: 2026-12-27 09:40 TSİ
 Kapsam: 14 Aralık 2026 pazartesi – 20 Aralık 2026 pazar (maç başlama saati, TSİ)
 Kaynak: data/ileri_kayit (maç öncesi kaydedilen tahmin ve seçimler). Üreten: scripts/haftalik_karne.py.
 
@@ -57,9 +57,9 @@ Yalnız seçimden sonra, maçtan önceki son 20 dakikada gözlenen açık oranla
 
 ## Başlangıçtan bugüne: değerli seçimler
 
-- Seçim: 6; sonuçlanan 6: 1 kazanan, 5 kaybeden; sonuç bekleyen 0.
+- Seçim: 7; sonuçlanan 6: 1 kazanan, 5 kaybeden; sonuç bekleyen 1.
 - Birim bahis (her seçime 1 birim): kâr −3,95 birim, getiri −%65,8.
-- Çeyrek Kelly: 5 bahis, sonuçlanan 5; yatırılan kasanın %4,50, kâr kasanın −%2,45, getiri −%54,4.
+- Çeyrek Kelly: 6 bahis, sonuçlanan 5; yatırılan kasanın %4,50, kâr kasanın −%2,45, getiri −%54,4.
 - Kapanışa göre kazanç (CLV): ortalama −%24,94 ±%4,76 (n 3); CLV'si pozitif seçim oranı %0.
 
 ## Yorum

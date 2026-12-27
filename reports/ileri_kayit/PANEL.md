@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-27T06:14:21+00:00.
+Son kayıt turu (UTC) 2026-12-27T06:40:17+00:00.
 Maç öncesi tahmin 1724, doğrulanmış sonuç 1584.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-27 | Coventry – Chelsea | MS 1 + 4.5 Üst | 19.20 | 25.50 | +32.81% |
-| 2026-12-27 | Kashima Antlers – Yokohama FC | 6+ Gol | 9.00 | 11.80 | +31.11% |
-| 2026-12-27 | Coventry – Chelsea | 6+ Gol | 7.73 | 9.99 | +29.24% |
-| 2026-12-27 | Coventry – Chelsea | Skor 3-3 | 44.50 | 57.00 | +28.09% |
-| 2026-12-27 | Coventry – Chelsea | MS 1 + 3.5 Üst | 12.50 | 15.70 | +25.60% |
-| 2026-12-27 | Coventry – Chelsea | Skor 2-4 | 34.50 | 43.00 | +24.64% |
-| 2026-12-27 | Coventry – Chelsea | Skor 3-2 | 32.50 | 40.50 | +24.62% |
-| 2026-12-27 | Kashima Antlers – Yokohama FC | MS 1 + 3.5 Üst | 3.25 | 4.05 | +24.62% |
-| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Skor 1-4 | 69.00 | 85.00 | +23.19% |
-| 2026-12-27 | Kashima Antlers – Yokohama FC | MS X + KG Yok | 13.80 | 11.15 | -19.20% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | Skor 0-3 | 41.00 | 68.00 | +65.85% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | Skor 1-4 | 86.00 | 130.00 | +51.16% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | Skor 5-0 | 115.00 | 65.00 | -43.48% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | Skor 1-3 | 25.50 | 36.50 | +43.14% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | Skor 0-2 | 16.25 | 23.15 | +42.46% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | MS 2 + 3.5 Üst | 10.55 | 14.80 | +40.28% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | İY Skor 0-2 | 20.75 | 28.50 | +37.35% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | MS 2 + KG Yok | 6.00 | 8.21 | +36.83% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | İY/MS 2/2 | 5.22 | 7.14 | +36.78% |
+| 2026-12-27 | Melbourne City FC – Auckland FC | MS 2 + 4.5 Üst | 17.60 | 24.00 | +36.36% |
