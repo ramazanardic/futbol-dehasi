@@ -1,20 +1,20 @@
 {
  "motorlar": {
   "Kapanış · MS": {
-   "mac": 1617,
-   "yanlis": 748,
-   "gercek_x": 408,
+   "mac": 1621,
+   "yanlis": 750,
+   "gercek_x": 409,
    "kacan_x": 404,
-   "beklenen_x": 386.57,
+   "beklenen_x": 387.74,
    "karisim_matrisi": [
     [
-     571,
+     572,
      256,
-     218
+     219
     ],
     [
-     2,
-     4,
+     3,
+     5,
      0
     ],
     [
@@ -25,20 +25,20 @@
    ]
   },
   "Yarı · İY": {
-   "mac": 1598,
-   "yanlis": 846,
-   "gercek_x": 616,
-   "kacan_x": 239,
-   "beklenen_x": 620.67,
+   "mac": 1602,
+   "yanlis": 849,
+   "gercek_x": 618,
+   "kacan_x": 240,
+   "beklenen_x": 622.42,
    "karisim_matrisi": [
     [
      266,
-     167,
+     168,
      75
     ],
     [
-     252,
-     377,
+     254,
+     378,
      254
     ],
     [
@@ -49,16 +49,16 @@
    ]
   },
   "Pro · MS": {
-   "mac": 336,
-   "yanlis": 163,
+   "mac": 338,
+   "yanlis": 164,
    "gercek_x": 88,
    "kacan_x": 88,
-   "beklenen_x": 83.91,
+   "beklenen_x": 84.4,
    "karisim_matrisi": [
     [
-     118,
+     119,
      63,
-     48
+     49
     ],
     [
      0,
@@ -73,20 +73,20 @@
    ]
   },
   "Yarı · 2Y": {
-   "mac": 1386,
-   "yanlis": 732,
-   "gercek_x": 432,
+   "mac": 1390,
+   "yanlis": 733,
+   "gercek_x": 434,
    "kacan_x": 317,
-   "beklenen_x": 458.78,
+   "beklenen_x": 460.3,
    "karisim_matrisi": [
     [
-     348,
+     349,
      196,
-     137
+     138
     ],
     [
      97,
-     115,
+     117,
      89
     ],
     [
@@ -448,15 +448,15 @@
  "min_n": 30,
  "pas": {
   "secim": 1620,
-  "sonuclanan": 1586,
-  "tutan": 868,
-  "kar": -290.53,
-  "roi": -0.1831841109709962,
-  "beklenen_tutan": 874.65,
-  "z": -0.34,
-  "clv": -0.17607873310996133,
-  "clv_n": 1495,
-  "clv_ust": -0.17323363838335704,
-  "kayip": 718
+  "sonuclanan": 1590,
+  "tutan": 870,
+  "kar": -291.04,
+  "roi": -0.18304402515723273,
+  "beklenen_tutan": 876.98,
+  "z": -0.36,
+  "clv": -0.1760794689161532,
+  "clv_n": 1496,
+  "clv_ust": -0.17323609812706173,
+  "kayip": 720
  }
 }
