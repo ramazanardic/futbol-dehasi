@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-27T03:58:08+00:00.
-Maç öncesi tahmin 1716, doğrulanmış sonuç 1582.
+Son kayıt turu (UTC) 2026-12-27T04:58:21+00:00.
+Maç öncesi tahmin 1717, doğrulanmış sonuç 1583.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0062, gün kümeli bootstrap 95% aralığı -0.0211 / +0.0236, 226 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1377; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 168.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1378; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 168.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Skor 1-4 | 69.00 | 85.00 | +23.19% |
+| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Skor 0-3 | 49.50 | 59.00 | +19.19% |
+| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Skor 2-4 | 66.00 | 78.00 | +18.18% |
+| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Skor 5-0 | 64.00 | 53.00 | -17.19% |
+| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | MS 2 + 3.5 Üst | 7.91 | 9.22 | +16.56% |
+| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | MS 2 + 4.5 Üst | 11.60 | 13.50 | +16.38% |
+| 2026-12-27 | Kashima Antlers – Yokohama FC | 6+ Gol | 9.00 | 10.40 | +15.56% |
 | 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 3.5 Üst | 8.75 | 7.41 | -15.31% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | 6+ Gol | 10.10 | 8.79 | -12.97% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + 2.5 Alt | 4.70 | 5.21 | +10.85% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + 2.5 Üst | 4.45 | 3.97 | -10.79% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS X + KG Yok | 12.25 | 13.55 | +10.61% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 2 + KG Var | 5.16 | 4.62 | -10.47% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | MS 1 + KG Yok | 3.38 | 3.73 | +10.36% |
-| 2026-12-27 | Melbourne City FC – Auckland FC | Skor 1-4 | 86.00 | 94.00 | +9.30% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | Dep 0.5 Alt | 2.64 | 2.88 | +9.09% |
-| 2026-12-27 | Kashiwa Reysol – Gamba Osaka | 0-1 Gol | 3.55 | 3.87 | +9.01% |
+| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Hnd(+1) 2 | 6.82 | 7.85 | +15.10% |
+| 2026-12-27 | Adelaide United FC – Central Coast Mariners FC | Skor 1-3 | 24.00 | 27.50 | +14.58% |
