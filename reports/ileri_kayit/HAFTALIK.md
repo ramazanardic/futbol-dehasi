@@ -1,6 +1,6 @@
 # Haftalık karne
 
-Üretildi: 2026-12-27 09:40 TSİ
+Üretildi: 2026-12-27 09:44 TSİ
 Kapsam: 14 Aralık 2026 pazartesi – 20 Aralık 2026 pazar (maç başlama saati, TSİ)
 Kaynak: data/ileri_kayit (maç öncesi kaydedilen tahmin ve seçimler). Üreten: scripts/haftalik_karne.py.
 
@@ -36,7 +36,7 @@ Kaynak: data/ileri_kayit (maç öncesi kaydedilen tahmin ve seçimler). Üreten:
 
 ## Lig karnesi (başlangıçtan bugüne, değer listesi + uyarılar)
 
-- En iyi: UEFA Konferans Ligi (CLV −%24,11, 1 seçim).
+- En iyi: Avustralya A-Ligi (CLV −%19,69, 1 seçim); UEFA Konferans Ligi (CLV −%24,11, 1 seçim).
 - Ligi bilinmeyen seçim: 3 (lig adı eski satırlarda yok).
 - Dışlanan lig: yok (kural: kapanışlı en az 50 seçim ve CLV'nin %95 üst sınırı sıfırın altında).
 
@@ -52,7 +52,7 @@ Yalnız seçimden sonra, maçtan önceki son 20 dakikada gözlenen açık oranla
 - Bu hafta: 2 seçim; alınan oran Nesine kapanışından ortalama −%6,89 (kapanıştan iyi %0, kötü %100); Nesine CLV −%22,53 ±%1,88.
   - MS: 1 seçim; alınan oran Nesine kapanışından ortalama −%7,88 (kapanıştan iyi %0, kötü %100); Nesine CLV −%23,49.
   - İY: 1 seçim; alınan oran Nesine kapanışından ortalama −%5,89 (kapanıştan iyi %0, kötü %100); Nesine CLV −%21,57.
-- Başlangıçtan bugüne: 2 seçim; alınan oran Nesine kapanışından ortalama −%6,89 (kapanıştan iyi %0, kötü %100); Nesine CLV −%22,53 ±%1,88.
+- Başlangıçtan bugüne: 3 seçim; alınan oran Nesine kapanışından ortalama −%4,59 (kapanıştan iyi %0, kötü %67); Nesine CLV −%20,59 ±%3,96.
 - Sık kayıt (bilgisayardan, 10 dakikada bir): bu hafta 1254 maç; ölçülen seçimlerin 2 tanesi bu kayıttan, kalanı saatlik kayıttan.
 
 ## Başlangıçtan bugüne: değerli seçimler
@@ -60,8 +60,8 @@ Yalnız seçimden sonra, maçtan önceki son 20 dakikada gözlenen açık oranla
 - Seçim: 7; sonuçlanan 6: 1 kazanan, 5 kaybeden; sonuç bekleyen 1.
 - Birim bahis (her seçime 1 birim): kâr −3,95 birim, getiri −%65,8.
 - Çeyrek Kelly: 6 bahis, sonuçlanan 5; yatırılan kasanın %4,50, kâr kasanın −%2,45, getiri −%54,4.
-- Kapanışa göre kazanç (CLV): ortalama −%24,94 ±%4,76 (n 3); CLV'si pozitif seçim oranı %0.
+- Kapanışa göre kazanç (CLV): ortalama −%23,62 ±%4,24 (n 4); CLV'si pozitif seçim oranı %0.
 
 ## Yorum
 
-Henüz karar için erken: başlangıçtan bu yana kapanışı bilinen 3 değerli seçim var, güvenilir bir yargı için en az 200 gerekiyor. Bu haftanın kâr ya da zararı şansla açıklanabilir.
+Henüz karar için erken: başlangıçtan bu yana kapanışı bilinen 4 değerli seçim var, güvenilir bir yargı için en az 200 gerekiyor. Bu haftanın kâr ya da zararı şansla açıklanabilir.
