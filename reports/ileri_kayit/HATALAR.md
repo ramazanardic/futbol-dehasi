@@ -8,12 +8,12 @@ Kapsam her motorun kendi zaman damgalı maçlarıdır. Beklenen X, beraberlik ol
 
 | Motor ve pazar | Maç | Yanlış ilk tercih | Gerçek X | Beklenen X | Kaçan X |
 |---|---:|---:|---:|---:|---:|
-| Kapanış · MS | 1585 | 733 | 398 | 378.55 | 395 |
-| Yarı · İY | 1566 | 827 | 601 | 607.84 | 230 |
+| Kapanış · MS | 1586 | 733 | 398 | 378.81 | 395 |
+| Yarı · İY | 1567 | 828 | 601 | 608.25 | 230 |
 | Pro · MS | 329 | 159 | 86 | 82.16 | 86 |
-| Yarı · 2Y | 1354 | 718 | 425 | 447.74 | 313 |
+| Yarı · 2Y | 1355 | 718 | 425 | 448.10 | 313 |
 
-Sonuçlanan 5 değerli seçimden 1 tuttu; beklenen 1.47 (z = -0.49). Kâr/zarar -2.95 birim, getiri %-59,0, kapanışa göre CLV %-23,6.
+Sonuçlanan 6 değerli seçimden 1 tuttu; beklenen 1.66 (z = -0.64). Kâr/zarar -3.95 birim, getiri %-65,8, kapanışa göre CLV %-23,6.
 
 ## Kayıpların nedenleri
 
@@ -21,19 +21,18 @@ Bir kayıp birden çok nedene girebilir. Yalnız `varyans` etiketli kayıp, fiya
 
 | Neden | Kayıp | Açıklama |
 |---|---|---|
-| uzun_oran | 3 | beklenen olasılık %40'ın altında, kayıp zaten daha olasıydı |
-| borsa_fiyati | 2 | keskin fiyat Pinnacle değil, borsa |
-| kapanis_aleyhte | 2 | fiyat kapanışa kadar aleyhe döndü (CLV < 0) |
+| uzun_oran | 4 | beklenen olasılık %40'ın altında, kayıp zaten daha olasıydı |
+| borsa_fiyati | 3 | keskin fiyat Pinnacle değil, borsa |
+| kapanis_aleyhte | 3 | fiyat kapanışa kadar aleyhe döndü (CLV < 0) |
 | eski_fiyat | 1 | seçim anındaki keskin fiyat 2 saatten eskiydi |
 
-## Son gün: 2026-12-17
+## Son gün: 2026-12-27
 
-2 sonuçlanan seçim, 0 tuttu (beklenen 0.23). Kâr/zarar -2.00 birim.
+1 sonuçlanan seçim, 0 tuttu (beklenen 0.2). Kâr/zarar -1.00 birim.
 
 | Maç | Tür | Seçim | Oran | Beklenen | EV | CLV | Nedenler |
 |---|---|---|---|---|---|---|---|
-| 202612172000-inter-club-d-escaldes-agf-aarhus | deger | MS 1 | 7.13 | %10,6 | %+4,9 | %-24,1 | kapanis_aleyhte, uzun_oran |
-| 202612172000-inter-club-d-escaldes-agf-aarhus | yari_deger | İY 1 | 6.55 | %12,0 | %+8,8 | %-21,2 | kapanis_aleyhte, uzun_oran |
+| 202612270700-melbourne-city-fc-auckland-fc | deger | MS 2 | 4.11 | %19,5 | %+4,3 | %-19,7 | kapanis_aleyhte, borsa_fiyati, uzun_oran |
 
 ## Tekrarlayan hata kalıpları
 
@@ -47,5 +46,5 @@ En az 30 sonuçlanmış seçimde, tutan sayısı beklenenden anlamlı az (z ≤ 
 
 Maç başına en güvenli tercih değer değil, değerli seçimi olmayan maçta en olası seçenek; raporda Pas yazar. Yukarıdaki nedenlere ve kalıplara girmez.
 
-Kayıtlı 1614, sonuçlanan 1551, tutan 847 (beklenen 854.61). Oynansaydı kâr/zarar -286.23 birim, kapanışa göre CLV %-17,7 (1474 seçim).
+Kayıtlı 1616, sonuçlanan 1553, tutan 849 (beklenen 855.73). Oynansaydı kâr/zarar -285.13 birim, kapanışa göre CLV %-17,7 (1481 seçim).
 
