@@ -1,50 +1,55 @@
 {
- "started_utc": "2026-12-27T19:43:11+00:00",
+ "started_utc": "2026-12-27T20:13:12+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 7,
-  "smarkets_markets": 514,
-  "smarkets_contracts": 691,
-  "smarkets_markets_illiquid": 163,
-  "smarkets_references": 5,
+  "smarkets_events": 2,
+  "smarkets_markets": 185,
+  "smarkets_contracts": 234,
+  "smarkets_markets_illiquid": 43,
+  "smarkets_references": 2,
   "smarkets_references_ah": 0,
-  "matchbook_events": 149,
-  "matchbook_references": 7,
-  "matchbook_references_ah": 7,
-  "polymarket_events": 39,
-  "polymarket_references": 2,
+  "matchbook_events": 152,
+  "matchbook_references": 2,
+  "matchbook_references_ah": 2,
+  "polymarket_events": 34,
+  "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 484,
-  "usable_refreshed": 14
+  "usable_refreshed": 5
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-22T15:36:37.716490Z",
-   "description": "",
+   "created": "2026-12-23T18:17:02.383991Z",
+   "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/morocco-botola/2026/12/27/20-00/difaa-el-jadida-vs-renaissance-de-berkane",
+   "full_slug": "/sport/football/portugal-liga-2/2026/12/27/20-30/farense-vs-portimonense",
    "hidden": false,
-   "id": "45516084",
+   "id": "45517744",
    "inplay_enabled": true,
-   "modified": "2026-12-27T19:09:06.534601Z",
-   "name": "Difaa El Jadida vs Renaissance de Berkane",
-   "parent_id": "29293589",
+   "modified": "2026-12-27T19:59:50.569210Z",
+   "name": "SC Farense vs Portimonense",
+   "parent_id": "42576615",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "DIF vs. REN",
-   "slug": "difaa-el-jadida-vs-renaissance-de-berkane",
-   "special_rules": "",
+   "short_name": "FAR vs. POR",
+   "slug": "farense-vs-portimonense",
+   "special_rules": null,
    "start_date": "2026-12-27",
-   "start_datetime": "2026-12-27T20:00:00Z",
+   "start_datetime": "2026-12-27T20:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "MAR",
-    "country_name": "Morocco",
+    "capacity": 30002,
+    "city": "Portugal",
+    "country_code": "PRT",
+    "country_name": "Portugal",
+    "latitude": 37.02277984683249,
+    "longitude": -7.928437057702689,
+    "name": "EstÃ¡dio de SÃ£o LuÃ­s",
     "neutral": false
    }
   },
@@ -59,13 +64,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-22T15:36:37.855Z",
+   "created": "2026-12-23T18:17:02.517Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45516084",
+   "event_id": "45517744",
    "hidden": false,
-   "id": "187343109",
+   "id": "187543351",
    "info": {
     "reason": ""
    },
@@ -73,140 +78,284 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-27T19:09:05.569Z",
+   "modified": "2026-12-27T19:41:21.916Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 7,
-   "CORRECT_SCORE | Correct score": 7,
-   "BTTS | Both teams to score": 7,
-   "OVER_UNDER | Over/under 0.5": 7,
-   "OVER_UNDER | Over/under 1.5": 7,
-   "OVER_UNDER | Over/under 2.5": 7,
-   "OVER_UNDER | Over/under 3.5": 7,
-   "OVER_UNDER | Over/under 4.5": 7,
-   "OVER_UNDER | Over/under 5.5": 7,
-   "OVER_UNDER | Over/under 6.5": 7,
-   "WINNER_AND_BTTS | Winner and both teams to score": 7,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 7,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 7,
-   "DOUBLE_CHANCE | Double chance": 7,
-   "WINNER_DNB | Draw No Bet": 7,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 7,
-   "HALF_FULL | Half-time/full-time": 6,
-   "SCORE_RANGE | Goal range": 6,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 6,
-   "EXACT_GOALS | Exact goals": 6,
-   "ODD_EVEN | Odd or even score": 6,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 6,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 6,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 6,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 6,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 6,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 6,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 5,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 5,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 5,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 5,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 5,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 5,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 5,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 5,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 5,
-   "ASIAN_HANDICAP | Asian Handicap Difaa El Jadida -0.5 / Renaissance de Berkane +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Difaa El Jadida +0.5 / Renaissance de Berkane -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Difaa El Jadida +1.0 / Renaissance de Berkane -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Difaa El Jadida +1.5 / Renaissance de Berkane -1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Difaa El Jadida +2.0 / Renaissance de Berkane -2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Difaa El Jadida +2.5 / Renaissance de Berkane -2.5": 1,
-   "HANDICAP_3_WAY | Handicap Difaa El Jadida -2.0 / Renaissance de Berkane +2.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Difaa El Jadida -1.0 / Renaissance de Berkane +1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Difaa El Jadida +1.0 / Renaissance de Berkane -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Difaa El Jadida +2.0 / Renaissance de Berkane -2.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Difaa El Jadida -0.5 / Renaissance de Berkane +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Difaa El Jadida +0.5 / Renaissance de Berkane -0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Difaa El Jadida +1.0 / Renaissance de Berkane -1.0": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Difaa El Jadida -2.0 / Renaissance de Berkane +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Difaa El Jadida -1.0 / Renaissance de Berkane +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Difaa El Jadida +1.0 / Renaissance de Berkane -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Difaa El Jadida +2.0 / Renaissance de Berkane -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Difaa El Jadida over/under 0.5 goals": 1
+   "WINNER_3_WAY | Full-time result": 2,
+   "CORRECT_SCORE | Correct score": 2,
+   "BTTS | Both teams to score": 2,
+   "OVER_UNDER | Over/under 0.5": 2,
+   "OVER_UNDER | Over/under 1.5": 2,
+   "OVER_UNDER | Over/under 2.5": 2,
+   "OVER_UNDER | Over/under 3.5": 2,
+   "OVER_UNDER | Over/under 4.5": 2,
+   "OVER_UNDER | Over/under 5.5": 2,
+   "OVER_UNDER | Over/under 6.5": 2,
+   "WINNER_AND_BTTS | Winner and both teams to score": 2,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 2,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 2,
+   "DOUBLE_CHANCE | Double chance": 2,
+   "HALF_FULL | Half-time/full-time": 2,
+   "SCORE_RANGE | Goal range": 2,
+   "WINNER_DNB | Draw No Bet": 2,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 2,
+   "EXACT_GOALS | Exact goals": 2,
+   "ODD_EVEN | Odd or even score": 2,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 2,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 2,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 2,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 1,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Farense -1.5 / Portimonense +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Farense -1.0 / Portimonense +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Farense -0.5 / Portimonense +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Farense +0.5 / Portimonense -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Farense +1.0 / Portimonense -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Farense +1.5 / Portimonense -1.5": 1,
+   "HANDICAP_3_WAY | Handicap Farense -2.0 / Portimonense +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Farense -1.0 / Portimonense +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Farense +1.0 / Portimonense -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Farense +2.0 / Portimonense -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Farense -1.0 / Portimonense +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Farense -0.5 / Portimonense +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Farense +0.5 / Portimonense -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Farense -2.0 / Portimonense +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Farense -1.0 / Portimonense +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Farense +1.0 / Portimonense -1.0 (3-way)": 1
   },
   "smarkets_contract": {
-   "competitor_id": 199800,
+   "competitor_id": 200418,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-22T15:36:37.889Z",
+   "created": "2026-12-23T18:17:02.567Z",
    "display_order": 0,
    "hidden": false,
-   "id": "515099099",
+   "id": "515601085",
    "info": {},
-   "market_id": "187343109",
-   "modified": "2026-12-22T15:36:37.889Z",
-   "name": "Difaa El Jadida",
+   "market_id": "187543351",
+   "modified": "2026-12-23T18:17:02.567Z",
+   "name": "Farense",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "515099099": {
+   "515601085": {
     "bids": [
      {
-      "price": 1754,
-      "quantity": 684149
+      "price": 3968,
+      "quantity": 191907
      },
      {
-      "price": 1724,
-      "quantity": 21561600
+      "price": 3788,
+      "quantity": 1583949
+     },
+     {
+      "price": 3676,
+      "quantity": 3965872
      }
     ],
     "offers": [
      {
-      "price": 2000,
-      "quantity": 808740
+      "price": 4098,
+      "quantity": 252702
      },
      {
-      "price": 2041,
-      "quantity": 3589700
+      "price": 4132,
+      "quantity": 1571300
      },
      {
-      "price": 2128,
-      "quantity": 9023300
+      "price": 4167,
+      "quantity": 5080000
      }
     ]
    }
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35200655923100002,
-   "id": 35200655927901002,
+   "event-id": 35183014586800002,
+   "id": 35183014951500002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-27T17:59:00.000Z",
+   "start": "2026-12-27T18:32:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 3412.4650900000015,
-   "back-overround": 102.14904,
-   "lay-overround": 97.68219,
+   "volume": 6004.545189999997,
+   "back-overround": 101.53703,
+   "lay-overround": 97.05293,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 359.20888,
+       "available-amount": 38.07006,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 32.0,
+       "decimal-odds": 32.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 5.95245,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 44.0,
+       "decimal-odds": 44.0,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-27T20:13:14.106Z",
+     "event-id": 35183014586800002,
+     "id": 35183014952600002,
+     "market-id": 35183014951500002,
+     "name": "Sampdoria",
+     "status": "open",
+     "volume": 1503.6792,
+     "event-participant-id": 35183014592600002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 16.64125,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.26,
+       "decimal-odds": 1.26,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 1838.56327,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.31,
+       "decimal-odds": 1.31,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-27T20:13:14.106Z",
+     "event-id": 35183014586800002,
+     "id": 35183014952801002,
+     "market-id": 35183014951500002,
+     "name": "Hellas Verona",
+     "status": "open",
+     "volume": 1292.5936700000002,
+     "event-participant-id": 35183014593000002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 3.84029,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 5.1,
+       "decimal-odds": 5.1,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 6.40048,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 5.7,
+       "decimal-odds": 5.7,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-27T20:13:14.106Z",
+     "event-id": 35183014586800002,
+     "id": 35183014953100002,
+     "market-id": 35183014951500002,
+     "name": "Draw",
+     "status": "open",
+     "volume": 3208.2723200000005
+    }
+   ]
+  },
+  "matchbook_handicap_market": {
+   "live": false,
+   "event-id": 35209295129600002,
+   "id": 35209296198800002,
+   "name": "Handicap",
+   "product": "EXCHANGE",
+   "start": "2026-12-27T20:30:00.000Z",
+   "status": "open",
+   "market-type": "handicap",
+   "type": "binary",
+   "handicap": -1,
+   "in-running-flag": false,
+   "allow-live-betting": false,
+   "volume": 0.0,
+   "back-overround": 106.96722,
+   "lay-overround": 93.36977,
+   "number-of-winners": 1,
+   "runners": [
+    {
+     "prices": [
+      {
+       "available-amount": 33.9459,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 4.0,
+       "decimal-odds": 4.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 51.19024,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 5.5,
+       "decimal-odds": 5.5,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-27T19:06:18.073Z",
+     "event-id": 35209295129600002,
+     "id": 35209296199400002,
+     "market-id": 35209296198800002,
+     "name": "Farense -1.0",
+     "status": "open",
+     "handicap": -1,
+     "volume": 0.0,
+     "event-participant-id": 35209295134000002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 463.04133,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.22,
@@ -215,184 +364,44 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 3.83962,
+       "available-amount": 51.19488,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.24,
-       "decimal-odds": 1.24,
+       "odds": 1.33,
+       "decimal-odds": 1.33,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-27T19:43:14.754Z",
-     "event-id": 35200655923100002,
-     "id": 35200655928301002,
-     "market-id": 35200655927901002,
-     "name": "Felgueiras 1932",
+     "last-price-update-time": "2026-12-27T19:06:18.073Z",
+     "event-id": 35209295129600002,
+     "id": 35209296199801002,
+     "market-id": 35209296198800002,
+     "name": "Portimonense +1.0",
      "status": "open",
-     "volume": 1648.9541700000002,
-     "event-participant-id": 35200655927201002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 8.84392,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 50.0,
-       "decimal-odds": 50.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 2.55974,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 280.0,
-       "decimal-odds": 280.0,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-27T19:43:14.356Z",
-     "event-id": 35200655923100002,
-     "id": 35200655928600002,
-     "market-id": 35200655927901002,
-     "name": "Académica de Coimbra",
-     "status": "open",
-     "volume": 1627.3268099999998,
-     "event-participant-id": 35200655927500002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 3.83962,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 5.5,
-       "decimal-odds": 5.5,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 19.19808,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 6.0,
-       "decimal-odds": 6.0,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-27T19:43:14.755Z",
-     "event-id": 35200655923100002,
-     "id": 35200655928802002,
-     "market-id": 35200655927901002,
-     "name": "Draw",
-     "status": "open",
-     "volume": 136.18411
-    }
-   ]
-  },
-  "matchbook_handicap_market": {
-   "live": false,
-   "event-id": 35227193529300002,
-   "id": 35232639321900002,
-   "name": "Handicap",
-   "product": "EXCHANGE",
-   "start": "2026-12-27T20:00:00.000Z",
-   "status": "open",
-   "market-type": "handicap",
-   "type": "binary",
-   "handicap": 0.5,
-   "in-running-flag": false,
-   "allow-live-betting": true,
-   "volume": 5.297829999999999,
-   "back-overround": 102.05134,
-   "lay-overround": 97.82608,
-   "number-of-winners": 1,
-   "runners": [
-    {
-     "prices": [
-      {
-       "available-amount": 63.25128,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 2.18,
-       "decimal-odds": 2.18,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 32.63673,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 2.3,
-       "decimal-odds": 2.3,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-27T19:43:13.861Z",
-     "event-id": 35227193529300002,
-     "id": 35232639324701002,
-     "market-id": 35232639321900002,
-     "name": "Chapelton Maroons FC +0.5",
-     "status": "open",
-     "handicap": 0.5,
-     "volume": 5.297829999999999,
-     "event-participant-id": 35227193531700002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 2.55974,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.78,
-       "decimal-odds": 1.78,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 3.83962,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.84,
-       "decimal-odds": 1.84,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-27T19:43:13.861Z",
-     "event-id": 35227193529300002,
-     "id": 35232639324901002,
-     "market-id": 35232639321900002,
-     "name": "Tivoli Gardens -0.5",
-     "status": "open",
-     "handicap": -0.5,
+     "handicap": 1,
      "volume": 0.0,
-     "event-participant-id": 35227193531901002
+     "event-participant-id": 35209295134500002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 103,
-   "total | Total": 56,
-   "total | 1st Half Total": 21,
-   "one_x_two | Match Odds": 7,
-   "both_to_score | Both Teams To Score": 7,
-   "correct_score | Correct Score": 7,
-   "other | Half-time Result": 7,
-   "other | Draw No Bet": 7,
-   "other | Double Chance": 7,
-   "half_time_full_time | Half Time/Full Time": 5
+   "handicap | Handicap": 29,
+   "total | Total": 16,
+   "total | 1st Half Total": 6,
+   "one_x_two | Match Odds": 2,
+   "both_to_score | Both Teams To Score": 2,
+   "correct_score | Correct Score": 2,
+   "other | Double Chance": 2,
+   "other | Draw No Bet": 2,
+   "other | Half-time Result": 2,
+   "half_time_full_time | Half Time/Full Time": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-27T19:43:48+00:00",
+  "last_seen_utc": "2026-12-27T20:13:47+00:00",
   "last_used": 409,
   "last_remaining": 91
  },
@@ -413,6 +422,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-27T19:43:48+00:00",
+ "finished_utc": "2026-12-27T20:13:48+00:00",
  "refresh_status": "published"
 }
