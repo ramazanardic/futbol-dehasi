@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-27T11:59:58+00:00.
-Maç öncesi tahmin 1750, doğrulanmış sonuç 1588.
+Son kayıt turu (UTC) 2026-12-27T13:00:00+00:00.
+Maç öncesi tahmin 1750, doğrulanmış sonuç 1593.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -44,11 +44,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 |---|---|---|---:|---:|---:|
 | 2026-12-27 | Al-Gharafa SC – Al-Ahli | MS 1 | 4.84 | 8.28 | +71.07% |
 | 2026-12-27 | Melbourne City FC – Auckland FC | Skor 0-3 | 41.00 | 68.00 | +65.85% |
+| 2026-12-27 | Al-Gharafa SC – Al-Ahli | 2Y 1 | 4.41 | 7.01 | +58.96% |
 | 2026-12-27 | Melbourne City FC – Auckland FC | Skor 1-4 | 86.00 | 130.00 | +51.16% |
+| 2026-12-27 | Al-Nassr Riyadh – Al-Wasl | Skor 4-0 | 49.50 | 74.00 | +49.49% |
 | 2026-12-27 | Melbourne City FC – Auckland FC | Skor 5-0 | 115.00 | 65.00 | -43.48% |
 | 2026-12-27 | Al-Gharafa SC – Al-Ahli | İY 1 | 4.79 | 6.87 | +43.42% |
 | 2026-12-27 | Melbourne City FC – Auckland FC | Skor 1-3 | 25.50 | 36.50 | +43.14% |
-| 2026-12-27 | Al-Gharafa SC – Al-Ahli | 2Y 1 | 4.41 | 6.30 | +42.86% |
 | 2026-12-27 | Melbourne City FC – Auckland FC | Skor 0-2 | 16.25 | 23.15 | +42.46% |
-| 2026-12-27 | Melbourne City FC – Auckland FC | MS 2 + 3.5 Üst | 10.55 | 14.80 | +40.28% |
-| 2026-12-27 | Melbourne City FC – Auckland FC | İY Skor 0-2 | 20.75 | 28.50 | +37.35% |
+| 2026-12-27 | Al-Nassr Riyadh – Al-Wasl | Skor 5-1 | 74.00 | 105.00 | +41.89% |
