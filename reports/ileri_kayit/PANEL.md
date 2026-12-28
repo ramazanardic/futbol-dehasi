@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-28T05:16:51+00:00.
+Son kayıt turu (UTC) 2026-12-28T06:16:57+00:00.
 Maç öncesi tahmin 1761, doğrulanmış sonuç 1643.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-28 | Sydney FC – Macarthur FC | Skor 5-1 | 75.00 | 63.00 | -16.00% |
-| 2026-12-28 | Sydney FC – Macarthur FC | Skor 5-0 | 86.00 | 73.00 | -15.12% |
-| 2026-12-28 | Sydney FC – Macarthur FC | MS 1 + 4.5 Üst | 7.23 | 6.34 | -12.31% |
-| 2026-12-28 | Sydney FC – Macarthur FC | Skor 0-3 | 49.00 | 55.00 | +12.24% |
-| 2026-12-28 | Sydney FC – Macarthur FC | 6+ Gol | 10.40 | 9.13 | -12.21% |
-| 2026-12-28 | Sydney FC – Macarthur FC | MS 2 + KG Yok | 6.95 | 7.79 | +12.09% |
-| 2026-12-28 | Sydney FC – Macarthur FC | MS 2 + 2.5 Alt | 8.27 | 9.26 | +11.97% |
-| 2026-12-28 | Sydney FC – Macarthur FC | Skor 0-2 | 18.95 | 21.20 | +11.87% |
-| 2026-12-28 | Sydney FC – Macarthur FC | Skor 4-2 | 46.50 | 41.00 | -11.83% |
-| 2026-12-28 | Sydney FC – Macarthur FC | Skor 0-1 | 11.00 | 12.30 | +11.82% |
+| 2026-12-28 | Sydney FC – Macarthur FC | Skor 5-0 | 86.00 | 64.00 | -25.58% |
+| 2026-12-28 | Sydney FC – Macarthur FC | Skor 5-1 | 75.00 | 57.00 | -24.00% |
+| 2026-12-28 | Sydney FC – Macarthur FC | Skor 0-3 | 49.00 | 60.00 | +22.45% |
+| 2026-12-28 | Sydney FC – Macarthur FC | Skor 4-0 | 31.00 | 24.85 | -19.84% |
+| 2026-12-28 | Sydney FC – Macarthur FC | Skor 0-2 | 18.95 | 22.70 | +19.79% |
+| 2026-12-28 | Sydney FC – Macarthur FC | Skor 4-1 | 27.00 | 21.85 | -19.07% |
+| 2026-12-28 | Sydney FC – Macarthur FC | MS 2 + KG Yok | 6.95 | 8.27 | +18.99% |
+| 2026-12-28 | Sydney FC – Macarthur FC | MS 1 + 4.5 Üst | 7.23 | 5.88 | -18.67% |
+| 2026-12-28 | Sydney FC – Macarthur FC | MS 2 + 2.5 Alt | 8.27 | 9.78 | +18.26% |
+| 2026-12-28 | Sydney FC – Macarthur FC | Skor 0-1 | 11.00 | 12.95 | +17.73% |
