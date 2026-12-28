@@ -1,14 +1,14 @@
 {
- "started_utc": "2026-12-28T13:00:19+00:00",
+ "started_utc": "2026-12-28T13:30:18+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 43,
-  "smarkets_markets": 3897,
-  "smarkets_contracts": 4905,
-  "smarkets_markets_illiquid": 1126,
-  "smarkets_references": 41,
-  "smarkets_references_ah": 9,
-  "matchbook_events": 154,
+  "smarkets_events": 42,
+  "smarkets_markets": 3812,
+  "smarkets_contracts": 4796,
+  "smarkets_markets_illiquid": 1063,
+  "smarkets_references": 40,
+  "smarkets_references_ah": 11,
+  "matchbook_events": 155,
   "matchbook_references": 17,
   "matchbook_references_ah": 15,
   "polymarket_events": 95,
@@ -22,32 +22,29 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-27T11:11:35.214772Z",
+   "created": "2026-12-26T14:50:00.533545Z",
    "description": "",
-   "display_order": 10,
+   "display_order": 0,
    "end_date": null,
-   "full_slug": "/sport/football/qatar-qsl-cup/2026/12/28/13-00/al-arabi-doha-vs-lusail",
+   "full_slug": "/sport/football/saudi-arabia-league-division-1/2026/12/28/14-50/al-anwar-club-vs-al-raed-buraidah",
    "hidden": false,
-   "id": "45522553",
+   "id": "45521253",
    "inplay_enabled": true,
-   "modified": "2026-12-28T12:53:46.918721Z",
-   "name": "Al-Arabi Doha vs Lusail",
-   "parent_id": "42118123",
+   "modified": "2026-12-28T11:52:28.616064Z",
+   "name": "Al-Anwar Club vs Al-Raed Buraidah",
+   "parent_id": "28560140",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ALA vs. LUS",
-   "slug": "al-arabi-doha-vs-lusail",
+   "short_name": "ALA vs. ALR",
+   "slug": "al-anwar-club-vs-al-raed-buraidah",
    "special_rules": "",
    "start_date": "2026-12-28",
-   "start_datetime": "2026-12-28T13:00:00Z",
+   "start_datetime": "2026-12-28T14:50:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 13000,
-    "city": "World",
-    "country_code": "QAT",
-    "country_name": "Qatar",
-    "name": "Grand Hamad Stadium",
+    "country_code": "SAU",
+    "country_name": "Saudi Arabia",
     "neutral": false
    }
   },
@@ -83,48 +80,48 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 43,
-   "CORRECT_SCORE | Correct score": 43,
-   "BTTS | Both teams to score": 43,
-   "OVER_UNDER | Over/under 0.5": 43,
-   "OVER_UNDER | Over/under 1.5": 43,
-   "OVER_UNDER | Over/under 2.5": 43,
-   "OVER_UNDER | Over/under 3.5": 43,
-   "OVER_UNDER | Over/under 4.5": 43,
-   "OVER_UNDER | Over/under 5.5": 43,
-   "OVER_UNDER | Over/under 6.5": 43,
-   "WINNER_AND_BTTS | Winner and both teams to score": 43,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 43,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 43,
-   "DOUBLE_CHANCE | Double chance": 43,
-   "HALF_FULL | Half-time/full-time": 43,
-   "SCORE_RANGE | Goal range": 43,
-   "WINNER_DNB | Draw No Bet": 43,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 43,
-   "EXACT_GOALS | Exact goals": 43,
-   "ODD_EVEN | Odd or even score": 43,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 43,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 43,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 43,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 43,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 43,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 43,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 43,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 43,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 43,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 43,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 43,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 43,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 43,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 43,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 43,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 43,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 43,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 43,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 42,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 42,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 42,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 39,
+   "WINNER_3_WAY | Full-time result": 42,
+   "CORRECT_SCORE | Correct score": 42,
+   "BTTS | Both teams to score": 42,
+   "OVER_UNDER | Over/under 0.5": 42,
+   "OVER_UNDER | Over/under 1.5": 42,
+   "OVER_UNDER | Over/under 2.5": 42,
+   "OVER_UNDER | Over/under 3.5": 42,
+   "OVER_UNDER | Over/under 4.5": 42,
+   "OVER_UNDER | Over/under 5.5": 42,
+   "OVER_UNDER | Over/under 6.5": 42,
+   "WINNER_AND_BTTS | Winner and both teams to score": 42,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 42,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 42,
+   "DOUBLE_CHANCE | Double chance": 42,
+   "HALF_FULL | Half-time/full-time": 42,
+   "SCORE_RANGE | Goal range": 42,
+   "WINNER_DNB | Draw No Bet": 42,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 42,
+   "EXACT_GOALS | Exact goals": 42,
+   "ODD_EVEN | Odd or even score": 42,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 42,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 42,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 42,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 42,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 42,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 42,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 42,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 42,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 42,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 42,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 42,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 42,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 42,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 42,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 42,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 42,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 42,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 42,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 41,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 41,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 41,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 40,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 3,
    "PLAYER_CARDED | Player to be carded": 3,
    "FIRST_GOALSCORER | First goalscorer": 3,
@@ -170,7 +167,11 @@
      },
      {
       "price": 1562,
-      "quantity": 36064285
+      "quantity": 27723185
+     },
+     {
+      "price": 1515,
+      "quantity": 8326500
      }
     ],
     "offers": [
@@ -180,19 +181,19 @@
      },
      {
       "price": 1695,
-      "quantity": 44775516
+      "quantity": 60404401
      },
      {
       "price": 1724,
       "quantity": 302380
      },
      {
-      "price": 1786,
-      "quantity": 4445504
+      "price": 1754,
+      "quantity": 4097700
      },
      {
-      "price": 1852,
-      "quantity": 969194
+      "price": 1786,
+      "quantity": 304604
      }
     ]
    }
@@ -209,63 +210,43 @@
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 542.03303,
-   "back-overround": 100.98719,
-   "lay-overround": 99.44179,
+   "volume": 1073.26377,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 19542.36816,
+       "available-amount": 1366.09129,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.04,
-       "decimal-odds": 1.04,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 2554.53789,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.05,
-       "decimal-odds": 1.05,
+       "odds": 1.02,
+       "decimal-odds": 1.02,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T12:59:55.386Z",
+     "last-price-update-time": "2026-12-28T13:28:09.550Z",
      "event-id": 35214491396800002,
      "id": 35214491679101002,
      "market-id": 35214491677100002,
      "name": "Borneo FC Samarinda",
      "status": "open",
-     "volume": 238.79072,
+     "volume": 646.41384,
      "event-participant-id": 35214491402400002
     },
     {
      "prices": [
       {
-       "available-amount": 17.14095,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 150.0,
-       "decimal-odds": 150.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 229.44852,
+       "available-amount": 5.12468,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 200.0,
        "decimal-odds": 200.0,
-       "side": "lay",
+       "side": "back",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T12:55:02.668Z",
+     "last-price-update-time": "2026-12-28T13:27:55.795Z",
      "event-id": 35214491396800002,
      "id": 35214491679400002,
      "market-id": 35214491677100002,
@@ -277,31 +258,31 @@
     {
      "prices": [
       {
-       "available-amount": 111.07131,
+       "available-amount": 25.26556,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 24.0,
-       "decimal-odds": 24.0,
+       "odds": 55.0,
+       "decimal-odds": 55.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 12.08296,
+       "available-amount": 446.80559,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 27.0,
-       "decimal-odds": 27.0,
+       "odds": 100.0,
+       "decimal-odds": 100.0,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T13:00:20.136Z",
+     "last-price-update-time": "2026-12-28T13:30:19.913Z",
      "event-id": 35214491396800002,
      "id": 35214491679601002,
      "market-id": 35214491677100002,
      "name": "Draw",
      "status": "open",
-     "volume": 86.10718000000001
+     "volume": 209.71480000000003
     }
    ]
   },
@@ -408,7 +389,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-28T13:01:14+00:00",
+  "last_seen_utc": "2026-12-28T13:31:13+00:00",
   "last_used": 411,
   "last_remaining": 89
  },
@@ -429,6 +410,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-28T13:01:17+00:00",
+ "finished_utc": "2026-12-28T13:31:14+00:00",
  "refresh_status": "published"
 }
