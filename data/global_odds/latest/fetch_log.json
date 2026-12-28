@@ -1,55 +1,50 @@
 {
- "started_utc": "2026-12-28T07:44:45+00:00",
+ "started_utc": "2026-12-28T08:14:44+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 42,
-  "smarkets_markets": 3717,
-  "smarkets_contracts": 4742,
-  "smarkets_markets_illiquid": 1190,
-  "smarkets_references": 40,
-  "smarkets_references_ah": 4,
-  "matchbook_events": 154,
-  "matchbook_references": 18,
-  "matchbook_references_ah": 17,
+  "smarkets_markets": 3700,
+  "smarkets_contracts": 4724,
+  "smarkets_markets_illiquid": 1213,
+  "smarkets_references": 38,
+  "smarkets_references_ah": 2,
+  "matchbook_events": 155,
+  "matchbook_references": 17,
+  "matchbook_references_ah": 16,
   "polymarket_events": 81,
-  "polymarket_references": 26,
+  "polymarket_references": 25,
   "the_odds_api_references": 0,
   "references_total": 521,
-  "usable_refreshed": 84
+  "usable_refreshed": 80
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-13T11:17:22.852464Z",
+   "created": "2026-12-24T08:49:42.284118Z",
    "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/australia-a-league/2026/12/28/08-00/sydney-fc-vs-macarthur-fc",
+   "full_slug": "/sport/football/indonesia-super-league/2026/12/28/08-30/arema-vs-persita-tangerang",
    "hidden": false,
-   "id": "45500140",
+   "id": "45518006",
    "inplay_enabled": true,
-   "modified": "2026-12-28T07:40:06.463735Z",
-   "name": "Sydney FC vs Macarthur FC",
-   "parent_id": "29626177",
+   "modified": "2026-12-28T08:00:52.594772Z",
+   "name": "Arema vs Persita Tangerang",
+   "parent_id": "44550616",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "SYD vs. MAC",
-   "slug": "sydney-fc-vs-macarthur-fc",
+   "short_name": "ARE vs. PER",
+   "slug": "arema-vs-persita-tangerang",
    "special_rules": null,
    "start_date": "2026-12-28",
-   "start_datetime": "2026-12-28T08:00:00Z",
+   "start_datetime": "2026-12-28T08:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 45500,
-    "city": "Australia",
-    "country_code": "AUS",
-    "country_name": "Australia",
-    "latitude": -33.889167,
-    "longitude": 151.225278,
-    "name": "Allianz Stadium",
+    "country_code": "IDN",
+    "country_name": "Indonesia",
     "neutral": false
    }
   },
@@ -64,21 +59,21 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-13T11:17:22.987Z",
+   "created": "2026-12-22T17:01:38.331Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45500140",
+   "event_id": "45516149",
    "hidden": false,
-   "id": "185416607",
+   "id": "187355881",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-28T07:23:48.881Z",
+   "modified": "2026-12-24T01:41:26.196Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -96,10 +91,7 @@
    "OVER_UNDER | Over/under 5.5": 42,
    "OVER_UNDER | Over/under 6.5": 42,
    "WINNER_AND_BTTS | Winner and both teams to score": 42,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 42,
    "WINNER_AND_OVER | Winner and over/under 2.5": 42,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 42,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 42,
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 42,
    "DOUBLE_CHANCE | Double chance": 42,
    "HALF_FULL | Half-time/full-time": 42,
@@ -126,89 +118,92 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 42,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 42,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 42,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 41,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 41,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 41,
    "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 40,
-   "ASIAN_HANDICAP | Asian Handicap Sydney FC -2.5 / Macarthur FC +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sydney FC -2.0 / Macarthur FC +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sydney FC -1.5 / Macarthur FC +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sydney FC -1.0 / Macarthur FC +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sydney FC -0.5 / Macarthur FC +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sydney FC +0.5 / Macarthur FC -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Sydney FC +1.0 / Macarthur FC -1.0": 1,
-   "HANDICAP_3_WAY | Handicap Sydney FC -2.0 / Macarthur FC +2.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Sydney FC -1.0 / Macarthur FC +1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Sydney FC +1.0 / Macarthur FC -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Sydney FC +2.0 / Macarthur FC -2.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Sydney FC -1.0 / Macarthur FC +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Sydney FC -0.5 / Macarthur FC +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Sydney FC +0.5 / Macarthur FC -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sydney FC -2.0 / Macarthur FC +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sydney FC -1.0 / Macarthur FC +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sydney FC +1.0 / Macarthur FC -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sydney FC +2.0 / Macarthur FC -2.0 (3-way)": 1
+   "ASIAN_HANDICAP | Asian Handicap Al-Mokawloon al-Arab -2.0 / Abu Qair Semad +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Mokawloon al-Arab -1.5 / Abu Qair Semad +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Mokawloon al-Arab -1.0 / Abu Qair Semad +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Mokawloon al-Arab -0.5 / Abu Qair Semad +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Mokawloon al-Arab +0.5 / Abu Qair Semad -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Mokawloon al-Arab +1.0 / Abu Qair Semad -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Mokawloon al-Arab +1.5 / Abu Qair Semad -1.5": 1,
+   "HANDICAP_3_WAY | Handicap Al-Mokawloon al-Arab -1.0 / Abu Qair Semad +1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Mokawloon al-Arab -1.0 / Abu Qair Semad +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Mokawloon al-Arab -0.5 / Abu Qair Semad +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Mokawloon al-Arab +0.5 / Abu Qair Semad -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Mokawloon al-Arab -2.0 / Abu Qair Semad +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Mokawloon al-Arab -1.0 / Abu Qair Semad +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Mokawloon al-Arab +1.0 / Abu Qair Semad -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Mokawloon al-Arab +2.0 / Abu Qair Semad -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Al-Mokawloon al-Arab over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Al-Mokawloon al-Arab over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Al-Mokawloon al-Arab over/under 2.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 200434,
+   "competitor_id": 240434,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-13T11:17:23.018Z",
+   "created": "2026-12-22T17:01:38.363Z",
    "display_order": 0,
    "hidden": false,
-   "id": "510327913",
+   "id": "515126947",
    "info": {},
-   "market_id": "185416607",
-   "modified": "2026-12-13T11:17:23.018Z",
-   "name": "Sydney",
+   "market_id": "187355881",
+   "modified": "2026-12-22T17:01:38.363Z",
+   "name": "Al-Mokawloon al-Arab",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "510327913": {
+   "515126947": {
     "bids": [
      {
-      "price": 5208,
-      "quantity": 1027266
+      "price": 4098,
+      "quantity": 2871074
      },
      {
-      "price": 5181,
-      "quantity": 3635393
+      "price": 4065,
+      "quantity": 422831
      },
      {
-      "price": 5155,
-      "quantity": 4050603
+      "price": 4032,
+      "quantity": 2536419
      },
      {
-      "price": 5102,
-      "quantity": 1925015
-     },
-     {
-      "price": 5025,
-      "quantity": 13367304
+      "price": 3906,
+      "quantity": 2158958
      }
     ],
     "offers": [
      {
-      "price": 5263,
-      "quantity": 27592121
+      "price": 4274,
+      "quantity": 1746420
      },
      {
-      "price": 5291,
-      "quantity": 474471
+      "price": 4310,
+      "quantity": 430322
      },
      {
-      "price": 5319,
-      "quantity": 15639196
+      "price": 4348,
+      "quantity": 12840100
      },
      {
-      "price": 5405,
-      "quantity": 13106600
+      "price": 4386,
+      "quantity": 407890
+     },
+     {
+      "price": 4505,
+      "quantity": 87737
      }
     ]
    }
   },
   "matchbook_market": {
-   "live": false,
+   "live": true,
    "event-id": 35120377329500002,
    "id": 35120377662100002,
    "name": "Match Odds",
@@ -217,221 +212,214 @@
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
-   "in-running-flag": false,
+   "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 6812.606090000001,
-   "back-overround": 101.75757,
-   "lay-overround": 98.69579,
+   "volume": 8200.297349999997,
+   "back-overround": 101.20286,
+   "lay-overround": 98.6611,
    "number-of-winners": 1,
    "runners": [
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 404.92319,
+       "available-amount": 63.80887,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.9,
-       "decimal-odds": 1.9,
+       "odds": 1.82,
+       "decimal-odds": 1.82,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 69.01986,
+       "available-amount": 42.11385,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.92,
-       "decimal-odds": 1.92,
+       "odds": 1.87,
+       "decimal-odds": 1.87,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T07:44:52.209Z",
+     "last-price-update-time": "2026-12-28T08:14:55.307Z",
      "event-id": 35120377329500002,
      "id": 35120377663001002,
      "market-id": 35120377662100002,
      "name": "Sydney FC",
      "status": "open",
-     "volume": 6018.220260000002,
+     "volume": 6472.6444,
      "event-participant-id": 35120377332400002
     },
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 898.63073,
+       "available-amount": 53.59945,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.2,
-       "decimal-odds": 4.2,
+       "odds": 5.2,
+       "decimal-odds": 5.2,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 28.88241,
+       "available-amount": 84.2277,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.5,
-       "decimal-odds": 4.5,
+       "odds": 5.4,
+       "decimal-odds": 5.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T07:44:55.478Z",
+     "last-price-update-time": "2026-12-28T08:14:51.281Z",
      "event-id": 35120377329500002,
      "id": 35120377663300002,
      "market-id": 35120377662100002,
      "name": "Macarthur FC",
      "status": "open",
-     "volume": 657.3784300000002,
+     "volume": 1490.9747100000004,
      "event-participant-id": 35120377332700002
     },
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 221.59526,
+       "available-amount": 168.45541,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.95,
-       "decimal-odds": 3.95,
+       "odds": 3.7,
+       "decimal-odds": 3.7,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 26.2199,
+       "available-amount": 3.82853,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.1,
-       "decimal-odds": 4.1,
+       "odds": 3.75,
+       "decimal-odds": 3.75,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T07:44:33.858Z",
+     "last-price-update-time": "2026-12-28T08:14:52.668Z",
      "event-id": 35120377329500002,
      "id": 35120377663501002,
      "market-id": 35120377662100002,
      "name": "Draw",
      "status": "open",
-     "volume": 137.00740000000002
+     "volume": 236.67824000000005
     }
    ]
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35120377329500002,
-   "id": 35120378685700002,
+   "event-id": 35214531143700002,
+   "id": 35214531507700002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-28T08:00:00.000Z",
+   "start": "2026-12-28T08:30:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": -1.5,
+   "asian-handicap": "+0.5/1.0",
    "in-running-flag": false,
-   "allow-live-betting": true,
+   "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 103.71377,
-   "lay-overround": 95.89041,
+   "back-overround": 103.16507,
+   "lay-overround": 96.68988,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 31.49169,
+       "available-amount": 286.14448,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.2,
-       "decimal-odds": 3.2,
+       "odds": 1.56,
+       "decimal-odds": 1.56,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 127.72899,
+       "available-amount": 196.27608,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.65,
-       "decimal-odds": 3.65,
+       "odds": 1.64,
+       "decimal-odds": 1.64,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T07:44:55.793Z",
-     "event-id": 35120377329500002,
-     "id": 35120378686800002,
-     "market-id": 35120378685700002,
-     "name": "Sydney FC -1.5",
+     "last-price-update-time": "2026-12-28T08:13:00.969Z",
+     "event-id": 35214531143700002,
+     "id": 35214531510901002,
+     "market-id": 35214531507700002,
+     "name": "Arema (+0.5/1.0)",
      "status": "open",
-     "handicap": -1.5,
+     "asian-handicap": "+0.5/1.0",
      "volume": 0.0,
-     "event-participant-id": 35120377332400002
+     "event-participant-id": 35214531148400002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 336.12891,
+       "available-amount": 251.39673,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.38,
-       "decimal-odds": 1.38,
+       "odds": 2.56,
+       "decimal-odds": 2.56,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 69.28172,
+       "available-amount": 160.24091,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.46,
-       "decimal-odds": 1.46,
+       "odds": 2.8,
+       "decimal-odds": 2.8,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T07:44:55.793Z",
-     "event-id": 35120377329500002,
-     "id": 35120378687001002,
-     "market-id": 35120378685700002,
-     "name": "Macarthur FC +1.5",
+     "last-price-update-time": "2026-12-28T08:13:00.969Z",
+     "event-id": 35214531143700002,
+     "id": 35214531511201002,
+     "market-id": 35214531507700002,
+     "name": "Persita Tangerang (-0.5/1.0)",
      "status": "open",
-     "handicap": 1.5,
+     "asian-handicap": "-0.5/1.0",
      "volume": 0.0,
-     "event-participant-id": 35120377332700002
+     "event-participant-id": 35214531148901002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 341,
-   "total | Total": 175,
-   "total | 1st Half Total": 66,
-   "one_x_two | Match Odds": 22,
-   "both_to_score | Both Teams To Score": 22,
-   "correct_score | Correct Score": 22,
-   "other | Draw No Bet": 22,
-   "other | Double Chance": 22,
-   "other | Half-time Result": 20,
-   "total | Away Team Total Goals": 3,
-   "total | Home Team Total Goals": 3,
-   "half_time_full_time | Half Time/Full Time": 3,
-   "other | Match Result and Total Goals": 2,
-   "other | Half Time Result": 2,
-   "other | Odd or Even Total": 1,
-   "other | Match Result and Both Teams To Score": 1
+   "handicap | Handicap": 327,
+   "total | Total": 167,
+   "total | 1st Half Total": 63,
+   "one_x_two | Match Odds": 21,
+   "both_to_score | Both Teams To Score": 21,
+   "correct_score | Correct Score": 21,
+   "other | Double Chance": 21,
+   "other | Draw No Bet": 21,
+   "other | Half-time Result": 19,
+   "half_time_full_time | Half Time/Full Time": 2,
+   "other | Half Time Result": 2
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-28T07:45:42+00:00",
+  "last_seen_utc": "2026-12-28T08:15:42+00:00",
   "last_used": 411,
   "last_remaining": 89
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 29,
+  "allowance": 30,
   "remaining": 89,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -445,6 +433,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-28T07:45:46+00:00",
+ "finished_utc": "2026-12-28T08:15:42+00:00",
  "refresh_status": "published"
 }
