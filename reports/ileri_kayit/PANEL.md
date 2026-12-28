@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-28T10:33:16+00:00.
+Son kayıt turu (UTC) 2026-12-28T11:32:49+00:00.
 Maç öncesi tahmin 1801, doğrulanmış sonuç 1645.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y 2 | 5.35 | 8.75 | +63.55% |
-| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y X | 2.86 | 3.44 | +20.28% |
-| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2.5 Alt | 2.40 | 2.87 | +19.58% |
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y 2 | 5.35 | 9.52 | +77.94% |
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2.5 Alt | 2.40 | 3.05 | +27.08% |
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y X | 2.86 | 3.59 | +25.52% |
+| 2026-12-28 | Al-Arabi Doha – Lusail | MS 2 | 3.03 | 3.67 | +21.12% |
+| 2026-12-28 | Farnham Town – Dorking Wanderers | MS 2 + 3.5 Üst | 4.79 | 5.66 | +18.16% |
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y 1 | 1.41 | 1.16 | -17.73% |
 | 2026-12-28 | Sydney FC – Macarthur FC | 6+ Gol | 10.40 | 8.58 | -17.50% |
 | 2026-12-28 | Sydney FC – Macarthur FC | Skor 3-3 | 49.50 | 41.00 | -17.17% |
-| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y 1 | 1.41 | 1.18 | -16.31% |
-| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 0-6 | 130.00 | 110.00 | -15.38% |
-| 2026-12-28 | Sydney FC – Macarthur FC | Skor 5-1 | 75.00 | 64.00 | -14.67% |
-| 2026-12-28 | Sydney FC – Macarthur FC | Skor 2-4 | 110.00 | 94.00 | -14.55% |
-| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 3-0 | 64.00 | 73.00 | +14.06% |
+| 2026-12-28 | Al-Arabi Doha – Lusail | İY 2 | 3.34 | 3.90 | +16.77% |
+| 2026-12-28 | Al-Arabi Doha – Lusail | 2Y 2 | 3.06 | 3.56 | +16.34% |
