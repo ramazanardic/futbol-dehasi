@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-28T12:32:41+00:00.
+Son kayıt turu (UTC) 2026-12-28T12:36:02+00:00.
 Maç öncesi tahmin 1801, doğrulanmış sonuç 1645.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,12 +42,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y 2 | 5.35 | 9.86 | +84.30% |
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y 2 | 5.35 | 9.35 | +74.77% |
 | 2026-12-28 | Al-Arabi Doha – Lusail | MS 2 | 3.03 | 5.14 | +69.64% |
 | 2026-12-28 | Al-Arabi Doha – Lusail | 2Y 2 | 3.06 | 4.55 | +48.69% |
 | 2026-12-28 | Al-Arabi Doha – Lusail | İY 2 | 3.34 | 4.96 | +48.50% |
-| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2.5 Alt | 2.40 | 3.20 | +33.33% |
-| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y X | 2.86 | 3.70 | +29.37% |
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2.5 Alt | 2.40 | 3.21 | +33.75% |
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y X | 2.86 | 3.66 | +27.97% |
 | 2026-12-28 | Al-Arabi Doha – Lusail | MS 1 | 1.57 | 1.22 | -22.29% |
 | 2026-12-28 | Al-Arabi Doha – Lusail | İY 1 | 1.99 | 1.58 | -20.60% |
 | 2026-12-28 | Al-Arabi Doha – Lusail | MS X | 3.57 | 4.29 | +20.17% |
