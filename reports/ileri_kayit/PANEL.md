@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-28T02:01:38+00:00.
-Maç öncesi tahmin 1756, doğrulanmış sonuç 1643.
+Son kayıt turu (UTC) 2026-12-28T03:00:57+00:00.
+Maç öncesi tahmin 1759, doğrulanmış sonuç 1643.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0045, gün kümeli bootstrap 95% aralığı -0.0223 / +0.0209, 240 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1411; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 174.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1414; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 174.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -50,5 +50,5 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-28 | Sydney FC – Macarthur FC | MS 2 + 4.5 Üst | 18.05 | 19.05 | +5.54% |
 | 2026-12-28 | Sydney FC – Macarthur FC | Skor 1-3 | 28.00 | 29.50 | +5.36% |
 | 2026-12-28 | Sydney FC – Macarthur FC | Hnd(+1) 2 | 7.59 | 7.97 | +5.01% |
+| 2026-12-28 | Arema FC – Persita Tangerang | Hnd(+1) 2 | 3.34 | 3.50 | +4.79% |
 | 2026-12-28 | Sydney FC – Macarthur FC | MS 2 + 1.5 Üst | 4.39 | 4.60 | +4.78% |
-| 2026-12-28 | Sydney FC – Macarthur FC | MS 2 + 2.5 Üst | 5.45 | 5.71 | +4.77% |
