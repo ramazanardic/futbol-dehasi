@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-28T13:48:57+00:00.
-Maç öncesi tahmin 1801, doğrulanmış sonuç 1645.
+Son kayıt turu (UTC) 2026-12-28T14:48:40+00:00.
+Maç öncesi tahmin 1803, doğrulanmış sonuç 1649.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0045, gün kümeli bootstrap 95% aralığı -0.0223 / +0.0209, 240 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1449; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 181.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1451; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 181.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -46,9 +46,9 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-28 | Al-Arabi Doha – Lusail | MS 2 | 3.03 | 5.14 | +69.64% |
 | 2026-12-28 | Al-Arabi Doha – Lusail | 2Y 2 | 3.06 | 4.55 | +48.69% |
 | 2026-12-28 | Al-Arabi Doha – Lusail | İY 2 | 3.34 | 4.96 | +48.50% |
+| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 3-0 | 64.00 | 86.00 | +34.38% |
 | 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2.5 Alt | 2.40 | 3.21 | +33.75% |
-| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 3-0 | 64.00 | 83.00 | +29.69% |
+| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 0-6 | 130.00 | 90.00 | -30.77% |
 | 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y X | 2.86 | 3.66 | +27.97% |
-| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 0-6 | 130.00 | 94.00 | -27.69% |
-| 2026-12-28 | Al-Arabi Doha – Lusail | MS 1 | 1.57 | 1.22 | -22.29% |
-| 2026-12-28 | Farnham Town – Dorking Wanderers | MS 2 + 3.5 Üst | 4.79 | 5.84 | +21.92% |
+| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 3-1 | 31.50 | 40.00 | +26.98% |
+| 2026-12-28 | Carlisle United FC – Hartlepool United FC | MS 2 + 4.5 Üst | 30.50 | 22.30 | -26.89% |
