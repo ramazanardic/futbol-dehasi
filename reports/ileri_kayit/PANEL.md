@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-28T12:36:02+00:00.
+Son kayıt turu (UTC) 2026-12-28T13:32:40+00:00.
 Maç öncesi tahmin 1801, doğrulanmış sonuç 1645.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -49,6 +49,6 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2.5 Alt | 2.40 | 3.21 | +33.75% |
 | 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y X | 2.86 | 3.66 | +27.97% |
 | 2026-12-28 | Al-Arabi Doha – Lusail | MS 1 | 1.57 | 1.22 | -22.29% |
+| 2026-12-28 | Farnham Town – Dorking Wanderers | MS 2 + 3.5 Üst | 4.79 | 5.84 | +21.92% |
+| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 3-0 | 64.00 | 78.00 | +21.88% |
 | 2026-12-28 | Al-Arabi Doha – Lusail | İY 1 | 1.99 | 1.58 | -20.60% |
-| 2026-12-28 | Al-Arabi Doha – Lusail | MS X | 3.57 | 4.29 | +20.17% |
-| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 0-6 | 130.00 | 105.00 | -19.23% |
