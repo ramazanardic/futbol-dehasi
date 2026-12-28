@@ -1,14 +1,14 @@
 {
- "started_utc": "2026-12-28T18:46:01+00:00",
+ "started_utc": "2026-12-28T19:01:42+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 3,
   "smarkets_markets": 224,
   "smarkets_contracts": 290,
-  "smarkets_markets_illiquid": 51,
+  "smarkets_markets_illiquid": 55,
   "smarkets_references": 3,
   "smarkets_references_ah": 1,
-  "matchbook_events": 139,
+  "matchbook_events": 140,
   "matchbook_references": 3,
   "matchbook_references_ah": 3,
   "polymarket_events": 25,
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45514334",
    "inplay_enabled": false,
-   "modified": "2026-12-28T18:18:41.322958Z",
+   "modified": "2026-12-28T18:52:58.799352Z",
    "name": "FC Porto vs Nacional da Madeira",
    "parent_id": "29398187",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -168,29 +168,25 @@
     "bids": [
      {
       "price": 8850,
-      "quantity": 46759376
-     },
-     {
-      "price": 8772,
-      "quantity": 687990
+      "quantity": 46122855
      },
      {
       "price": 8696,
-      "quantity": 4606700
+      "quantity": 5520895
      }
     ],
     "offers": [
      {
       "price": 8929,
-      "quantity": 8636528
+      "quantity": 8003200
      },
      {
       "price": 9009,
-      "quantity": 198973332
+      "quantity": 288708428
      },
      {
       "price": 9091,
-      "quantity": 25299957
+      "quantity": 30473657
      }
     ]
    }
@@ -207,99 +203,99 @@
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 37584.622889999984,
-   "back-overround": 100.12927,
-   "lay-overround": 99.11228,
+   "volume": 38651.996319999984,
+   "back-overround": 100.56291,
+   "lay-overround": 99.55114,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 31.90129,
+       "available-amount": 69.11094,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 5.3,
-       "decimal-odds": 5.3,
+       "odds": 5.5,
+       "decimal-odds": 5.5,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 57.42231,
+       "available-amount": 3.82815,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 5.4,
-       "decimal-odds": 5.4,
+       "odds": 5.7,
+       "decimal-odds": 5.7,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T18:45:54.615Z",
+     "last-price-update-time": "2026-12-28T19:01:43.907Z",
      "event-id": 35189751794000002,
      "id": 35189752749600002,
      "market-id": 35189752749100002,
      "name": "Marítimo",
      "status": "open",
-     "volume": 20220.42806000002,
+     "volume": 20225.251550000023,
      "event-participant-id": 35189751798600002
     },
     {
      "prices": [
       {
-       "available-amount": 12.76051,
+       "available-amount": 185.02745,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.16,
-       "decimal-odds": 2.16,
+       "odds": 2.12,
+       "decimal-odds": 2.12,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 229.68925,
+       "available-amount": 119.94883,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.18,
-       "decimal-odds": 2.18,
+       "odds": 2.16,
+       "decimal-odds": 2.16,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T18:45:56.586Z",
+     "last-price-update-time": "2026-12-28T19:01:43.608Z",
      "event-id": 35189751794000002,
      "id": 35189752749900002,
      "market-id": 35189752749100002,
      "name": "Sporting de Braga",
      "status": "open",
-     "volume": 11077.712889999986,
+     "volume": 11932.465319999983,
      "event-participant-id": 35189751799000002
     },
     {
      "prices": [
       {
-       "available-amount": 28.07313,
+       "available-amount": 91.23768,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.86,
-       "decimal-odds": 2.86,
+       "odds": 2.82,
+       "decimal-odds": 2.82,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 29.34918,
+       "available-amount": 3.82815,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.9,
-       "decimal-odds": 2.9,
+       "odds": 2.86,
+       "decimal-odds": 2.86,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T18:45:58.312Z",
+     "last-price-update-time": "2026-12-28T19:01:44.046Z",
      "event-id": 35189751794000002,
      "id": 35189752750101002,
      "market-id": 35189752749100002,
      "name": "Draw",
      "status": "open",
-     "volume": 6286.481939999997
+     "volume": 6494.279449999997
     }
    ]
   },
@@ -317,14 +313,14 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 97.2723,
-   "back-overround": 102.66803,
-   "lay-overround": 97.43897,
+   "back-overround": 102.16858,
+   "lay-overround": 97.90491,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 8.93236,
+       "available-amount": 64.26195,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 3.15,
@@ -333,7 +329,7 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 75.86686,
+       "available-amount": 170.23088,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 3.4,
@@ -342,7 +338,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T18:45:51.195Z",
+     "last-price-update-time": "2026-12-28T19:01:42.749Z",
      "event-id": 35189759958000002,
      "id": 35189763283901002,
      "market-id": 35189763283200002,
@@ -355,25 +351,25 @@
     {
      "prices": [
       {
-       "available-amount": 435.9126,
+       "available-amount": 190.54,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.41,
-       "decimal-odds": 1.41,
+       "odds": 1.42,
+       "decimal-odds": 1.42,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 136.75953,
+       "available-amount": 84.21939,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.47,
-       "decimal-odds": 1.47,
+       "odds": 1.46,
+       "decimal-odds": 1.46,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T18:45:51.195Z",
+     "last-price-update-time": "2026-12-28T19:01:42.749Z",
      "event-id": 35189759958000002,
      "id": 35189763284201002,
      "market-id": 35189763283200002,
@@ -386,9 +382,9 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 34,
-   "total | Total": 22,
-   "total | 1st Half Total": 8,
+   "handicap | Handicap": 41,
+   "total | Total": 25,
+   "total | 1st Half Total": 9,
    "one_x_two | Match Odds": 3,
    "total | Away Team Total Goals": 3,
    "both_to_score | Both Teams To Score": 3,
@@ -406,7 +402,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-28T18:46:37+00:00",
+  "last_seen_utc": "2026-12-28T19:02:12+00:00",
   "last_used": 415,
   "last_remaining": 85
  },
@@ -427,6 +423,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-28T18:46:40+00:00",
+ "finished_utc": "2026-12-28T19:02:17+00:00",
  "refresh_status": "published"
 }
