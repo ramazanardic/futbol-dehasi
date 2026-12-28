@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-28T08:30:21+00:00",
+ "started_utc": "2026-12-28T09:00:18+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 41,
-  "smarkets_markets": 3611,
+  "smarkets_markets": 3610,
   "smarkets_contracts": 4611,
-  "smarkets_markets_illiquid": 1186,
+  "smarkets_markets_illiquid": 1173,
   "smarkets_references": 37,
   "smarkets_references_ah": 3,
   "matchbook_events": 155,
-  "matchbook_references": 15,
-  "matchbook_references_ah": 14,
-  "polymarket_events": 81,
+  "matchbook_references": 16,
+  "matchbook_references_ah": 15,
+  "polymarket_events": 94,
   "polymarket_references": 24,
   "the_odds_api_references": 0,
   "references_total": 521,
-  "usable_refreshed": 76
+  "usable_refreshed": 77
  },
  "samples": {
   "smarkets_event": {
@@ -163,29 +163,33 @@
     "bids": [
      {
       "price": 4237,
-      "quantity": 3274719
+      "quantity": 5874913
      },
      {
       "price": 4132,
-      "quantity": 497013
+      "quantity": 424515
      },
      {
-      "price": 3968,
-      "quantity": 2125224
+      "price": 4032,
+      "quantity": 2091490
      }
     ],
     "offers": [
+     {
+      "price": 4310,
+      "quantity": 438310
+     },
+     {
+      "price": 4348,
+      "quantity": 2830856
+     },
      {
       "price": 4386,
       "quantity": 407890
      },
      {
-      "price": 4425,
-      "quantity": 2198203
-     },
-     {
-      "price": 4505,
-      "quantity": 87737
+      "price": 4464,
+      "quantity": 1083815
      }
     ]
    }
@@ -202,102 +206,102 @@
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 9549.858030000003,
-   "back-overround": 100.41409,
-   "lay-overround": 99.3848,
+   "volume": 9686.41184,
+   "back-overround": 100.66299,
+   "lay-overround": 99.12244,
    "number-of-winners": 1,
    "runners": [
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 135.2748,
+       "available-amount": 349.67259,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.89,
-       "decimal-odds": 1.89,
+       "odds": 3.5,
+       "decimal-odds": 3.5,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 3.82853,
+       "available-amount": 39.5615,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.9,
-       "decimal-odds": 1.9,
+       "odds": 3.55,
+       "decimal-odds": 3.55,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T08:30:29.712Z",
+     "last-price-update-time": "2026-12-28T09:00:23.339Z",
      "event-id": 35120377329500002,
      "id": 35120377663001002,
      "market-id": 35120377662100002,
      "name": "Sydney FC",
      "status": "open",
-     "volume": 6493.47263,
+     "volume": 6525.708860000001,
      "event-participant-id": 35120377332400002
     },
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 29.35208,
+       "available-amount": 128.89391,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 5.4,
-       "decimal-odds": 5.4,
+       "odds": 2.42,
+       "decimal-odds": 2.42,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 122.51303,
+       "available-amount": 497.70916,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 5.5,
-       "decimal-odds": 5.5,
+       "odds": 2.46,
+       "decimal-odds": 2.46,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T08:30:27.615Z",
+     "last-price-update-time": "2026-12-28T09:00:21.022Z",
      "event-id": 35120377329500002,
      "id": 35120377663300002,
      "market-id": 35120377662100002,
      "name": "Macarthur FC",
      "status": "open",
-     "volume": 2817.30013,
+     "volume": 2881.2318700000005,
      "event-participant-id": 35120377332700002
     },
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 117.40832,
+       "available-amount": 191.4266,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.45,
-       "decimal-odds": 3.45,
+       "odds": 3.25,
+       "decimal-odds": 3.25,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 86.78006,
+       "available-amount": 357.32966,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.5,
-       "decimal-odds": 3.5,
+       "odds": 3.3,
+       "decimal-odds": 3.3,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-28T08:30:29.014Z",
+     "last-price-update-time": "2026-12-28T09:00:00.178Z",
      "event-id": 35120377329500002,
      "id": 35120377663501002,
      "market-id": 35120377662100002,
      "name": "Draw",
      "status": "open",
-     "volume": 239.08527000000004
+     "volume": 279.47111
     }
    ]
   },
@@ -320,6 +324,7 @@
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
        "available-amount": 13.44567,
@@ -351,6 +356,7 @@
      "event-participant-id": 35214491402400002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
        "available-amount": 2.96295,
@@ -384,7 +390,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 314,
+   "handicap | Handicap": 315,
    "total | Total": 159,
    "total | 1st Half Total": 60,
    "one_x_two | Match Odds": 20,
@@ -400,7 +406,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-28T08:31:14+00:00",
+  "last_seen_utc": "2026-12-28T09:01:10+00:00",
   "last_used": 411,
   "last_remaining": 89
  },
@@ -421,6 +427,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-28T08:31:16+00:00",
+ "finished_utc": "2026-12-28T09:01:11+00:00",
  "refresh_status": "published"
 }
