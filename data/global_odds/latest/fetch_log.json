@@ -1,50 +1,55 @@
 {
- "started_utc": "2026-12-27T23:58:58+00:00",
+ "started_utc": "2026-12-28T00:28:59+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
-  "smarkets_markets": 86,
+  "smarkets_markets": 101,
   "smarkets_contracts": 113,
-  "smarkets_markets_illiquid": 22,
+  "smarkets_markets_illiquid": 12,
   "smarkets_references": 1,
-  "smarkets_references_ah": 0,
-  "matchbook_events": 146,
+  "smarkets_references_ah": 1,
+  "matchbook_events": 147,
   "matchbook_references": 1,
   "matchbook_references_ah": 1,
   "polymarket_events": 8,
-  "polymarket_references": 0,
+  "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 484,
-  "usable_refreshed": 2
+  "usable_refreshed": 3
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-26T11:54:48.897844Z",
-   "description": "",
+   "created": "2026-12-13T11:17:22.852464Z",
+   "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/jamaica-national-premier-league/2026/12/28/00-00/montego-bay-united-vs-racing-united-fc",
+   "full_slug": "/sport/football/australia-a-league/2026/12/28/08-00/sydney-fc-vs-macarthur-fc",
    "hidden": false,
-   "id": "45521067",
-   "inplay_enabled": true,
-   "modified": "2026-12-27T23:53:01.350559Z",
-   "name": "Montego Bay United vs Racing United FC",
-   "parent_id": "42638193",
+   "id": "45500140",
+   "inplay_enabled": false,
+   "modified": "2026-12-28T00:12:12.557185Z",
+   "name": "Sydney FC vs Macarthur FC",
+   "parent_id": "29626177",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "MON vs. RAC",
-   "slug": "montego-bay-united-vs-racing-united-fc",
-   "special_rules": "",
+   "short_name": "SYD vs. MAC",
+   "slug": "sydney-fc-vs-macarthur-fc",
+   "special_rules": null,
    "start_date": "2026-12-28",
-   "start_datetime": "2026-12-28T00:00:00Z",
+   "start_datetime": "2026-12-28T08:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "JAM",
-    "country_name": "Jamaica",
+    "capacity": 45500,
+    "city": "Australia",
+    "country_code": "AUS",
+    "country_name": "Australia",
+    "latitude": -33.889167,
+    "longitude": 151.225278,
+    "name": "Allianz Stadium",
     "neutral": false
    }
   },
@@ -59,21 +64,21 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-26T11:54:49.054Z",
+   "created": "2026-12-13T11:17:22.987Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45521067",
+   "event_id": "45500140",
    "hidden": false,
-   "id": "187934328",
+   "id": "185416607",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-27T23:27:20.218Z",
+   "modified": "2026-12-18T08:02:56.015Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -96,15 +101,19 @@
    "WINNER_AND_OVER | Winner and over/under 3.5": 1,
    "WINNER_AND_OVER | Winner and over/under 4.5": 1,
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Montego Bay United -3.5 / Racing United FC +3.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Montego Bay United -2.5 / Racing United FC +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Montego Bay United -2.0 / Racing United FC +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Montego Bay United -1.5 / Racing United FC +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Montego Bay United -1.0 / Racing United FC +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Montego Bay United -0.5 / Racing United FC +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Sydney FC -2.5 / Macarthur FC +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Sydney FC -2.0 / Macarthur FC +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Sydney FC -1.5 / Macarthur FC +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Sydney FC -1.0 / Macarthur FC +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Sydney FC -0.5 / Macarthur FC +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Sydney FC +0.5 / Macarthur FC -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Sydney FC +1.0 / Macarthur FC -1.0": 1,
    "DOUBLE_CHANCE | Double chance": 1,
    "HALF_FULL | Half-time/full-time": 1,
-   "HANDICAP_3_WAY | Handicap Montego Bay United -2.0 / Racing United FC +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Sydney FC -2.0 / Macarthur FC +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Sydney FC -1.0 / Macarthur FC +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Sydney FC +1.0 / Macarthur FC -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Sydney FC +2.0 / Macarthur FC -2.0 (3-way)": 1,
    "SCORE_RANGE | Goal range": 1,
    "WINNER_DNB | Draw No Bet": 1,
    "HIGHEST_SCORING_HALF | Highest scoring half": 1,
@@ -116,13 +125,13 @@
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Montego Bay United -2.0 / Racing United FC +2.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Montego Bay United -1.5 / Racing United FC +1.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Montego Bay United -1.0 / Racing United FC +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Montego Bay United -0.5 / Racing United FC +0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Montego Bay United -2.0 / Racing United FC +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Montego Bay United -1.0 / Racing United FC +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Montego Bay United +1.0 / Racing United FC -1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Sydney FC -1.0 / Macarthur FC +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Sydney FC -0.5 / Macarthur FC +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Sydney FC +0.5 / Macarthur FC -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sydney FC -2.0 / Macarthur FC +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sydney FC -1.0 / Macarthur FC +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sydney FC +1.0 / Macarthur FC -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Sydney FC +2.0 / Macarthur FC -2.0 (3-way)": 1,
    "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
    "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
    "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
@@ -133,166 +142,170 @@
    "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
    "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
    "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
-   "HOME_TEAM_OVER_UNDER | Montego Bay United over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Montego Bay United over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Montego Bay United over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Montego Bay United over/under 3.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Racing United FC over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Racing United FC over/under 1.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Racing United FC over/under 2.5 goals": 1
+   "HOME_TEAM_OVER_UNDER | Sydney over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Sydney over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Sydney over/under 2.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 10143188,
+   "competitor_id": 200434,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-26T11:54:49.102Z",
+   "created": "2026-12-13T11:17:23.018Z",
    "display_order": 0,
    "hidden": false,
-   "id": "516597486",
+   "id": "510327913",
    "info": {},
-   "market_id": "187934328",
-   "modified": "2026-12-26T11:54:49.102Z",
-   "name": "Montego Bay United",
+   "market_id": "185416607",
+   "modified": "2026-12-13T11:17:23.018Z",
+   "name": "Sydney",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "516597486": {
+   "510327913": {
     "bids": [
      {
-      "price": 7692,
-      "quantity": 3410300
+      "price": 5181,
+      "quantity": 251809
      },
      {
-      "price": 7634,
-      "quantity": 107089
+      "price": 5155,
+      "quantity": 96993
      },
      {
-      "price": 7463,
-      "quantity": 380594
+      "price": 5128,
+      "quantity": 105304
      },
      {
-      "price": 7092,
-      "quantity": 114746
+      "price": 5102,
+      "quantity": 1960016
      },
      {
-      "price": 7042,
-      "quantity": 28400
+      "price": 5025,
+      "quantity": 5077100
      }
     ],
     "offers": [
      {
-      "price": 8065,
-      "quantity": 9918635
+      "price": 5263,
+      "quantity": 827342
      },
      {
-      "price": 8197,
-      "quantity": 4084900
+      "price": 5291,
+      "quantity": 2379786
+     },
+     {
+      "price": 5319,
+      "quantity": 8322700
+     },
+     {
+      "price": 5348,
+      "quantity": 4882500
      }
     ]
    }
   },
   "matchbook_market": {
-   "live": false,
+   "live": true,
    "event-id": 35227193508900002,
    "id": 35232921455200002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-28T00:00:00.000Z",
+   "start": "2026-12-28T00:02:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
-   "in-running-flag": false,
+   "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 421.05221000000006,
-   "back-overround": 100.71819,
-   "lay-overround": 98.17573,
+   "volume": 732.30308,
+   "back-overround": 101.01076,
+   "lay-overround": 98.71681,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 2.55952,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.27,
-       "decimal-odds": 1.27,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 215.31997,
+       "available-amount": 153.66281,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.29,
        "decimal-odds": 1.29,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 54.98004,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.31,
+       "decimal-odds": 1.31,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-27T23:58:52.547Z",
+     "last-price-update-time": "2026-12-28T00:28:56.004Z",
      "event-id": 35227193508900002,
      "id": 35232921455900002,
      "market-id": 35232921455200002,
      "name": "Montego Bay United",
      "status": "open",
-     "volume": 81.79042,
+     "volume": 378.6826,
      "event-participant-id": 35227193513900002
     },
     {
      "prices": [
       {
-       "available-amount": 14.07738,
+       "available-amount": 3.83582,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 13.0,
-       "decimal-odds": 13.0,
+       "odds": 16.0,
+       "decimal-odds": 16.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.55952,
+       "available-amount": 2.55721,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 14.0,
-       "decimal-odds": 14.0,
+       "odds": 17.5,
+       "decimal-odds": 17.5,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-27T23:58:53.294Z",
+     "last-price-update-time": "2026-12-28T00:28:56.004Z",
      "event-id": 35227193508900002,
      "id": 35232921456301002,
      "market-id": 35232921455200002,
      "name": "Racing United FC",
      "status": "open",
-     "volume": 339.26179,
+     "volume": 353.62048,
      "event-participant-id": 35227193514400002
     },
     {
      "prices": [
       {
-       "available-amount": 12.79762,
+       "available-amount": 3.83582,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 7.0,
-       "decimal-odds": 7.0,
+       "odds": 5.8,
+       "decimal-odds": 5.8,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.55952,
+       "available-amount": 35.99275,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 7.4,
-       "decimal-odds": 7.4,
+       "odds": 6.0,
+       "decimal-odds": 6.0,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-27T23:58:34.352Z",
+     "last-price-update-time": "2026-12-28T00:28:52.822Z",
      "event-id": 35227193508900002,
      "id": 35232921456600002,
      "market-id": 35232921455200002,
@@ -304,95 +317,102 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35227193508900002,
-   "id": 35232922487500002,
+   "event-id": 35120377329500002,
+   "id": 35120378685700002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-28T00:00:00.000Z",
+   "start": "2026-12-28T08:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": -1,
+   "handicap": -1.5,
    "in-running-flag": false,
-   "allow-live-betting": false,
+   "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 107.50362,
-   "lay-overround": 92.41745,
+   "back-overround": 101.87554,
+   "lay-overround": 97.81979,
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 318.64474,
+       "available-amount": 26.33927,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.32,
-       "decimal-odds": 1.32,
+       "odds": 3.4,
+       "decimal-odds": 3.4,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 102.36816,
+       "available-amount": 6.6877,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.47,
-       "decimal-odds": 1.47,
+       "odds": 3.65,
+       "decimal-odds": 3.65,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-27T23:58:30.693Z",
-     "event-id": 35227193508900002,
-     "id": 35232922488501002,
-     "market-id": 35232922487500002,
-     "name": "Montego Bay United -1.0",
+     "last-price-update-time": "2026-12-28T00:27:56.062Z",
+     "event-id": 35120377329500002,
+     "id": 35120378686800002,
+     "market-id": 35120378685700002,
+     "name": "Sydney FC -1.5",
      "status": "open",
-     "handicap": -1,
+     "handicap": -1.5,
      "volume": 0.0,
-     "event-participant-id": 35227193513900002
+     "event-participant-id": 35120377332400002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 23.80357,
+       "available-amount": 17.59921,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.15,
-       "decimal-odds": 3.15,
+       "odds": 1.38,
+       "decimal-odds": 1.38,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 51.18791,
+       "available-amount": 63.21425,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.1,
-       "decimal-odds": 4.1,
+       "odds": 1.42,
+       "decimal-odds": 1.42,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-27T23:58:30.693Z",
-     "event-id": 35227193508900002,
-     "id": 35232922488801002,
-     "market-id": 35232922487500002,
-     "name": "Racing United FC +1.0",
+     "last-price-update-time": "2026-12-28T00:27:56.062Z",
+     "event-id": 35120377329500002,
+     "id": 35120378687001002,
+     "market-id": 35120378685700002,
+     "name": "Macarthur FC +1.5",
      "status": "open",
-     "handicap": 1,
+     "handicap": 1.5,
      "volume": 0.0,
-     "event-participant-id": 35227193514400002
+     "event-participant-id": 35120377332700002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 16,
+   "handicap | Handicap": 14,
    "total | Total": 8,
+   "total | Away Team Total Goals": 3,
    "total | 1st Half Total": 3,
+   "total | Home Team Total Goals": 3,
+   "other | Match Result and Total Goals": 2,
    "one_x_two | Match Odds": 1,
    "both_to_score | Both Teams To Score": 1,
    "correct_score | Correct Score": 1,
    "half_time_full_time | Half Time/Full Time": 1,
    "other | Draw No Bet": 1,
+   "other | Odd or Even Total": 1,
+   "other | Match Result and Both Teams To Score": 1,
    "other | Double Chance": 1,
    "other | Half-time Result": 1
   }
@@ -400,7 +420,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-27T23:59:19+00:00",
+  "last_seen_utc": "2026-12-28T00:29:21+00:00",
   "last_used": 409,
   "last_remaining": 91
  },
@@ -421,6 +441,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-27T23:59:19+00:00",
+ "finished_utc": "2026-12-28T00:29:22+00:00",
  "refresh_status": "published"
 }
