@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-28T16:48:29+00:00.
-Maç öncesi tahmin 1803, doğrulanmış sonuç 1652.
+Son kayıt turu (UTC) 2026-12-28T17:18:28+00:00.
+Maç öncesi tahmin 1803, doğrulanmış sonuç 1686.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 240 | %51.7 | 0.6021 | 1.0048 |
-| Kapanış | 240 | %50.4 | 0.5980 | 1.0003 |
-| Öğrenen karışım | 240 | %50.8 | 0.5987 | 1.0008 |
-| Log-Pool karışım | 240 | %50.8 | 0.5975 | 0.9993 |
+| Pro | 245 | %51.8 | 0.5997 | 1.0014 |
+| Kapanış | 245 | %50.6 | 0.5955 | 0.9968 |
+| Öğrenen karışım | 245 | %51.0 | 0.5962 | 0.9974 |
+| Log-Pool karışım | 245 | %51.0 | 0.5950 | 0.9959 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0045, gün kümeli bootstrap 95% aralığı -0.0223 / +0.0209, 240 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0046, gün kümeli bootstrap 95% aralığı -0.0195 / +0.0213, 245 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1451; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 181.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 160 | 126/34 | 126/34 | 0.5269 / 0.5315 |
-| 2.5 Üst | 160 | 94/66 | 92/68 | 0.6859 / 0.6830 |
-| 3.5 Üst | 160 | 104/56 | 104/56 | 0.6256 / 0.6276 |
-| 4.5 Üst | 160 | 128/32 | 128/32 | 0.4844 / 0.4829 |
-| KG Var | 160 | 93/67 | 99/61 | 0.6747 / 0.6631 |
-| Ev 1.5 Üst | 160 | 91/69 | 93/67 | 0.6682 / 0.6788 |
-| Dep 1.5 Üst | 160 | 105/55 | 102/58 | 0.6260 / 0.6307 |
+| 1.5 Üst | 165 | 131/34 | 131/34 | 0.5184 / 0.5213 |
+| 2.5 Üst | 165 | 99/66 | 96/69 | 0.6826 / 0.6793 |
+| 3.5 Üst | 165 | 108/57 | 108/57 | 0.6248 / 0.6281 |
+| 4.5 Üst | 165 | 132/33 | 132/33 | 0.4870 / 0.4856 |
+| KG Var | 165 | 97/68 | 103/62 | 0.6735 / 0.6606 |
+| Ev 1.5 Üst | 165 | 94/71 | 96/69 | 0.6655 / 0.6748 |
+| Dep 1.5 Üst | 165 | 108/57 | 106/59 | 0.6246 / 0.6293 |
 
 ## Nesine oran hareketleri
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y 2 | 5.35 | 9.35 | +74.77% |
-| 2026-12-28 | Al-Arabi Doha – Lusail | MS 2 | 3.03 | 5.14 | +69.64% |
-| 2026-12-28 | Al-Arabi Doha – Lusail | 2Y 2 | 3.06 | 4.55 | +48.69% |
-| 2026-12-28 | Al-Arabi Doha – Lusail | İY 2 | 3.34 | 4.96 | +48.50% |
-| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 3-0 | 64.00 | 86.00 | +34.38% |
-| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2.5 Alt | 2.40 | 3.21 | +33.75% |
-| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 0-6 | 130.00 | 90.00 | -30.77% |
-| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y X | 2.86 | 3.66 | +27.97% |
-| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 3-1 | 31.50 | 40.00 | +26.98% |
-| 2026-12-28 | Carlisle United FC – Hartlepool United FC | MS 2 + 4.5 Üst | 30.50 | 22.30 | -26.89% |
+| 2026-12-29 | Arnett Gardens – Cavalier | MS 2 | 3.26 | 3.06 | -6.13% |
+| 2026-12-29 | Arnett Gardens – Cavalier | İY 2 | 3.70 | 3.50 | -5.41% |
+| 2026-12-29 | Arnett Gardens – Cavalier | MS 1 | 1.62 | 1.70 | +4.94% |
+| 2026-12-29 | Arnett Gardens – Cavalier | 2Y 2 | 3.28 | 3.12 | -4.88% |
+| 2026-12-29 | Arnett Gardens – Cavalier | İY 1 | 2.09 | 2.18 | +4.31% |
+| 2026-12-29 | Arnett Gardens – Cavalier | 2Y 1 | 1.95 | 2.02 | +3.59% |
+| 2026-12-29 | Arnett Gardens – Cavalier | MS X | 3.08 | 3.00 | -2.60% |
+| 2026-12-29 | Arnett Gardens – Cavalier | 2.5 Alt | 1.75 | 1.74 | -0.57% |
+| 2026-12-29 | Arnett Gardens – Cavalier | İY X | 2.00 | 1.99 | -0.50% |
+| 2026-12-29 | Arnett Gardens – Cavalier | 2Y X | 2.33 | 2.32 | -0.43% |
