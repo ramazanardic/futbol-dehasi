@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-28T09:32:35+00:00.
-Maç öncesi tahmin 1800, doğrulanmış sonuç 1643.
+Son kayıt turu (UTC) 2026-12-28T10:33:16+00:00.
+Maç öncesi tahmin 1801, doğrulanmış sonuç 1645.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0045, gün kümeli bootstrap 95% aralığı -0.0223 / +0.0209, 240 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1448; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 181.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1449; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 181.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y 2 | 5.35 | 8.75 | +63.55% |
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y X | 2.86 | 3.44 | +20.28% |
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2.5 Alt | 2.40 | 2.87 | +19.58% |
 | 2026-12-28 | Sydney FC – Macarthur FC | 6+ Gol | 10.40 | 8.58 | -17.50% |
 | 2026-12-28 | Sydney FC – Macarthur FC | Skor 3-3 | 49.50 | 41.00 | -17.17% |
+| 2026-12-28 | Al Shahaniya – Al-Mesaimeer | 2Y 1 | 1.41 | 1.18 | -16.31% |
+| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 0-6 | 130.00 | 110.00 | -15.38% |
 | 2026-12-28 | Sydney FC – Macarthur FC | Skor 5-1 | 75.00 | 64.00 | -14.67% |
 | 2026-12-28 | Sydney FC – Macarthur FC | Skor 2-4 | 110.00 | 94.00 | -14.55% |
-| 2026-12-28 | Sydney FC – Macarthur FC | Skor 0-0 | 11.05 | 12.60 | +14.03% |
-| 2026-12-28 | Sydney FC – Macarthur FC | Skor 4-2 | 46.50 | 40.00 | -13.98% |
-| 2026-12-28 | Sydney FC – Macarthur FC | MS X + KG Yok | 13.10 | 14.90 | +13.74% |
-| 2026-12-28 | Sydney FC – Macarthur FC | MS 1 + 4.5 Üst | 7.23 | 6.27 | -13.28% |
-| 2026-12-28 | Ethiopian Medhin – Halaba Ketema | İY 1 | 2.50 | 2.83 | +13.20% |
-| 2026-12-28 | Vicente – Arouca | Skor 1-4 | 115.00 | 130.00 | +13.04% |
+| 2026-12-28 | Hornchurch FC – Boreham Wood FC | Skor 3-0 | 64.00 | 73.00 | +14.06% |
