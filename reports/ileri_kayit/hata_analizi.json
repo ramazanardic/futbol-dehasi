@@ -1,15 +1,15 @@
 {
  "motorlar": {
   "Kapanış · MS": {
-   "mac": 1687,
-   "yanlis": 784,
-   "gercek_x": 424,
-   "kacan_x": 418,
-   "beklenen_x": 403.98,
+   "mac": 1690,
+   "yanlis": 785,
+   "gercek_x": 425,
+   "kacan_x": 419,
+   "beklenen_x": 404.76,
    "karisim_matrisi": [
     [
-     593,
-     266,
+     594,
+     267,
      230
     ],
     [
@@ -20,40 +20,40 @@
     [
      133,
      152,
-     304
+     305
     ]
    ]
   },
   "Yarı · İY": {
-   "mac": 1668,
-   "yanlis": 888,
-   "gercek_x": 644,
-   "kacan_x": 249,
-   "beklenen_x": 648.27,
+   "mac": 1671,
+   "yanlis": 889,
+   "gercek_x": 646,
+   "kacan_x": 250,
+   "beklenen_x": 649.53,
    "karisim_matrisi": [
     [
-     272,
+     273,
      174,
      80
     ],
     [
      266,
-     395,
+     396,
      266
     ],
     [
      27,
-     75,
+     76,
      113
     ]
    ]
   },
   "Pro · MS": {
-   "mac": 348,
+   "mac": 349,
    "yanlis": 170,
    "gercek_x": 90,
    "kacan_x": 90,
-   "beklenen_x": 86.73,
+   "beklenen_x": 86.97,
    "karisim_matrisi": [
     [
      121,
@@ -68,31 +68,31 @@
     [
      29,
      27,
-     57
+     58
     ]
    ]
   },
   "Yarı · 2Y": {
-   "mac": 1456,
+   "mac": 1459,
    "yanlis": 775,
-   "gercek_x": 458,
+   "gercek_x": 459,
    "kacan_x": 335,
-   "beklenen_x": 482.43,
+   "beklenen_x": 483.51,
    "karisim_matrisi": [
     [
-     361,
+     362,
      209,
      144
     ],
     [
      105,
-     123,
+     124,
      93
     ],
     [
      98,
      126,
-     197
+     198
     ]
    ]
   }
@@ -448,15 +448,15 @@
  "min_n": 30,
  "pas": {
   "secim": 1684,
-  "sonuclanan": 1666,
-  "tutan": 910,
-  "kar": -309.53,
-  "roi": -0.1857923169267707,
-  "beklenen_tutan": 920.46,
-  "z": -0.53,
-  "clv": -0.1759910430588233,
+  "sonuclanan": 1669,
+  "tutan": 913,
+  "kar": -308.49,
+  "roi": -0.18483523067705213,
+  "beklenen_tutan": 922.37,
+  "z": -0.47,
+  "clv": -0.17598794078895483,
   "clv_n": 1559,
-  "clv_ust": -0.173221671454339,
+  "clv_ust": -0.17321850620815532,
   "kayip": 756
  }
 }
