@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T05:35:25+00:00.
-Maç öncesi tahmin 1810, doğrulanmış sonuç 1694.
+Son kayıt turu (UTC) 2026-12-29T06:35:21+00:00.
+Maç öncesi tahmin 1811, doğrulanmış sonuç 1694.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0057, gün kümeli bootstrap 95% aralığı -0.0169 / +0.0226, 247 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1458; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 181.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1459; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 181.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -46,9 +46,9 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-29 | Arnett Gardens – Cavalier | Ev 1.5 Alt | 1.60 | 1.70 | +6.25% |
 | 2026-12-29 | Dubai United FC – Khor Fakkan Club | MS X + 4.5 Üst | 34.00 | 32.00 | -5.88% |
 | 2026-12-29 | Arnett Gardens – Cavalier | 2.5 Alt | 1.75 | 1.85 | +5.71% |
+| 2026-12-29 | Melbourne Victory – Wellington Phoenix | Skor 3-3 | 47.00 | 44.50 | -5.32% |
+| 2026-12-29 | Melbourne Victory – Wellington Phoenix | 6+ Gol | 11.40 | 10.80 | -5.26% |
 | 2026-12-29 | Arnett Gardens – Cavalier | Ev 1.5 Üst | 1.60 | 1.52 | -5.00% |
+| 2026-12-29 | Melbourne Victory – Wellington Phoenix | Skor 4-2 | 60.00 | 57.00 | -5.00% |
 | 2026-12-29 | Arnett Gardens – Cavalier | 2.5 Üst | 1.48 | 1.41 | -4.73% |
 | 2026-12-29 | Arnett Gardens – Cavalier | İY 1.5 Üst | 2.14 | 2.04 | -4.67% |
-| 2026-12-29 | Dubai United FC – Khor Fakkan Club | 6+ Gol | 8.14 | 7.77 | -4.55% |
-| 2026-12-29 | Arnett Gardens – Cavalier | 2Y KG Var | 2.64 | 2.53 | -4.17% |
-| 2026-12-29 | Arnett Gardens – Cavalier | İY KG Var | 3.38 | 3.24 | -4.14% |
