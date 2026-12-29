@@ -1,52 +1,35 @@
 {
- "uretim_utc": "2026-12-29T21:23:38+00:00",
+ "uretim_utc": "2026-12-29T21:41:06+00:00",
  "kural": {
   "min_olasilik": 0.55,
   "taban_oran": 1.3
  },
  "toplam": {
-  "secim": 16,
-  "tuttu": 8,
-  "isabet": 0.5,
-  "oran": 1.619,
-  "getiri": -0.2037,
-  "aralik": 0.4096,
-  "kar_birim": -3.26
+  "secim": 17,
+  "tuttu": 9,
+  "isabet": 0.5294,
+  "oran": 1.633,
+  "getiri": -0.1412,
+  "aralik": 0.4038,
+  "kar_birim": -2.4
  },
  "pazar": {
   "MS": {
-   "secim": 16,
-   "tuttu": 8,
-   "isabet": 0.5,
-   "oran": 1.619,
-   "getiri": -0.2037,
-   "aralik": 0.4096,
-   "kar_birim": -3.26
+   "secim": 17,
+   "tuttu": 9,
+   "isabet": 0.5294,
+   "oran": 1.633,
+   "getiri": -0.1412,
+   "aralik": 0.4038,
+   "kar_birim": -2.4
   },
   "2.5": {
    "secim": 0
   }
  },
- "sonuc_bekleyen": 1,
+ "sonuc_bekleyen": 0,
  "yakin": [],
  "son": [
-  {
-   "adil_p": 0.70858,
-   "away": "Fenerbahçe",
-   "buro": "onexbet",
-   "fark": 0.01327,
-   "fetched_utc": "2026-12-18T16:34:27+00:00",
-   "home": "Kasimpasa",
-   "id": "202612181700-kasimpasa-fenerbahce",
-   "kayit_utc": "2026-12-18T16:35:52+00:00",
-   "kickoff_utc": "2026-12-18T17:00:00+00:00",
-   "kural": "p>=0.55, oran>=1.30, oran>adil",
-   "lig": "T1",
-   "oran": 1.43,
-   "pinnacle_oran": 1.39,
-   "secim": "MS 2",
-   "tuttu": 0
-  },
   {
    "adil_p": 0.77302,
    "away": "Werder Bremen",
@@ -284,6 +267,23 @@
    "pinnacle_oran": 1.44,
    "secim": "MS 2",
    "tuttu": 0
+  },
+  {
+   "adil_p": 0.55232,
+   "away": "Leeds",
+   "buro": "onexbet",
+   "fark": 0.02731,
+   "fetched_utc": "2026-12-29T19:05:12+00:00",
+   "home": "Hull",
+   "id": "202612291930-hull-leeds",
+   "kayit_utc": "2026-12-29T19:06:22+00:00",
+   "kickoff_utc": "2026-12-29T19:30:00+00:00",
+   "kural": "p>=0.55, oran>=1.30, oran>adil",
+   "lig": "E0",
+   "oran": 1.86,
+   "pinnacle_oran": 1.78,
+   "secim": "MS 2",
+   "tuttu": 1
   }
  ],
  "arsiv": {
