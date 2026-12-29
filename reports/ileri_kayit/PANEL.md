@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T14:01:28+00:00.
-Maç öncesi tahmin 1877, doğrulanmış sonuç 1696.
+Son kayıt turu (UTC) 2026-12-29T14:52:23+00:00.
+Maç öncesi tahmin 1877, doğrulanmış sonuç 1701.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 3.5 Üst | 8.58 | 12.95 | +50.93% |
+| 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS 1 + 3.5 Üst | 17.25 | 25.50 | +47.83% |
+| 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS X + 3.5 Üst | 16.35 | 23.60 | +44.34% |
+| 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS X + 2.5 Üst | 16.45 | 23.60 | +43.47% |
 | 2026-12-29 | York City – Fleetwood Town | MS X + KG Yok | 11.25 | 15.50 | +37.78% |
 | 2026-12-29 | York City – Fleetwood Town | Skor 0-0 | 8.79 | 12.05 | +37.09% |
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 2.5 Üst | 4.38 | 5.93 | +35.39% |
-| 2026-12-29 | York City – Fleetwood Town | 6+ Gol | 11.25 | 7.49 | -33.42% |
-| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | MS 2 | 3.77 | 5.02 | +33.16% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 1.5 Üst | 3.53 | 4.69 | +32.86% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + KG Var | 5.10 | 6.76 | +32.55% |
-| 2026-12-29 | York City – Fleetwood Town | Skor 2-4 | 81.00 | 57.00 | -29.63% |
-| 2026-12-29 | Grimsby Town FC – Oldham Athletic AFC | 6+ Gol | 10.40 | 7.35 | -29.33% |
+| 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | 4-5 Gol | 5.32 | 7.19 | +35.15% |
+| 2026-12-29 | Wrexham – Blackburn | 6+ Gol | 17.30 | 23.15 | +33.82% |
+| 2026-12-29 | Wrexham – Blackburn | Skor 3-3 | 86.00 | 115.00 | +33.72% |
