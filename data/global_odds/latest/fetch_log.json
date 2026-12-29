@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-29T03:47:20+00:00",
+ "started_utc": "2026-12-29T04:17:19+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 2,
   "smarkets_markets": 136,
   "smarkets_contracts": 177,
-  "smarkets_markets_illiquid": 29,
+  "smarkets_markets_illiquid": 33,
   "smarkets_references": 1,
-  "smarkets_references_ah": 1,
-  "matchbook_events": 145,
+  "smarkets_references_ah": 0,
+  "matchbook_events": 148,
   "matchbook_references": 1,
   "matchbook_references_ah": 1,
-  "polymarket_events": 4,
+  "polymarket_events": 12,
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 471,
@@ -162,12 +162,8 @@
    "510330824": {
     "bids": [
      {
-      "price": 4032,
-      "quantity": 313739
-     },
-     {
       "price": 4000,
-      "quantity": 276784
+      "quantity": 1457584
      },
      {
       "price": 3937,
@@ -175,17 +171,17 @@
      },
      {
       "price": 3906,
-      "quantity": 10339800
+      "quantity": 10344100
      }
     ],
     "offers": [
      {
-      "price": 4167,
-      "quantity": 23359507
+      "price": 4132,
+      "quantity": 1704158
      },
      {
-      "price": 4237,
-      "quantity": 1735207
+      "price": 4167,
+      "quantity": 25010907
      }
     ]
    }
@@ -203,14 +199,13 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 5.30908,
-   "back-overround": 110.03058,
-   "lay-overround": 95.49163,
+   "back-overround": 190.59687,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 495.6785,
+       "available-amount": 3.83649,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.11,
@@ -219,7 +214,7 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 54.95584,
+       "available-amount": 3.83413,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.17,
@@ -228,7 +223,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T03:47:17.564Z",
+     "last-price-update-time": "2026-12-29T04:12:58.752Z",
      "event-id": 35240333152200002,
      "id": 35250268162500002,
      "market-id": 35250268161000002,
@@ -240,25 +235,16 @@
     {
      "prices": [
       {
-       "available-amount": 5.38056,
+       "available-amount": 8.55538,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 10.5,
-       "decimal-odds": 10.5,
+       "odds": 1.11,
+       "decimal-odds": 1.11,
        "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 51.12171,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 32.0,
-       "decimal-odds": 32.0,
-       "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T03:45:40.511Z",
+     "last-price-update-time": "2026-12-29T04:15:39.535Z",
      "event-id": 35240333152200002,
      "id": 35250268162801002,
      "market-id": 35250268161000002,
@@ -270,7 +256,7 @@
     {
      "prices": [
       {
-       "available-amount": 5.9429,
+       "available-amount": 5.94057,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 9.6,
@@ -279,16 +265,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 51.12171,
+       "available-amount": 41.21352,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 14.5,
-       "decimal-odds": 14.5,
+       "odds": 16.5,
+       "decimal-odds": 16.5,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T03:45:40.511Z",
+     "last-price-update-time": "2026-12-29T04:16:39.936Z",
      "event-id": 35240333152200002,
      "id": 35250268163001002,
      "market-id": 35250268161000002,
@@ -312,32 +298,11 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 109.48907,
-   "lay-overround": 90.72128,
    "number-of-winners": 1,
    "runners": [
     {
-     "prices": [
-      {
-       "available-amount": 27.6185,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.37,
-       "decimal-odds": 1.37,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 5.11217,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.57,
-       "decimal-odds": 1.57,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-29T03:47:17.564Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-29T04:12:58.449Z",
      "event-id": 35240333152200002,
      "id": 35250268163300002,
      "market-id": 35250268161400002,
@@ -348,27 +313,8 @@
      "event-participant-id": 35240333156700002
     },
     {
-     "prices": [
-      {
-       "available-amount": 2.91394,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 2.74,
-       "decimal-odds": 2.74,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 5.11217,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 3.7,
-       "decimal-odds": 3.7,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-29T03:47:17.564Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-29T04:12:58.449Z",
      "event-id": 35240333152200002,
      "id": 35250268163501002,
      "market-id": 35250268161400002,
@@ -401,7 +347,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-29T03:47:55+00:00",
+  "last_seen_utc": "2026-12-29T04:17:54+00:00",
   "last_used": 417,
   "last_remaining": 83
  },
@@ -422,6 +368,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-29T03:47:56+00:00",
+ "finished_utc": "2026-12-29T04:17:55+00:00",
  "refresh_status": "published"
 }
