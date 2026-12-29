@@ -4,21 +4,21 @@ Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaş
 
 **Maç önü veri kanıtı:** ESPN ilk 11 550 maç (mevki bilgisi kullanılabilir 449 maç); Premier League FPL durum bilgisi 27 maç. Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.
 
-Pro Motoru maç öncesi 1X2 kaydı: 372. Aynı karar penceresinde sonuçlanan ortak maç: 247. Ortak maçlarda log-loss (Pro / Kapanış): 0.9972 / 0.9914. Eşli fark: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Pro Motoru maç öncesi 1X2 kaydı: 375. Aynı karar penceresinde sonuçlanan ortak maç: 247. Ortak maçlarda log-loss (Pro / Kapanış): 0.9972 / 0.9914. Eşli fark: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 **Pro ek lig deneyi:** 4 zaman damgalı kayıt (ARG: 1, USA: 3). Yalnız önceki skorlar; ana performansa ve seçimlere dahil değildir. Ham kayıt: `pro_golge.jsonl`.
 
 [Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · [Motor ve oran paneli](PANEL.md)
 
-Kayıtlı maç: 1872, sonucu doğrulanan: 1694, sonuç bekleyen ya da doğrulanamayan: 178. Seçim: 1787.
+Kayıtlı maç: 1876, sonucu doğrulanan: 1694, sonuç bekleyen ya da doğrulanamayan: 182. Seçim: 1795.
 LiveScore üzerinden doğrulanan sonuç: 717.
 Nesine sonuç akışından (maç koduyla) doğrulanan sonuç: 249.
 Depodaki football-data lig dosyalarından doğrulanan sonuç: 2.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
 İlk yarı skoru doğrulanan: 1675/1694 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 564; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-29T09:04:52+00:00): 66 arandı, 0 eklendi; 65 bitmiş ESPN maçına eşleşmedi, 1 skor teyidi yok, 0 özet erişim hatası.
-Son tur saatine göre açık kayıtlar: 67 başlamamış, 2 ilk 90 dakikada, 66 arama penceresinde ama doğrulanmamış, 43 arama penceresinden eski.
+Çalışma: 565; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-29T10:05:23+00:00): 67 arandı, 0 eklendi; 66 bitmiş ESPN maçına eşleşmedi, 1 skor teyidi yok, 0 özet erişim hatası.
+Son tur saatine göre açık kayıtlar: 71 başlamamış, 1 ilk 90 dakikada, 67 arama penceresinde ama doğrulanmamış, 43 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -127,7 +127,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 5 | 5 | 1 | 3.65 | -2.95 | −%59.0 ±80.4 | −%24.43 ±5.56 (n 3) |
 | Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 24 | 24 | 6 | 5.17 | -8.99 | −%37.5 ±47.8 | −%20.37 ±4.72 (n 20) |
-| Maç başına en olası seçenek (bilgi, oynanmaz) | 1751 | 1673 | 915 | 1.59 | -309.81 | −%18.5 ±3.8 | −%17.60 ±0.28 (n 1573) |
+| Maç başına en olası seçenek (bilgi, oynanmaz) | 1759 | 1673 | 915 | 1.59 | -309.81 | −%18.5 ±3.8 | −%17.62 ±0.27 (n 1626) |
 | Motor değerli seçimi (kayıt anındaki eşik) | 5 | 5 | 1 | 3.65 | -2.95 | −%59.0 ±80.4 | −%24.43 ±5.56 (n 3) |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | 1 | 0 | 2.55 | -1.00 | −%100.0 ±0.0 | - (n 0) |
 | Yarı Motoru değerli seçimi (İY, İY/MS; kayıt anındaki eşik) | 1 | 1 | 0 | 6.55 | -1.00 | −%100.0 ±0.0 | −%21.20 (n 1) |
@@ -140,7 +140,7 @@ Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 4 | %25.0 | −%48.8 | 2 | −%24.59 |
 | Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 14 | %28.6 | −%16.4 | 14 | −%19.17 |
-| Maç başına en olası seçenek (bilgi, oynanmaz) | 208 | %33.2 | −%24.0 | 197 | −%19.32 |
+| Maç başına en olası seçenek (bilgi, oynanmaz) | 208 | %33.2 | −%24.0 | 197 | −%19.28 |
 | Motor değerli seçimi (kayıt anındaki eşik) | 4 | %25.0 | −%48.8 | 2 | −%24.59 |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | %0.0 | −%100.0 | 0 | - |
 

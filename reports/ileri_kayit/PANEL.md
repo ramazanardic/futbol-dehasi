@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T09:04:52+00:00.
-Maç öncesi tahmin 1872, doğrulanmış sonuç 1694.
+Son kayıt turu (UTC) 2026-12-29T10:05:23+00:00.
+Maç öncesi tahmin 1876, doğrulanmış sonuç 1694.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0057, gün kümeli bootstrap 95% aralığı -0.0169 / +0.0226, 247 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1500; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 201.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1501; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 204.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -45,10 +45,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | 6+ Gol | 10.15 | 14.75 | +45.32% |
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 1 + 4.5 Üst | 7.92 | 10.35 | +30.68% |
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 4.5 Üst | 13.80 | 18.00 | +30.43% |
-| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | MS 2 | 3.77 | 4.87 | +29.18% |
-| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | MS X | 2.62 | 3.33 | +27.10% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + 2.5 Üst | 9.22 | 11.35 | +23.10% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + 3.5 Üst | 9.22 | 11.30 | +22.56% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 1 + 3.5 Üst | 4.76 | 5.81 | +22.06% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 3.5 Üst | 8.58 | 10.40 | +21.21% |
-| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | 2Y 2 | 3.78 | 4.54 | +20.11% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | Hnd(-1) 1 | 3.07 | 2.20 | -28.34% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | Ev 1.5 Alt | 1.37 | 1.73 | +26.28% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | MS X | 2.62 | 3.29 | +25.57% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | Hnd(-1) 2 | 1.53 | 1.90 | +24.18% |
+| 2026-12-29 | York City – Fleetwood Town | 6+ Gol | 11.25 | 8.54 | -24.09% |
+| 2026-12-29 | Sheff Wed – Mansfield | Skor 5-0 | 105.00 | 130.00 | +23.81% |
+| 2026-12-29 | Barnsley – Burton Albion | Skor 1-4 | 85.00 | 105.00 | +23.53% |
