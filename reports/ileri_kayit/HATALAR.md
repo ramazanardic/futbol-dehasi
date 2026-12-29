@@ -46,5 +46,5 @@ En az 30 sonuçlanmış seçimde, tutan sayısı beklenenden anlamlı az (z ≤ 
 
 Maç başına en güvenli tercih değer değil, değerli seçimi olmayan maçta en olası seçenek; raporda Pas yazar. Yukarıdaki nedenlere ve kalıplara girmez.
 
-Kayıtlı 1759, sonuçlanan 1674, tutan 916 (beklenen 925.19). Oynansaydı kâr/zarar -309.24 birim, kapanışa göre CLV %-17,6 (1626 seçim).
+Kayıtlı 1763, sonuçlanan 1674, tutan 916 (beklenen 925.19). Oynansaydı kâr/zarar -309.24 birim, kapanışa göre CLV %-17,6 (1631 seçim).
 
