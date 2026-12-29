@@ -1,50 +1,50 @@
 {
- "started_utc": "2026-12-29T00:47:20+00:00",
+ "started_utc": "2026-12-29T01:17:20+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 3,
-  "smarkets_markets": 226,
-  "smarkets_contracts": 290,
-  "smarkets_markets_illiquid": 55,
-  "smarkets_references": 2,
-  "smarkets_references_ah": 0,
-  "matchbook_events": 140,
-  "matchbook_references": 2,
-  "matchbook_references_ah": 2,
+  "smarkets_events": 2,
+  "smarkets_markets": 137,
+  "smarkets_contracts": 177,
+  "smarkets_markets_illiquid": 27,
+  "smarkets_references": 1,
+  "smarkets_references_ah": 1,
+  "matchbook_events": 144,
+  "matchbook_references": 1,
+  "matchbook_references_ah": 1,
   "polymarket_events": 4,
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 471,
-  "usable_refreshed": 5
+  "usable_refreshed": 3
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-27T13:30:23.417710Z",
+   "created": "2026-12-27T08:30:02.800270Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/jamaica-national-premier-league/2026/12/29/01-00/arnett-gardens-vs-cavalier",
+   "full_slug": "/sport/football/bangladesh-federation-cup/2026/12/29/08-30/bashundhara-kings-vs-pwd-sports-club",
    "hidden": false,
-   "id": "45522691",
+   "id": "45521826",
    "inplay_enabled": true,
-   "modified": "2026-12-29T00:37:08.285609Z",
-   "name": "Arnett Gardens vs Cavalier",
-   "parent_id": "42638193",
+   "modified": "2026-12-28T23:33:59.553616Z",
+   "name": "Bashundhara Kings vs PWD Sports Club",
+   "parent_id": "45514344",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ARN vs. CAV",
-   "slug": "arnett-gardens-vs-cavalier",
+   "short_name": "BAS vs. PWD",
+   "slug": "bashundhara-kings-vs-pwd-sports-club",
    "special_rules": "",
    "start_date": "2026-12-29",
-   "start_datetime": "2026-12-29T01:00:00Z",
+   "start_datetime": "2026-12-29T08:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "JAM",
-    "country_name": "Jamaica",
+    "country_code": "BGD",
+    "country_name": "Bangladesh",
     "neutral": false
    }
   },
@@ -80,58 +80,45 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 3,
-   "CORRECT_SCORE | Correct score": 3,
-   "BTTS | Both teams to score": 3,
-   "OVER_UNDER | Over/under 0.5": 3,
-   "OVER_UNDER | Over/under 1.5": 3,
-   "OVER_UNDER | Over/under 2.5": 3,
-   "OVER_UNDER | Over/under 3.5": 3,
-   "OVER_UNDER | Over/under 4.5": 3,
-   "OVER_UNDER | Over/under 5.5": 3,
-   "OVER_UNDER | Over/under 6.5": 3,
-   "WINNER_AND_BTTS | Winner and both teams to score": 3,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 3,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 3,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 3,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 3,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
-   "DOUBLE_CHANCE | Double chance": 3,
-   "SCORE_RANGE | Goal range": 3,
-   "WINNER_DNB | Draw No Bet": 3,
-   "EXACT_GOALS | Exact goals": 3,
-   "ODD_EVEN | Odd or even score": 3,
-   "HALF_FULL | Half-time/full-time": 2,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 2,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 2,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 2,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 2,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
+   "WINNER_3_WAY | Full-time result": 2,
+   "CORRECT_SCORE | Correct score": 2,
+   "BTTS | Both teams to score": 2,
+   "OVER_UNDER | Over/under 0.5": 2,
+   "OVER_UNDER | Over/under 1.5": 2,
+   "OVER_UNDER | Over/under 2.5": 2,
+   "OVER_UNDER | Over/under 3.5": 2,
+   "OVER_UNDER | Over/under 4.5": 2,
+   "OVER_UNDER | Over/under 5.5": 2,
+   "OVER_UNDER | Over/under 6.5": 2,
+   "WINNER_AND_BTTS | Winner and both teams to score": 2,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 2,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 2,
+   "DOUBLE_CHANCE | Double chance": 2,
+   "SCORE_RANGE | Goal range": 2,
+   "WINNER_DNB | Draw No Bet": 2,
+   "EXACT_GOALS | Exact goals": 2,
+   "ODD_EVEN | Odd or even score": 2,
    "ASIAN_HANDICAP | Asian Handicap Melbourne Victory -1.5 / Wellington Phoenix +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Melbourne Victory -1.0 / Wellington Phoenix +1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Melbourne Victory -0.5 / Wellington Phoenix +0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Melbourne Victory +0.5 / Wellington Phoenix -0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Melbourne Victory +1.0 / Wellington Phoenix -1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Melbourne Victory +1.5 / Wellington Phoenix -1.5": 1,
+   "HALF_FULL | Half-time/full-time": 1,
    "HANDICAP_3_WAY | Handicap Melbourne Victory -2.0 / Wellington Phoenix +2.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Melbourne Victory -1.0 / Wellington Phoenix +1.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Melbourne Victory +1.0 / Wellington Phoenix -1.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Melbourne Victory +2.0 / Wellington Phoenix -2.0 (3-way)": 1,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 1,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Melbourne Victory -1.0 / Wellington Phoenix +1.0": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Melbourne Victory -0.5 / Wellington Phoenix +0.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Melbourne Victory +0.5 / Wellington Phoenix -0.5": 1,
@@ -139,7 +126,20 @@
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Melbourne Victory -1.0 / Wellington Phoenix +1.0 (3-way)": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Melbourne Victory +1.0 / Wellington Phoenix -1.0 (3-way)": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Melbourne Victory +2.0 / Wellington Phoenix -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Melbourne Victory over/under 0.5 goals": 1
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 1,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 1,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 1,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 1,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
+   "HOME_TEAM_OVER_UNDER | Melbourne Victory over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Melbourne Victory over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Melbourne Victory over/under 2.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Melbourne Victory over/under 3.5 goals": 1
   },
   "smarkets_contract": {
    "competitor_id": 200432,
@@ -163,7 +163,7 @@
     "bids": [
      {
       "price": 4065,
-      "quantity": 1476014
+      "quantity": 205412
      },
      {
       "price": 4032,
@@ -175,7 +175,11 @@
      },
      {
       "price": 3937,
-      "quantity": 11428505
+      "quantity": 10238500
+     },
+     {
+      "price": 3906,
+      "quantity": 2560164
      }
     ],
     "offers": [
@@ -185,7 +189,11 @@
      },
      {
       "price": 4202,
-      "quantity": 14044233
+      "quantity": 12319500
+     },
+     {
+      "price": 4274,
+      "quantity": 1746420
      },
      {
       "price": 4348,
@@ -195,45 +203,45 @@
    }
   },
   "matchbook_market": {
-   "live": false,
+   "live": true,
    "event-id": 35237633409200002,
    "id": 35242135591300002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-29T01:00:00.000Z",
+   "start": "2026-12-29T01:01:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
-   "in-running-flag": false,
+   "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 764.0199100000003,
-   "back-overround": 100.83756,
-   "lay-overround": 98.94179,
+   "volume": 764.8191900000004,
+   "back-overround": 102.75613,
+   "lay-overround": 96.30043,
    "number-of-winners": 1,
    "runners": [
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 3.83336,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.88,
-       "decimal-odds": 1.88,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 10.22228,
+       "available-amount": 207.93305,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.9,
        "decimal-odds": 1.9,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 23.00569,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.99,
+       "decimal-odds": 1.99,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T00:47:22.358Z",
+     "last-price-update-time": "2026-12-29T01:17:20.850Z",
      "event-id": 35237633409200002,
      "id": 35242135593100002,
      "market-id": 35242135591300002,
@@ -246,25 +254,25 @@
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 42.47358,
+       "available-amount": 16.61522,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.3,
-       "decimal-odds": 4.3,
+       "odds": 4.4,
+       "decimal-odds": 4.4,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.55387,
+       "available-amount": 11.50284,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.5,
-       "decimal-odds": 4.5,
+       "odds": 4.9,
+       "decimal-odds": 4.9,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T00:46:30.469Z",
+     "last-price-update-time": "2026-12-29T01:17:20.847Z",
      "event-id": 35237633409200002,
      "id": 35242135593301002,
      "market-id": 35242135591300002,
@@ -277,132 +285,90 @@
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 20.43097,
+       "available-amount": 32.22074,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.0,
-       "decimal-odds": 4.0,
+       "odds": 3.65,
+       "decimal-odds": 3.65,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 31.32584,
+       "available-amount": 42.45827,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.2,
-       "decimal-odds": 4.2,
+       "odds": 3.9,
+       "decimal-odds": 3.9,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T00:47:20.728Z",
+     "last-price-update-time": "2026-12-29T01:17:21.009Z",
      "event-id": 35237633409200002,
      "id": 35242135593600002,
      "market-id": 35242135591300002,
      "name": "Draw",
      "status": "open",
-     "volume": 94.58863
+     "volume": 95.38790999999999
     }
    ]
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35237633409200002,
-   "id": 35242137010300002,
+   "event-id": 35240333152200002,
+   "id": 35250268161400002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-29T01:00:00.000Z",
+   "start": "2026-12-29T08:30:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": -1,
+   "asian-handicap": "-1.5/2.0",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 108.88989,
-   "lay-overround": 91.08158,
    "number-of-winners": 1,
    "runners": [
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 35.11737,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 2.42,
-       "decimal-odds": 2.42,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 12.18945,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 3.1,
-       "decimal-odds": 3.1,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-29T00:44:48.825Z",
-     "event-id": 35237633409200002,
-     "id": 35242137012000002,
-     "market-id": 35242137010300002,
-     "name": "Arnett Gardens -1.0",
+     "prices": [],
+     "event-id": 35240333152200002,
+     "id": 35250268163300002,
+     "market-id": 35250268161400002,
+     "name": "Bashundhara Kings (-1.5/2.0)",
      "status": "open",
-     "handicap": -1,
+     "asian-handicap": "-1.5/2.0",
      "volume": 0.0,
-     "event-participant-id": 35237633411900002
+     "event-participant-id": 35240333156700002
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 12.75111,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.48,
-       "decimal-odds": 1.48,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 25.03181,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.7,
-       "decimal-odds": 1.7,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-29T00:44:48.825Z",
-     "event-id": 35237633409200002,
-     "id": 35242137012301002,
-     "market-id": 35242137010300002,
-     "name": "Cavalier +1.0",
+     "prices": [],
+     "event-id": 35240333152200002,
+     "id": 35250268163501002,
+     "market-id": 35250268161400002,
+     "name": "PWD Sports Club (+1.5/2.0)",
      "status": "open",
-     "handicap": 1,
+     "asian-handicap": "+1.5/2.0",
      "volume": 0.0,
-     "event-participant-id": 35237633413200002
+     "event-participant-id": 35240333156901002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 43,
-   "total | Total": 24,
-   "total | 1st Half Total": 9,
-   "one_x_two | Match Odds": 3,
-   "both_to_score | Both Teams To Score": 3,
-   "correct_score | Correct Score": 3,
-   "other | Half-time Result": 3,
-   "other | Double Chance": 3,
-   "other | Draw No Bet": 3,
+   "handicap | Handicap": 30,
+   "total | Total": 16,
+   "total | 1st Half Total": 6,
    "total | Away Team Total Goals": 3,
    "total | Home Team Total Goals": 3,
-   "half_time_full_time | Half Time/Full Time": 2,
+   "one_x_two | Match Odds": 2,
+   "both_to_score | Both Teams To Score": 2,
+   "correct_score | Correct Score": 2,
+   "other | Draw No Bet": 2,
+   "other | Double Chance": 2,
+   "other | Half-time Result": 2,
    "other | Match Result and Total Goals": 2,
+   "half_time_full_time | Half Time/Full Time": 1,
    "other | Odd or Even Total": 1,
    "other | Match Result and Both Teams To Score": 1
   }
@@ -410,7 +376,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-29T00:47:56+00:00",
+  "last_seen_utc": "2026-12-29T01:17:57+00:00",
   "last_used": 417,
   "last_remaining": 83
  },
@@ -431,6 +397,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-29T00:47:56+00:00",
+ "finished_utc": "2026-12-29T01:17:57+00:00",
  "refresh_status": "published"
 }
