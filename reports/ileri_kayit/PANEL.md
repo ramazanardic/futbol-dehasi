@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T10:05:23+00:00.
-Maç öncesi tahmin 1876, doğrulanmış sonuç 1694.
+Son kayıt turu (UTC) 2026-12-29T10:50:36+00:00.
+Maç öncesi tahmin 1876, doğrulanmış sonuç 1696.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | 6+ Gol | 10.15 | 14.75 | +45.32% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 1 + 4.5 Üst | 7.92 | 10.35 | +30.68% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 4.5 Üst | 13.80 | 18.00 | +30.43% |
-| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | Hnd(-1) 1 | 3.07 | 2.20 | -28.34% |
-| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | Ev 1.5 Alt | 1.37 | 1.73 | +26.28% |
-| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | MS X | 2.62 | 3.29 | +25.57% |
-| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | Hnd(-1) 2 | 1.53 | 1.90 | +24.18% |
-| 2026-12-29 | York City – Fleetwood Town | 6+ Gol | 11.25 | 8.54 | -24.09% |
-| 2026-12-29 | Sheff Wed – Mansfield | Skor 5-0 | 105.00 | 130.00 | +23.81% |
-| 2026-12-29 | Barnsley – Burton Albion | Skor 1-4 | 85.00 | 105.00 | +23.53% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | 6+ Gol | 10.15 | 14.00 | +37.93% |
+| 2026-12-29 | York City – Fleetwood Town | MS X + KG Yok | 11.25 | 15.50 | +37.78% |
+| 2026-12-29 | York City – Fleetwood Town | Skor 0-0 | 8.79 | 12.05 | +37.09% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | Ev 1.5 Alt | 1.37 | 1.84 | +34.31% |
+| 2026-12-29 | York City – Fleetwood Town | 6+ Gol | 11.25 | 7.49 | -33.42% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | Hnd(-1) 1 | 3.07 | 2.10 | -31.60% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | MS X | 2.62 | 3.44 | +31.30% |
+| 2026-12-29 | York City – Fleetwood Town | Skor 2-4 | 81.00 | 57.00 | -29.63% |
+| 2026-12-29 | York City – Fleetwood Town | Skor 3-3 | 43.00 | 30.50 | -29.07% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | 2.5 Alt | 1.32 | 1.70 | +28.79% |

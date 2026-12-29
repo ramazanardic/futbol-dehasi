@@ -1,12 +1,12 @@
 # Haftalık karne
 
-Üretildi: 2026-12-28 02:01 TSİ
+Üretildi: 2026-12-29 13:50 TSİ
 Kapsam: 21 Aralık 2026 pazartesi – 27 Aralık 2026 pazar (maç başlama saati, TSİ)
 Kaynak: data/ileri_kayit (maç öncesi kaydedilen tahmin ve seçimler). Üreten: scripts/haftalik_karne.py.
 
 ## Veri durumu
 
-- Kayıtlı maç: 434; sonucu doğrulanan 392, sonuç bekleyen ya da ESPN'de bulunamayan 42.
+- Kayıtlı maç: 434; sonucu doğrulanan 393, sonuç bekleyen ya da ESPN'de bulunamayan 41.
 - Kayıt çalışması: 225; Nesine okunamayan 0, ESPN günü okunamayan 0.
 
 ## Bu hafta: değerli seçimler
