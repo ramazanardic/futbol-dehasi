@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T07:35:03+00:00.
-Maç öncesi tahmin 1830, doğrulanmış sonuç 1694.
+Son kayıt turu (UTC) 2026-12-29T08:05:32+00:00.
+Maç öncesi tahmin 1872, doğrulanmış sonuç 1694.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0057, gün kümeli bootstrap 95% aralığı -0.0169 / +0.0226, 247 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1476; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 183.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1500; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 201.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | 6+ Gol | 10.15 | 13.55 | +33.50% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 4.5 Üst | 13.80 | 16.95 | +22.83% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 1 + 4.5 Üst | 7.92 | 9.60 | +21.21% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + 2.5 Üst | 9.22 | 11.15 | +20.93% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + 3.5 Üst | 9.22 | 11.10 | +20.39% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 3.5 Üst | 8.58 | 9.95 | +15.97% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 1 + 3.5 Üst | 4.76 | 5.48 | +15.13% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | 3.5 Üst | 2.35 | 2.70 | +14.89% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | 0-1 Gol | 3.54 | 3.04 | -14.12% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + KG Yok | 11.90 | 10.25 | -13.87% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | 6+ Gol | 10.15 | 14.00 | +37.93% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 1 + 4.5 Üst | 7.92 | 9.95 | +25.63% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 4.5 Üst | 13.80 | 17.30 | +25.36% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | 2.5 Üst | 2.04 | 1.63 | -20.10% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | 2.5 Alt | 1.32 | 1.58 | +19.70% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + 2.5 Üst | 9.22 | 11.00 | +19.31% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + 3.5 Üst | 9.22 | 11.00 | +19.31% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 1 + 3.5 Üst | 4.76 | 5.66 | +18.91% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + KG Yok | 11.90 | 9.78 | -17.82% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 3.5 Üst | 8.58 | 10.10 | +17.72% |
