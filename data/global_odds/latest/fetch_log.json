@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-29T00:17:21+00:00",
+ "started_utc": "2026-12-29T00:47:20+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 1,
-  "smarkets_markets": 89,
-  "smarkets_contracts": 113,
-  "smarkets_markets_illiquid": 22,
-  "smarkets_references": 1,
+  "smarkets_events": 3,
+  "smarkets_markets": 226,
+  "smarkets_contracts": 290,
+  "smarkets_markets_illiquid": 55,
+  "smarkets_references": 2,
   "smarkets_references_ah": 0,
-  "matchbook_events": 138,
-  "matchbook_references": 1,
-  "matchbook_references_ah": 1,
+  "matchbook_events": 140,
+  "matchbook_references": 2,
+  "matchbook_references_ah": 2,
   "polymarket_events": 4,
-  "polymarket_references": 0,
+  "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 471,
-  "usable_refreshed": 2
+  "usable_refreshed": 5
  },
  "samples": {
   "smarkets_event": {
@@ -29,8 +29,8 @@
    "full_slug": "/sport/football/jamaica-national-premier-league/2026/12/29/01-00/arnett-gardens-vs-cavalier",
    "hidden": false,
    "id": "45522691",
-   "inplay_enabled": false,
-   "modified": "2026-12-29T00:06:34.226630Z",
+   "inplay_enabled": true,
+   "modified": "2026-12-29T00:37:08.285609Z",
    "name": "Arnett Gardens vs Cavalier",
    "parent_id": "42638193",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -59,13 +59,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-27T13:30:23.629Z",
+   "created": "2026-12-13T11:18:03.566Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45522691",
+   "event_id": "45500151",
    "hidden": false,
-   "id": "188167574",
+   "id": "185417338",
    "info": {
     "reason": ""
    },
@@ -73,115 +73,123 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-27T13:30:25.220Z",
+   "modified": "2026-12-19T08:01:52.390Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 1,
-   "CORRECT_SCORE | Correct score": 1,
-   "BTTS | Both teams to score": 1,
-   "OVER_UNDER | Over/under 0.5": 1,
-   "OVER_UNDER | Over/under 1.5": 1,
-   "OVER_UNDER | Over/under 2.5": 1,
-   "OVER_UNDER | Over/under 3.5": 1,
-   "OVER_UNDER | Over/under 4.5": 1,
-   "OVER_UNDER | Over/under 5.5": 1,
-   "OVER_UNDER | Over/under 6.5": 1,
-   "WINNER_AND_BTTS | Winner and both teams to score": 1,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 1,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arnett Gardens -2.5 / Cavalier +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arnett Gardens -2.0 / Cavalier +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arnett Gardens -1.5 / Cavalier +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arnett Gardens -1.0 / Cavalier +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arnett Gardens -0.5 / Cavalier +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arnett Gardens +0.5 / Cavalier -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Arnett Gardens +1.0 / Cavalier -1.0": 1,
-   "DOUBLE_CHANCE | Double chance": 1,
-   "HALF_FULL | Half-time/full-time": 1,
-   "HANDICAP_3_WAY | Handicap Arnett Gardens -1.0 / Cavalier +1.0 (3-way)": 1,
-   "SCORE_RANGE | Goal range": 1,
-   "WINNER_DNB | Draw No Bet": 1,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 1,
-   "EXACT_GOALS | Exact goals": 1,
-   "ODD_EVEN | Odd or even score": 1,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Arnett Gardens -1.0 / Cavalier +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Arnett Gardens -0.5 / Cavalier +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Arnett Gardens +0.5 / Cavalier -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Arnett Gardens -2.0 / Cavalier +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Arnett Gardens -1.0 / Cavalier +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Arnett Gardens +1.0 / Cavalier -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Arnett Gardens +2.0 / Cavalier -2.0 (3-way)": 1,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 1,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
-   "HOME_TEAM_OVER_UNDER | Arnett Gardens over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Arnett Gardens over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Arnett Gardens over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Arnett Gardens over/under 3.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Cavalier over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Cavalier over/under 1.5 goals": 1
+   "WINNER_3_WAY | Full-time result": 3,
+   "CORRECT_SCORE | Correct score": 3,
+   "BTTS | Both teams to score": 3,
+   "OVER_UNDER | Over/under 0.5": 3,
+   "OVER_UNDER | Over/under 1.5": 3,
+   "OVER_UNDER | Over/under 2.5": 3,
+   "OVER_UNDER | Over/under 3.5": 3,
+   "OVER_UNDER | Over/under 4.5": 3,
+   "OVER_UNDER | Over/under 5.5": 3,
+   "OVER_UNDER | Over/under 6.5": 3,
+   "WINNER_AND_BTTS | Winner and both teams to score": 3,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 3,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 3,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 3,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 3,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
+   "DOUBLE_CHANCE | Double chance": 3,
+   "SCORE_RANGE | Goal range": 3,
+   "WINNER_DNB | Draw No Bet": 3,
+   "EXACT_GOALS | Exact goals": 3,
+   "ODD_EVEN | Odd or even score": 3,
+   "HALF_FULL | Half-time/full-time": 2,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 2,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 2,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 2,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 2,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
+   "ASIAN_HANDICAP | Asian Handicap Melbourne Victory -1.5 / Wellington Phoenix +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Melbourne Victory -1.0 / Wellington Phoenix +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Melbourne Victory -0.5 / Wellington Phoenix +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Melbourne Victory +0.5 / Wellington Phoenix -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Melbourne Victory +1.0 / Wellington Phoenix -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Melbourne Victory +1.5 / Wellington Phoenix -1.5": 1,
+   "HANDICAP_3_WAY | Handicap Melbourne Victory -2.0 / Wellington Phoenix +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Melbourne Victory -1.0 / Wellington Phoenix +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Melbourne Victory +1.0 / Wellington Phoenix -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Melbourne Victory +2.0 / Wellington Phoenix -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Melbourne Victory -1.0 / Wellington Phoenix +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Melbourne Victory -0.5 / Wellington Phoenix +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Melbourne Victory +0.5 / Wellington Phoenix -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Melbourne Victory -2.0 / Wellington Phoenix +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Melbourne Victory -1.0 / Wellington Phoenix +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Melbourne Victory +1.0 / Wellington Phoenix -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Melbourne Victory +2.0 / Wellington Phoenix -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Melbourne Victory over/under 0.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 10108022,
+   "competitor_id": 200432,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-27T13:30:23.664Z",
+   "created": "2026-12-13T11:18:03.799Z",
    "display_order": 0,
    "hidden": false,
-   "id": "517270346",
+   "id": "510330824",
    "info": {},
-   "market_id": "188167574",
-   "modified": "2026-12-27T13:30:23.664Z",
-   "name": "Arnett Gardens",
+   "market_id": "185417338",
+   "modified": "2026-12-13T11:18:03.799Z",
+   "name": "Melbourne Victory",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "517270346": {
+   "510330824": {
     "bids": [
      {
-      "price": 5025,
-      "quantity": 199004
+      "price": 4065,
+      "quantity": 1476014
      },
      {
-      "price": 5000,
-      "quantity": 105300
+      "price": 4032,
+      "quantity": 10725300
      },
      {
-      "price": 4717,
-      "quantity": 3135800
+      "price": 4000,
+      "quantity": 79302
+     },
+     {
+      "price": 3937,
+      "quantity": 11428505
      }
     ],
     "offers": [
      {
-      "price": 5236,
-      "quantity": 287924
+      "price": 4167,
+      "quantity": 4172707
      },
      {
-      "price": 5435,
-      "quantity": 3115700
+      "price": 4202,
+      "quantity": 14044233
+     },
+     {
+      "price": 4348,
+      "quantity": 10083900
      }
     ]
    }
@@ -198,49 +206,51 @@
    "type": "multirunner",
    "in-running-flag": false,
    "allow-live-betting": true,
-   "volume": 688.6786500000002,
-   "back-overround": 101.81348,
-   "lay-overround": 98.70481,
+   "volume": 764.0199100000003,
+   "back-overround": 100.83756,
+   "lay-overround": 98.94179,
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 5.11114,
+       "available-amount": 3.83336,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.93,
-       "decimal-odds": 1.93,
+       "odds": 1.88,
+       "decimal-odds": 1.88,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 24.27792,
+       "available-amount": 10.22228,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.99,
-       "decimal-odds": 1.99,
+       "odds": 1.9,
+       "decimal-odds": 1.9,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T00:16:59.210Z",
+     "last-price-update-time": "2026-12-29T00:47:22.358Z",
      "event-id": 35237633409200002,
      "id": 35242135593100002,
      "market-id": 35242135591300002,
      "name": "Arnett Gardens",
      "status": "open",
-     "volume": 644.8144100000002,
+     "volume": 667.7794800000003,
      "event-participant-id": 35237633411900002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 28.80216,
+       "available-amount": 42.47358,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.0,
-       "decimal-odds": 4.0,
+       "odds": 4.3,
+       "decimal-odds": 4.3,
        "side": "back",
        "exchange-type": "back-lay"
       },
@@ -248,13 +258,13 @@
        "available-amount": 2.55387,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.3,
-       "decimal-odds": 4.3,
+       "odds": 4.5,
+       "decimal-odds": 4.5,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T00:17:11.222Z",
+     "last-price-update-time": "2026-12-29T00:46:30.469Z",
      "event-id": 35237633409200002,
      "id": 35242135593301002,
      "market-id": 35242135591300002,
@@ -264,9 +274,10 @@
      "event-participant-id": 35237633413200002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 5.10774,
+       "available-amount": 20.43097,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 4.0,
@@ -275,22 +286,22 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 8.94132,
+       "available-amount": 31.32584,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.1,
-       "decimal-odds": 4.1,
+       "odds": 4.2,
+       "decimal-odds": 4.2,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T00:16:26.197Z",
+     "last-price-update-time": "2026-12-29T00:47:20.728Z",
      "event-id": 35237633409200002,
      "id": 35242135593600002,
      "market-id": 35242135591300002,
      "name": "Draw",
      "status": "open",
-     "volume": 42.21244000000001
+     "volume": 94.58863
     }
    ]
   },
@@ -308,18 +319,19 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 106.63007,
-   "lay-overround": 92.86412,
+   "back-overround": 108.88989,
+   "lay-overround": 91.08158,
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 39.30468,
+       "available-amount": 35.11737,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.56,
-       "decimal-odds": 2.56,
+       "odds": 2.42,
+       "decimal-odds": 2.42,
        "side": "back",
        "exchange-type": "back-lay"
       },
@@ -333,7 +345,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T00:15:21.715Z",
+     "last-price-update-time": "2026-12-29T00:44:48.825Z",
      "event-id": 35237633409200002,
      "id": 35242137012000002,
      "market-id": 35242137010300002,
@@ -344,6 +356,7 @@
      "event-participant-id": 35237633411900002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
        "available-amount": 12.75111,
@@ -355,16 +368,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 122.5851,
+       "available-amount": 25.03181,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.65,
-       "decimal-odds": 1.65,
+       "odds": 1.7,
+       "decimal-odds": 1.7,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T00:15:21.715Z",
+     "last-price-update-time": "2026-12-29T00:44:48.825Z",
      "event-id": 35237633409200002,
      "id": 35242137012301002,
      "market-id": 35242137010300002,
@@ -377,29 +390,34 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 13,
-   "total | Total": 8,
-   "total | 1st Half Total": 3,
-   "one_x_two | Match Odds": 1,
-   "both_to_score | Both Teams To Score": 1,
-   "correct_score | Correct Score": 1,
-   "half_time_full_time | Half Time/Full Time": 1,
-   "other | Half-time Result": 1,
-   "other | Double Chance": 1,
-   "other | Draw No Bet": 1
+   "handicap | Handicap": 43,
+   "total | Total": 24,
+   "total | 1st Half Total": 9,
+   "one_x_two | Match Odds": 3,
+   "both_to_score | Both Teams To Score": 3,
+   "correct_score | Correct Score": 3,
+   "other | Half-time Result": 3,
+   "other | Double Chance": 3,
+   "other | Draw No Bet": 3,
+   "total | Away Team Total Goals": 3,
+   "total | Home Team Total Goals": 3,
+   "half_time_full_time | Half Time/Full Time": 2,
+   "other | Match Result and Total Goals": 2,
+   "other | Odd or Even Total": 1,
+   "other | Match Result and Both Teams To Score": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-29T00:17:56+00:00",
+  "last_seen_utc": "2026-12-29T00:47:56+00:00",
   "last_used": 417,
   "last_remaining": 83
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 34,
+  "allowance": 35,
   "remaining": 83,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -413,6 +431,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-29T00:18:00+00:00",
+ "finished_utc": "2026-12-29T00:47:56+00:00",
  "refresh_status": "published"
 }
