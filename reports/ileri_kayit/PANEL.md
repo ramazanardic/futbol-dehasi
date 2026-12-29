@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T12:52:06+00:00.
+Son kayıt turu (UTC) 2026-12-29T13:52:07+00:00.
 Maç öncesi tahmin 1877, doğrulanmış sonuç 1696.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -47,8 +47,8 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-29 | York City – Fleetwood Town | Skor 0-0 | 8.79 | 12.05 | +37.09% |
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 2.5 Üst | 4.38 | 5.93 | +35.39% |
 | 2026-12-29 | York City – Fleetwood Town | 6+ Gol | 11.25 | 7.49 | -33.42% |
+| 2026-12-29 | Al-Wehdat – Al-Jazeera Amman | MS 2 | 3.77 | 5.02 | +33.16% |
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 1.5 Üst | 3.53 | 4.69 | +32.86% |
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + KG Var | 5.10 | 6.76 | +32.55% |
 | 2026-12-29 | York City – Fleetwood Town | Skor 2-4 | 81.00 | 57.00 | -29.63% |
-| 2026-12-29 | York City – Fleetwood Town | Skor 3-3 | 43.00 | 30.50 | -29.07% |
-| 2026-12-29 | York City – Fleetwood Town | Skor 4-2 | 49.00 | 35.00 | -28.57% |
+| 2026-12-29 | Grimsby Town FC – Oldham Athletic AFC | 6+ Gol | 10.40 | 7.35 | -29.33% |
