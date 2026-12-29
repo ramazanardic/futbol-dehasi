@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T19:06:34+00:00.
-Maç öncesi tahmin 1878, doğrulanmış sonuç 1709.
+Son kayıt turu (UTC) 2026-12-29T19:36:56+00:00.
+Maç öncesi tahmin 1878, doğrulanmış sonuç 1711.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2026-12-29 | Wycombe – Stevenage | Skor 0-3 | 40.50 | 64.00 | +58.02% |
+| 2026-12-29 | Swansea – QPR | Skor 1-4 | 68.00 | 105.00 | +54.41% |
+| 2026-12-29 | West Brom – Preston | 6+ Gol | 10.55 | 16.20 | +53.55% |
+| 2026-12-29 | West Brom – Preston | Skor 3-3 | 86.00 | 130.00 | +51.16% |
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 3.5 Üst | 8.58 | 12.95 | +50.93% |
 | 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS 1 + 3.5 Üst | 17.25 | 25.50 | +47.83% |
 | 2026-12-29 | Wycombe – Stevenage | MS 2 + 3.5 Üst | 12.10 | 17.85 | +47.52% |
+| 2026-12-29 | Swansea – QPR | Skor 2-4 | 78.00 | 115.00 | +47.44% |
 | 2026-12-29 | Wycombe – Stevenage | Skor 1-3 | 25.50 | 37.50 | +47.06% |
 | 2026-12-29 | Wycombe – Stevenage | MS 2 + 4.5 Üst | 20.55 | 30.00 | +45.99% |
-| 2026-12-29 | Swansea – QPR | Skor 1-4 | 68.00 | 99.00 | +45.59% |
-| 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS X + 3.5 Üst | 16.35 | 23.60 | +44.34% |
-| 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS X + 2.5 Üst | 16.45 | 23.60 | +43.47% |
-| 2026-12-29 | Swansea – QPR | Skor 2-4 | 78.00 | 110.00 | +41.03% |
