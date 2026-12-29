@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-29T17:04:09+00:00",
+ "started_utc": "2026-12-29T17:26:12+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 61,
-  "smarkets_markets": 7343,
+  "smarkets_markets": 7347,
   "smarkets_contracts": 7262,
-  "smarkets_markets_illiquid": 1506,
+  "smarkets_markets_illiquid": 1467,
   "smarkets_references": 53,
-  "smarkets_references_ah": 19,
-  "matchbook_events": 169,
+  "smarkets_references_ah": 22,
+  "matchbook_events": 168,
   "matchbook_references": 57,
   "matchbook_references_ah": 56,
   "polymarket_events": 251,
   "polymarket_references": 56,
-  "the_odds_api_references": 0,
-  "references_total": 465,
-  "usable_refreshed": 166
+  "the_odds_api_references": 1,
+  "references_total": 466,
+  "usable_refreshed": 167
  },
  "samples": {
   "smarkets_event": {
@@ -95,6 +95,7 @@
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 59,
    "DOUBLE_CHANCE | Double chance": 59,
    "WINNER_DNB | Draw No Bet": 59,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 59,
    "WINNER_AND_OVER | Winner and over/under 1.5": 58,
    "WINNER_AND_OVER | Winner and over/under 3.5": 58,
    "WINNER_AND_OVER | Winner and over/under 4.5": 58,
@@ -105,7 +106,6 @@
    "ODD_EVEN | Odd or even score": 58,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 58,
    "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 58,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 58,
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 58,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 58,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 58,
@@ -162,8 +162,12 @@
    "512806299": {
     "bids": [
      {
+      "price": 2000,
+      "quantity": 3597944
+     },
+     {
       "price": 1961,
-      "quantity": 157844137
+      "quantity": 153497148
      },
      {
       "price": 1923,
@@ -171,14 +175,10 @@
      },
      {
       "price": 1818,
-      "quantity": 12266351
+      "quantity": 13929751
      }
     ],
     "offers": [
-     {
-      "price": 2000,
-      "quantity": 527446
-     },
      {
       "price": 2041,
       "quantity": 337927026
@@ -194,86 +194,99 @@
      {
       "price": 2222,
       "quantity": 2250225
+     },
+     {
+      "price": 2326,
+      "quantity": 429922
      }
     ]
    }
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35242822933400002,
-   "id": 35249309550200002,
+   "event-id": 35217046640500002,
+   "id": 35217046645100002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-29T15:26:00.000Z",
+   "start": "2026-12-29T15:45:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 1198.2454399999997,
+   "volume": 1694.5367899999997,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 694.25723,
+       "available-amount": 358.49116,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.01,
-       "decimal-odds": 1.01,
+       "odds": 1.03,
+       "decimal-odds": 1.03,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T17:05:10.023Z",
-     "event-id": 35242822933400002,
-     "id": 35249309551000002,
-     "market-id": 35249309550200002,
-     "name": "Al-Wehda Mecca",
+     "last-price-update-time": "2026-12-29T17:27:15.797Z",
+     "event-id": 35217046640500002,
+     "id": 35217046645700002,
+     "market-id": 35217046645100002,
+     "name": "Al-Ain",
      "status": "open",
-     "volume": 698.7240199999999,
-     "event-participant-id": 35242822938200002
+     "volume": 278.49886,
+     "event-participant-id": 35217046643900002
     },
     {
      "prices": [
       {
-       "available-amount": 6.38797,
+       "available-amount": 11.63452,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 110.0,
-       "decimal-odds": 110.0,
+       "odds": 220.0,
+       "decimal-odds": 220.0,
        "side": "back",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T17:05:09.020Z",
-     "event-id": 35242822933400002,
-     "id": 35249309551300002,
-     "market-id": 35249309550200002,
-     "name": "Jeddah Club",
+     "last-price-update-time": "2026-12-29T17:27:14.723Z",
+     "event-id": 35217046640500002,
+     "id": 35217046646000002,
+     "market-id": 35217046645100002,
+     "name": "Ajman",
      "status": "open",
-     "volume": 332.55888999999996,
-     "event-participant-id": 35242822938601002
+     "volume": 1384.17993,
+     "event-participant-id": 35217046644400002
     },
     {
      "prices": [
       {
-       "available-amount": 3.82295,
+       "available-amount": 8.00272,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 90.0,
-       "decimal-odds": 90.0,
+       "odds": 46.0,
+       "decimal-odds": 46.0,
        "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 4.89338,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 75.0,
+       "decimal-odds": 75.0,
+       "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T17:05:07.020Z",
-     "event-id": 35242822933400002,
-     "id": 35249309551500002,
-     "market-id": 35249309550200002,
+     "last-price-update-time": "2026-12-29T17:27:14.726Z",
+     "event-id": 35217046640500002,
+     "id": 35217046646201002,
+     "market-id": 35217046645100002,
      "name": "Draw",
      "status": "open",
-     "volume": 166.96253
+     "volume": 31.858
     }
    ]
   },
@@ -316,7 +329,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T17:04:52.107Z",
+     "last-price-update-time": "2026-12-29T17:17:38.830Z",
      "event-id": 35200510934600002,
      "id": 35200511928201002,
      "market-id": 35200511927500002,
@@ -347,7 +360,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-29T17:04:52.107Z",
+     "last-price-update-time": "2026-12-29T17:17:38.830Z",
      "event-id": 35200510934600002,
      "id": 35200511928600002,
      "market-id": 35200511927500002,
@@ -392,22 +405,22 @@
    "other | Everton To Win To Nil": 1
   }
  },
- "mode": "light (8 h)",
+ "mode": "light (4 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-29T17:06:00+00:00",
-  "last_used": 419,
-  "last_remaining": 81
+  "last_seen_utc": "2026-12-29T17:28:07+00:00",
+  "last_used": 421,
+  "last_remaining": 79
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 0,
+  "credits_spent": 2,
   "allowance": 44,
-  "remaining": 81,
-  "markets": "h2h,totals",
-  "leagues_due": 0,
-  "leagues_priced": 0,
-  "matches_priced": 0,
+  "remaining": 79,
+  "markets": "h2h,totals,spreads",
+  "leagues_due": 1,
+  "leagues_priced": 1,
+  "matches_priced": 1,
   "window_min": [
    2.0,
    45.0
@@ -416,6 +429,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-29T17:06:01+00:00",
+ "finished_utc": "2026-12-29T17:28:07+00:00",
  "refresh_status": "published"
 }
