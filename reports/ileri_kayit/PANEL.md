@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-28T23:06:20+00:00.
-Maç öncesi tahmin 1804, doğrulanmış sonuç 1692.
+Son kayıt turu (UTC) 2026-12-29T00:04:09+00:00.
+Maç öncesi tahmin 1804, doğrulanmış sonuç 1693.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-29 | Arnett Gardens – Cavalier | Hnd(-1) 1 | 2.92 | 2.82 | -3.42% |
-| 2026-12-29 | Arnett Gardens – Cavalier | MS 2 | 3.26 | 3.17 | -2.76% |
-| 2026-12-29 | Arnett Gardens – Cavalier | ÇŞ X2 | 1.47 | 1.51 | +2.72% |
-| 2026-12-29 | Arnett Gardens – Cavalier | İY 2 | 3.70 | 3.60 | -2.70% |
-| 2026-12-29 | Arnett Gardens – Cavalier | Dep 1.5 Üst | 2.32 | 2.38 | +2.59% |
-| 2026-12-29 | Arnett Gardens – Cavalier | MS 1 | 1.62 | 1.66 | +2.47% |
-| 2026-12-29 | Arnett Gardens – Cavalier | İY 1 | 2.09 | 2.14 | +2.39% |
-| 2026-12-29 | Arnett Gardens – Cavalier | 2Y 2 | 3.28 | 3.21 | -2.13% |
-| 2026-12-29 | Arnett Gardens – Cavalier | Hnd(-1) 2 | 1.50 | 1.53 | +2.00% |
-| 2026-12-29 | Arnett Gardens – Cavalier | Ev 1.5 Alt | 1.60 | 1.63 | +1.87% |
+| 2026-12-29 | Arnett Gardens – Cavalier | MS 2 | 3.26 | 3.00 | -7.98% |
+| 2026-12-29 | Arnett Gardens – Cavalier | İY 2 | 3.70 | 3.42 | -7.57% |
+| 2026-12-29 | Arnett Gardens – Cavalier | 2Y 2 | 3.28 | 3.07 | -6.40% |
+| 2026-12-29 | Arnett Gardens – Cavalier | 2.5 Alt | 1.75 | 1.85 | +5.71% |
+| 2026-12-29 | Arnett Gardens – Cavalier | Dep 1.5 Üst | 2.32 | 2.20 | -5.17% |
+| 2026-12-29 | Arnett Gardens – Cavalier | 2Y KG Var | 2.64 | 2.51 | -4.92% |
+| 2026-12-29 | Arnett Gardens – Cavalier | KG Yok | 1.86 | 1.95 | +4.84% |
+| 2026-12-29 | Arnett Gardens – Cavalier | 2.5 Üst | 1.48 | 1.41 | -4.73% |
+| 2026-12-29 | Arnett Gardens – Cavalier | İY KG Var | 3.38 | 3.22 | -4.73% |
+| 2026-12-29 | Arnett Gardens – Cavalier | İY 1.5 Üst | 2.14 | 2.04 | -4.67% |
