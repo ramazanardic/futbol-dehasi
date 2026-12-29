@@ -10,15 +10,15 @@ Pro Motoru maç öncesi 1X2 kaydı: 375. Aynı karar penceresinde sonuçlanan or
 
 [Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · [Motor ve oran paneli](PANEL.md)
 
-Kayıtlı maç: 1876, sonucu doğrulanan: 1696, sonuç bekleyen ya da doğrulanamayan: 180. Seçim: 1799.
+Kayıtlı maç: 1877, sonucu doğrulanan: 1696, sonuç bekleyen ya da doğrulanamayan: 181. Seçim: 1802.
 LiveScore üzerinden doğrulanan sonuç: 718.
 Nesine sonuç akışından (maç koduyla) doğrulanan sonuç: 249.
 Depodaki football-data lig dosyalarından doğrulanan sonuç: 2.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
 İlk yarı skoru doğrulanan: 1677/1696 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 567; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-29T11:51:49+00:00): 65 arandı, 0 eklendi; 64 bitmiş ESPN maçına eşleşmedi, 1 skor teyidi yok, 0 özet erişim hatası.
-Son tur saatine göre açık kayıtlar: 71 başlamamış, 0 ilk 90 dakikada, 65 arama penceresinde ama doğrulanmamış, 44 arama penceresinden eski.
+Çalışma: 568; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-29T12:52:06+00:00): 61 arandı, 0 eklendi; 60 bitmiş ESPN maçına eşleşmedi, 1 skor teyidi yok, 0 özet erişim hatası.
+Son tur saatine göre açık kayıtlar: 69 başlamamış, 3 ilk 90 dakikada, 61 arama penceresinde ama doğrulanmamış, 48 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -127,7 +127,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 5 | 5 | 1 | 3.65 | -2.95 | −%59.0 ±80.4 | −%24.43 ±5.56 (n 3) |
 | Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 24 | 24 | 6 | 5.17 | -8.99 | −%37.5 ±47.8 | −%20.37 ±4.72 (n 20) |
-| Maç başına en olası seçenek (bilgi, oynanmaz) | 1763 | 1674 | 916 | 1.59 | -309.24 | −%18.5 ±3.8 | −%17.61 ±0.27 (n 1631) |
+| Maç başına en olası seçenek (bilgi, oynanmaz) | 1766 | 1674 | 916 | 1.59 | -309.24 | −%18.5 ±3.8 | −%17.61 ±0.27 (n 1637) |
 | Motor değerli seçimi (kayıt anındaki eşik) | 5 | 5 | 1 | 3.65 | -2.95 | −%59.0 ±80.4 | −%24.43 ±5.56 (n 3) |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | 1 | 0 | 2.55 | -1.00 | −%100.0 ±0.0 | - (n 0) |
 | Yarı Motoru değerli seçimi (İY, İY/MS; kayıt anındaki eşik) | 1 | 1 | 0 | 6.55 | -1.00 | −%100.0 ±0.0 | −%21.20 (n 1) |
