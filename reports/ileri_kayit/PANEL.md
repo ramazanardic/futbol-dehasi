@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T16:08:19+00:00.
-Maç öncesi tahmin 1878, doğrulanmış sonuç 1703.
+Son kayıt turu (UTC) 2026-12-29T17:07:32+00:00.
+Maç öncesi tahmin 1878, doğrulanmış sonuç 1705.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -46,9 +46,9 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS 1 + 3.5 Üst | 17.25 | 25.50 | +47.83% |
 | 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS X + 3.5 Üst | 16.35 | 23.60 | +44.34% |
 | 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS X + 2.5 Üst | 16.45 | 23.60 | +43.47% |
-| 2026-12-29 | Wrexham – Blackburn | Skor 5-1 | 94.00 | 130.00 | +38.30% |
-| 2026-12-29 | York City – Fleetwood Town | MS X + KG Yok | 11.25 | 15.50 | +37.78% |
-| 2026-12-29 | York City – Fleetwood Town | Skor 0-0 | 8.79 | 12.05 | +37.09% |
+| 2026-12-29 | Wycombe – Stevenage | Skor 1-4 | 94.00 | 130.00 | +38.30% |
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 2.5 Üst | 4.38 | 5.93 | +35.39% |
 | 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | 4-5 Gol | 5.32 | 7.19 | +35.15% |
 | 2026-12-29 | Wrexham – Blackburn | 6+ Gol | 17.30 | 23.15 | +33.82% |
+| 2026-12-29 | York City – Fleetwood Town | MS X + KG Yok | 11.25 | 15.05 | +33.78% |
+| 2026-12-29 | York City – Fleetwood Town | Skor 0-0 | 8.79 | 11.75 | +33.67% |
