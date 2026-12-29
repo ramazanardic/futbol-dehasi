@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T21:38:44+00:00.
-Maç öncesi tahmin 1879, doğrulanmış sonuç 1745.
+Son kayıt turu (UTC) 2026-12-29T22:21:41+00:00.
+Maç öncesi tahmin 1879, doğrulanmış sonuç 1767.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 258 | %51.9 | 0.5982 | 0.9996 |
-| Kapanış | 258 | %50.4 | 0.5944 | 0.9948 |
-| Öğrenen karışım | 258 | %50.8 | 0.5949 | 0.9955 |
-| Log-Pool karışım | 258 | %50.8 | 0.5937 | 0.9939 |
+| Pro | 269 | %52.0 | 0.6003 | 1.0027 |
+| Kapanış | 269 | %50.2 | 0.5959 | 0.9970 |
+| Öğrenen karışım | 269 | %50.9 | 0.5965 | 0.9977 |
+| Log-Pool karışım | 269 | %50.9 | 0.5954 | 0.9962 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0048, gün kümeli bootstrap 95% aralığı -0.0167 / +0.0203, 258 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0057, gün kümeli bootstrap 95% aralığı -0.0152 / +0.0205, 269 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1503; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 204.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 178 | 142/36 | 142/36 | 0.5151 / 0.5169 |
-| 2.5 Üst | 178 | 104/74 | 101/77 | 0.6841 / 0.6803 |
-| 3.5 Üst | 178 | 116/62 | 117/61 | 0.6278 / 0.6303 |
-| 4.5 Üst | 178 | 144/34 | 144/34 | 0.4699 / 0.4705 |
-| KG Var | 178 | 105/73 | 109/69 | 0.6742 / 0.6632 |
-| Ev 1.5 Üst | 178 | 103/75 | 104/74 | 0.6598 / 0.6677 |
-| Dep 1.5 Üst | 178 | 115/63 | 113/65 | 0.6261 / 0.6329 |
+| 1.5 Üst | 189 | 149/40 | 149/40 | 0.5249 / 0.5264 |
+| 2.5 Üst | 189 | 110/79 | 107/82 | 0.6831 / 0.6784 |
+| 3.5 Üst | 189 | 124/65 | 125/64 | 0.6261 / 0.6304 |
+| 4.5 Üst | 189 | 152/37 | 152/37 | 0.4808 / 0.4819 |
+| KG Var | 189 | 111/78 | 115/74 | 0.6751 / 0.6644 |
+| Ev 1.5 Üst | 189 | 109/80 | 111/78 | 0.6603 / 0.6683 |
+| Dep 1.5 Üst | 189 | 121/68 | 119/70 | 0.6319 / 0.6385 |
 
 ## Nesine oran hareketleri
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-29 | Wycombe – Stevenage | Skor 0-3 | 40.50 | 64.00 | +58.02% |
-| 2026-12-29 | Swansea – QPR | Skor 1-4 | 68.00 | 105.00 | +54.41% |
-| 2026-12-29 | West Brom – Preston | 6+ Gol | 10.55 | 16.20 | +53.55% |
-| 2026-12-29 | West Brom – Preston | Skor 3-3 | 86.00 | 130.00 | +51.16% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 3.5 Üst | 8.58 | 12.95 | +50.93% |
-| 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS 1 + 3.5 Üst | 17.25 | 25.50 | +47.83% |
-| 2026-12-29 | Wycombe – Stevenage | MS 2 + 3.5 Üst | 12.10 | 17.85 | +47.52% |
-| 2026-12-29 | Swansea – QPR | Skor 2-4 | 78.00 | 115.00 | +47.44% |
-| 2026-12-29 | Wycombe – Stevenage | Skor 1-3 | 25.50 | 37.50 | +47.06% |
-| 2026-12-29 | Wycombe – Stevenage | MS 2 + 4.5 Üst | 20.55 | 30.00 | +45.99% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 0-3 | 46.50 | 52.00 | +11.83% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 1-4 | 94.00 | 105.00 | +11.70% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | MS 2 + 4.5 Üst | 17.95 | 19.70 | +9.75% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-0 | 94.00 | 85.00 | -9.57% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | MS 2 + 3.5 Üst | 11.00 | 12.05 | +9.55% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 1-3 | 27.00 | 29.50 | +9.26% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 2-4 | 110.00 | 120.00 | +9.09% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 4-0 | 33.00 | 30.00 | -9.09% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Hnd(+1) 2 | 7.31 | 7.97 | +9.03% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-1 | 83.00 | 76.00 | -8.43% |
