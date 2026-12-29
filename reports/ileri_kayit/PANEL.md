@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T06:35:21+00:00.
-Maç öncesi tahmin 1811, doğrulanmış sonuç 1694.
+Son kayıt turu (UTC) 2026-12-29T07:35:03+00:00.
+Maç öncesi tahmin 1830, doğrulanmış sonuç 1694.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0057, gün kümeli bootstrap 95% aralığı -0.0169 / +0.0226, 247 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1459; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 181.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1476; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 183.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-29 | Arnett Gardens – Cavalier | Hnd(-1) 1 | 2.92 | 2.73 | -6.51% |
-| 2026-12-29 | Arnett Gardens – Cavalier | Ev 1.5 Alt | 1.60 | 1.70 | +6.25% |
-| 2026-12-29 | Dubai United FC – Khor Fakkan Club | MS X + 4.5 Üst | 34.00 | 32.00 | -5.88% |
-| 2026-12-29 | Arnett Gardens – Cavalier | 2.5 Alt | 1.75 | 1.85 | +5.71% |
-| 2026-12-29 | Melbourne Victory – Wellington Phoenix | Skor 3-3 | 47.00 | 44.50 | -5.32% |
-| 2026-12-29 | Melbourne Victory – Wellington Phoenix | 6+ Gol | 11.40 | 10.80 | -5.26% |
-| 2026-12-29 | Arnett Gardens – Cavalier | Ev 1.5 Üst | 1.60 | 1.52 | -5.00% |
-| 2026-12-29 | Melbourne Victory – Wellington Phoenix | Skor 4-2 | 60.00 | 57.00 | -5.00% |
-| 2026-12-29 | Arnett Gardens – Cavalier | 2.5 Üst | 1.48 | 1.41 | -4.73% |
-| 2026-12-29 | Arnett Gardens – Cavalier | İY 1.5 Üst | 2.14 | 2.04 | -4.67% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | 6+ Gol | 10.15 | 13.55 | +33.50% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 4.5 Üst | 13.80 | 16.95 | +22.83% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 1 + 4.5 Üst | 7.92 | 9.60 | +21.21% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + 2.5 Üst | 9.22 | 11.15 | +20.93% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + 3.5 Üst | 9.22 | 11.10 | +20.39% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 3.5 Üst | 8.58 | 9.95 | +15.97% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 1 + 3.5 Üst | 4.76 | 5.48 | +15.13% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | 3.5 Üst | 2.35 | 2.70 | +14.89% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | 0-1 Gol | 3.54 | 3.04 | -14.12% |
+| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS X + KG Yok | 11.90 | 10.25 | -13.87% |
