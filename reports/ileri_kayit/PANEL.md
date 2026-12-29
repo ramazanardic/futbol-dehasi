@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-29T18:07:10+00:00.
-Maç öncesi tahmin 1878, doğrulanmış sonuç 1708.
+Son kayıt turu (UTC) 2026-12-29T19:06:34+00:00.
+Maç öncesi tahmin 1878, doğrulanmış sonuç 1709.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0057, gün kümeli bootstrap 95% aralığı -0.0169 / +0.0226, 247 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1503; eşit pencere dışında 104; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 204.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1502; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 204.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-29 | Wycombe – Stevenage | Skor 0-3 | 40.50 | 64.00 | +58.02% |
 | 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 3.5 Üst | 8.58 | 12.95 | +50.93% |
 | 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS 1 + 3.5 Üst | 17.25 | 25.50 | +47.83% |
+| 2026-12-29 | Wycombe – Stevenage | MS 2 + 3.5 Üst | 12.10 | 17.85 | +47.52% |
+| 2026-12-29 | Wycombe – Stevenage | Skor 1-3 | 25.50 | 37.50 | +47.06% |
+| 2026-12-29 | Wycombe – Stevenage | MS 2 + 4.5 Üst | 20.55 | 30.00 | +45.99% |
+| 2026-12-29 | Swansea – QPR | Skor 1-4 | 68.00 | 99.00 | +45.59% |
 | 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS X + 3.5 Üst | 16.35 | 23.60 | +44.34% |
 | 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | MS X + 2.5 Üst | 16.45 | 23.60 | +43.47% |
-| 2026-12-29 | Wycombe – Stevenage | Skor 1-4 | 94.00 | 130.00 | +38.30% |
-| 2026-12-29 | Sharjah FC – Al-Nasr Dubai CSC | MS 2 + 2.5 Üst | 4.38 | 5.93 | +35.39% |
-| 2026-12-29 | Tala'ea El Gaish SC – Ceramica Cleopatra Club | 4-5 Gol | 5.32 | 7.19 | +35.15% |
-| 2026-12-29 | Wrexham – Blackburn | 6+ Gol | 17.30 | 23.15 | +33.82% |
-| 2026-12-29 | York City – Fleetwood Town | MS X + KG Yok | 11.25 | 15.05 | +33.78% |
-| 2026-12-29 | York City – Fleetwood Town | Skor 0-0 | 8.79 | 11.75 | +33.67% |
+| 2026-12-29 | Swansea – QPR | Skor 2-4 | 78.00 | 110.00 | +41.03% |
