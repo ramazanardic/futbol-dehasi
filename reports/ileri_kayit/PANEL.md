@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-30T05:37:45+00:00.
-Maç öncesi tahmin 1900, doğrulanmış sonuç 1768.
+Son kayıt turu (UTC) 2026-12-30T06:37:29+00:00.
+Maç öncesi tahmin 1902, doğrulanmış sonuç 1768.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0058, gün kümeli bootstrap 95% aralığı -0.0150 / +0.0205, 270 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1524; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 204.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1526; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 204.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-30 | Widad Temara – Raja Casablanca | Hnd(+1) 2 | 3.74 | 4.18 | +11.76% |
+| 2026-12-30 | Widad Temara – Raja Casablanca | MS 2 + 1.5 Üst | 2.60 | 2.86 | +10.00% |
+| 2026-12-30 | Buriram United – BG Pathum United | MS 2 | 6.35 | 6.98 | +9.92% |
 | 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-1 | 83.00 | 75.00 | -9.64% |
+| 2026-12-30 | Widad Temara – Raja Casablanca | MS 1 + KG Yok | 4.57 | 4.17 | -8.75% |
 | 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-0 | 94.00 | 86.00 | -8.51% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | MS 1 + 4.5 Üst | 7.73 | 7.14 | -7.63% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 4-0 | 33.00 | 30.50 | -7.58% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Hnd(-2) 1 | 6.25 | 5.81 | -7.04% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 4-1 | 28.50 | 26.50 | -7.02% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 0-2 | 17.90 | 19.10 | +6.70% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | MS 1 + 3.5 Üst | 4.54 | 4.24 | -6.61% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 0-3 | 46.50 | 49.50 | +6.45% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | MS 2 + KG Yok | 6.59 | 7.01 | +6.37% |
+| 2026-12-30 | Widad Temara – Raja Casablanca | MS 1 + 1.5 Üst | 4.21 | 3.86 | -8.31% |
+| 2026-12-30 | Buriram United – BG Pathum United | 2Y 2 | 5.53 | 5.98 | +8.14% |
+| 2026-12-30 | Widad Temara – Raja Casablanca | MS 2 + KG Yok | 2.95 | 3.19 | +8.14% |
+| 2026-12-30 | Widad Temara – Raja Casablanca | MS 1 | 2.85 | 2.62 | -8.07% |
