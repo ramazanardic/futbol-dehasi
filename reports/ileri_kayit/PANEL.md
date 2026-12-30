@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-30T00:21:51+00:00.
+Son kayıt turu (UTC) 2026-12-30T01:21:50+00:00.
 Maç öncesi tahmin 1879, doğrulanmış sonuç 1768.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 2-4 | 110.00 | 125.00 | +13.64% |
 | 2026-12-30 | Brisbane Roar – Perth Glory | Skor 0-3 | 46.50 | 52.00 | +11.83% |
 | 2026-12-30 | Brisbane Roar – Perth Glory | Skor 1-4 | 94.00 | 105.00 | +11.70% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | MS 2 + 4.5 Üst | 17.95 | 19.70 | +9.75% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-0 | 94.00 | 85.00 | -9.57% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | MS 2 + 3.5 Üst | 11.00 | 12.05 | +9.55% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 1-3 | 27.00 | 29.50 | +9.26% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 2-4 | 110.00 | 120.00 | +9.09% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 4-0 | 33.00 | 30.00 | -9.09% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Hnd(+1) 2 | 7.31 | 7.97 | +9.03% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-1 | 83.00 | 76.00 | -8.43% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-0 | 94.00 | 83.00 | -11.70% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | MS 2 + 4.5 Üst | 17.95 | 20.00 | +11.42% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 1-3 | 27.00 | 30.00 | +11.11% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | MS 2 + 3.5 Üst | 11.00 | 12.20 | +10.91% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 4-0 | 33.00 | 29.50 | -10.61% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Hnd(+1) 2 | 7.31 | 8.03 | +9.85% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 3-3 | 51.00 | 56.00 | +9.80% |
