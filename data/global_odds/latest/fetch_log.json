@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-30T20:51:56+00:00",
+ "started_utc": "2026-12-30T21:21:55+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 2,
-  "smarkets_markets": 174,
+  "smarkets_markets": 173,
   "smarkets_contracts": 224,
   "smarkets_markets_illiquid": 52,
   "smarkets_references": 1,
   "smarkets_references_ah": 1,
-  "matchbook_events": 151,
+  "matchbook_events": 149,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
-  "polymarket_events": 110,
+  "polymarket_events": 101,
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 407,
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45525559",
    "inplay_enabled": false,
-   "modified": "2026-12-30T20:36:15.700086Z",
+   "modified": "2026-12-30T21:21:31.135704Z",
    "name": "Waterhouse vs Chapelton Maroons FC",
    "parent_id": "42638193",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -163,15 +163,11 @@
     "bids": [
      {
       "price": 2740,
-      "quantity": 4465727
+      "quantity": 4833845
      },
      {
       "price": 2703,
       "quantity": 226414
-     },
-     {
-      "price": 2667,
-      "quantity": 341131
      },
      {
       "price": 2632,
@@ -188,8 +184,8 @@
       "quantity": 195207
      },
      {
-      "price": 2899,
-      "quantity": 1292750
+      "price": 2941,
+      "quantity": 1238288
      },
      {
       "price": 3030,
@@ -204,50 +200,83 @@
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35252755722800002,
-   "id": 35254836073200002,
+   "event-id": 35174304228800002,
+   "id": 35174304233801002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-30T18:57:00.000Z",
-   "status": "suspended",
+   "start": "2026-12-30T19:30:00.000Z",
+   "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 1982.8952499999998,
+   "volume": 57882.498320000064,
    "number-of-winners": 1,
    "runners": [
     {
-     "prices": [],
-     "last-price-update-time": "2026-12-30T20:48:29.028Z",
-     "event-id": 35252755722800002,
-     "id": 35254836073800002,
-     "market-id": 35254836073200002,
-     "name": "CR Belouizdad",
-     "status": "suspended",
-     "volume": 1495.6584799999998,
-     "event-participant-id": 35252755725500002
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 7.61899,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 100.0,
+       "decimal-odds": 100.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-30T21:21:54.375Z",
+     "event-id": 35174304228800002,
+     "id": 35174304236101002,
+     "market-id": 35174304233801002,
+     "name": "Coventry City",
+     "status": "open",
+     "volume": 23424.390429999978,
+     "event-participant-id": 35174304231800002
     },
     {
-     "prices": [],
-     "last-price-update-time": "2026-12-30T20:47:29.373Z",
-     "event-id": 35252755722800002,
-     "id": 35254836074400002,
-     "market-id": 35254836073200002,
-     "name": "CS Constantine",
-     "status": "suspended",
-     "volume": 246.16840000000002,
-     "event-participant-id": 35252755726000002
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 507.93271,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.01,
+       "decimal-odds": 1.01,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-30T21:21:54.993Z",
+     "event-id": 35174304228800002,
+     "id": 35174304236301002,
+     "market-id": 35174304233801002,
+     "name": "Brentford",
+     "status": "open",
+     "volume": 24706.55574999994,
+     "event-participant-id": 35174304232800002
     },
     {
-     "prices": [],
-     "last-price-update-time": "2026-12-30T20:49:59.658Z",
-     "event-id": 35252755722800002,
-     "id": 35254836074601002,
-     "market-id": 35254836073200002,
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 3.8095,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 50.0,
+       "decimal-odds": 50.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-30T21:21:54.375Z",
+     "event-id": 35174304228800002,
+     "id": 35174304236501002,
+     "market-id": 35174304233801002,
      "name": "Draw",
-     "status": "suspended",
-     "volume": 241.0683699999999
+     "status": "open",
+     "volume": 9751.552139999994
     }
    ]
   },
@@ -349,14 +378,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-30T20:52:19+00:00",
+  "last_seen_utc": "2026-12-30T21:22:19+00:00",
   "last_used": 450,
   "last_remaining": 50
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 31,
+  "allowance": 32,
   "remaining": 50,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -370,6 +399,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-30T20:52:21+00:00",
+ "finished_utc": "2026-12-30T21:22:19+00:00",
  "refresh_status": "published"
 }
