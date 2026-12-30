@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-30T02:37:09+00:00.
-Maç öncesi tahmin 1879, doğrulanmış sonuç 1768.
+Son kayıt turu (UTC) 2026-12-30T03:37:04+00:00.
+Maç öncesi tahmin 1881, doğrulanmış sonuç 1768.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0058, gün kümeli bootstrap 95% aralığı -0.0150 / +0.0205, 270 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1503; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 204.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1505; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 204.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 2-4 | 110.00 | 125.00 | +13.64% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-0 | 94.00 | 81.00 | -13.83% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-1 | 83.00 | 72.00 | -13.25% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 4-0 | 33.00 | 29.00 | -12.12% |
 | 2026-12-30 | Brisbane Roar – Perth Glory | Skor 0-3 | 46.50 | 52.00 | +11.83% |
 | 2026-12-30 | Brisbane Roar – Perth Glory | Skor 1-4 | 94.00 | 105.00 | +11.70% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-0 | 94.00 | 83.00 | -11.70% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | MS 2 + 4.5 Üst | 17.95 | 20.00 | +11.42% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 1-3 | 27.00 | 30.00 | +11.11% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | MS 2 + 3.5 Üst | 11.00 | 12.20 | +10.91% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 4-0 | 33.00 | 29.50 | -10.61% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Hnd(+1) 2 | 7.31 | 8.03 | +9.85% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 3-3 | 51.00 | 56.00 | +9.80% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 4-1 | 28.50 | 25.50 | -10.53% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Hnd(-2) 1 | 6.25 | 5.62 | -10.08% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 0-2 | 17.90 | 19.70 | +10.06% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | MS 1 + 4.5 Üst | 7.73 | 7.01 | -9.31% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | MS 2 + KG Yok | 6.59 | 7.17 | +8.80% |
