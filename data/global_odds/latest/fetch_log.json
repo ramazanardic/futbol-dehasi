@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-30T13:06:24+00:00",
+ "started_utc": "2026-12-30T13:36:25+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 36,
-  "smarkets_markets": 3869,
-  "smarkets_contracts": 3850,
-  "smarkets_markets_illiquid": 673,
+  "smarkets_markets": 3871,
+  "smarkets_contracts": 3848,
+  "smarkets_markets_illiquid": 660,
   "smarkets_references": 28,
-  "smarkets_references_ah": 15,
-  "matchbook_events": 149,
+  "smarkets_references_ah": 14,
+  "matchbook_events": 150,
   "matchbook_references": 30,
-  "matchbook_references_ah": 27,
-  "polymarket_events": 135,
-  "polymarket_references": 26,
+  "matchbook_references_ah": 29,
+  "polymarket_events": 130,
+  "polymarket_references": 27,
   "the_odds_api_references": 0,
-  "references_total": 440,
-  "usable_refreshed": 84
+  "references_total": 441,
+  "usable_refreshed": 85
  },
  "samples": {
   "smarkets_event": {
@@ -114,7 +114,6 @@
    "FIRST_HALF_ODD_EVEN | First half odd or even score": 30,
    "FIRST_HALF_EXACT_GOALS | First half exact goals": 30,
    "SECOND_HALF_WINNER_3_WAY | Second half result": 30,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 30,
    "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 30,
    "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 30,
    "SECOND_HALF_ODD_EVEN | Second half odd or even score": 30,
@@ -122,6 +121,7 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 30,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 30,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 30,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 29,
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 17,
    "BTTS_AND_OVER | Both teams to score and over/under 4.5": 17,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 14,
@@ -162,38 +162,30 @@
    "511841913": {
     "bids": [
      {
-      "price": 1852,
-      "quantity": 16665607
-     },
-     {
       "price": 1818,
-      "quantity": 36063593
-     },
-     {
-      "price": 1786,
-      "quantity": 39831931
+      "quantity": 14904825
      },
      {
       "price": 1754,
-      "quantity": 5758079
+      "quantity": 5879515
      },
      {
       "price": 1724,
       "quantity": 8631600
+     },
+     {
+      "price": 1667,
+      "quantity": 21624500
      }
     ],
     "offers": [
      {
       "price": 1887,
-      "quantity": 143335443
+      "quantity": 152139443
      },
      {
       "price": 1961,
       "quantity": 8844500
-     },
-     {
-      "price": 2000,
-      "quantity": 8928600
      }
     ]
    }
@@ -210,63 +202,63 @@
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 54.11194000000002,
-   "back-overround": 101.60877,
-   "lay-overround": 97.95499,
+   "volume": 308.92157000000003,
+   "back-overround": 101.9505,
+   "lay-overround": 98.17292,
    "number-of-winners": 1,
    "runners": [
+    {
+     "prices": [
+      {
+       "available-amount": 3.81394,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.0,
+       "decimal-odds": 2.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 25.4263,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.06,
+       "decimal-odds": 2.06,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-30T13:36:32.018Z",
+     "event-id": 35250322994100002,
+     "id": 35259875061200002,
+     "market-id": 35259875060100002,
+     "name": "Kuching City",
+     "status": "open",
+     "volume": 284.79043,
+     "event-participant-id": 35250322997300002
+    },
     {
      "prices": [
       {
        "available-amount": 2.54263,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.83,
-       "decimal-odds": 1.83,
+       "odds": 8.6,
+       "decimal-odds": 8.6,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 102.9765,
+       "available-amount": 3.81394,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.88,
-       "decimal-odds": 1.88,
+       "odds": 9.2,
+       "decimal-odds": 9.2,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T13:06:21.012Z",
-     "event-id": 35250322994100002,
-     "id": 35259875061200002,
-     "market-id": 35259875060100002,
-     "name": "Kuching City",
-     "status": "open",
-     "volume": 29.980800000000002,
-     "event-participant-id": 35250322997300002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 45.76733,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 6.8,
-       "decimal-odds": 6.8,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 28.28676,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 7.4,
-       "decimal-odds": 7.4,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-30T13:06:12.005Z",
+     "last-price-update-time": "2026-12-30T13:36:29.912Z",
      "event-id": 35250322994100002,
      "id": 35259875061500002,
      "market-id": 35259875060100002,
@@ -278,25 +270,25 @@
     {
      "prices": [
       {
-       "available-amount": 58.48048,
+       "available-amount": 29.24024,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.1,
-       "decimal-odds": 3.1,
+       "odds": 2.48,
+       "decimal-odds": 2.48,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 25.41325,
+       "available-amount": 7.62789,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.2,
-       "decimal-odds": 3.2,
+       "odds": 2.58,
+       "decimal-odds": 2.58,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T13:06:10.689Z",
+     "last-price-update-time": "2026-12-30T13:36:32.432Z",
      "event-id": 35250322994100002,
      "id": 35259875061701002,
      "market-id": 35259875060100002,
@@ -320,8 +312,8 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 108.76938,
-   "lay-overround": 91.69278,
+   "back-overround": 108.17308,
+   "lay-overround": 92.22132,
    "number-of-winners": 1,
    "runners": [
     {
@@ -336,16 +328,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 50.91925,
+       "available-amount": 50.85259,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.4,
-       "decimal-odds": 4.4,
+       "odds": 4.3,
+       "decimal-odds": 4.3,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T07:21:59.476Z",
+     "last-price-update-time": "2026-12-30T13:27:53.828Z",
      "event-id": 35249659009200002,
      "id": 35249660811601002,
      "market-id": 35249660810700002,
@@ -358,11 +350,11 @@
     {
      "prices": [
       {
-       "available-amount": 348.70776,
+       "available-amount": 337.31796,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.29,
-       "decimal-odds": 1.29,
+       "odds": 1.3,
+       "decimal-odds": 1.3,
        "side": "back",
        "exchange-type": "back-lay"
       },
@@ -376,7 +368,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T07:21:59.476Z",
+     "last-price-update-time": "2026-12-30T13:27:53.828Z",
      "event-id": 35249659009200002,
      "id": 35249660812100002,
      "market-id": 35249660810700002,
@@ -424,7 +416,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-30T13:07:17+00:00",
+  "last_seen_utc": "2026-12-30T13:37:18+00:00",
   "last_used": 442,
   "last_remaining": 58
  },
@@ -445,6 +437,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-30T13:07:20+00:00",
+ "finished_utc": "2026-12-30T13:37:18+00:00",
  "refresh_status": "published"
 }
