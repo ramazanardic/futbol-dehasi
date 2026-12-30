@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-30T07:37:56+00:00.
+Son kayıt turu (UTC) 2026-12-30T07:53:19+00:00.
 Maç öncesi tahmin 1903, doğrulanmış sonuç 1768.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 0-3 | 46.50 | 53.00 | +13.98% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-0 | 94.00 | 81.00 | -13.83% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 4-0 | 33.00 | 29.00 | -12.12% |
+| 2026-12-30 | Al Faisaly SC – Al-Salt SC | MS 2 | 5.93 | 4.84 | -18.38% |
+| 2026-12-30 | Al Faisaly SC – Al-Salt SC | 2Y 2 | 5.38 | 4.60 | -14.50% |
+| 2026-12-30 | Al Faisaly SC – Al-Salt SC | İY 2 | 6.16 | 5.30 | -13.96% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 1-4 | 94.00 | 81.00 | -13.83% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 0-3 | 46.50 | 41.00 | -11.83% |
 | 2026-12-30 | Widad Temara – Raja Casablanca | Hnd(+1) 2 | 3.74 | 4.18 | +11.76% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 1-4 | 94.00 | 105.00 | +11.70% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 1-3 | 27.00 | 30.00 | +11.11% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-1 | 83.00 | 74.00 | -10.84% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Hnd(+1) 2 | 7.31 | 8.08 | +10.53% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-0 | 94.00 | 105.00 | +11.70% |
+| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 4-0 | 33.00 | 36.50 | +10.61% |
 | 2026-12-30 | Widad Temara – Raja Casablanca | MS 1 | 2.85 | 2.55 | -10.53% |
 | 2026-12-30 | Widad Temara – Raja Casablanca | MS 2 | 1.90 | 2.10 | +10.53% |
