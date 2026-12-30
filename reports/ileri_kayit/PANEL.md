@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-30T14:09:37+00:00.
-Maç öncesi tahmin 1933, doğrulanmış sonuç 1771.
+Son kayıt turu (UTC) 2026-12-30T15:09:16+00:00.
+Maç öncesi tahmin 1933, doğrulanmış sonuç 1783.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-30 | Widad Temara – Raja Casablanca | 6+ Gol | 24.45 | 34.50 | +41.10% |
-| 2026-12-30 | Al Faisaly SC – Al-Salt SC | MS 2 | 5.93 | 3.97 | -33.05% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-0 | 94.00 | 125.00 | +32.98% |
-| 2026-12-30 | Widad Temara – Raja Casablanca | 4-5 Gol | 4.42 | 5.65 | +27.83% |
-| 2026-12-30 | Tersana SC – Tanta | MS 2 | 3.47 | 4.40 | +26.80% |
-| 2026-12-30 | Al Faisaly SC – Al-Salt SC | 2Y 2 | 5.38 | 3.94 | -26.77% |
-| 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-1 | 83.00 | 105.00 | +26.51% |
-| 2026-12-30 | Al Faisaly SC – Al-Salt SC | İY 2 | 6.16 | 4.58 | -25.65% |
-| 2026-12-30 | Al Faisaly SC – Al-Salt SC | MS 1 | 1.25 | 1.55 | +24.00% |
-| 2026-12-30 | Al Faisaly SC – Al-Salt SC | İY 1 | 1.70 | 2.10 | +23.53% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | MS 2 | 2.19 | 2.26 | +3.20% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | MS 1 | 2.45 | 2.38 | -2.86% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY 2 | 2.87 | 2.95 | +2.79% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY 1 | 3.16 | 3.08 | -2.53% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | 2Y 1 | 2.78 | 2.71 | -2.52% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | 2Y 2 | 2.54 | 2.60 | +2.36% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY ÇŞ X2 | 1.09 | 1.10 | +0.92% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | MS X | 2.62 | 2.61 | -0.38% |
