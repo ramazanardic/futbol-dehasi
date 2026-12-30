@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-30T18:09:17+00:00.
+Son kayıt turu (UTC) 2026-12-30T18:13:00+00:00.
 Maç öncesi tahmin 1933, doğrulanmış sonuç 1787.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 2 | 8.62 | 7.07 | -17.98% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 2 | 6.73 | 5.69 | -15.45% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 2 | 7.38 | 6.25 | -15.31% |
 | 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | MS 1 | 2.45 | 2.74 | +11.84% |
 | 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | Hnd(+1) 2 | 4.58 | 4.05 | -11.57% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | Dep 0.5 Alt | 1.73 | 1.93 | +11.56% |
 | 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY 1 | 3.16 | 3.49 | +10.44% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | Hnd(-2) 1 | 2.20 | 2.42 | +10.00% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | KG Yok | 1.61 | 1.76 | +9.32% |
 | 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | MS 2 | 2.19 | 1.99 | -9.13% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | 2Y 1 | 2.78 | 3.03 | +8.99% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | Ev 0.5 Alt | 2.31 | 2.14 | -7.36% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY 2 | 2.87 | 2.67 | -6.97% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | 2Y 2 | 2.54 | 2.38 | -6.30% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | Hnd(+1) 1 | 1.26 | 1.33 | +5.56% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | Dep 1.5 Üst | 2.36 | 2.24 | -5.08% |
