@@ -1,20 +1,20 @@
 {
- "started_utc": "2026-12-30T18:51:56+00:00",
+ "started_utc": "2026-12-30T19:21:55+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 26,
-  "smarkets_markets": 3105,
-  "smarkets_contracts": 2826,
-  "smarkets_markets_illiquid": 435,
-  "smarkets_references": 19,
-  "smarkets_references_ah": 16,
+  "smarkets_events": 25,
+  "smarkets_markets": 3017,
+  "smarkets_contracts": 2713,
+  "smarkets_markets_illiquid": 400,
+  "smarkets_references": 20,
+  "smarkets_references_ah": 15,
   "matchbook_events": 154,
-  "matchbook_references": 22,
-  "matchbook_references_ah": 22,
-  "polymarket_events": 123,
+  "matchbook_references": 20,
+  "matchbook_references_ah": 19,
+  "polymarket_events": 128,
   "polymarket_references": 19,
-  "the_odds_api_references": 5,
-  "references_total": 473,
+  "the_odds_api_references": 6,
+  "references_total": 479,
   "usable_refreshed": 65
  },
  "samples": {
@@ -22,33 +22,32 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-29T00:47:05.799572Z",
-   "description": "",
-   "display_order": 10,
+   "created": "2026-12-18T12:23:01.849114Z",
+   "description": null,
+   "display_order": -25,
    "end_date": null,
-   "full_slug": "/sport/football/algeria-ligue-professionnelle-1/2026/12/30/19-00/cr-belouizdad-vs-cs-constantine",
+   "full_slug": "/sport/football/england-premier-league/2026/12/30/19-30/newcastle-united-vs-nottingham-forest",
    "hidden": false,
-   "id": "45524195",
+   "id": "45509306",
    "inplay_enabled": true,
-   "modified": "2026-12-30T17:54:30.757920Z",
-   "name": "CR Belouizdad vs CS Constantine",
-   "parent_id": "41615151",
+   "modified": "2026-12-30T19:21:44.543503Z",
+   "name": "Newcastle vs Nottm Forest",
+   "parent_id": "25508311",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "CRB vs. CSC",
-   "slug": "cr-belouizdad-vs-cs-constantine",
-   "special_rules": "",
+   "short_name": "NEW vs. NOT",
+   "slug": "newcastle-united-vs-nottingham-forest",
+   "special_rules": null,
    "start_date": "2026-12-30",
-   "start_datetime": "2026-12-30T19:00:00Z",
+   "start_datetime": "2026-12-30T19:30:00Z",
    "state": "upcoming",
-   "super_sub_enabled": false,
+   "super_sub_enabled": true,
    "type": "football_match",
    "venue": {
-    "city": "Algeria",
-    "country_code": "DZA",
-    "country_name": "Algeria",
-    "latitude": 36.7454756,
-    "longitude": 3.0762509,
-    "name": "Stade du 20 Aout 1955",
+    "capacity": 52387,
+    "city": "England",
+    "country_code": "GB-ENG",
+    "country_name": "England",
+    "name": "St James' Park",
     "neutral": false
    }
   },
@@ -84,48 +83,48 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 23,
-   "CORRECT_SCORE | Correct score": 23,
-   "BTTS | Both teams to score": 23,
-   "OVER_UNDER | Over/under 0.5": 23,
-   "OVER_UNDER | Over/under 1.5": 23,
-   "OVER_UNDER | Over/under 2.5": 23,
-   "OVER_UNDER | Over/under 3.5": 23,
-   "OVER_UNDER | Over/under 4.5": 23,
-   "OVER_UNDER | Over/under 5.5": 23,
-   "OVER_UNDER | Over/under 6.5": 23,
-   "WINNER_AND_BTTS | Winner and both teams to score": 23,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 23,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 23,
-   "DOUBLE_CHANCE | Double chance": 23,
-   "WINNER_DNB | Draw No Bet": 23,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 22,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 22,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 22,
-   "HALF_FULL | Half-time/full-time": 22,
-   "SCORE_RANGE | Goal range": 22,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 22,
-   "EXACT_GOALS | Exact goals": 22,
-   "ODD_EVEN | Odd or even score": 22,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 22,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 22,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 22,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 22,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 22,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 22,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 22,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 22,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 22,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 22,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 22,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 22,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 22,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 22,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 22,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 22,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 22,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 22,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 22,
+   "WINNER_3_WAY | Full-time result": 22,
+   "CORRECT_SCORE | Correct score": 22,
+   "BTTS | Both teams to score": 22,
+   "OVER_UNDER | Over/under 0.5": 22,
+   "OVER_UNDER | Over/under 1.5": 22,
+   "OVER_UNDER | Over/under 2.5": 22,
+   "OVER_UNDER | Over/under 3.5": 22,
+   "OVER_UNDER | Over/under 4.5": 22,
+   "OVER_UNDER | Over/under 5.5": 22,
+   "OVER_UNDER | Over/under 6.5": 22,
+   "WINNER_AND_BTTS | Winner and both teams to score": 22,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 22,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 22,
+   "DOUBLE_CHANCE | Double chance": 22,
+   "WINNER_DNB | Draw No Bet": 22,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 21,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 21,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 21,
+   "HALF_FULL | Half-time/full-time": 21,
+   "SCORE_RANGE | Goal range": 21,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 21,
+   "EXACT_GOALS | Exact goals": 21,
+   "ODD_EVEN | Odd or even score": 21,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 21,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 21,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 21,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 21,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 21,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 21,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 21,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 21,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 21,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 21,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 21,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 21,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 21,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 21,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 21,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 21,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 21,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 21,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 21,
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 15,
    "BTTS_AND_OVER | Both teams to score and over/under 4.5": 15,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 14,
@@ -142,8 +141,8 @@
    "NEXT_TEAM_TO_SCORE | Team to score first goal": 14,
    "CORNER_RANGE | Total corners in range": 14,
    "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 14,
-   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 14,
-   "PLAYER_SHOTS_ON_TARGET | Player to have over 0.5 shots on target": 13
+   "PLAYER_SHOTS_ON_TARGET | Player to have over 0.5 shots on target": 13,
+   "PLAYER_SCORE_OR_ASSIST | Player to score or assist": 13
   },
   "smarkets_contract": {
    "competitor_id": 188918,
@@ -166,34 +165,38 @@
    "511841913": {
     "bids": [
      {
-      "price": 1786,
-      "quantity": 32244607
+      "price": 1818,
+      "quantity": 60552876
      },
      {
       "price": 1754,
-      "quantity": 121436
+      "quantity": 5578500
      },
      {
       "price": 1724,
-      "quantity": 22042389
+      "quantity": 22602500
      }
     ],
     "offers": [
      {
-      "price": 1818,
-      "quantity": 304745
-     },
-     {
       "price": 1852,
-      "quantity": 137279646
+      "quantity": 676776
      },
      {
       "price": 1887,
-      "quantity": 9061244
+      "quantity": 125108861
+     },
+     {
+      "price": 1923,
+      "quantity": 2921680
      },
      {
       "price": 1961,
-      "quantity": 8843500
+      "quantity": 8885300
+     },
+     {
+      "price": 2041,
+      "quantity": 8974400
      }
     ]
    }
@@ -210,200 +213,195 @@
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 754.01809,
-   "back-overround": 102.45099,
-   "lay-overround": 96.6027,
+   "volume": 3880.3193599999995,
+   "back-overround": 102.674,
+   "lay-overround": 98.22267,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 24.14829,
+       "available-amount": 6.3533,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.04,
-       "decimal-odds": 2.04,
+       "odds": 3.5,
+       "decimal-odds": 3.5,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 106.79899,
+       "available-amount": 11.9442,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.14,
-       "decimal-odds": 2.14,
+       "odds": 3.7,
+       "decimal-odds": 3.7,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T18:52:03.260Z",
+     "last-price-update-time": "2026-12-30T19:22:01.015Z",
      "event-id": 35209321395200002,
      "id": 35209321401901002,
      "market-id": 35209321401200002,
      "name": "Hapoel Haifa",
      "status": "open",
-     "volume": 105.49858,
+     "volume": 125.68167,
      "event-participant-id": 35209321400200002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 363.88933,
+       "available-amount": 80.96641,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 6.0,
-       "decimal-odds": 6.0,
+       "odds": 10.0,
+       "decimal-odds": 10.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 71.17391,
+       "available-amount": 31.76648,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 6.6,
-       "decimal-odds": 6.6,
+       "odds": 11.5,
+       "decimal-odds": 11.5,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T18:52:03.363Z",
+     "last-price-update-time": "2026-12-30T19:22:01.184Z",
      "event-id": 35209321395200002,
      "id": 35209321402200002,
      "market-id": 35209321401200002,
      "name": "Maccabi Netanya",
      "status": "open",
-     "volume": 596.17239,
+     "volume": 3606.57029,
      "event-participant-id": 35209321400700002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 204.20558,
+       "available-amount": 31.76648,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.72,
-       "decimal-odds": 2.72,
+       "odds": 1.56,
+       "decimal-odds": 1.56,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.54193,
+       "available-amount": 3.81198,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.88,
-       "decimal-odds": 2.88,
+       "odds": 1.6,
+       "decimal-odds": 1.6,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T18:52:03.260Z",
+     "last-price-update-time": "2026-12-30T19:22:01.184Z",
      "event-id": 35209321395200002,
      "id": 35209321402400002,
      "market-id": 35209321401200002,
      "name": "Draw",
      "status": "open",
-     "volume": 52.347120000000004
+     "volume": 148.06740000000002
     }
    ]
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35252755722800002,
-   "id": 35254837300400002,
+   "event-id": 35174304228800002,
+   "id": 35174305157201002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-30T19:00:00.000Z",
+   "start": "2026-12-30T19:30:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": -0.5,
+   "asian-handicap": "+1.0/1.5",
    "in-running-flag": false,
-   "allow-live-betting": true,
+   "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 105.06426,
-   "lay-overround": 94.63911,
+   "back-overround": 100.47175,
+   "lay-overround": 99.57325,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 24.36726,
+       "available-amount": 267.95665,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.47,
-       "decimal-odds": 1.47,
+       "odds": 1.51,
+       "decimal-odds": 1.51,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 101.74349,
+       "available-amount": 125.79528,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.59,
-       "decimal-odds": 1.59,
+       "odds": 1.52,
+       "decimal-odds": 1.52,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T18:30:29.210Z",
-     "event-id": 35252755722800002,
-     "id": 35254837302101002,
-     "market-id": 35254837300400002,
-     "name": "CR Belouizdad -0.5",
+     "last-price-update-time": "2026-12-30T19:22:00.336Z",
+     "event-id": 35174304228800002,
+     "id": 35174305159301002,
+     "market-id": 35174305157201002,
+     "name": "Coventry City (+1.0/1.5)",
      "status": "open",
-     "handicap": -0.5,
+     "asian-handicap": "+1.0/1.5",
      "volume": 0.0,
-     "event-participant-id": 35252755725500002
+     "event-participant-id": 35174304231800002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 29.92493,
+       "available-amount": 122.59322,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.7,
-       "decimal-odds": 2.7,
+       "odds": 2.92,
+       "decimal-odds": 2.92,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 22.8223,
+       "available-amount": 67.34495,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.15,
-       "decimal-odds": 3.15,
+       "odds": 2.96,
+       "decimal-odds": 2.96,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T18:30:29.210Z",
-     "event-id": 35252755722800002,
-     "id": 35254837302401002,
-     "market-id": 35254837300400002,
-     "name": "CS Constantine +0.5",
+     "last-price-update-time": "2026-12-30T19:22:00.336Z",
+     "event-id": 35174304228800002,
+     "id": 35174305159601002,
+     "market-id": 35174305157201002,
+     "name": "Brentford (-1.0/1.5)",
      "status": "open",
-     "handicap": 0.5,
+     "asian-handicap": "-1.0/1.5",
      "volume": 0.0,
-     "event-participant-id": 35252755726000002
+     "event-participant-id": 35174304232800002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 344,
-   "total | Total": 185,
-   "total | 1st Half Total": 69,
+   "handicap | Handicap": 330,
+   "total | Total": 177,
+   "total | 1st Half Total": 66,
    "other | Match Result and Total Goals": 42,
-   "one_x_two | Match Odds": 23,
-   "both_to_score | Both Teams To Score": 23,
-   "correct_score | Correct Score": 23,
-   "other | Double Chance": 23,
-   "other | Draw No Bet": 23,
-   "other | Half-time Result": 23,
+   "one_x_two | Match Odds": 22,
+   "both_to_score | Both Teams To Score": 22,
+   "correct_score | Correct Score": 22,
+   "other | Draw No Bet": 22,
+   "other | Double Chance": 22,
+   "other | Half-time Result": 22,
    "half_time_full_time | Half Time/Full Time": 17,
    "other | Match Result and Both Teams To Score": 14,
    "other | Odd or Even Total": 14,
@@ -429,19 +427,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-30T18:52:49+00:00",
-  "last_used": 444,
-  "last_remaining": 56
+  "last_seen_utc": "2026-12-30T19:22:44+00:00",
+  "last_used": 446,
+  "last_remaining": 54
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 2,
-  "allowance": 38,
-  "remaining": 56,
+  "allowance": 36,
+  "remaining": 54,
   "markets": "h2h,totals",
   "leagues_due": 1,
   "leagues_priced": 1,
-  "matches_priced": 5,
+  "matches_priced": 6,
   "window_min": [
    2.0,
    45.0
@@ -450,6 +448,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-30T18:52:49+00:00",
+ "finished_utc": "2026-12-30T19:22:44+00:00",
  "refresh_status": "published"
 }
