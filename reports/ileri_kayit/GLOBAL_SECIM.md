@@ -1,6 +1,6 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 30.12 21:26 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 30.12 21:56 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
@@ -8,11 +8,12 @@ Güncelleme: 30.12 21:26 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 - MS: 17 seçim, isabet %52,9, oran 1,63, getiri -14,1%.
 - Örnek küçük: birkaç yüz seçim olmadan getiri şanstan ayrılmaz.
 - Arşiv beklentisi: 4414 seçim, isabet %64,1, oran 1,62, getiri +3,1% (± 2,3 puan).
-- Sonucu beklenen seçim: 0.
+- Sonucu beklenen seçim: 2.
 
 ## Önümüzdeki 24 saat
 
-- Şu an kayıtlı seçim yok. Fiyatlar maçtan en çok 45 dakika önce alınır, liste yalnız yaklaşan maçları gösterir.
+- 30.12 22:30 Man Utd - Sunderland: MS 1, en yüksek oran 1,55 (onexbet), Pinnacle 1,53, ihtimal %64,6
+- 30.12 22:30 Fulham - Arsenal: MS 2, en yüksek oran 1,60 (onexbet), Pinnacle 1,56, ihtimal %63,1
 
 ## Son sonuçlananlar
 

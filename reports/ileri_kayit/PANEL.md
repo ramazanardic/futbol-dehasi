@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-30T18:24:39+00:00.
+Son kayıt turu (UTC) 2026-12-30T18:54:52+00:00.
 Maç öncesi tahmin 1933, doğrulanmış sonuç 1787.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 2 | 8.62 | 4.84 | -43.85% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 2 | 6.73 | 4.31 | -35.96% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 2 | 7.38 | 4.78 | -35.23% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 2 | 8.62 | 3.48 | -59.63% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 2 | 6.73 | 3.36 | -50.07% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 2 | 7.38 | 3.70 | -49.86% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 1 | 1.07 | 1.48 | +38.32% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | KG Yok | 1.61 | 2.22 | +37.89% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 1 | 1.38 | 1.87 | +35.51% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 1 | 1.32 | 1.77 | +34.09% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS X | 5.09 | 3.51 | -31.04% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | Dep 0.5 Alt | 1.73 | 2.23 | +28.90% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS X | 5.09 | 3.88 | -23.77% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | Ev 2.5 Üst | 1.61 | 1.99 | +23.60% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 1 | 1.07 | 1.28 | +19.63% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 1 | 1.38 | 1.65 | +19.57% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 1 | 1.32 | 1.57 | +18.94% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | KG Yok | 1.61 | 1.91 | +18.63% |
