@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-30T15:09:16+00:00.
+Son kayıt turu (UTC) 2026-12-30T16:09:31+00:00.
 Maç öncesi tahmin 1933, doğrulanmış sonuç 1783.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,11 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | MS 2 | 2.19 | 2.26 | +3.20% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | MS 1 | 2.45 | 2.38 | -2.86% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY 2 | 2.87 | 2.95 | +2.79% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY 1 | 3.16 | 3.08 | -2.53% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | 2Y 1 | 2.78 | 2.71 | -2.52% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | 2Y 2 | 2.54 | 2.60 | +2.36% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY ÇŞ X2 | 1.09 | 1.10 | +0.92% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | MS X | 2.62 | 2.61 | -0.38% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | MS 1 | 2.45 | 2.74 | +11.84% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY 1 | 3.16 | 3.49 | +10.44% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | MS 2 | 2.19 | 1.99 | -9.13% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | 2Y 1 | 2.78 | 3.03 | +8.99% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY 2 | 2.87 | 2.67 | -6.97% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | 2Y 2 | 2.54 | 2.38 | -6.30% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY ÇŞ X2 | 1.09 | 1.05 | -3.67% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | İY ÇŞ 1X | 1.11 | 1.15 | +3.60% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | 2.5 Alt | 1.34 | 1.32 | -1.49% |
+| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | 2.5 Üst | 2.01 | 2.04 | +1.49% |
