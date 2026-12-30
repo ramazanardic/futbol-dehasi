@@ -1,13 +1,13 @@
 {
- "started_utc": "2026-12-30T23:21:56+00:00",
+ "started_utc": "2026-12-30T23:37:32+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 2,
-  "smarkets_markets": 172,
+  "smarkets_markets": 173,
   "smarkets_contracts": 224,
   "smarkets_markets_illiquid": 39,
   "smarkets_references": 2,
-  "smarkets_references_ah": 1,
+  "smarkets_references_ah": 0,
   "matchbook_events": 140,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45525559",
    "inplay_enabled": true,
-   "modified": "2026-12-30T23:10:02.259395Z",
+   "modified": "2026-12-30T23:32:43.428481Z",
    "name": "Waterhouse vs Chapelton Maroons FC",
    "parent_id": "42638193",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -163,7 +163,7 @@
     "bids": [
      {
       "price": 2778,
-      "quantity": 4960223
+      "quantity": 4895686
      },
      {
       "price": 2564,
@@ -172,16 +172,16 @@
     ],
     "offers": [
      {
-      "price": 2941,
-      "quantity": 2472452
+      "price": 2899,
+      "quantity": 346551
      },
      {
       "price": 2985,
-      "quantity": 10120200
+      "quantity": 12506314
      },
      {
-      "price": 3030,
-      "quantity": 2800300
+      "price": 3077,
+      "quantity": 2814100
      }
     ]
    }
@@ -198,24 +198,24 @@
    "type": "multirunner",
    "in-running-flag": false,
    "allow-live-betting": true,
-   "volume": 998.1895600000008,
-   "back-overround": 101.76181,
-   "lay-overround": 99.31723,
+   "volume": 1032.3208400000008,
+   "back-overround": 101.97218,
+   "lay-overround": 98.95491,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 64.77665,
+       "available-amount": 139.71434,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.29,
-       "decimal-odds": 1.29,
+       "odds": 1.28,
+       "decimal-odds": 1.28,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 24.13906,
+       "available-amount": 206.52872,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.31,
@@ -224,7 +224,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T23:21:25.247Z",
+     "last-price-update-time": "2026-12-30T23:37:05.718Z",
      "event-id": 35254195930300002,
      "id": 35260949955600002,
      "market-id": 35260949954600002,
@@ -236,31 +236,31 @@
     {
      "prices": [
       {
-       "available-amount": 63.52037,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 11.0,
-       "decimal-odds": 11.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 11.43429,
+       "available-amount": 15.9953,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 11.5,
        "decimal-odds": 11.5,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 2.36869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 12.5,
+       "decimal-odds": 12.5,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T23:21:56.301Z",
+     "last-price-update-time": "2026-12-30T23:36:19.962Z",
      "event-id": 35254195930300002,
      "id": 35260949955801002,
      "market-id": 35260949954600002,
      "name": "Chapelton Maroons FC",
      "status": "open",
-     "volume": 220.15350000000004,
+     "volume": 254.28478,
      "event-participant-id": 35254195933701002
     },
     {
@@ -275,16 +275,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 7.62078,
+       "available-amount": 20.7977,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 7.0,
-       "decimal-odds": 7.0,
+       "odds": 7.2,
+       "decimal-odds": 7.2,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T23:18:26.621Z",
+     "last-price-update-time": "2026-12-30T23:36:07.063Z",
      "event-id": 35254195930300002,
      "id": 35260949956100002,
      "market-id": 35260949954600002,
@@ -392,7 +392,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-30T23:22:18+00:00",
+  "last_seen_utc": "2026-12-30T23:37:57+00:00",
   "last_used": 450,
   "last_remaining": 50
  },
@@ -413,6 +413,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-30T23:22:20+00:00",
+ "finished_utc": "2026-12-30T23:38:00+00:00",
  "refresh_status": "published"
 }
