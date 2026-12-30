@@ -1,14 +1,14 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 30.12 23:56 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 31.12 00:55 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
-- 17 seçim sonuçlandı, 9 tuttu (%52,9). Ortalama oran 1,63. Getiri -14,1% (± 40,4 puan), toplam -2,40 birim.
-- MS: 17 seçim, isabet %52,9, oran 1,63, getiri -14,1%.
+- 19 seçim sonuçlandı, 11 tuttu (%57,9). Ortalama oran 1,63. Getiri -6,6% (± 37,4 puan), toplam -1,25 birim.
+- MS: 19 seçim, isabet %57,9, oran 1,63, getiri -6,6%.
 - Örnek küçük: birkaç yüz seçim olmadan getiri şanstan ayrılmaz.
 - Arşiv beklentisi: 4414 seçim, isabet %64,1, oran 1,62, getiri +3,1% (± 2,3 puan).
-- Sonucu beklenen seçim: 3.
+- Sonucu beklenen seçim: 1.
 
 ## Önümüzdeki 24 saat
 
@@ -16,6 +16,8 @@ Güncelleme: 30.12 23:56 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 
 ## Son sonuçlananlar
 
+- 30.12 22:30 Man Utd - Sunderland: MS 1 1,55, tuttu
+- 30.12 22:30 Fulham - Arsenal: MS 2 1,60, tuttu
 - 29.12 22:30 Hull - Leeds: MS 2 1,86, tuttu
 - 27.12 22:00 Crystal Palace - Arsenal: MS 2 1,49, tutmadı
 - 27.12 17:00 Coventry - Chelsea: MS 2 1,68, tuttu
@@ -29,5 +31,3 @@ Güncelleme: 30.12 23:56 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 - 19.12 17:30 Augsburg - SC Paderborn 07: MS 1 1,56, tuttu
 - 19.12 17:00 Sassuolo - Parma: MS 1 1,82, tuttu
 - 19.12 08:00 Nagoya Grampus - Hiroshima Sanfrecce FC: MS 2 1,82, tuttu
-- 18.12 22:45 Lecce - Inter Milan: MS 2 1,30, tuttu
-- 18.12 22:30 Bayern Munich - Werder Bremen: MS 1 1,30, tuttu

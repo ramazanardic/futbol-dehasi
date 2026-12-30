@@ -1,69 +1,35 @@
 {
- "uretim_utc": "2026-12-30T20:56:56+00:00",
+ "uretim_utc": "2026-12-30T21:55:30+00:00",
  "kural": {
   "min_olasilik": 0.55,
   "taban_oran": 1.3
  },
  "toplam": {
-  "secim": 17,
-  "tuttu": 9,
-  "isabet": 0.5294,
-  "oran": 1.633,
-  "getiri": -0.1412,
-  "aralik": 0.4038,
-  "kar_birim": -2.4
+  "secim": 19,
+  "tuttu": 11,
+  "isabet": 0.5789,
+  "oran": 1.627,
+  "getiri": -0.0658,
+  "aralik": 0.3742,
+  "kar_birim": -1.25
  },
  "pazar": {
   "MS": {
-   "secim": 17,
-   "tuttu": 9,
-   "isabet": 0.5294,
-   "oran": 1.633,
-   "getiri": -0.1412,
-   "aralik": 0.4038,
-   "kar_birim": -2.4
+   "secim": 19,
+   "tuttu": 11,
+   "isabet": 0.5789,
+   "oran": 1.627,
+   "getiri": -0.0658,
+   "aralik": 0.3742,
+   "kar_birim": -1.25
   },
   "2.5": {
    "secim": 0
   }
  },
- "sonuc_bekleyen": 3,
+ "sonuc_bekleyen": 1,
  "yakin": [],
  "son": [
-  {
-   "adil_p": 0.77302,
-   "away": "Werder Bremen",
-   "buro": "onexbet",
-   "fark": 0.00492,
-   "fetched_utc": "2026-12-18T18:49:18+00:00",
-   "home": "Bayern Munich",
-   "id": "202612181930-bayern-munich-werder-bremen",
-   "kayit_utc": "2026-12-18T18:51:28+00:00",
-   "kickoff_utc": "2026-12-18T19:30:00+00:00",
-   "kural": "p>=0.55, oran>=1.30, oran>adil",
-   "lig": "D1",
-   "oran": 1.3,
-   "pinnacle_oran": 1.28,
-   "secim": "MS 1",
-   "tuttu": 1
-  },
-  {
-   "adil_p": 0.77964,
-   "away": "Inter Milan",
-   "buro": "onexbet",
-   "fark": 0.01354,
-   "fetched_utc": "2026-12-18T19:19:09+00:00",
-   "home": "Lecce",
-   "id": "202612181945-lecce-inter-milan",
-   "kayit_utc": "2026-12-18T19:20:29+00:00",
-   "kickoff_utc": "2026-12-18T19:45:00+00:00",
-   "kural": "p>=0.55, oran>=1.30, oran>adil",
-   "lig": "I1",
-   "oran": 1.3,
-   "pinnacle_oran": 1.27,
-   "secim": "MS 2",
-   "tuttu": 1
-  },
   {
    "adil_p": 0.55771,
    "away": "Hiroshima Sanfrecce FC",
@@ -283,6 +249,40 @@
    "oran": 1.86,
    "pinnacle_oran": 1.78,
    "secim": "MS 2",
+   "tuttu": 1
+  },
+  {
+   "adil_p": 0.63148,
+   "away": "Arsenal",
+   "buro": "onexbet",
+   "fark": 0.01037,
+   "fetched_utc": "2026-12-30T18:52:48+00:00",
+   "home": "Fulham",
+   "id": "202612301930-fulham-arsenal",
+   "kayit_utc": "2026-12-30T18:54:39+00:00",
+   "kickoff_utc": "2026-12-30T19:30:00+00:00",
+   "kural": "p>=0.55, oran>=1.30, oran>adil",
+   "lig": "E0",
+   "oran": 1.6,
+   "pinnacle_oran": 1.56,
+   "secim": "MS 2",
+   "tuttu": 1
+  },
+  {
+   "adil_p": 0.64614,
+   "away": "Sunderland",
+   "buro": "onexbet",
+   "fark": 0.00152,
+   "fetched_utc": "2026-12-30T18:52:48+00:00",
+   "home": "Man Utd",
+   "id": "202612301930-man-utd-sunderland",
+   "kayit_utc": "2026-12-30T18:54:39+00:00",
+   "kickoff_utc": "2026-12-30T19:30:00+00:00",
+   "kural": "p>=0.55, oran>=1.30, oran>adil",
+   "lig": "E0",
+   "oran": 1.55,
+   "pinnacle_oran": 1.53,
+   "secim": "MS 1",
    "tuttu": 1
   }
  ],
