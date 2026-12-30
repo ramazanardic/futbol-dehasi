@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-30T21:21:55+00:00",
+ "started_utc": "2026-12-30T21:51:55+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 2,
   "smarkets_markets": 173,
   "smarkets_contracts": 224,
-  "smarkets_markets_illiquid": 52,
+  "smarkets_markets_illiquid": 49,
   "smarkets_references": 1,
   "smarkets_references_ah": 1,
-  "matchbook_events": 149,
+  "matchbook_events": 138,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
-  "polymarket_events": 101,
+  "polymarket_events": 73,
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 407,
@@ -175,7 +175,7 @@
      },
      {
       "price": 2597,
-      "quantity": 2577500
+      "quantity": 2751100
      }
     ],
     "offers": [
@@ -200,83 +200,90 @@
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35174304228800002,
-   "id": 35174304233801002,
+   "event-id": 35253113814700002,
+   "id": 35256375121700002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-30T19:30:00.000Z",
+   "start": "2026-12-30T19:58:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 57882.498320000064,
+   "volume": 5012.211720000001,
+   "back-overround": 105.21114,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
+      {
+       "available-amount": 2.53966,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 16.5,
+       "decimal-odds": 16.5,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-30T21:51:55.944Z",
+     "event-id": 35253113814700002,
+     "id": 35256375122800002,
+     "market-id": 35256375121700002,
+     "name": "Difaa El Jadida",
+     "status": "open",
+     "volume": 105.86389,
+     "event-participant-id": 35253113817100002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 21.58714,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 13.5,
+       "decimal-odds": 13.5,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-30T21:51:55.942Z",
+     "event-id": 35253113814700002,
+     "id": 35256375123101002,
+     "market-id": 35256375121700002,
+     "name": "Maghreb de Fès",
+     "status": "open",
+     "volume": 4852.86082,
+     "event-participant-id": 35253113817401002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 25.58711,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.09,
+       "decimal-odds": 1.09,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
       {
        "available-amount": 7.61899,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 100.0,
-       "decimal-odds": 100.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-30T21:21:54.375Z",
-     "event-id": 35174304228800002,
-     "id": 35174304236101002,
-     "market-id": 35174304233801002,
-     "name": "Coventry City",
-     "status": "open",
-     "volume": 23424.390429999978,
-     "event-participant-id": 35174304231800002
-    },
-    {
-     "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 507.93271,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.01,
-       "decimal-odds": 1.01,
+       "odds": 1.15,
+       "decimal-odds": 1.15,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T21:21:54.993Z",
-     "event-id": 35174304228800002,
-     "id": 35174304236301002,
-     "market-id": 35174304233801002,
-     "name": "Brentford",
-     "status": "open",
-     "volume": 24706.55574999994,
-     "event-participant-id": 35174304232800002
-    },
-    {
-     "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 3.8095,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 50.0,
-       "decimal-odds": 50.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-30T21:21:54.375Z",
-     "event-id": 35174304228800002,
-     "id": 35174304236501002,
-     "market-id": 35174304233801002,
+     "last-price-update-time": "2026-12-30T21:51:56.344Z",
+     "event-id": 35253113814700002,
+     "id": 35256375123500002,
+     "market-id": 35256375121700002,
      "name": "Draw",
      "status": "open",
-     "volume": 9751.552139999994
+     "volume": 53.487010000000005
     }
    ]
   },
@@ -295,7 +302,7 @@
    "allow-live-betting": false,
    "volume": 1839.0895199999995,
    "back-overround": 110.09486,
-   "lay-overround": 89.47462,
+   "lay-overround": 89.82683,
    "number-of-winners": 1,
    "runners": [
     {
@@ -310,16 +317,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 101.59565,
+       "available-amount": 50.79327,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.69,
-       "decimal-odds": 1.69,
+       "odds": 1.68,
+       "decimal-odds": 1.68,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T20:27:07.108Z",
+     "last-price-update-time": "2026-12-30T21:27:31.298Z",
      "event-id": 35254195930300002,
      "id": 35260950621600002,
      "market-id": 35260950618500002,
@@ -332,7 +339,7 @@
     {
      "prices": [
       {
-       "available-amount": 34.79477,
+       "available-amount": 69.33419,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 2.46,
@@ -350,7 +357,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T20:27:07.108Z",
+     "last-price-update-time": "2026-12-30T21:27:31.298Z",
      "event-id": 35254195930300002,
      "id": 35260950621801002,
      "market-id": 35260950618500002,
@@ -378,7 +385,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-30T21:22:19+00:00",
+  "last_seen_utc": "2026-12-30T21:52:18+00:00",
   "last_used": 450,
   "last_remaining": 50
  },
@@ -399,6 +406,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-30T21:22:19+00:00",
+ "finished_utc": "2026-12-30T21:52:18+00:00",
  "refresh_status": "published"
 }
