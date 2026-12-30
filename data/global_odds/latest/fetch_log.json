@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-30T16:06:24+00:00",
+ "started_utc": "2026-12-30T16:36:24+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 32,
-  "smarkets_markets": 3576,
+  "smarkets_markets": 3573,
   "smarkets_contracts": 3447,
-  "smarkets_markets_illiquid": 520,
+  "smarkets_markets_illiquid": 526,
   "smarkets_references": 26,
   "smarkets_references_ah": 16,
-  "matchbook_events": 150,
-  "matchbook_references": 27,
-  "matchbook_references_ah": 25,
+  "matchbook_events": 149,
+  "matchbook_references": 26,
+  "matchbook_references_ah": 24,
   "polymarket_events": 127,
   "polymarket_references": 25,
   "the_odds_api_references": 0,
   "references_total": 444,
-  "usable_refreshed": 78
+  "usable_refreshed": 77
  },
  "samples": {
   "smarkets_event": {
@@ -165,8 +165,12 @@
    "511841913": {
     "bids": [
      {
+      "price": 1818,
+      "quantity": 1473048
+     },
+     {
       "price": 1786,
-      "quantity": 13581154
+      "quantity": 27197917
      },
      {
       "price": 1754,
@@ -178,10 +182,6 @@
      }
     ],
     "offers": [
-     {
-      "price": 1818,
-      "quantity": 259625
-     },
      {
       "price": 1852,
       "quantity": 117651654
@@ -199,109 +199,109 @@
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35249659009200002,
-   "id": 35249659013800002,
+   "event-id": 35251314550700002,
+   "id": 35261070735300002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-30T14:40:00.000Z",
+   "start": "2026-12-30T15:02:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 4254.81792,
-   "back-overround": 101.2086,
-   "lay-overround": 98.19975,
+   "volume": 768.2900500000001,
+   "back-overround": 101.90924,
+   "lay-overround": 97.70997,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 68.98775,
+       "available-amount": 7.95817,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.48,
-       "decimal-odds": 1.48,
+       "odds": 65.0,
+       "decimal-odds": 65.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 196.08921,
+       "available-amount": 50.93226,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.5,
-       "decimal-odds": 1.5,
+       "odds": 85.0,
+       "decimal-odds": 85.0,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T16:06:30.493Z",
-     "event-id": 35249659009200002,
-     "id": 35249659014301002,
-     "market-id": 35249659013800002,
-     "name": "Al-Adalah",
+     "last-price-update-time": "2026-12-30T16:36:26.955Z",
+     "event-id": 35251314550700002,
+     "id": 35261070736200002,
+     "market-id": 35261070735300002,
+     "name": "Entebbe UPPC",
      "status": "open",
-     "volume": 589.3242399999999,
-     "event-participant-id": 35249659012700002
+     "volume": 406.6351099999999,
+     "event-participant-id": 35251314553200002
     },
     {
      "prices": [
       {
-       "available-amount": 212.2984,
+       "available-amount": 34.37928,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 12.5,
-       "decimal-odds": 12.5,
+       "odds": 1.18,
+       "decimal-odds": 1.18,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 3.81992,
+       "available-amount": 30.55936,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 14.0,
-       "decimal-odds": 14.0,
+       "odds": 1.21,
+       "decimal-odds": 1.21,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T16:06:30.328Z",
-     "event-id": 35249659009200002,
-     "id": 35249659014601002,
-     "market-id": 35249659013800002,
-     "name": "Al Zulfi",
+     "last-price-update-time": "2026-12-30T16:36:31.026Z",
+     "event-id": 35251314550700002,
+     "id": 35261070736500002,
+     "market-id": 35261070735300002,
+     "name": "SC Villa",
      "status": "open",
-     "volume": 3008.53156,
-     "event-participant-id": 35249659013200002
+     "volume": 268.81636,
+     "event-participant-id": 35251314553501002
     },
     {
      "prices": [
       {
-       "available-amount": 3.81992,
+       "available-amount": 22.2192,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.9,
-       "decimal-odds": 3.9,
+       "odds": 6.4,
+       "decimal-odds": 6.4,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 103.40522,
+       "available-amount": 5.09323,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.1,
-       "decimal-odds": 4.1,
+       "odds": 7.2,
+       "decimal-odds": 7.2,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T16:06:30.300Z",
-     "event-id": 35249659009200002,
-     "id": 35249659014900002,
-     "market-id": 35249659013800002,
+     "last-price-update-time": "2026-12-30T16:36:31.055Z",
+     "event-id": 35251314550700002,
+     "id": 35261070736800002,
+     "market-id": 35261070735300002,
      "name": "Draw",
      "status": "open",
-     "volume": 656.96212
+     "volume": 92.83858000000001
     }
    ]
   },
@@ -423,7 +423,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-30T16:07:17+00:00",
+  "last_seen_utc": "2026-12-30T16:37:18+00:00",
   "last_used": 442,
   "last_remaining": 58
  },
@@ -444,6 +444,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-30T16:07:17+00:00",
+ "finished_utc": "2026-12-30T16:37:18+00:00",
  "refresh_status": "published"
 }
