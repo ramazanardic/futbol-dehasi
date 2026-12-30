@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-30T04:05:20+00:00",
+ "started_utc": "2026-12-30T04:35:19+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 5,
-  "smarkets_markets": 330,
-  "smarkets_contracts": 443,
-  "smarkets_markets_illiquid": 83,
-  "smarkets_references": 3,
+  "smarkets_events": 16,
+  "smarkets_markets": 860,
+  "smarkets_contracts": 1245,
+  "smarkets_markets_illiquid": 281,
+  "smarkets_references": 8,
   "smarkets_references_ah": 2,
   "matchbook_events": 134,
-  "matchbook_references": 3,
-  "matchbook_references_ah": 3,
+  "matchbook_references": 13,
+  "matchbook_references_ah": 13,
   "polymarket_events": 16,
   "polymarket_references": 3,
   "the_odds_api_references": 0,
-  "references_total": 342,
-  "usable_refreshed": 9
+  "references_total": 357,
+  "usable_refreshed": 24
  },
  "samples": {
   "smarkets_event": {
@@ -80,48 +80,48 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 5,
-   "CORRECT_SCORE | Correct score": 5,
-   "BTTS | Both teams to score": 5,
-   "OVER_UNDER | Over/under 0.5": 5,
-   "OVER_UNDER | Over/under 1.5": 5,
-   "OVER_UNDER | Over/under 2.5": 5,
-   "OVER_UNDER | Over/under 3.5": 5,
-   "OVER_UNDER | Over/under 4.5": 5,
-   "OVER_UNDER | Over/under 5.5": 5,
-   "OVER_UNDER | Over/under 6.5": 5,
-   "WINNER_AND_BTTS | Winner and both teams to score": 5,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 5,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 5,
-   "DOUBLE_CHANCE | Double chance": 5,
-   "WINNER_DNB | Draw No Bet": 5,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 4,
-   "SCORE_RANGE | Goal range": 4,
-   "EXACT_GOALS | Exact goals": 4,
-   "ODD_EVEN | Odd or even score": 4,
-   "HALF_FULL | Half-time/full-time": 3,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 3,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 3,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 3,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 3,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 3,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 3,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 3,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 3,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 3,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 3,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 3,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 3,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 3,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 3,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 3,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 3,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 3,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 3,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 3,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 3,
+   "WINNER_3_WAY | Full-time result": 16,
+   "CORRECT_SCORE | Correct score": 16,
+   "BTTS | Both teams to score": 16,
+   "OVER_UNDER | Over/under 0.5": 16,
+   "OVER_UNDER | Over/under 1.5": 16,
+   "OVER_UNDER | Over/under 2.5": 16,
+   "OVER_UNDER | Over/under 3.5": 16,
+   "OVER_UNDER | Over/under 4.5": 16,
+   "OVER_UNDER | Over/under 5.5": 16,
+   "OVER_UNDER | Over/under 6.5": 16,
+   "WINNER_AND_BTTS | Winner and both teams to score": 16,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 16,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 16,
+   "DOUBLE_CHANCE | Double chance": 16,
+   "WINNER_DNB | Draw No Bet": 16,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 15,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 15,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 15,
+   "SCORE_RANGE | Goal range": 15,
+   "EXACT_GOALS | Exact goals": 15,
+   "ODD_EVEN | Odd or even score": 15,
+   "HALF_FULL | Half-time/full-time": 5,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 5,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 5,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 5,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 5,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 5,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 5,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 5,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 5,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 5,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 5,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 5,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 5,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 5,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 5,
    "ASIAN_HANDICAP | Asian Handicap Brisbane Roar -2.5 / Perth Glory +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Brisbane Roar -2.0 / Perth Glory +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Brisbane Roar -1.5 / Perth Glory +1.5": 1,
@@ -163,11 +163,11 @@
     "bids": [
      {
       "price": 5102,
-      "quantity": 389859
+      "quantity": 813093
      },
      {
       "price": 5076,
-      "quantity": 653948
+      "quantity": 1300628
      },
      {
       "price": 5025,
@@ -181,15 +181,15 @@
     "offers": [
      {
       "price": 5181,
-      "quantity": 25733
+      "quantity": 2040447
      },
      {
-      "price": 5208,
-      "quantity": 4173622
+      "price": 5236,
+      "quantity": 2099076
      },
      {
       "price": 5263,
-      "quantity": 2240630
+      "quantity": 129589
      },
      {
       "price": 5291,
@@ -215,32 +215,32 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 1476.3183699999997,
-   "back-overround": 102.11462,
-   "lay-overround": 98.40747,
+   "back-overround": 101.84476,
+   "lay-overround": 98.1511,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 23.46476,
+       "available-amount": 8.9078,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.92,
-       "decimal-odds": 1.92,
+       "odds": 1.93,
+       "decimal-odds": 1.93,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 7.6396,
+       "available-amount": 7.63609,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.97,
-       "decimal-odds": 1.97,
+       "odds": 1.98,
+       "decimal-odds": 1.98,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T04:05:13.208Z",
+     "last-price-update-time": "2026-12-30T04:27:38.430Z",
      "event-id": 35180759625100002,
      "id": 35180759629401002,
      "market-id": 35180759628700002,
@@ -270,7 +270,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T04:02:39.020Z",
+     "last-price-update-time": "2026-12-30T04:31:54.620Z",
      "event-id": 35180759625100002,
      "id": 35180759629701002,
      "market-id": 35180759628700002,
@@ -291,7 +291,7 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 248.87282,
+       "available-amount": 256.50808,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 4.1,
@@ -300,7 +300,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T04:05:05.522Z",
+     "last-price-update-time": "2026-12-30T04:31:54.620Z",
      "event-id": 35180759625100002,
      "id": 35180759630000002,
      "market-id": 35180759628700002,
@@ -349,7 +349,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T04:01:52.816Z",
+     "last-price-update-time": "2026-12-30T04:09:02.809Z",
      "event-id": 35180759625100002,
      "id": 35180761564401002,
      "market-id": 35180761563700002,
@@ -380,7 +380,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T04:01:52.816Z",
+     "last-price-update-time": "2026-12-30T04:09:02.809Z",
      "event-id": 35180759625100002,
      "id": 35180761564701002,
      "market-id": 35180761563700002,
@@ -393,18 +393,19 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 42,
-   "total | Total": 24,
-   "total | 1st Half Total": 9,
-   "one_x_two | Match Odds": 3,
+   "handicap | Handicap": 206,
+   "total | Total": 104,
+   "total | 1st Half Total": 39,
+   "one_x_two | Match Odds": 13,
+   "both_to_score | Both Teams To Score": 13,
+   "correct_score | Correct Score": 13,
+   "other | Double Chance": 13,
+   "other | Draw No Bet": 13,
+   "other | Half Time Result": 8,
+   "other | Half-time Result": 5,
+   "half_time_full_time | Half Time/Full Time": 4,
    "total | Home Team Total Goals": 3,
    "total | Away Team Total Goals": 3,
-   "both_to_score | Both Teams To Score": 3,
-   "correct_score | Correct Score": 3,
-   "half_time_full_time | Half Time/Full Time": 3,
-   "other | Double Chance": 3,
-   "other | Draw No Bet": 3,
-   "other | Half-time Result": 3,
    "other | Match Result and Total Goals": 2,
    "other | Odd or Even Total": 1,
    "other | Match Result and Both Teams To Score": 1
@@ -413,7 +414,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-30T04:05:48+00:00",
+  "last_seen_utc": "2026-12-30T04:35:47+00:00",
   "last_used": 440,
   "last_remaining": 60
  },
@@ -434,6 +435,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-30T04:05:48+00:00",
+ "finished_utc": "2026-12-30T04:35:51+00:00",
  "refresh_status": "published"
 }
