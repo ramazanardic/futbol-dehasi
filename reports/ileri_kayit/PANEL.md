@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-30T09:57:29+00:00.
+Son kayıt turu (UTC) 2026-12-30T10:23:22+00:00.
 Maç öncesi tahmin 1927, doğrulanmış sonuç 1768.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -44,11 +44,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 |---|---|---|---:|---:|---:|
 | 2026-12-30 | Widad Temara – Raja Casablanca | 6+ Gol | 24.45 | 34.50 | +41.10% |
 | 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-0 | 94.00 | 125.00 | +32.98% |
-| 2026-12-30 | Al Faisaly SC – Al-Salt SC | MS 2 | 5.93 | 4.06 | -31.53% |
+| 2026-12-30 | Al Faisaly SC – Al-Salt SC | MS 2 | 5.93 | 3.99 | -32.72% |
 | 2026-12-30 | Widad Temara – Raja Casablanca | 4-5 Gol | 4.42 | 5.65 | +27.83% |
 | 2026-12-30 | Widad Temara – Raja Casablanca | MS 2 + KG Var | 4.66 | 5.95 | +27.68% |
+| 2026-12-30 | Al Faisaly SC – Al-Salt SC | 2Y 2 | 5.38 | 3.94 | -26.77% |
 | 2026-12-30 | Brisbane Roar – Perth Glory | Skor 5-1 | 83.00 | 105.00 | +26.51% |
 | 2026-12-30 | Tersana SC – Tanta | MS 2 | 3.47 | 4.39 | +26.51% |
-| 2026-12-30 | Al Faisaly SC – Al-Salt SC | 2Y 2 | 5.38 | 3.99 | -25.84% |
-| 2026-12-30 | Al Faisaly SC – Al-Salt SC | İY 2 | 6.16 | 4.63 | -24.84% |
-| 2026-12-30 | Widad Temara – Raja Casablanca | Hnd(+1) 2 | 3.74 | 4.64 | +24.06% |
+| 2026-12-30 | Al Faisaly SC – Al-Salt SC | İY 2 | 6.16 | 4.58 | -25.65% |
+| 2026-12-30 | Al Faisaly SC – Al-Salt SC | MS 1 | 1.25 | 1.56 | +24.80% |
