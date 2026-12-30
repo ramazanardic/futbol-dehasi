@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-30T19:24:57+00:00.
-Maç öncesi tahmin 1933, doğrulanmış sonuç 1787.
+Son kayıt turu (UTC) 2026-12-30T19:54:42+00:00.
+Maç öncesi tahmin 1933, doğrulanmış sonuç 1789.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 2 | 8.62 | 3.81 | -55.80% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 2 | 6.73 | 3.60 | -46.51% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 2 | 7.38 | 3.98 | -46.07% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 1 | 1.07 | 1.42 | +32.71% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 1 | 1.38 | 1.82 | +31.88% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS X | 5.09 | 3.54 | -30.45% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 1 | 1.32 | 1.72 | +30.30% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | KG Yok | 1.61 | 2.08 | +29.19% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 2 | 8.62 | 2.93 | -66.01% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 2 | 6.73 | 2.99 | -55.57% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 2 | 7.38 | 3.30 | -55.28% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 1 | 1.07 | 1.65 | +54.21% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 1 | 1.38 | 2.09 | +51.45% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 1 | 1.32 | 1.95 | +47.73% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | Hnd(-1) 1 | 1.86 | 2.71 | +45.70% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS X | 5.09 | 3.29 | -35.36% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | KG Yok | 1.61 | 2.16 | +34.16% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | Dep 0.5 Alt | 1.73 | 2.23 | +28.90% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | Ev 2.5 Üst | 1.61 | 1.99 | +23.60% |
