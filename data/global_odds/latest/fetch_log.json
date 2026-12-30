@@ -1,53 +1,55 @@
 {
- "started_utc": "2026-12-30T17:36:25+00:00",
+ "started_utc": "2026-12-30T18:06:25+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 32,
-  "smarkets_markets": 3576,
-  "smarkets_contracts": 3447,
-  "smarkets_markets_illiquid": 513,
-  "smarkets_references": 25,
-  "smarkets_references_ah": 17,
-  "matchbook_events": 150,
-  "matchbook_references": 27,
-  "matchbook_references_ah": 24,
+  "smarkets_events": 27,
+  "smarkets_markets": 3182,
+  "smarkets_contracts": 2939,
+  "smarkets_markets_illiquid": 439,
+  "smarkets_references": 20,
+  "smarkets_references_ah": 14,
+  "matchbook_events": 154,
+  "matchbook_references": 24,
+  "matchbook_references_ah": 23,
   "polymarket_events": 129,
-  "polymarket_references": 25,
+  "polymarket_references": 20,
   "the_odds_api_references": 0,
-  "references_total": 465,
-  "usable_refreshed": 77
+  "references_total": 467,
+  "usable_refreshed": 64
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-23T18:21:24.446404Z",
+   "created": "2026-12-23T18:48:53.508411Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/israel-ligat-al/2026/12/30/17-45/hapoel-haifa-vs-maccabi-netanya",
+   "full_slug": "/sport/football/israel-ligat-al/2026/12/30/18-30/maccabi-tel-aviv-vs-hapoel-be-er-sheva",
    "hidden": false,
-   "id": "45517746",
+   "id": "45517755",
    "inplay_enabled": true,
-   "modified": "2026-12-30T17:15:51.849531Z",
-   "name": "Hapoel Haifa vs Maccabi Netanya",
+   "modified": "2026-12-30T17:19:20.473244Z",
+   "name": "Maccabi Tel Aviv vs Hapoel Be'er Sheva",
    "parent_id": "30406824",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "HAP vs. MAC",
-   "slug": "hapoel-haifa-vs-maccabi-netanya",
+   "short_name": "MAC vs. HAP",
+   "slug": "maccabi-tel-aviv-vs-hapoel-be-er-sheva",
    "special_rules": "",
    "start_date": "2026-12-30",
-   "start_datetime": "2026-12-30T17:45:00Z",
+   "start_datetime": "2026-12-30T18:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 14002,
+    "capacity": 15473,
     "city": "Israel",
     "country_code": "ISR",
     "country_name": "Israel",
-    "name": "Kiryat Eliezer Stadium",
+    "latitude": 32.051728,
+    "longitude": 34.761439,
+    "name": "Bloomfield Stadium",
     "neutral": false
    }
   },
@@ -83,50 +85,50 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 29,
-   "CORRECT_SCORE | Correct score": 29,
-   "BTTS | Both teams to score": 29,
-   "OVER_UNDER | Over/under 0.5": 29,
-   "OVER_UNDER | Over/under 1.5": 29,
-   "OVER_UNDER | Over/under 2.5": 29,
-   "OVER_UNDER | Over/under 3.5": 29,
-   "OVER_UNDER | Over/under 4.5": 29,
-   "OVER_UNDER | Over/under 5.5": 29,
-   "OVER_UNDER | Over/under 6.5": 29,
-   "WINNER_AND_BTTS | Winner and both teams to score": 29,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 29,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 29,
-   "DOUBLE_CHANCE | Double chance": 29,
-   "WINNER_DNB | Draw No Bet": 29,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 27,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 27,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 27,
-   "HALF_FULL | Half-time/full-time": 27,
-   "SCORE_RANGE | Goal range": 27,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 27,
-   "EXACT_GOALS | Exact goals": 27,
-   "ODD_EVEN | Odd or even score": 27,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 27,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 27,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 27,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 27,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 27,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 27,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 27,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 27,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 27,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 27,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 27,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 27,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 27,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 27,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 27,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 27,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 27,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 27,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 27,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 17,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 17,
+   "WINNER_3_WAY | Full-time result": 24,
+   "CORRECT_SCORE | Correct score": 24,
+   "BTTS | Both teams to score": 24,
+   "OVER_UNDER | Over/under 0.5": 24,
+   "OVER_UNDER | Over/under 1.5": 24,
+   "OVER_UNDER | Over/under 2.5": 24,
+   "OVER_UNDER | Over/under 3.5": 24,
+   "OVER_UNDER | Over/under 4.5": 24,
+   "OVER_UNDER | Over/under 5.5": 24,
+   "OVER_UNDER | Over/under 6.5": 24,
+   "WINNER_AND_BTTS | Winner and both teams to score": 24,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 24,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 24,
+   "DOUBLE_CHANCE | Double chance": 24,
+   "WINNER_DNB | Draw No Bet": 24,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 23,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 23,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 23,
+   "HALF_FULL | Half-time/full-time": 23,
+   "SCORE_RANGE | Goal range": 23,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 23,
+   "EXACT_GOALS | Exact goals": 23,
+   "ODD_EVEN | Odd or even score": 23,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 23,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 23,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 23,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 23,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 23,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 23,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 23,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 23,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 23,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 23,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 23,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 23,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 23,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 23,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 23,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 23,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 23,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 23,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 23,
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 15,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 15,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 14,
    "PLAYER_CARDED | Player to be carded": 14,
    "FIRST_GOALSCORER | First goalscorer": 14,
@@ -165,22 +167,26 @@
    "511841913": {
     "bids": [
      {
-      "price": 1818,
-      "quantity": 12781562
+      "price": 1786,
+      "quantity": 49915881
      },
      {
       "price": 1754,
-      "quantity": 14275010
+      "quantity": 8820536
      },
      {
       "price": 1724,
-      "quantity": 26902200
+      "quantity": 32451589
      }
     ],
     "offers": [
      {
+      "price": 1852,
+      "quantity": 166200944
+     },
+     {
       "price": 1887,
-      "quantity": 158276609
+      "quantity": 756779
      },
      {
       "price": 1961,
@@ -189,102 +195,208 @@
     ]
    }
   },
-  "matchbook_handicap_market": {
-   "live": false,
+  "matchbook_market": {
+   "live": true,
    "event-id": 35209321395200002,
-   "id": 35209322610900002,
-   "name": "Handicap",
+   "id": 35209321401200002,
+   "name": "Match Odds",
    "product": "EXCHANGE",
    "start": "2026-12-30T17:45:00.000Z",
    "status": "open",
-   "market-type": "handicap",
-   "type": "binary",
-   "asian-handicap": "+0.0/0.5",
-   "in-running-flag": false,
-   "allow-live-betting": false,
-   "volume": 0.0,
-   "back-overround": 104.46572,
-   "lay-overround": 95.86724,
+   "market-type": "one_x_two",
+   "type": "multirunner",
+   "in-running-flag": true,
+   "allow-live-betting": true,
+   "volume": 35.597829999999995,
+   "back-overround": 103.13925,
+   "lay-overround": 96.65466,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 100.26098,
+       "available-amount": 11.55305,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 3.9,
+       "decimal-odds": 3.9,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 118.75876,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 4.2,
+       "decimal-odds": 4.2,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-30T18:06:30.671Z",
+     "event-id": 35209321395200002,
+     "id": 35209321401901002,
+     "market-id": 35209321401200002,
+     "name": "Hapoel Haifa",
+     "status": "open",
+     "volume": 0.47892,
+     "event-participant-id": 35209321400200002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 270.28293,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.14,
+       "decimal-odds": 2.14,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 128.36723,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 2.28,
        "decimal-odds": 2.28,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 105.70456,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 2.54,
-       "decimal-odds": 2.54,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T17:17:20.243Z",
+     "last-price-update-time": "2026-12-30T18:06:30.561Z",
      "event-id": 35209321395200002,
-     "id": 35209322612600002,
-     "market-id": 35209322610900002,
-     "name": "Hapoel Haifa (+0.0/0.5)",
+     "id": 35209321402200002,
+     "market-id": 35209321401200002,
+     "name": "Maccabi Netanya",
      "status": "open",
-     "asian-handicap": "+0.0/0.5",
-     "volume": 0.0,
-     "event-participant-id": 35209321400200002
+     "volume": 18.867140000000003,
+     "event-participant-id": 35209321400700002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 162.6224,
+       "available-amount": 98.19405,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.65,
-       "decimal-odds": 1.65,
+       "odds": 3.25,
+       "decimal-odds": 3.25,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 78.72555,
+       "available-amount": 3.81289,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.77,
-       "decimal-odds": 1.77,
+       "odds": 3.45,
+       "decimal-odds": 3.45,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T17:17:20.243Z",
+     "last-price-update-time": "2026-12-30T18:06:29.999Z",
      "event-id": 35209321395200002,
-     "id": 35209322612901002,
-     "market-id": 35209322610900002,
-     "name": "Maccabi Netanya (-0.0/0.5)",
+     "id": 35209321402400002,
+     "market-id": 35209321401200002,
+     "name": "Draw",
      "status": "open",
-     "asian-handicap": "-0.0/0.5",
+     "volume": 16.25177
+    }
+   ]
+  },
+  "matchbook_handicap_market": {
+   "live": false,
+   "event-id": 35209486246000002,
+   "id": 35209487921400002,
+   "name": "Handicap",
+   "product": "EXCHANGE",
+   "start": "2026-12-30T18:30:00.000Z",
+   "status": "open",
+   "market-type": "handicap",
+   "type": "binary",
+   "asian-handicap": "-1.0/1.5",
+   "in-running-flag": false,
+   "allow-live-betting": false,
+   "volume": 0.0,
+   "back-overround": 108.30133,
+   "lay-overround": 91.52356,
+   "number-of-winners": 1,
+   "runners": [
+    {
+     "prices": [
+      {
+       "available-amount": 31.01523,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.64,
+       "decimal-odds": 2.64,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 101.64796,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 3.4,
+       "decimal-odds": 3.4,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-30T17:56:59.642Z",
+     "event-id": 35209486246000002,
+     "id": 35209487922101002,
+     "market-id": 35209487921400002,
+     "name": "Maccabi Tel Aviv (-1.0/1.5)",
+     "status": "open",
+     "asian-handicap": "-1.0/1.5",
      "volume": 0.0,
-     "event-participant-id": 35209321400700002
+     "event-participant-id": 35209486252000002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 121.01068,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.42,
+       "decimal-odds": 1.42,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 101.73046,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.61,
+       "decimal-odds": 1.61,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-30T17:56:59.642Z",
+     "event-id": 35209486246000002,
+     "id": 35209487922600002,
+     "market-id": 35209487921400002,
+     "name": "Hapoel Be'er Sheva (+1.0/1.5)",
+     "status": "open",
+     "asian-handicap": "+1.0/1.5",
+     "volume": 0.0,
+     "event-participant-id": 35209486252201002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 405,
-   "total | Total": 221,
-   "total | 1st Half Total": 83,
+   "handicap | Handicap": 354,
+   "total | Total": 192,
+   "total | 1st Half Total": 72,
    "other | Match Result and Total Goals": 42,
-   "one_x_two | Match Odds": 28,
-   "both_to_score | Both Teams To Score": 28,
-   "correct_score | Correct Score": 28,
-   "other | Draw No Bet": 28,
-   "other | Double Chance": 28,
-   "other | Half-time Result": 28,
-   "half_time_full_time | Half Time/Full Time": 20,
+   "one_x_two | Match Odds": 24,
+   "both_to_score | Both Teams To Score": 24,
+   "correct_score | Correct Score": 24,
+   "other | Draw No Bet": 24,
+   "other | Double Chance": 24,
+   "other | Half-time Result": 24,
+   "half_time_full_time | Half Time/Full Time": 18,
    "other | Match Result and Both Teams To Score": 14,
    "other | Odd or Even Total": 14,
    "correct_score | Half-time Correct Score": 7,
@@ -309,7 +421,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-30T17:37:17+00:00",
+  "last_seen_utc": "2026-12-30T18:07:15+00:00",
   "last_used": 442,
   "last_remaining": 58
  },
@@ -330,6 +442,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-30T17:37:20+00:00",
+ "finished_utc": "2026-12-30T18:07:15+00:00",
  "refresh_status": "published"
 }
