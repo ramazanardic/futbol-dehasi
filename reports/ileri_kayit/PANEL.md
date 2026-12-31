@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-31T08:26:07+00:00.
-Maç öncesi tahmin 1944, doğrulanmış sonuç 1816.
+Son kayıt turu (UTC) 2026-12-31T09:25:55+00:00.
+Maç öncesi tahmin 1949, doğrulanmış sonuç 1816.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0118, gün kümeli bootstrap 95% aralığı -0.0067 / +0.0323, 283 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1555; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 217.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1560; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 217.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2026-12-31 | Central Coast Mariners – Melbourne City FC | 6+ Gol | 7.52 | 9.18 | +22.07% |
-| 2026-12-31 | Doqarah FC – Al-Ramtha | MS 1 | 3.80 | 4.57 | +20.26% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 2 | 8.62 | 6.89 | -20.07% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | Dep 0.5 Alt | 1.73 | 2.06 | +19.08% |
 | 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 3-3 | 43.00 | 51.00 | +18.60% |
-| 2026-12-31 | Doqarah FC – Al-Ramtha | İY 1 | 4.37 | 5.17 | +18.31% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 2 | 7.38 | 6.07 | -17.75% |
 | 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 2-4 | 34.00 | 40.00 | +17.65% |
-| 2026-12-31 | Doqarah FC – Al-Ramtha | 2Y 1 | 3.81 | 4.47 | +17.32% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | KG Yok | 1.61 | 1.88 | +16.77% |
+| 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 1-5 | 45.50 | 53.00 | +16.48% |
+| 2026-12-31 | Central Coast Mariners – Melbourne City FC | MS 1 + 4.5 Üst | 19.55 | 22.70 | +16.11% |
+| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 2 | 6.73 | 5.66 | -15.90% |
