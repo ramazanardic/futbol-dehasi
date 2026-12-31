@@ -1,50 +1,53 @@
 {
- "started_utc": "2026-12-30T23:37:32+00:00",
+ "started_utc": "2026-12-31T00:07:29+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 2,
-  "smarkets_markets": 173,
-  "smarkets_contracts": 224,
-  "smarkets_markets_illiquid": 39,
+  "smarkets_markets": 188,
+  "smarkets_contracts": 226,
+  "smarkets_markets_illiquid": 26,
   "smarkets_references": 2,
-  "smarkets_references_ah": 0,
-  "matchbook_events": 140,
+  "smarkets_references_ah": 1,
+  "matchbook_events": 141,
   "matchbook_references": 2,
   "matchbook_references_ah": 2,
   "polymarket_events": 7,
-  "polymarket_references": 1,
+  "polymarket_references": 2,
   "the_odds_api_references": 0,
   "references_total": 408,
-  "usable_refreshed": 5
+  "usable_refreshed": 6
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-29T17:46:09.707931Z",
+   "created": "2026-12-27T16:06:38.722718Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/jamaica-national-premier-league/2026/12/31/00-00/waterhouse-vs-chapelton-maroons-fc",
+   "full_slug": "/sport/football/costa-rica-primera-division/2026/12/31/02-00/c-s-cartagines-vs-deportivo-saprissa",
    "hidden": false,
-   "id": "45525559",
-   "inplay_enabled": true,
-   "modified": "2026-12-30T23:32:43.428481Z",
-   "name": "Waterhouse vs Chapelton Maroons FC",
-   "parent_id": "42638193",
+   "id": "45522740",
+   "inplay_enabled": false,
+   "modified": "2026-12-30T23:58:16.447967Z",
+   "name": "C.S. Cartaginés vs Deportivo Saprissa",
+   "parent_id": "41674440",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "WAT vs. CHA",
-   "slug": "waterhouse-vs-chapelton-maroons-fc",
+   "short_name": "CSC vs. DEP",
+   "slug": "c-s-cartagines-vs-deportivo-saprissa",
    "special_rules": "",
    "start_date": "2026-12-31",
-   "start_datetime": "2026-12-31T00:00:00Z",
+   "start_datetime": "2026-12-31T02:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "JAM",
-    "country_name": "Jamaica",
+    "capacity": 18000,
+    "city": "Costa Rica",
+    "country_code": "CRI",
+    "country_name": "Costa Rica",
+    "name": "Estadio José Rafael Fello Meza Ivankovich",
     "neutral": false
    }
   },
@@ -59,13 +62,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-27T16:06:38.879Z",
+   "created": "2026-12-20T11:24:01.663Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45522740",
+   "event_id": "45512954",
    "hidden": false,
-   "id": "188195374",
+   "id": "186898066",
    "info": {
     "reason": ""
    },
@@ -73,7 +76,7 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-27T16:06:42.312Z",
+   "modified": "2026-12-21T08:00:52.977Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -114,6 +117,7 @@
    "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
    "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
    "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
    "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
    "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
    "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
@@ -121,236 +125,216 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
-   "ASIAN_HANDICAP | Asian Handicap C.S. Cartaginés -1.5 / Deportivo Saprissa +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap C.S. Cartaginés -1.0 / Deportivo Saprissa +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap C.S. Cartaginés -0.5 / Deportivo Saprissa +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap C.S. Cartaginés +0.5 / Deportivo Saprissa -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap C.S. Cartaginés +1.0 / Deportivo Saprissa -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap C.S. Cartaginés +1.5 / Deportivo Saprissa -1.5": 1,
-   "HANDICAP_3_WAY | Handicap C.S. Cartaginés +1.0 / Deportivo Saprissa -1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap C.S. Cartaginés -0.5 / Deportivo Saprissa +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap C.S. Cartaginés +0.5 / Deportivo Saprissa -0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap C.S. Cartaginés +1.0 / Deportivo Saprissa -1.0": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap C.S. Cartaginés -2.0 / Deportivo Saprissa +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap C.S. Cartaginés -1.0 / Deportivo Saprissa +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap C.S. Cartaginés +1.0 / Deportivo Saprissa -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap C.S. Cartaginés +2.0 / Deportivo Saprissa -2.0 (3-way)": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 1,
-   "HOME_TEAM_OVER_UNDER | C.S. Cartaginés over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | C.S. Cartaginés over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | C.S. Cartaginés over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | C.S. Cartaginés over/under 3.5 goals": 1
+   "ASIAN_HANDICAP | Asian Handicap Central Coast Mariners -1.0 / Melbourne City FC +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Central Coast Mariners -0.5 / Melbourne City FC +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Central Coast Mariners +0.5 / Melbourne City FC -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Central Coast Mariners +1.0 / Melbourne City FC -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Central Coast Mariners +1.5 / Melbourne City FC -1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Central Coast Mariners +2.0 / Melbourne City FC -2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Central Coast Mariners +2.5 / Melbourne City FC -2.5": 1,
+   "HANDICAP_3_WAY | Handicap Central Coast Mariners -2.0 / Melbourne City FC +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Central Coast Mariners -1.0 / Melbourne City FC +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Central Coast Mariners +1.0 / Melbourne City FC -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Central Coast Mariners +2.0 / Melbourne City FC -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Central Coast Mariners -0.5 / Melbourne City FC +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Central Coast Mariners +0.5 / Melbourne City FC -0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Central Coast Mariners +1.0 / Melbourne City FC -1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Central Coast Mariners +1.5 / Melbourne City FC -1.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Central Coast Mariners -1.0 / Melbourne City FC +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Central Coast Mariners +1.0 / Melbourne City FC -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Central Coast Mariners +2.0 / Melbourne City FC -2.0 (3-way)": 1
   },
   "smarkets_contract": {
-   "competitor_id": 1046065,
+   "competitor_id": 200435,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-27T16:06:38.913Z",
+   "created": "2026-12-20T11:24:01.693Z",
    "display_order": 0,
    "hidden": false,
-   "id": "517333499",
+   "id": "514026036",
    "info": {},
-   "market_id": "188195374",
-   "modified": "2026-12-27T16:06:38.913Z",
-   "name": "C.S. Cartaginés",
+   "market_id": "186898066",
+   "modified": "2026-12-20T11:24:01.693Z",
+   "name": "Central Coast Mariners",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "517333499": {
+   "514026036": {
     "bids": [
      {
-      "price": 2778,
-      "quantity": 4895686
+      "price": 1887,
+      "quantity": 308200
      },
      {
-      "price": 2564,
-      "quantity": 2654700
+      "price": 1852,
+      "quantity": 16929769
+     },
+     {
+      "price": 1818,
+      "quantity": 13984800
      }
     ],
     "offers": [
      {
-      "price": 2899,
-      "quantity": 346551
+      "price": 2000,
+      "quantity": 1246835
      },
      {
-      "price": 2985,
-      "quantity": 12506314
+      "price": 2041,
+      "quantity": 8809894
      },
      {
-      "price": 3077,
-      "quantity": 2814100
+      "price": 2083,
+      "quantity": 310111
+     },
+     {
+      "price": 2128,
+      "quantity": 9073800
+     },
+     {
+      "price": 2174,
+      "quantity": 4540200
      }
     ]
    }
   },
   "matchbook_market": {
-   "live": false,
+   "live": true,
    "event-id": 35254195930300002,
    "id": 35260949954600002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-31T00:00:00.000Z",
+   "start": "2026-12-31T00:02:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
-   "in-running-flag": false,
+   "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 1032.3208400000008,
-   "back-overround": 101.97218,
-   "lay-overround": 98.95491,
+   "volume": 2042.7375400000008,
+   "back-overround": 100.69738,
+   "lay-overround": 99.00153,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 139.71434,
+       "available-amount": 46.99307,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.28,
-       "decimal-odds": 1.28,
+       "odds": 1.23,
+       "decimal-odds": 1.23,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 206.52872,
+       "available-amount": 54.61357,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.31,
-       "decimal-odds": 1.31,
+       "odds": 1.24,
+       "decimal-odds": 1.24,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T23:37:05.718Z",
+     "last-price-update-time": "2026-12-31T00:07:18.239Z",
      "event-id": 35254195930300002,
      "id": 35260949955600002,
      "market-id": 35260949954600002,
      "name": "Waterhouse",
      "status": "open",
-     "volume": 454.77556,
+     "volume": 498.63241999999997,
      "event-participant-id": 35254195933200002
     },
     {
      "prices": [
       {
-       "available-amount": 15.9953,
+       "available-amount": 3.81025,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 11.5,
-       "decimal-odds": 11.5,
+       "odds": 14.5,
+       "decimal-odds": 14.5,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.36869,
+       "available-amount": 3.81025,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 12.5,
-       "decimal-odds": 12.5,
+       "odds": 15.5,
+       "decimal-odds": 15.5,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T23:36:19.962Z",
+     "last-price-update-time": "2026-12-31T00:07:12.715Z",
      "event-id": 35254195930300002,
      "id": 35260949955801002,
      "market-id": 35260949954600002,
      "name": "Chapelton Maroons FC",
      "status": "open",
-     "volume": 254.28478,
+     "volume": 601.5699600000003,
      "event-participant-id": 35254195933701002
     },
     {
      "prices": [
       {
-       "available-amount": 12.70477,
+       "available-amount": 3.81025,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 6.6,
-       "decimal-odds": 6.6,
+       "odds": 8.0,
+       "decimal-odds": 8.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 20.7977,
+       "available-amount": 119.15919,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 7.2,
-       "decimal-odds": 7.2,
+       "odds": 8.4,
+       "decimal-odds": 8.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T23:36:07.063Z",
+     "last-price-update-time": "2026-12-31T00:07:24.004Z",
      "event-id": 35254195930300002,
      "id": 35260949956100002,
      "market-id": 35260949954600002,
      "name": "Draw",
      "status": "open",
-     "volume": 323.2605
+     "volume": 942.53516
     }
    ]
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35254195930300002,
-   "id": 35260950618500002,
+   "event-id": 35243072767600002,
+   "id": 35243074028300002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-31T00:00:00.000Z",
+   "start": "2026-12-31T02:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": -1,
+   "handicap": 1,
    "in-running-flag": false,
    "allow-live-betting": false,
-   "volume": 1839.0895199999995,
-   "back-overround": 107.44604,
-   "lay-overround": 92.88401,
+   "volume": 0.0,
+   "back-overround": 106.35747,
+   "lay-overround": 93.93938,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 149.87537,
+       "available-amount": 460.15464,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.33,
-       "decimal-odds": 1.33,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 101.61677,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.48,
-       "decimal-odds": 1.48,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-30T23:08:26.791Z",
-     "event-id": 35254195930300002,
-     "id": 35260950621600002,
-     "market-id": 35260950618500002,
-     "name": "Waterhouse -1.0",
-     "status": "open",
-     "handicap": -1,
-     "volume": 1098.9968000000006,
-     "event-participant-id": 35254195933200002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 24.19598,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 3.1,
-       "decimal-odds": 3.1,
+       "odds": 1.22,
+       "decimal-odds": 1.22,
        "side": "back",
        "exchange-type": "back-lay"
       },
@@ -358,41 +342,77 @@
        "available-amount": 50.80521,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.95,
-       "decimal-odds": 3.95,
+       "odds": 1.32,
+       "decimal-odds": 1.32,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-30T23:08:26.791Z",
-     "event-id": 35254195930300002,
-     "id": 35260950621801002,
-     "market-id": 35260950618500002,
-     "name": "Chapelton Maroons FC +1.0",
+     "last-price-update-time": "2026-12-30T22:52:07.863Z",
+     "event-id": 35243072767600002,
+     "id": 35243074030200002,
+     "market-id": 35243074028300002,
+     "name": "C.S. Cartaginés +1.0",
      "status": "open",
      "handicap": 1,
-     "volume": 740.0927199999996,
-     "event-participant-id": 35254195933701002
+     "volume": 0.0,
+     "event-participant-id": 35243072773400002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 32.64235,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 4.1,
+       "decimal-odds": 4.1,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 50.87111,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 5.5,
+       "decimal-odds": 5.5,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-30T22:52:07.863Z",
+     "event-id": 35243072767600002,
+     "id": 35243074030400002,
+     "market-id": 35243074028300002,
+     "name": "Deportivo Saprissa -1.0",
+     "status": "open",
+     "handicap": -1,
+     "volume": 0.0,
+     "event-participant-id": 35243072773701002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 30,
+   "handicap | Handicap": 28,
    "total | Total": 16,
    "total | 1st Half Total": 6,
+   "total | Away Team Total Goals": 3,
+   "total | Home Team Total Goals": 3,
    "one_x_two | Match Odds": 2,
    "both_to_score | Both Teams To Score": 2,
    "correct_score | Correct Score": 2,
-   "other | Draw No Bet": 2,
    "other | Double Chance": 2,
+   "other | Draw No Bet": 2,
    "other | Half-time Result": 2,
-   "half_time_full_time | Half Time/Full Time": 1
+   "other | Match Result and Total Goals": 2,
+   "half_time_full_time | Half Time/Full Time": 1,
+   "other | Odd or Even Total": 1,
+   "other | Match Result and Both Teams To Score": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-30T23:37:57+00:00",
+  "last_seen_utc": "2026-12-31T00:07:54+00:00",
   "last_used": 450,
   "last_remaining": 50
  },
@@ -413,6 +433,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-30T23:38:00+00:00",
+ "finished_utc": "2026-12-31T00:07:54+00:00",
  "refresh_status": "published"
 }
