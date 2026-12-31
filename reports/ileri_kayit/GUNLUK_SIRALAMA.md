@@ -17,7 +17,7 @@ MS, KG ve 2.5 pazarları Kapanış motorundan, 5.5 ve yarı pazarları Yarı mot
 | MS 1 | 1 | 18 | 18 | 3 | 11 / 15 | %73.3 | %48.0 – %89.1 | %85.4 | %42.6 | 0.2019 |
 | MS 1 | 3 | 18 | 54 | 3 | 42 / 51 | %82.4 | %69.7 – %90.4 | %81.7 | %42.6 | 0.1373 |
 | MS 1 | 5 | 18 | 90 | 4 | 65 / 86 | %75.6 | %65.5 – %83.4 | %78.0 | %42.6 | 0.1711 |
-| MS 1 | 10 | 18 | 180 | 14 | 113 / 166 | %68.1 | %60.6 – %74.7 | %71.5 | %42.6 | 0.1876 |
+| MS 1 | 10 | 18 | 180 | 13 | 113 / 167 | %67.7 | %60.2 – %74.3 | %71.4 | %42.6 | 0.1879 |
 | MS X | 1 | 18 | 18 | 3 | 6 / 15 | %40.0 | %19.8 – %64.3 | %35.0 | %25.0 | 0.2434 |
 | MS X | 3 | 18 | 54 | 4 | 19 / 50 | %38.0 | %25.9 – %51.8 | %33.8 | %25.0 | 0.2384 |
 | MS X | 5 | 18 | 90 | 7 | 29 / 83 | %34.9 | %25.6 – %45.7 | %33.0 | %25.0 | 0.2273 |
@@ -53,7 +53,7 @@ MS, KG ve 2.5 pazarları Kapanış motorundan, 5.5 ve yarı pazarları Yarı mot
 | İY 1 | 1 | 18 | 18 | 3 | 10 / 15 | %66.7 | %41.7 – %84.8 | %66.9 | %33.3 | 0.2244 |
 | İY 1 | 3 | 18 | 54 | 3 | 35 / 51 | %68.6 | %55.0 – %79.7 | %62.3 | %33.3 | 0.2264 |
 | İY 1 | 5 | 18 | 90 | 6 | 54 / 84 | %64.3 | %53.6 – %73.7 | %59.2 | %33.3 | 0.2245 |
-| İY 1 | 10 | 18 | 180 | 15 | 89 / 165 | %53.9 | %46.3 – %61.4 | %53.9 | %33.3 | 0.2276 |
+| İY 1 | 10 | 18 | 180 | 14 | 89 / 166 | %53.6 | %46.0 – %61.0 | %53.8 | %33.3 | 0.2270 |
 | İY X | 1 | 18 | 18 | 0 | 12 / 18 | %66.7 | %43.7 – %83.7 | %50.6 | %39.2 | 0.2347 |
 | İY X | 3 | 18 | 54 | 5 | 33 / 49 | %67.3 | %53.4 – %78.8 | %49.4 | %39.2 | 0.2456 |
 | İY X | 5 | 18 | 90 | 10 | 50 / 80 | %62.5 | %51.5 – %72.3 | %48.5 | %39.2 | 0.2447 |
@@ -93,7 +93,7 @@ MS, KG ve 2.5 pazarları Kapanış motorundan, 5.5 ve yarı pazarları Yarı mot
 | İY/MS 1/1 | 1 | 18 | 18 | 3 | 10 / 15 | %66.7 | %41.7 – %84.8 | %64.1 | %24.4 | 0.2268 |
 | İY/MS 1/1 | 3 | 18 | 54 | 3 | 34 / 51 | %66.7 | %53.0 – %78.0 | %59.0 | %24.4 | 0.2345 |
 | İY/MS 1/1 | 5 | 18 | 90 | 4 | 50 / 86 | %58.1 | %47.6 – %68.0 | %55.1 | %24.4 | 0.2335 |
-| İY/MS 1/1 | 10 | 18 | 180 | 15 | 77 / 165 | %46.7 | %39.2 – %54.3 | %49.1 | %24.4 | 0.2225 |
+| İY/MS 1/1 | 10 | 18 | 180 | 14 | 77 / 166 | %46.4 | %39.0 – %54.0 | %49.0 | %24.4 | 0.2217 |
 | İY/MS 1/0 | 1 | 18 | 18 | 2 | 2 / 16 | %12.5 | %3.5 – %36.0 | %6.3 | %5.8 | 0.1130 |
 | İY/MS 1/0 | 3 | 18 | 54 | 5 | 2 / 49 | %4.1 | %1.1 – %13.7 | %6.2 | %5.8 | 0.0395 |
 | İY/MS 1/0 | 5 | 18 | 90 | 8 | 2 / 82 | %2.4 | %0.7 – %8.5 | %6.2 | %5.8 | 0.0251 |
@@ -105,7 +105,7 @@ MS, KG ve 2.5 pazarları Kapanış motorundan, 5.5 ve yarı pazarları Yarı mot
 | İY/MS 0/1 | 1 | 18 | 18 | 2 | 0 / 16 | %0.0 | %0.0 – %19.4 | %21.7 | %15.6 | 0.0471 |
 | İY/MS 0/1 | 3 | 18 | 54 | 3 | 7 / 51 | %13.7 | %6.8 – %25.7 | %21.0 | %15.6 | 0.1240 |
 | İY/MS 0/1 | 5 | 18 | 90 | 7 | 16 / 83 | %19.3 | %12.2 – %29.0 | %20.4 | %15.6 | 0.1569 |
-| İY/MS 0/1 | 10 | 18 | 180 | 15 | 30 / 165 | %18.2 | %13.0 – %24.8 | %19.5 | %15.6 | 0.1489 |
+| İY/MS 0/1 | 10 | 18 | 180 | 14 | 30 / 166 | %18.1 | %13.0 – %24.6 | %19.5 | %15.6 | 0.1482 |
 | İY/MS 0/0 | 1 | 18 | 18 | 0 | 5 / 18 | %27.8 | %12.5 – %50.9 | %23.7 | %13.7 | 0.1991 |
 | İY/MS 0/0 | 3 | 18 | 54 | 6 | 12 / 48 | %25.0 | %14.9 – %38.8 | %22.7 | %13.7 | 0.1869 |
 | İY/MS 0/0 | 5 | 18 | 90 | 10 | 20 / 80 | %25.0 | %16.8 – %35.5 | %21.9 | %13.7 | 0.1874 |
@@ -117,7 +117,7 @@ MS, KG ve 2.5 pazarları Kapanış motorundan, 5.5 ve yarı pazarları Yarı mot
 | İY/MS 2/1 | 1 | 18 | 18 | 2 | 0 / 16 | %0.0 | %0.0 – %19.4 | %4.4 | %2.6 | 0.0020 |
 | İY/MS 2/1 | 3 | 18 | 54 | 9 | 1 / 45 | %2.2 | %0.4 – %11.6 | %4.3 | %2.6 | 0.0221 |
 | İY/MS 2/1 | 5 | 18 | 90 | 11 | 1 / 79 | %1.3 | %0.2 – %6.8 | %4.2 | %2.6 | 0.0133 |
-| İY/MS 2/1 | 10 | 18 | 180 | 18 | 6 / 162 | %3.7 | %1.7 – %7.8 | %3.9 | %2.6 | 0.0357 |
+| İY/MS 2/1 | 10 | 18 | 180 | 17 | 6 / 163 | %3.7 | %1.7 – %7.8 | %3.9 | %2.6 | 0.0355 |
 | İY/MS 2/0 | 1 | 18 | 18 | 2 | 1 / 16 | %6.2 | %1.1 – %28.3 | %6.1 | %5.6 | 0.0582 |
 | İY/MS 2/0 | 3 | 18 | 54 | 5 | 4 / 49 | %8.2 | %3.2 – %19.2 | %6.0 | %5.6 | 0.0751 |
 | İY/MS 2/0 | 5 | 18 | 90 | 7 | 4 / 83 | %4.8 | %1.9 – %11.7 | %6.0 | %5.6 | 0.0458 |
@@ -131,7 +131,7 @@ MS, KG ve 2.5 pazarları Kapanış motorundan, 5.5 ve yarı pazarları Yarı mot
 
 Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç durumu göstermez. Saatler TSİ, maç kimliğindeki tarih ve saat UTC olabilir.
 
-<details><summary>MS 1 • 24 aday</summary>
+<details><summary>MS 1 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -142,13 +142,13 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 5 | 202612301600-al-faisaly-sc-al-salt-sc | 30.12 08.37 | 19.00 | %65.8 | Tutmadı |
 | 6 | 202612301255-shabab-al-ahli-dubai-fc-al-ittihad-kalba | 30.12 08.37 | 15.55 | %62.5 | Tutmadı |
 | 7 | 202612301230-kahraba-ismailia-el-seka-elhadeed | 30.12 07.37 | 15.30 | %60.6 | Tuttu |
-| 8 | 202612301230-team-fc-dayrout | 30.12 07.37 | 15.30 | %56.4 | Eksik |
-| 9 | 202612301230-pharco-fc-la-viena-fc | 30.12 07.37 | 15.30 | %52.7 | Tuttu |
-| 10 | 202612301230-maleyet-kafr-el-zayiat-ismaily | 30.12 07.37 | 15.30 | %49.5 | Tuttu |
+| 8 | 202612301230-pharco-fc-la-viena-fc | 30.12 07.37 | 15.30 | %52.7 | Tuttu |
+| 9 | 202612301230-maleyet-kafr-el-zayiat-ismaily | 30.12 07.37 | 15.30 | %49.5 | Tuttu |
+| 10 | 202612301230-baladeyet-al-mahalla-proxy-work-club | 30.12 07.37 | 15.30 | %47.6 | Tutmadı |
 
 </details>
 
-<details><summary>MS X • 24 aday</summary>
+<details><summary>MS X • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -165,7 +165,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>MS 2 • 24 aday</summary>
+<details><summary>MS 2 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -272,7 +272,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY 1 • 24 aday</summary>
+<details><summary>İY 1 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -283,13 +283,13 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 5 | 202612301600-al-faisaly-sc-al-salt-sc | 30.12 08.37 | 19.00 | %46.8 | Tutmadı |
 | 6 | 202612301255-shabab-al-ahli-dubai-fc-al-ittihad-kalba | 30.12 08.37 | 15.55 | %45.8 | Tutmadı |
 | 7 | 202612301230-kahraba-ismailia-el-seka-elhadeed | 30.12 07.37 | 15.30 | %42.5 | Tuttu |
-| 8 | 202612301230-team-fc-dayrout | 30.12 07.37 | 15.30 | %39.8 | Eksik |
-| 9 | 202612301230-pharco-fc-la-viena-fc | 30.12 07.37 | 15.30 | %36.7 | Tutmadı |
-| 10 | 202612301230-maleyet-kafr-el-zayiat-ismaily | 30.12 07.37 | 15.30 | %34.3 | Tutmadı |
+| 8 | 202612301230-pharco-fc-la-viena-fc | 30.12 07.37 | 15.30 | %36.7 | Tutmadı |
+| 9 | 202612301230-maleyet-kafr-el-zayiat-ismaily | 30.12 07.37 | 15.30 | %34.3 | Tutmadı |
+| 10 | 202612301230-baladeyet-al-mahalla-proxy-work-club | 30.12 07.37 | 15.30 | %34.2 | Tutmadı |
 
 </details>
 
-<details><summary>İY X • 24 aday</summary>
+<details><summary>İY X • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -302,11 +302,11 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 7 | 202612301600-wydad-sportif-temara-raja-club-athletic | 30.12 08.37 | 19.00 | %46.2 | Eksik |
 | 8 | 202612301600-widad-temara-raja-casablanca | 30.12 08.37 | 19.00 | %46.0 | Tutmadı |
 | 9 | 202612301230-delta-united-al-nasr-egypt | 30.12 07.37 | 15.30 | %45.7 | Eksik |
-| 10 | 202612301230-team-fc-dayrout | 30.12 07.37 | 15.30 | %45.2 | Eksik |
+| 10 | 202612301240-dhamk-al-jabalain | 30.12 08.37 | 15.40 | %44.9 | Eksik |
 
 </details>
 
-<details><summary>İY 2 • 24 aday</summary>
+<details><summary>İY 2 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -428,7 +428,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY/MS 1/1 • 24 aday</summary>
+<details><summary>İY/MS 1/1 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -439,13 +439,13 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 5 | 202612301600-al-faisaly-sc-al-salt-sc | 30.12 08.37 | 19.00 | %41.8 | Tutmadı |
 | 6 | 202612301255-shabab-al-ahli-dubai-fc-al-ittihad-kalba | 30.12 08.37 | 15.55 | %39.8 | Tutmadı |
 | 7 | 202612301230-kahraba-ismailia-el-seka-elhadeed | 30.12 07.37 | 15.30 | %37.2 | Tuttu |
-| 8 | 202612301230-team-fc-dayrout | 30.12 07.37 | 15.30 | %34.0 | Eksik |
-| 9 | 202612301230-pharco-fc-la-viena-fc | 30.12 07.37 | 15.30 | %30.9 | Tutmadı |
-| 10 | 202612301230-maleyet-kafr-el-zayiat-ismaily | 30.12 07.37 | 15.30 | %28.5 | Tutmadı |
+| 8 | 202612301230-pharco-fc-la-viena-fc | 30.12 07.37 | 15.30 | %30.9 | Tutmadı |
+| 9 | 202612301230-maleyet-kafr-el-zayiat-ismaily | 30.12 07.37 | 15.30 | %28.5 | Tutmadı |
+| 10 | 202612301230-baladeyet-al-mahalla-proxy-work-club | 30.12 07.37 | 15.30 | %27.6 | Tutmadı |
 
 </details>
 
-<details><summary>İY/MS 1/0 • 24 aday</summary>
+<details><summary>İY/MS 1/0 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -462,7 +462,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY/MS 1/2 • 24 aday</summary>
+<details><summary>İY/MS 1/2 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -479,7 +479,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY/MS 0/1 • 24 aday</summary>
+<details><summary>İY/MS 0/1 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -488,15 +488,15 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612301100-buriram-united-bg-pathum-united | 30.12 06.36 | 14.00 | %20.5 | Tutmadı |
 | 4 | 202612301215-kuching-city-pulau-pinang | 30.12 07.37 | 15.15 | %20.2 | Tutmadı |
 | 5 | 202612301545-al-jazira-baniyas-club | 30.12 08.37 | 18.45 | %20.1 | Tutmadı |
-| 6 | 202612301230-team-fc-dayrout | 30.12 07.37 | 15.30 | %19.8 | Eksik |
-| 7 | 202612301255-al-wahda-fc-hatta-sc | 30.12 08.37 | 15.55 | %19.8 | Tutmadı |
-| 8 | 202612301230-pharco-fc-la-viena-fc | 30.12 07.37 | 15.30 | %19.5 | Tutmadı |
-| 9 | 202612301255-shabab-al-ahli-dubai-fc-al-ittihad-kalba | 30.12 08.37 | 15.55 | %19.1 | Tutmadı |
-| 10 | 202612301230-maleyet-kafr-el-zayiat-ismaily | 30.12 07.37 | 15.30 | %19.0 | Tuttu |
+| 6 | 202612301255-al-wahda-fc-hatta-sc | 30.12 08.37 | 15.55 | %19.8 | Tutmadı |
+| 7 | 202612301230-pharco-fc-la-viena-fc | 30.12 07.37 | 15.30 | %19.5 | Tutmadı |
+| 8 | 202612301255-shabab-al-ahli-dubai-fc-al-ittihad-kalba | 30.12 08.37 | 15.55 | %19.1 | Tutmadı |
+| 9 | 202612301230-maleyet-kafr-el-zayiat-ismaily | 30.12 07.37 | 15.30 | %19.0 | Tuttu |
+| 10 | 202612301230-baladeyet-al-mahalla-proxy-work-club | 30.12 07.37 | 15.30 | %17.7 | Tutmadı |
 
 </details>
 
-<details><summary>İY/MS 0/0 • 24 aday</summary>
+<details><summary>İY/MS 0/0 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -509,11 +509,11 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 7 | 202612301600-wydad-sportif-temara-raja-club-athletic | 30.12 08.37 | 19.00 | %19.3 | Eksik |
 | 8 | 202612301600-widad-temara-raja-casablanca | 30.12 08.37 | 19.00 | %18.9 | Tutmadı |
 | 9 | 202612301230-delta-united-al-nasr-egypt | 30.12 07.37 | 15.30 | %18.6 | Eksik |
-| 10 | 202612301230-team-fc-dayrout | 30.12 07.37 | 15.30 | %18.5 | Eksik |
+| 10 | 202612301240-dhamk-al-jabalain | 30.12 08.37 | 15.40 | %18.4 | Eksik |
 
 </details>
 
-<details><summary>İY/MS 0/2 • 24 aday</summary>
+<details><summary>İY/MS 0/2 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -530,7 +530,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY/MS 2/1 • 24 aday</summary>
+<details><summary>İY/MS 2/1 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -543,11 +543,11 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 7 | 202612301600-al-faisaly-sc-al-salt-sc | 30.12 08.37 | 19.00 | %3.0 | Tutmadı |
 | 8 | 202612301220-al-saqer-fc-hajer-club | 30.12 07.37 | 15.20 | %2.7 | Tutmadı |
 | 9 | 202612301230-kahraba-ismailia-el-seka-elhadeed | 30.12 07.37 | 15.30 | %2.7 | Tutmadı |
-| 10 | 202612301230-team-fc-dayrout | 30.12 07.37 | 15.30 | %2.6 | Eksik |
+| 10 | 202612301230-baladeyet-al-mahalla-proxy-work-club | 30.12 07.37 | 15.30 | %2.3 | Tutmadı |
 
 </details>
 
-<details><summary>İY/MS 2/0 • 24 aday</summary>
+<details><summary>İY/MS 2/0 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
@@ -564,7 +564,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 </details>
 
-<details><summary>İY/MS 2/2 • 24 aday</summary>
+<details><summary>İY/MS 2/2 • 23 aday</summary>
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
