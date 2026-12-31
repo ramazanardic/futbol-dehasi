@@ -11,6 +11,6 @@ Satırlar motorun o Nesine kaydındaki beklenen değerine (EV) göre ayrılır. 
 | İY 0.5 | EV ≤ 0 | 1024 | 512 | −%19.72 ±0.16 | %0.0 |
 | İY 1.5 | EV ≤ 0 | 1264 | 632 | −%19.21 ±0.14 | %0.1 |
 | İY 2.5 | EV ≤ 0 | 144 | 72 | −%19.60 ±0.49 | %0.0 |
-| İY KG | EV ≤ 0 | 256 | 128 | −%18.48 ±0.30 | %0.0 |
+| İY KG | EV ≤ 0 | 256 | 128 | −%18.49 ±0.30 | %0.0 |
 
 > Az maçlı satırlarda ortalama çok oynaktır; ± aralığı sıfırı içeriyorsa fark kanıt değildir.
