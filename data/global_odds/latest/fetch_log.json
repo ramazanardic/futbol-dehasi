@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-31T16:24:22+00:00",
+ "started_utc": "2026-12-31T16:54:22+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 4,
   "smarkets_markets": 364,
   "smarkets_contracts": 452,
-  "smarkets_markets_illiquid": 93,
+  "smarkets_markets_illiquid": 90,
   "smarkets_references": 4,
   "smarkets_references_ah": 1,
-  "matchbook_events": 146,
+  "matchbook_events": 147,
   "matchbook_references": 5,
   "matchbook_references_ah": 5,
-  "polymarket_events": 12,
+  "polymarket_events": 11,
   "polymarket_references": 1,
-  "the_odds_api_references": 1,
+  "the_odds_api_references": 0,
   "references_total": 474,
-  "usable_refreshed": 11
+  "usable_refreshed": 10
  },
  "samples": {
   "smarkets_event": {
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45518912",
    "inplay_enabled": true,
-   "modified": "2026-12-31T16:24:01.780257Z",
+   "modified": "2026-12-31T16:46:05.976572Z",
    "name": "Al-Ittihad Jeddah vs Al-Taawoun Buraidah",
    "parent_id": "25349331",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -165,114 +165,147 @@
    "515917593": {
     "bids": [
      {
-      "price": 6623,
-      "quantity": 645339
+      "price": 6536,
+      "quantity": 5955417
      },
      {
-      "price": 6579,
-      "quantity": 240309
+      "price": 6494,
+      "quantity": 3470891
+     },
+     {
+      "price": 6369,
+      "quantity": 7219800
      },
      {
       "price": 6329,
-      "quantity": 8219900
-     },
-     {
-      "price": 6289,
-      "quantity": 1331955
+      "quantity": 1337532
      }
     ],
     "offers": [
      {
-      "price": 6711,
-      "quantity": 1560568
+      "price": 6579,
+      "quantity": 122862
      },
      {
-      "price": 6757,
-      "quantity": 21980665
+      "price": 6623,
+      "quantity": 30474662
      },
      {
-      "price": 6944,
-      "quantity": 1487975
+      "price": 6667,
+      "quantity": 3000300
+     },
+     {
+      "price": 6897,
+      "quantity": 9657400
      }
     ]
    }
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35259773083700002,
-   "id": 35260688444100002,
+   "event-id": 35216883111700002,
+   "id": 35216883117600002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-31T14:33:00.000Z",
+   "start": "2026-12-31T15:12:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 8576.5742,
+   "volume": 11265.35085,
+   "back-overround": 101.24859,
+   "lay-overround": 98.68122,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 14.65281,
+       "available-amount": 5.49481,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 100.0,
-       "decimal-odds": 100.0,
+       "odds": 30.0,
+       "decimal-odds": 30.0,
        "side": "back",
        "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-31T16:24:12.003Z",
-     "event-id": 35259773083700002,
-     "id": 35260688444701002,
-     "market-id": 35260688444100002,
-     "name": "Ammanford AFC",
-     "status": "open",
-     "volume": 2373.77956,
-     "event-participant-id": 35259773088500002
-    },
-    {
-     "prices": [
+      },
       {
-       "available-amount": 384.6362,
+       "available-amount": 22.8767,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 1.01,
-       "decimal-odds": 1.01,
+       "odds": 36.0,
+       "decimal-odds": 36.0,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T16:24:22.384Z",
-     "event-id": 35259773083700002,
-     "id": 35260688445001002,
-     "market-id": 35260688444100002,
-     "name": "Trefelin",
+     "last-price-update-time": "2026-12-31T16:54:24.106Z",
+     "event-id": 35216883111700002,
+     "id": 35216883118400002,
+     "market-id": 35216883117600002,
+     "name": "Al-Kholood Club",
      "status": "open",
-     "volume": 2558.57608,
-     "event-participant-id": 35259773088800002
+     "volume": 3749.95761,
+     "event-participant-id": 35216883116600002
     },
     {
      "prices": [
       {
-       "available-amount": 29.30561,
+       "available-amount": 5.49481,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 10.0,
-       "decimal-odds": 10.0,
+       "odds": 1.33,
+       "decimal-odds": 1.33,
        "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 304.04576,
+       "currency": "CAD",
+       "odds-type": "DECIMAL",
+       "odds": 1.34,
+       "decimal-odds": 1.34,
+       "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T16:23:55.347Z",
-     "event-id": 35259773083700002,
-     "id": 35260688445400002,
-     "market-id": 35260688444100002,
+     "last-price-update-time": "2026-12-31T16:54:23.381Z",
+     "event-id": 35216883111700002,
+     "id": 35216883118601002,
+     "market-id": 35216883117600002,
+     "name": "Al-Hazem Saudi Club",
+     "status": "open",
+     "volume": 6925.72359,
+     "event-participant-id": 35216883116901002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 355.33058,
+       "currency": "CAD",
+       "odds-type": "DECIMAL",
+       "odds": 4.4,
+       "decimal-odds": 4.4,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 135.44689,
+       "currency": "CAD",
+       "odds-type": "DECIMAL",
+       "odds": 4.7,
+       "decimal-odds": 4.7,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-31T16:54:23.297Z",
+     "event-id": 35216883111700002,
+     "id": 35216883118900002,
+     "market-id": 35216883117600002,
      "name": "Draw",
      "status": "open",
-     "volume": 3644.21856
+     "volume": 589.66965
     }
    ]
   },
@@ -291,13 +324,13 @@
    "allow-live-betting": false,
    "volume": 0.0,
    "back-overround": 106.48491,
-   "lay-overround": 93.75,
+   "lay-overround": 93.27651,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 1254.77484,
+       "available-amount": 655.1087,
        "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 1.18,
@@ -306,7 +339,7 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 135.36998,
+       "available-amount": 237.77475,
        "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 1.28,
@@ -315,7 +348,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T16:23:29.782Z",
+     "last-price-update-time": "2026-12-31T16:41:07.723Z",
      "event-id": 35217661716800002,
      "id": 35217662782000002,
      "market-id": 35217662780000002,
@@ -328,7 +361,7 @@
     {
      "prices": [
       {
-       "available-amount": 37.60277,
+       "available-amount": 33.02376,
        "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 4.6,
@@ -337,16 +370,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 135.39193,
+       "available-amount": 191.18361,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 6.4,
-       "decimal-odds": 6.4,
+       "odds": 6.6,
+       "decimal-odds": 6.6,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T16:23:29.782Z",
+     "last-price-update-time": "2026-12-31T16:41:07.723Z",
      "event-id": 35217661716800002,
      "id": 35217662782400002,
      "market-id": 35217662780000002,
@@ -374,19 +407,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-31T16:24:47+00:00",
+  "last_seen_utc": "2026-12-31T16:54:47+00:00",
   "last_used": 458,
   "last_remaining": 42
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 2,
-  "allowance": 38,
+  "credits_spent": 0,
+  "allowance": 37,
   "remaining": 42,
   "markets": "h2h,totals",
-  "leagues_due": 1,
-  "leagues_priced": 1,
-  "matches_priced": 1,
+  "leagues_due": 0,
+  "leagues_priced": 0,
+  "matches_priced": 0,
   "window_min": [
    2.0,
    45.0
@@ -395,6 +428,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-31T16:24:47+00:00",
+ "finished_utc": "2026-12-31T16:54:47+00:00",
  "refresh_status": "published"
 }
