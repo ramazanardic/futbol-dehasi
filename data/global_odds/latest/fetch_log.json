@@ -1,50 +1,50 @@
 {
- "started_utc": "2026-12-31T10:38:45+00:00",
+ "started_utc": "2026-12-31T11:08:46+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 15,
-  "smarkets_markets": 1140,
-  "smarkets_contracts": 1475,
-  "smarkets_markets_illiquid": 287,
-  "smarkets_references": 13,
-  "smarkets_references_ah": 3,
+  "smarkets_events": 14,
+  "smarkets_markets": 1049,
+  "smarkets_contracts": 1362,
+  "smarkets_markets_illiquid": 260,
+  "smarkets_references": 12,
+  "smarkets_references_ah": 4,
   "matchbook_events": 149,
-  "matchbook_references": 12,
+  "matchbook_references": 11,
   "matchbook_references_ah": 11,
   "polymarket_events": 20,
-  "polymarket_references": 4,
+  "polymarket_references": 3,
   "the_odds_api_references": 0,
   "references_total": 473,
-  "usable_refreshed": 29
+  "usable_refreshed": 26
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-27T11:00:05.888174Z",
-   "description": null,
+   "created": "2026-12-29T12:00:02.655541Z",
+   "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/portugal-cup/2026/12/31/11-00/felgueiras-1932-vs-club-football-estrela",
+   "full_slug": "/sport/football/jordan-premier-league/2026/12/31/12-00/doqarah-fc-vs-al-ramtha",
    "hidden": false,
-   "id": "45522544",
+   "id": "45525343",
    "inplay_enabled": true,
-   "modified": "2026-12-31T10:29:55.240743Z",
-   "name": "Felgueiras 1932 vs Estrela Amadora",
-   "parent_id": "28961607",
+   "modified": "2026-12-31T09:36:52.255868Z",
+   "name": "Doqarah FC vs Al-Ramtha",
+   "parent_id": "45469198",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "FEL vs. CLU",
-   "slug": "felgueiras-1932-vs-club-football-estrela",
-   "special_rules": null,
+   "short_name": "DOQ vs. ALR",
+   "slug": "doqarah-fc-vs-al-ramtha",
+   "special_rules": "",
    "start_date": "2026-12-31",
-   "start_datetime": "2026-12-31T11:00:00Z",
+   "start_datetime": "2026-12-31T12:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "PRT",
-    "country_name": "Portugal",
+    "country_code": "JOR",
+    "country_name": "Jordan",
     "neutral": false
    }
   },
@@ -80,51 +80,51 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 15,
-   "CORRECT_SCORE | Correct score": 15,
-   "BTTS | Both teams to score": 15,
-   "OVER_UNDER | Over/under 0.5": 15,
-   "OVER_UNDER | Over/under 1.5": 15,
-   "OVER_UNDER | Over/under 2.5": 15,
-   "OVER_UNDER | Over/under 3.5": 15,
-   "OVER_UNDER | Over/under 4.5": 15,
-   "OVER_UNDER | Over/under 5.5": 15,
-   "OVER_UNDER | Over/under 6.5": 15,
-   "WINNER_AND_BTTS | Winner and both teams to score": 15,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 15,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 15,
-   "DOUBLE_CHANCE | Double chance": 15,
-   "WINNER_DNB | Draw No Bet": 15,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 14,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 14,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 14,
-   "SCORE_RANGE | Goal range": 14,
-   "EXACT_GOALS | Exact goals": 14,
-   "ODD_EVEN | Odd or even score": 14,
-   "HALF_FULL | Half-time/full-time": 11,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 11,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 11,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 11,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 11,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 11,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 11,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 11,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 11,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 11,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 11,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 11,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 11,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 11,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 11,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 11,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 11,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 11,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 11,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 11,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 11,
+   "WINNER_3_WAY | Full-time result": 14,
+   "CORRECT_SCORE | Correct score": 14,
+   "BTTS | Both teams to score": 14,
+   "OVER_UNDER | Over/under 0.5": 14,
+   "OVER_UNDER | Over/under 1.5": 14,
+   "OVER_UNDER | Over/under 2.5": 14,
+   "OVER_UNDER | Over/under 3.5": 14,
+   "OVER_UNDER | Over/under 4.5": 14,
+   "OVER_UNDER | Over/under 5.5": 14,
+   "OVER_UNDER | Over/under 6.5": 14,
+   "WINNER_AND_BTTS | Winner and both teams to score": 14,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 14,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 14,
+   "DOUBLE_CHANCE | Double chance": 14,
+   "WINNER_DNB | Draw No Bet": 14,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 13,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 13,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 13,
+   "SCORE_RANGE | Goal range": 13,
+   "EXACT_GOALS | Exact goals": 13,
+   "ODD_EVEN | Odd or even score": 13,
+   "HALF_FULL | Half-time/full-time": 10,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 10,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 10,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 10,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 10,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 10,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 10,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 10,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 10,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 10,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 10,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 10,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 10,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 10,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 10,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 10,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 10,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 10,
    "CORNERS_WINNER_THREE_WAY | Most corners": 3,
-   "TO_QUALIFY | To qualify": 3,
-   "METHOD_OF_QUALIFICATION | Method of qualification": 3,
+   "TO_QUALIFY | To qualify": 2,
+   "METHOD_OF_QUALIFICATION | Method of qualification": 2,
    "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -2.0 / Al-Fayha FC +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -1.5 / Al-Fayha FC +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -1.0 / Al-Fayha FC +1.0": 1,
@@ -163,7 +163,11 @@
     "bids": [
      {
       "price": 4950,
-      "quantity": 750706
+      "quantity": 451076
+     },
+     {
+      "price": 4902,
+      "quantity": 729869
      },
      {
       "price": 4854,
@@ -174,36 +178,36 @@
       "quantity": 2102745
      },
      {
-      "price": 4673,
-      "quantity": 7265400
+      "price": 4630,
+      "quantity": 7330300
      }
     ],
     "offers": [
      {
-      "price": 5000,
-      "quantity": 4573644
+      "price": 5025,
+      "quantity": 3605540
      },
      {
       "price": 5051,
-      "quantity": 495007
+      "quantity": 668841
      },
      {
-      "price": 5102,
-      "quantity": 2041650
+      "price": 5076,
+      "quantity": 2030869
      },
      {
       "price": 5181,
-      "quantity": 166316
+      "quantity": 71364
      },
      {
       "price": 5208,
-      "quantity": 276066
+      "quantity": 152310
      }
     ]
    }
   },
   "matchbook_market": {
-   "live": false,
+   "live": true,
    "event-id": 35258513623200002,
    "id": 35265278957500002,
    "name": "Match Odds",
@@ -212,204 +216,204 @@
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
-   "in-running-flag": false,
+   "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 615.30106,
-   "back-overround": 100.88592,
-   "lay-overround": 98.93824,
+   "volume": 2359.501880000001,
+   "back-overround": 100.35755,
+   "lay-overround": 98.60198,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 19.08189,
+       "available-amount": 43.7838,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.45,
-       "decimal-odds": 3.45,
+       "odds": 2.98,
+       "decimal-odds": 2.98,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.54425,
+       "available-amount": 54.68206,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.55,
-       "decimal-odds": 3.55,
+       "odds": 3.05,
+       "decimal-odds": 3.05,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T10:38:44.261Z",
+     "last-price-update-time": "2026-12-31T11:08:47.523Z",
      "event-id": 35258513623200002,
      "id": 35265278958401002,
      "market-id": 35265278957500002,
      "name": "Felgueiras 1932",
      "status": "open",
-     "volume": 266.6540499999999,
+     "volume": 464.1220799999999,
      "event-participant-id": 35258513626900002
     },
     {
      "prices": [
       {
-       "available-amount": 36.89166,
+       "available-amount": 3.81503,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.46,
-       "decimal-odds": 2.46,
+       "odds": 2.94,
+       "decimal-odds": 2.94,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 12.72126,
+       "available-amount": 105.34562,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.5,
-       "decimal-odds": 2.5,
+       "odds": 2.98,
+       "decimal-odds": 2.98,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T10:38:44.371Z",
+     "last-price-update-time": "2026-12-31T11:08:49.003Z",
      "event-id": 35258513623200002,
      "id": 35265278958900002,
      "market-id": 35265278957500002,
      "name": "Club Football Estrela",
      "status": "open",
-     "volume": 244.30552,
+     "volume": 370.70396,
      "event-participant-id": 35258513627300002
     },
     {
      "prices": [
       {
-       "available-amount": 3.81638,
+       "available-amount": 5.0867,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.2,
-       "decimal-odds": 3.2,
+       "odds": 3.05,
+       "decimal-odds": 3.05,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 19.08189,
+       "available-amount": 52.1387,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.25,
-       "decimal-odds": 3.25,
+       "odds": 3.1,
+       "decimal-odds": 3.1,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T10:38:46.272Z",
+     "last-price-update-time": "2026-12-31T11:08:47.736Z",
      "event-id": 35258513623200002,
      "id": 35265278959101002,
      "market-id": 35265278957500002,
      "name": "Draw",
      "status": "open",
-     "volume": 104.34149
+     "volume": 1524.6758400000006
     }
    ]
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35258513623200002,
-   "id": 35265281994200002,
+   "event-id": 35258873173200002,
+   "id": 35265036143800002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-31T11:00:00.000Z",
+   "start": "2026-12-31T12:00:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": -0.5,
+   "asian-handicap": "+1.5/2.0",
    "in-running-flag": false,
-   "allow-live-betting": true,
+   "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 101.35422,
-   "lay-overround": 98.69975,
+   "back-overround": 105.64103,
+   "lay-overround": 94.07407,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 16.3341,
+       "available-amount": 407.0804,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.4,
-       "decimal-odds": 3.4,
+       "odds": 1.25,
+       "decimal-odds": 1.25,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 9.89714,
+       "available-amount": 101.58058,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.6,
-       "decimal-odds": 3.6,
+       "odds": 1.35,
+       "decimal-odds": 1.35,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T10:38:38.046Z",
-     "event-id": 35258513623200002,
-     "id": 35265281995001002,
-     "market-id": 35265281994200002,
-     "name": "Felgueiras 1932 -0.5",
+     "last-price-update-time": "2026-12-31T10:19:06.128Z",
+     "event-id": 35258873173200002,
+     "id": 35265036145901002,
+     "market-id": 35265036143800002,
+     "name": "Doqarah FC (+1.5/2.0)",
      "status": "open",
-     "handicap": -0.5,
+     "asian-handicap": "+1.5/2.0",
      "volume": 0.0,
-     "event-participant-id": 35258513626900002
+     "event-participant-id": 35258873176800002
     },
     {
      "prices": [
       {
-       "available-amount": 2.54425,
+       "available-amount": 17.51192,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.39,
-       "decimal-odds": 1.39,
+       "odds": 3.9,
+       "decimal-odds": 3.9,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 30.53103,
+       "available-amount": 101.7701,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.41,
-       "decimal-odds": 1.41,
+       "odds": 5.0,
+       "decimal-odds": 5.0,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T10:38:38.046Z",
-     "event-id": 35258513623200002,
-     "id": 35265281995301002,
-     "market-id": 35265281994200002,
-     "name": "Club Football Estrela +0.5",
+     "last-price-update-time": "2026-12-31T10:19:06.128Z",
+     "event-id": 35258873173200002,
+     "id": 35265036146200002,
+     "market-id": 35265036143800002,
+     "name": "Al-Ramtha (-1.5/2.0)",
      "status": "open",
-     "handicap": 0.5,
+     "asian-handicap": "-1.5/2.0",
      "volume": 0.0,
-     "event-participant-id": 35258513627300002
+     "event-participant-id": 35258873177100002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 211,
-   "total | Total": 104,
-   "total | 1st Half Total": 39,
-   "one_x_two | Match Odds": 13,
-   "both_to_score | Both Teams To Score": 13,
-   "correct_score | Correct Score": 13,
-   "other | Draw No Bet": 13,
-   "other | Double Chance": 13,
-   "other | Half-time Result": 9,
+   "handicap | Handicap": 194,
+   "total | Total": 96,
+   "total | 1st Half Total": 36,
+   "one_x_two | Match Odds": 12,
+   "both_to_score | Both Teams To Score": 12,
+   "correct_score | Correct Score": 12,
+   "other | Draw No Bet": 12,
+   "other | Double Chance": 12,
+   "other | Half-time Result": 8,
    "other | Half Time Result": 4,
-   "to_qualify | To Qualify": 3
+   "to_qualify | To Qualify": 2
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-31T10:39:13+00:00",
+  "last_seen_utc": "2026-12-31T11:09:12+00:00",
   "last_used": 452,
   "last_remaining": 48
  },
@@ -430,6 +434,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-31T10:39:13+00:00",
+ "finished_utc": "2026-12-31T11:09:12+00:00",
  "refresh_status": "published"
 }
