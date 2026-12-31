@@ -1,50 +1,48 @@
 {
- "started_utc": "2026-12-31T13:08:46+00:00",
+ "started_utc": "2026-12-31T13:38:46+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 10,
-  "smarkets_markets": 776,
-  "smarkets_contracts": 977,
-  "smarkets_markets_illiquid": 196,
-  "smarkets_references": 7,
-  "smarkets_references_ah": 2,
+  "smarkets_events": 9,
+  "smarkets_markets": 677,
+  "smarkets_contracts": 870,
+  "smarkets_markets_illiquid": 183,
+  "smarkets_references": 5,
+  "smarkets_references_ah": 1,
   "matchbook_events": 151,
-  "matchbook_references": 8,
-  "matchbook_references_ah": 8,
-  "polymarket_events": 21,
-  "polymarket_references": 3,
+  "matchbook_references": 7,
+  "matchbook_references_ah": 7,
+  "polymarket_events": 17,
+  "polymarket_references": 2,
   "the_odds_api_references": 0,
   "references_total": 472,
-  "usable_refreshed": 18
+  "usable_refreshed": 14
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-24T13:21:59.600674Z",
-   "description": null,
-   "display_order": 10,
+   "created": "2026-12-29T17:02:21.916016Z",
+   "description": "",
+   "display_order": 30,
    "end_date": null,
-   "full_slug": "/sport/football/saudi-arabia-pro-league/2026/12/31/13-10/al-ettifaq-vs-al-fayha-fc",
+   "full_slug": "/sport/football/wales-premier-league/2026/12/31/14-30/ammanford-afc-vs-trefelin",
    "hidden": false,
-   "id": "45518776",
-   "inplay_enabled": true,
-   "modified": "2026-12-31T13:02:04.311867Z",
-   "name": "Al-Ettifaq vs Al Feiha",
-   "parent_id": "25349331",
+   "id": "45525548",
+   "inplay_enabled": false,
+   "modified": "2026-12-31T02:40:19.669413Z",
+   "name": "Ammanford AFC vs Trefelin",
+   "parent_id": "28953177",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ALE vs. ALF",
-   "slug": "al-ettifaq-vs-al-fayha-fc",
-   "special_rules": null,
+   "short_name": "AMM vs. TRE",
+   "slug": "ammanford-afc-vs-trefelin",
+   "special_rules": "",
    "start_date": "2026-12-31",
-   "start_datetime": "2026-12-31T13:10:00Z",
+   "start_datetime": "2026-12-31T14:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "SAU",
-    "country_name": "Saudi Arabia",
     "neutral": false
    }
   },
@@ -59,149 +57,149 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-24T13:21:59.722Z",
+   "created": "2026-12-24T15:21:39.026Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45518776",
+   "event_id": "45518867",
    "hidden": false,
-   "id": "187664951",
+   "id": "187675316",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-31T12:29:06.004Z",
+   "modified": "2026-12-24T15:22:01.030Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 10,
-   "CORRECT_SCORE | Correct score": 10,
-   "BTTS | Both teams to score": 10,
-   "OVER_UNDER | Over/under 0.5": 10,
-   "OVER_UNDER | Over/under 1.5": 10,
-   "OVER_UNDER | Over/under 2.5": 10,
-   "OVER_UNDER | Over/under 3.5": 10,
-   "OVER_UNDER | Over/under 4.5": 10,
-   "OVER_UNDER | Over/under 5.5": 10,
-   "OVER_UNDER | Over/under 6.5": 10,
-   "WINNER_AND_BTTS | Winner and both teams to score": 10,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 10,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 10,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 10,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 10,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 10,
-   "DOUBLE_CHANCE | Double chance": 10,
-   "SCORE_RANGE | Goal range": 10,
-   "WINNER_DNB | Draw No Bet": 10,
-   "EXACT_GOALS | Exact goals": 10,
-   "ODD_EVEN | Odd or even score": 10,
-   "HALF_FULL | Half-time/full-time": 7,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 7,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 7,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 7,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 7,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 7,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 7,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 7,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 7,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 7,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 7,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 7,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 7,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 7,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 7,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 7,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 7,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 7,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 7,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 7,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 7,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 3,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -2.5 / Al-Fayha FC +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -2.0 / Al-Fayha FC +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -1.5 / Al-Fayha FC +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -1.0 / Al-Fayha FC +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -0.5 / Al-Fayha FC +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq +0.5 / Al-Fayha FC -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq +1.0 / Al-Fayha FC -1.0": 1,
-   "HANDICAP_3_WAY | Handicap Al-Ettifaq -2.0 / Al-Fayha FC +2.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Al-Ettifaq -1.0 / Al-Fayha FC +1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Al-Ettifaq +1.0 / Al-Fayha FC -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Al-Ettifaq +2.0 / Al-Fayha FC -2.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Ettifaq -1.0 / Al-Fayha FC +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Ettifaq -0.5 / Al-Fayha FC +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Ettifaq +0.5 / Al-Fayha FC -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Ettifaq -2.0 / Al-Fayha FC +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Ettifaq -1.0 / Al-Fayha FC +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Ettifaq +1.0 / Al-Fayha FC -1.0 (3-way)": 1
+   "WINNER_3_WAY | Full-time result": 9,
+   "CORRECT_SCORE | Correct score": 9,
+   "BTTS | Both teams to score": 9,
+   "OVER_UNDER | Over/under 0.5": 9,
+   "OVER_UNDER | Over/under 1.5": 9,
+   "OVER_UNDER | Over/under 2.5": 9,
+   "OVER_UNDER | Over/under 3.5": 9,
+   "OVER_UNDER | Over/under 4.5": 9,
+   "OVER_UNDER | Over/under 5.5": 9,
+   "OVER_UNDER | Over/under 6.5": 9,
+   "WINNER_AND_BTTS | Winner and both teams to score": 9,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 9,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 9,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 9,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 9,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 9,
+   "DOUBLE_CHANCE | Double chance": 9,
+   "SCORE_RANGE | Goal range": 9,
+   "WINNER_DNB | Draw No Bet": 9,
+   "EXACT_GOALS | Exact goals": 9,
+   "ODD_EVEN | Odd or even score": 9,
+   "HALF_FULL | Half-time/full-time": 6,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 6,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 6,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 6,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 6,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 6,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 6,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 6,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 6,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 6,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 6,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 6,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 6,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 6,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 6,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 6,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 6,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 6,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 6,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 6,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 6,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 2,
+   "ASIAN_HANDICAP | Asian Handicap Al-Kholood Club -2.5 / Al-Hazem Saudi Club +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Kholood Club -2.0 / Al-Hazem Saudi Club +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Kholood Club -1.5 / Al-Hazem Saudi Club +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Kholood Club -1.0 / Al-Hazem Saudi Club +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Kholood Club -0.5 / Al-Hazem Saudi Club +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Kholood Club +0.5 / Al-Hazem Saudi Club -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Kholood Club +1.0 / Al-Hazem Saudi Club -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Al-Kholood Club +1.5 / Al-Hazem Saudi Club -1.5": 1,
+   "HANDICAP_3_WAY | Handicap Al-Kholood Club -2.0 / Al-Hazem Saudi Club +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Al-Kholood Club -1.0 / Al-Hazem Saudi Club +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Al-Kholood Club +1.0 / Al-Hazem Saudi Club -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Al-Kholood Club +2.0 / Al-Hazem Saudi Club -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Kholood Club -1.0 / Al-Hazem Saudi Club +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Kholood Club -0.5 / Al-Hazem Saudi Club +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Kholood Club +0.5 / Al-Hazem Saudi Club -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Kholood Club -2.0 / Al-Hazem Saudi Club +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Kholood Club -1.0 / Al-Hazem Saudi Club +1.0 (3-way)": 1
   },
   "smarkets_contract": {
-   "competitor_id": 201740,
+   "competitor_id": 18878608,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-24T13:21:59.751Z",
+   "created": "2026-12-24T15:21:39.068Z",
    "display_order": 0,
    "hidden": false,
-   "id": "515870012",
+   "id": "515892360",
    "info": {},
-   "market_id": "187664951",
-   "modified": "2026-12-24T13:21:59.751Z",
-   "name": "Al-Ettifaq",
+   "market_id": "187675316",
+   "modified": "2026-12-24T15:21:39.068Z",
+   "name": "Al-Kholood Club",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "515870012": {
+   "515892360": {
     "bids": [
      {
-      "price": 5208,
-      "quantity": 469502
+      "price": 4505,
+      "quantity": 1786393
      },
      {
-      "price": 5181,
-      "quantity": 3740962
+      "price": 4464,
+      "quantity": 2640300
      },
      {
-      "price": 5155,
-      "quantity": 390687
+      "price": 4386,
+      "quantity": 2279982
      },
      {
-      "price": 5102,
-      "quantity": 1960016
+      "price": 4348,
+      "quantity": 6514300
      },
      {
-      "price": 5000,
-      "quantity": 1999
+      "price": 4274,
+      "quantity": 8743
      }
     ],
     "offers": [
      {
-      "price": 5236,
-      "quantity": 239590
+      "price": 4545,
+      "quantity": 220022
      },
      {
-      "price": 5319,
-      "quantity": 3610258
+      "price": 4587,
+      "quantity": 454726
      },
      {
-      "price": 5348,
-      "quantity": 96152
+      "price": 4630,
+      "quantity": 3738870
      },
      {
-      "price": 5435,
-      "quantity": 197152
+      "price": 4673,
+      "quantity": 440514
      },
      {
-      "price": 5556,
-      "quantity": 16071400
+      "price": 4762,
+      "quantity": 7017900
      }
     ]
    }
@@ -218,109 +216,109 @@
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 825.9765799999998,
-   "back-overround": 101.15091,
-   "lay-overround": 97.59677,
+   "volume": 1338.5091100000002,
+   "back-overround": 102.82866,
+   "lay-overround": 97.39743,
    "number-of-winners": 1,
    "runners": [
+    {
+     "prices": [
+      {
+       "available-amount": 35.3372,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 10.5,
+       "decimal-odds": 10.5,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 31.84036,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 13.0,
+       "decimal-odds": 13.0,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-31T13:38:47.382Z",
+     "event-id": 35258873173200002,
+     "id": 35265035199100002,
+     "market-id": 35265035198400002,
+     "name": "Doqarah FC",
+     "status": "open",
+     "volume": 407.60057000000006,
+     "event-participant-id": 35258873176800002
+    },
     {
      "prices": [
       {
        "available-amount": 2.54316,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.6,
-       "decimal-odds": 4.6,
+       "odds": 5.2,
+       "decimal-odds": 5.2,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 78.78708,
+       "available-amount": 5.53137,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.9,
-       "decimal-odds": 4.9,
+       "odds": 5.8,
+       "decimal-odds": 5.8,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T13:08:48.997Z",
-     "event-id": 35258873173200002,
-     "id": 35265035199100002,
-     "market-id": 35265035198400002,
-     "name": "Doqarah FC",
-     "status": "open",
-     "volume": 331.30567000000013,
-     "event-participant-id": 35258873176800002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 66.12214,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 3.4,
-       "decimal-odds": 3.4,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 55.94951,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 3.55,
-       "decimal-odds": 3.55,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-31T13:08:49.261Z",
+     "last-price-update-time": "2026-12-31T13:38:48.064Z",
      "event-id": 35258873173200002,
      "id": 35265035199500002,
      "market-id": 35265035198400002,
      "name": "Al-Ramtha",
      "status": "open",
-     "volume": 488.8583700000001,
+     "volume": 762.1844100000001,
      "event-participant-id": 35258873177100002
     },
     {
      "prices": [
       {
-       "available-amount": 6.3579,
+       "available-amount": 268.11258,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.0,
-       "decimal-odds": 2.0,
+       "odds": 1.35,
+       "decimal-odds": 1.35,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 127.15797,
+       "available-amount": 3.81474,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.04,
-       "decimal-odds": 2.04,
+       "odds": 1.38,
+       "decimal-odds": 1.38,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T13:08:43.702Z",
+     "last-price-update-time": "2026-12-31T13:38:47.849Z",
      "event-id": 35258873173200002,
      "id": 35265035199800002,
      "market-id": 35265035198400002,
      "name": "Draw",
      "status": "open",
-     "volume": 5.81254
+     "volume": 168.72412999999997
     }
    ]
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35216165262000002,
-   "id": 35216169873600002,
+   "event-id": 35259773083700002,
+   "id": 35260688781400002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2026-12-31T13:10:00.000Z",
+   "start": "2026-12-31T14:30:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
@@ -328,98 +326,98 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 104.71419,
-   "lay-overround": 94.806,
+   "back-overround": 101.79435,
+   "lay-overround": 98.48484,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 376.36378,
+       "available-amount": 21.61685,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.27,
-       "decimal-odds": 1.27,
+       "odds": 1.61,
+       "decimal-odds": 1.61,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 254.1793,
+       "available-amount": 30.42826,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.36,
-       "decimal-odds": 1.36,
+       "odds": 1.65,
+       "decimal-odds": 1.65,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T12:50:34.293Z",
-     "event-id": 35216165262000002,
-     "id": 35216169875400002,
-     "market-id": 35216169873600002,
-     "name": "Al-Ettifaq +0.5",
+     "last-price-update-time": "2026-12-31T13:38:42.060Z",
+     "event-id": 35259773083700002,
+     "id": 35260688782600002,
+     "market-id": 35260688781400002,
+     "name": "Ammanford AFC +0.5",
      "status": "open",
      "handicap": 0.5,
      "volume": 0.0,
-     "event-participant-id": 35216165265500002
+     "event-participant-id": 35259773088500002
     },
     {
      "prices": [
       {
-       "available-amount": 44.59431,
+       "available-amount": 26.13627,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.85,
-       "decimal-odds": 3.85,
+       "odds": 2.52,
+       "decimal-odds": 2.52,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 50.83421,
+       "available-amount": 13.18628,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.7,
-       "decimal-odds": 4.7,
+       "odds": 2.64,
+       "decimal-odds": 2.64,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T12:50:34.293Z",
-     "event-id": 35216165262000002,
-     "id": 35216169875800002,
-     "market-id": 35216169873600002,
-     "name": "Al-Fayha FC -0.5",
+     "last-price-update-time": "2026-12-31T13:38:42.060Z",
+     "event-id": 35259773083700002,
+     "id": 35260688782801002,
+     "market-id": 35260688781400002,
+     "name": "Trefelin -0.5",
      "status": "open",
      "handicap": -0.5,
      "volume": 0.0,
-     "event-participant-id": 35216165265800002
+     "event-participant-id": 35259773088800002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 86,
-   "total | Total": 53,
-   "total | 1st Half Total": 20,
-   "one_x_two | Match Odds": 8,
-   "both_to_score | Both Teams To Score": 8,
-   "correct_score | Correct Score": 8,
-   "other | Double Chance": 8,
-   "other | Half-time Result": 8,
-   "other | Draw No Bet": 8,
+   "handicap | Handicap": 72,
+   "total | Total": 45,
+   "total | 1st Half Total": 17,
+   "one_x_two | Match Odds": 7,
+   "both_to_score | Both Teams To Score": 7,
+   "correct_score | Correct Score": 7,
+   "other | Draw No Bet": 7,
+   "other | Double Chance": 7,
+   "other | Half-time Result": 7,
    "half_time_full_time | Half Time/Full Time": 4
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-31T13:09:12+00:00",
+  "last_seen_utc": "2026-12-31T13:39:10+00:00",
   "last_used": 454,
   "last_remaining": 46
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 38,
+  "allowance": 39,
   "remaining": 46,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -433,6 +431,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-31T13:09:13+00:00",
+ "finished_utc": "2026-12-31T13:39:10+00:00",
  "refresh_status": "published"
 }
