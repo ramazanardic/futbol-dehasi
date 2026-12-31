@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-31T06:55:21+00:00.
+Son kayıt turu (UTC) 2026-12-31T07:25:52+00:00.
 Maç öncesi tahmin 1944, doğrulanmış sonuç 1816.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-31 | Central Coast Mariners – Melbourne City FC | 6+ Gol | 7.52 | 9.56 | +27.13% |
+| 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 3-3 | 43.00 | 54.00 | +25.58% |
+| 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 1-5 | 45.50 | 55.00 | +20.88% |
+| 2026-12-31 | Central Coast Mariners – Melbourne City FC | MS 1 + 4.5 Üst | 19.55 | 23.60 | +20.72% |
+| 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 2-4 | 34.00 | 41.00 | +20.59% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 2 | 8.62 | 6.89 | -20.07% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | Dep 0.5 Alt | 1.73 | 2.06 | +19.08% |
+| 2026-12-31 | Central Coast Mariners – Melbourne City FC | MS 2 + 4.5 Üst | 5.03 | 5.97 | +18.69% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 2 | 7.38 | 6.07 | -17.75% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | KG Yok | 1.61 | 1.88 | +16.77% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 2 | 6.73 | 5.66 | -15.90% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y KG Var | 2.86 | 2.42 | -15.38% |
-| 2026-12-31 | C.S. Cartaginés – Deportivo Saprissa | KG Var | 1.71 | 1.94 | +13.45% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | Ev 1.5 Alt | 2.09 | 1.82 | -12.92% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | Dep 0.5 Üst | 1.49 | 1.31 | -12.08% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | KG Var | 1.59 | 1.40 | -11.95% |
+| 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 0-0 | 14.20 | 11.80 | -16.90% |
