@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-31T09:23:07+00:00",
+ "started_utc": "2026-12-31T09:53:07+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 15,
-  "smarkets_markets": 1141,
+  "smarkets_markets": 1140,
   "smarkets_contracts": 1475,
-  "smarkets_markets_illiquid": 293,
+  "smarkets_markets_illiquid": 292,
   "smarkets_references": 13,
   "smarkets_references_ah": 3,
-  "matchbook_events": 150,
+  "matchbook_events": 149,
   "matchbook_references": 12,
-  "matchbook_references_ah": 10,
-  "polymarket_events": 24,
+  "matchbook_references_ah": 11,
+  "polymarket_events": 23,
   "polymarket_references": 4,
   "the_odds_api_references": 0,
   "references_total": 473,
@@ -162,12 +162,16 @@
    "515870012": {
     "bids": [
      {
-      "price": 5000,
-      "quantity": 1200000
+      "price": 5076,
+      "quantity": 70619
+     },
+     {
+      "price": 5025,
+      "quantity": 492209
      },
      {
       "price": 4950,
-      "quantity": 2420689
+      "quantity": 6394649
      },
      {
       "price": 4902,
@@ -176,141 +180,140 @@
      {
       "price": 4854,
       "quantity": 14013700
-     },
-     {
-      "price": 4808,
-      "quantity": 34891
      }
     ],
     "offers": [
      {
-      "price": 5076,
-      "quantity": 235245
-     },
-     {
       "price": 5128,
-      "quantity": 486120
-     },
-     {
-      "price": 5155,
-      "quantity": 2197191
+      "quantity": 5181137
      },
      {
       "price": 5181,
-      "quantity": 319555
+      "quantity": 268380
+     },
+     {
+      "price": 5208,
+      "quantity": 14262
      },
      {
       "price": 5236,
-      "quantity": 6720478
+      "quantity": 6853
+     },
+     {
+      "price": 5291,
+      "quantity": 3367
      }
     ]
    }
   },
   "matchbook_market": {
-   "live": true,
-   "event-id": 35180897068400002,
-   "id": 35180897073700002,
+   "live": false,
+   "event-id": 35258513623200002,
+   "id": 35265278957500002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-31T08:00:00.000Z",
+   "start": "2026-12-31T11:00:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
-   "in-running-flag": true,
+   "in-running-flag": false,
    "allow-live-betting": true,
-   "volume": 10324.761369999993,
-   "back-overround": 100.78313,
-   "lay-overround": 99.5325,
+   "volume": 378.5822,
+   "back-overround": 101.14375,
+   "lay-overround": 98.547,
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 6.20981,
+       "available-amount": 2.53947,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 410.0,
-       "decimal-odds": 410.0,
+       "odds": 3.5,
+       "decimal-odds": 3.5,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 151.89277,
+       "available-amount": 73.69232,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 580.0,
-       "decimal-odds": 580.0,
+       "odds": 3.65,
+       "decimal-odds": 3.65,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T09:23:11.003Z",
-     "event-id": 35180897068400002,
-     "id": 35180897074400002,
-     "market-id": 35180897073700002,
-     "name": "Central Coast Mariners",
+     "last-price-update-time": "2026-12-31T09:53:08.579Z",
+     "event-id": 35258513623200002,
+     "id": 35265278958401002,
+     "market-id": 35265278957500002,
+     "name": "Felgueiras 1932",
      "status": "open",
-     "volume": 6706.6137899999985,
-     "event-participant-id": 35180897072800002
+     "volume": 29.93519,
+     "event-participant-id": 35258513626900002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 91736.37394,
+       "available-amount": 19.0485,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.02,
-       "decimal-odds": 1.02,
+       "odds": 2.4,
+       "decimal-odds": 2.4,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 3082.04787,
+       "available-amount": 8.87902,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.03,
-       "decimal-odds": 1.03,
+       "odds": 2.5,
+       "decimal-odds": 2.5,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T09:23:09.633Z",
-     "event-id": 35180897068400002,
-     "id": 35180897074701002,
-     "market-id": 35180897073700002,
-     "name": "Melbourne City FC",
+     "last-price-update-time": "2026-12-31T09:53:06.256Z",
+     "event-id": 35258513623200002,
+     "id": 35265278958900002,
+     "market-id": 35265278957500002,
+     "name": "Club Football Estrela",
      "status": "open",
-     "volume": 2179.812249999999,
-     "event-participant-id": 35180897073101002
+     "volume": 244.30552,
+     "event-participant-id": 35258513627300002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 82.89908,
+       "available-amount": 25.398,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 40.0,
-       "decimal-odds": 40.0,
+       "odds": 3.2,
+       "decimal-odds": 3.2,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 3.8097,
+       "available-amount": 21.5883,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 44.0,
-       "decimal-odds": 44.0,
+       "odds": 3.25,
+       "decimal-odds": 3.25,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T09:23:10.181Z",
-     "event-id": 35180897068400002,
-     "id": 35180897074901002,
-     "market-id": 35180897073700002,
+     "last-price-update-time": "2026-12-31T09:53:04.517Z",
+     "event-id": 35258513623200002,
+     "id": 35265278959101002,
+     "market-id": 35265278957500002,
      "name": "Draw",
      "status": "open",
-     "volume": 1438.3353299999994
+     "volume": 104.34149
     }
    ]
   },
@@ -328,14 +331,15 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 101.0352,
-   "lay-overround": 98.82583,
+   "back-overround": 101.56414,
+   "lay-overround": 98.45559,
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 3.04776,
+       "available-amount": 2.03184,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 3.5,
@@ -344,16 +348,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 24.28049,
+       "available-amount": 3.8097,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.65,
-       "decimal-odds": 3.65,
+       "odds": 3.7,
+       "decimal-odds": 3.7,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T09:22:58.043Z",
+     "last-price-update-time": "2026-12-31T09:53:08.032Z",
      "event-id": 35258513623200002,
      "id": 35265281995001002,
      "market-id": 35265281994200002,
@@ -364,18 +368,19 @@
      "event-participant-id": 35258513626900002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 30.47761,
+       "available-amount": 69.9715,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.38,
-       "decimal-odds": 1.38,
+       "odds": 1.37,
+       "decimal-odds": 1.37,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 7.6194,
+       "available-amount": 5.0796,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.4,
@@ -384,7 +389,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T09:22:58.043Z",
+     "last-price-update-time": "2026-12-31T09:53:08.032Z",
      "event-id": 35258513623200002,
      "id": 35265281995301002,
      "market-id": 35265281994200002,
@@ -397,7 +402,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 210,
+   "handicap | Handicap": 211,
    "total | Total": 104,
    "total | 1st Half Total": 39,
    "one_x_two | Match Odds": 13,
@@ -413,7 +418,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-31T09:23:47+00:00",
+  "last_seen_utc": "2026-12-31T09:53:47+00:00",
   "last_used": 452,
   "last_remaining": 48
  },
@@ -434,6 +439,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-31T09:23:53+00:00",
+ "finished_utc": "2026-12-31T09:53:48+00:00",
  "refresh_status": "published"
 }
