@@ -546,19 +546,19 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Pazar | İlk | Gün | Seçim | Eksik | Tutan / ölçülen | İsabet | Wilson | Tahmin | Havuz | Brier |
 |---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
-| MS 1 | 1 | 20 | 20 | 1 | 17 / 19 | %89.5 | %68.6 – %97.1 | %84.1 | %41.5 | 0.0725 |
-| MS 1 | 3 | 20 | 60 | 4 | 48 / 56 | %85.7 | %74.3 – %92.6 | %79.5 | %41.5 | 0.1192 |
-| MS 1 | 5 | 20 | 100 | 5 | 70 / 95 | %73.7 | %64.0 – %81.5 | %73.4 | %41.5 | 0.1569 |
+| MS 1 | 1 | 20 | 20 | 0 | 17 / 20 | %85.0 | %64.0 – %94.8 | %83.2 | %41.4 | 0.0906 |
+| MS 1 | 3 | 20 | 60 | 3 | 48 / 57 | %84.2 | %72.6 – %91.5 | %79.2 | %41.4 | 0.1247 |
+| MS 1 | 5 | 20 | 100 | 4 | 70 / 96 | %72.9 | %63.3 – %80.8 | %73.3 | %41.4 | 0.1598 |
 | MS 1 | 10 | 17 | 170 | 6 | 116 / 164 | %70.7 | %63.4 – %77.2 | %68.2 | %41.7 | 0.1756 |
-| MS X | 1 | 20 | 20 | 3 | 9 / 17 | %52.9 | %31.0 – %73.8 | %33.6 | %26.7 | 0.2921 |
-| MS X | 3 | 20 | 60 | 8 | 23 / 52 | %44.2 | %31.6 – %57.7 | %31.6 | %26.7 | 0.2610 |
-| MS X | 5 | 20 | 100 | 14 | 37 / 86 | %43.0 | %33.1 – %53.6 | %30.2 | %26.7 | 0.2586 |
+| MS X | 1 | 20 | 20 | 3 | 9 / 17 | %52.9 | %31.0 – %73.8 | %33.6 | %26.8 | 0.2921 |
+| MS X | 3 | 20 | 60 | 8 | 23 / 52 | %44.2 | %31.6 – %57.7 | %31.6 | %26.8 | 0.2610 |
+| MS X | 5 | 20 | 100 | 14 | 37 / 86 | %43.0 | %33.1 – %53.6 | %30.2 | %26.8 | 0.2586 |
 | MS X | 10 | 17 | 170 | 11 | 62 / 159 | %39.0 | %31.8 – %46.7 | %29.1 | %26.6 | 0.2450 |
 | MS 2 | 1 | 20 | 20 | 2 | 15 / 18 | %83.3 | %60.8 – %94.2 | %80.2 | %31.8 | 0.1144 |
 | MS 2 | 3 | 20 | 60 | 4 | 41 / 56 | %73.2 | %60.4 – %83.0 | %71.9 | %31.8 | 0.1605 |
 | MS 2 | 5 | 20 | 100 | 9 | 58 / 91 | %63.7 | %53.5 – %72.9 | %65.8 | %31.8 | 0.1774 |
 | MS 2 | 10 | 17 | 170 | 6 | 91 / 164 | %55.5 | %47.8 – %62.9 | %59.8 | %31.7 | 0.2097 |
-| 2.5 Üst | 1 | 20 | 20 | 1 | 15 / 19 | %78.9 | %56.7 – %91.5 | %76.6 | %54.4 | 0.1755 |
+| 2.5 Üst | 1 | 20 | 20 | 0 | 16 / 20 | %80.0 | %58.4 – %91.9 | %75.9 | %54.5 | 0.1741 |
 | 2.5 Üst | 3 | 19 | 57 | 2 | 40 / 55 | %72.7 | %59.8 – %82.7 | %72.0 | %54.3 | 0.1959 |
 | 2.5 Üst | 5 | 18 | 90 | 2 | 59 / 88 | %67.0 | %56.7 – %76.0 | %70.0 | %54.3 | 0.2114 |
 | 2.5 Üst | 10 | 16 | 160 | 5 | 102 / 155 | %65.8 | %58.0 – %72.8 | %67.6 | %54.1 | 0.2195 |
@@ -566,15 +566,15 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | KG Var | 3 | 19 | 57 | 5 | 32 / 52 | %61.5 | %48.0 – %73.5 | %64.4 | %53.5 | 0.2297 |
 | KG Var | 5 | 18 | 90 | 4 | 47 / 86 | %54.7 | %44.2 – %64.7 | %63.1 | %53.5 | 0.2512 |
 | KG Var | 10 | 16 | 160 | 7 | 96 / 153 | %62.7 | %54.9 – %70.0 | %61.9 | %53.5 | 0.2367 |
-| 2.5 Üst & KG Var | 1 | 20 | 20 | 2 | 11 / 18 | %61.1 | %38.6 – %79.7 | %57.4 | %40.3 | 0.2421 |
+| 2.5 Üst & KG Var | 1 | 20 | 20 | 2 | 11 / 18 | %61.1 | %38.6 – %79.7 | %57.4 | %40.4 | 0.2421 |
 | 2.5 Üst & KG Var | 3 | 19 | 57 | 4 | 28 / 53 | %52.8 | %39.7 – %65.6 | %55.1 | %40.2 | 0.2509 |
 | 2.5 Üst & KG Var | 5 | 18 | 90 | 4 | 41 / 86 | %47.7 | %37.4 – %58.1 | %53.7 | %40.2 | 0.2511 |
 | 2.5 Üst & KG Var | 10 | 16 | 160 | 6 | 78 / 154 | %50.6 | %42.8 – %58.4 | %52.4 | %40.1 | 0.2529 |
-| MS 1 & 2.5 Üst | 1 | 20 | 20 | 1 | 13 / 19 | %68.4 | %46.0 – %84.6 | %61.7 | %24.5 | 0.2130 |
+| MS 1 & 2.5 Üst | 1 | 20 | 20 | 0 | 13 / 20 | %65.0 | %43.3 – %81.9 | %60.9 | %24.4 | 0.2129 |
 | MS 1 & 2.5 Üst | 3 | 19 | 57 | 1 | 29 / 56 | %51.8 | %39.0 – %64.3 | %53.8 | %24.5 | 0.2174 |
 | MS 1 & 2.5 Üst | 5 | 18 | 90 | 1 | 42 / 89 | %47.2 | %37.2 – %57.5 | %50.2 | %24.6 | 0.2171 |
 | MS 1 & 2.5 Üst | 10 | 16 | 160 | 6 | 66 / 154 | %42.9 | %35.3 – %50.8 | %45.6 | %24.5 | 0.2156 |
-| MS X & 2.5 Üst | 1 | 20 | 20 | 2 | 4 / 18 | %22.2 | %9.0 – %45.2 | %10.3 | %8.1 | 0.1853 |
+| MS X & 2.5 Üst | 1 | 20 | 20 | 2 | 4 / 18 | %22.2 | %9.0 – %45.2 | %10.3 | %8.3 | 0.1853 |
 | MS X & 2.5 Üst | 3 | 19 | 57 | 5 | 6 / 52 | %11.5 | %5.4 – %23.0 | %9.6 | %8.1 | 0.1011 |
 | MS X & 2.5 Üst | 5 | 18 | 90 | 4 | 11 / 86 | %12.8 | %7.3 – %21.5 | %9.1 | %8.1 | 0.1115 |
 | MS X & 2.5 Üst | 10 | 16 | 160 | 8 | 18 / 152 | %11.8 | %7.6 – %17.9 | %8.7 | %8.1 | 0.1039 |
@@ -582,23 +582,23 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | MS 2 & 2.5 Üst | 3 | 19 | 57 | 1 | 30 / 56 | %53.6 | %40.7 – %66.0 | %47.9 | %21.7 | 0.1986 |
 | MS 2 & 2.5 Üst | 5 | 18 | 90 | 1 | 45 / 89 | %50.6 | %40.4 – %60.7 | %43.4 | %21.6 | 0.2067 |
 | MS 2 & 2.5 Üst | 10 | 16 | 160 | 5 | 65 / 155 | %41.9 | %34.5 – %49.8 | %37.8 | %21.5 | 0.2031 |
-| İY 1 | 1 | 20 | 20 | 1 | 14 / 19 | %73.7 | %51.2 – %88.2 | %65.8 | %36.7 | 0.1749 |
-| İY 1 | 3 | 20 | 60 | 4 | 37 / 56 | %66.1 | %53.0 – %77.1 | %60.6 | %36.7 | 0.2217 |
-| İY 1 | 5 | 20 | 100 | 5 | 57 / 95 | %60.0 | %49.9 – %69.3 | %55.6 | %36.7 | 0.2257 |
+| İY 1 | 1 | 20 | 20 | 0 | 15 / 20 | %75.0 | %53.1 – %88.8 | %64.9 | %36.8 | 0.1792 |
+| İY 1 | 3 | 20 | 60 | 3 | 38 / 57 | %66.7 | %53.7 – %77.5 | %60.4 | %36.8 | 0.2224 |
+| İY 1 | 5 | 20 | 100 | 4 | 58 / 96 | %60.4 | %50.4 – %69.6 | %55.5 | %36.8 | 0.2261 |
 | İY 1 | 10 | 17 | 170 | 5 | 94 / 165 | %57.0 | %49.3 – %64.3 | %51.5 | %36.8 | 0.2305 |
-| İY X | 1 | 20 | 20 | 3 | 10 / 17 | %58.8 | %36.0 – %78.4 | %49.4 | %36.4 | 0.2372 |
-| İY X | 3 | 20 | 60 | 9 | 32 / 51 | %62.7 | %49.0 – %74.7 | %47.5 | %36.4 | 0.2472 |
-| İY X | 5 | 20 | 100 | 17 | 44 / 83 | %53.0 | %42.4 – %63.4 | %46.0 | %36.4 | 0.2459 |
+| İY X | 1 | 20 | 20 | 3 | 10 / 17 | %58.8 | %36.0 – %78.4 | %49.4 | %36.3 | 0.2372 |
+| İY X | 3 | 20 | 60 | 9 | 32 / 51 | %62.7 | %49.0 – %74.7 | %47.5 | %36.3 | 0.2472 |
+| İY X | 5 | 20 | 100 | 17 | 44 / 83 | %53.0 | %42.4 – %63.4 | %46.0 | %36.3 | 0.2459 |
 | İY X | 10 | 17 | 170 | 16 | 71 / 154 | %46.1 | %38.4 – %54.0 | %44.5 | %36.1 | 0.2380 |
 | İY 2 | 1 | 20 | 20 | 2 | 14 / 18 | %77.8 | %54.8 – %91.0 | %61.6 | %26.9 | 0.1499 |
 | İY 2 | 3 | 20 | 60 | 4 | 34 / 56 | %60.7 | %47.6 – %72.4 | %53.7 | %26.9 | 0.2016 |
 | İY 2 | 5 | 20 | 100 | 10 | 46 / 90 | %51.1 | %41.0 – %61.2 | %48.9 | %26.9 | 0.2040 |
 | İY 2 | 10 | 17 | 170 | 8 | 75 / 162 | %46.3 | %38.8 – %54.0 | %44.4 | %27.1 | 0.2176 |
-| İY 1.5 Üst | 1 | 20 | 20 | 1 | 11 / 19 | %57.9 | %36.3 – %76.9 | %54.3 | %35.3 | 0.2504 |
+| İY 1.5 Üst | 1 | 20 | 20 | 0 | 11 / 20 | %55.0 | %34.2 – %74.2 | %53.6 | %35.2 | 0.2465 |
 | İY 1.5 Üst | 3 | 19 | 57 | 1 | 29 / 56 | %51.8 | %39.0 – %64.3 | %50.1 | %35.3 | 0.2393 |
 | İY 1.5 Üst | 5 | 18 | 90 | 2 | 43 / 88 | %48.9 | %38.7 – %59.1 | %48.4 | %35.5 | 0.2506 |
 | İY 1.5 Üst | 10 | 16 | 160 | 6 | 64 / 154 | %41.6 | %34.1 – %49.5 | %46.5 | %35.1 | 0.2387 |
-| İY KG Var | 1 | 20 | 20 | 2 | 4 / 18 | %22.2 | %9.0 – %45.2 | %28.5 | %18.0 | 0.1699 |
+| İY KG Var | 1 | 20 | 20 | 2 | 4 / 18 | %22.2 | %9.0 – %45.2 | %28.5 | %17.9 | 0.1699 |
 | İY KG Var | 3 | 19 | 57 | 5 | 18 / 52 | %34.6 | %23.2 – %48.2 | %27.2 | %18.0 | 0.2389 |
 | İY KG Var | 5 | 18 | 90 | 5 | 22 / 85 | %25.9 | %17.8 – %36.1 | %26.5 | %18.1 | 0.1915 |
 | İY KG Var | 10 | 16 | 160 | 7 | 37 / 153 | %24.2 | %18.1 – %31.5 | %25.6 | %17.7 | 0.1816 |
@@ -606,11 +606,11 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | İki Yarıda KG Var | 3 | 19 | 57 | 5 | 7 / 52 | %13.5 | %6.7 – %25.3 | %10.3 | %5.3 | 0.1183 |
 | İki Yarıda KG Var | 5 | 18 | 90 | 5 | 8 / 85 | %9.4 | %4.8 – %17.5 | %9.7 | %5.4 | 0.0854 |
 | İki Yarıda KG Var | 10 | 16 | 160 | 7 | 11 / 153 | %7.2 | %4.1 – %12.4 | %9.0 | %5.5 | 0.0674 |
-| 5.5 Üst | 1 | 20 | 20 | 1 | 6 / 19 | %31.6 | %15.4 – %54.0 | %22.0 | %8.9 | 0.2278 |
+| 5.5 Üst | 1 | 20 | 20 | 0 | 6 / 20 | %30.0 | %14.5 – %51.9 | %21.4 | %8.9 | 0.2168 |
 | 5.5 Üst | 3 | 19 | 57 | 2 | 12 / 55 | %21.8 | %12.9 – %34.4 | %18.1 | %8.9 | 0.1623 |
 | 5.5 Üst | 5 | 18 | 90 | 2 | 17 / 88 | %19.3 | %12.4 – %28.8 | %16.4 | %9.0 | 0.1485 |
 | 5.5 Üst | 10 | 16 | 160 | 5 | 27 / 155 | %17.4 | %12.3 – %24.2 | %14.5 | %9.1 | 0.1419 |
-| İY 1 & İY 1.5 Üst | 1 | 12 | 12 | 1 | 5 / 11 | %45.5 | %21.3 – %72.0 | %32.1 | %13.1 | 0.2283 |
+| İY 1 & İY 1.5 Üst | 1 | 12 | 12 | 0 | 5 / 12 | %41.7 | %19.3 – %68.0 | %31.5 | %13.0 | 0.2142 |
 | İY 1 & İY 1.5 Üst | 3 | 11 | 33 | 1 | 8 / 32 | %25.0 | %13.3 – %42.1 | %26.0 | %13.1 | 0.1691 |
 | İY 1 & İY 1.5 Üst | 5 | 10 | 50 | 2 | 10 / 48 | %20.8 | %11.7 – %34.3 | %23.7 | %13.3 | 0.1477 |
 | İY 1 & İY 1.5 Üst | 10 | 8 | 80 | 6 | 17 / 74 | %23.0 | %14.9 – %33.7 | %21.1 | %12.5 | 0.1711 |
@@ -622,33 +622,33 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | İY 2 & İY 1.5 Üst | 3 | 11 | 33 | 1 | 9 / 32 | %28.1 | %15.6 – %45.4 | %20.8 | %12.7 | 0.1792 |
 | İY 2 & İY 1.5 Üst | 5 | 10 | 50 | 0 | 14 / 50 | %28.0 | %17.5 – %41.7 | %18.5 | %12.8 | 0.1857 |
 | İY 2 & İY 1.5 Üst | 10 | 8 | 80 | 5 | 18 / 75 | %24.0 | %15.8 – %34.8 | %16.2 | %13.0 | 0.1700 |
-| İY/MS 1/1 | 1 | 20 | 20 | 1 | 14 / 19 | %73.7 | %51.2 – %88.2 | %62.8 | %26.9 | 0.1779 |
-| İY/MS 1/1 | 3 | 20 | 60 | 4 | 36 / 56 | %64.3 | %51.2 – %75.5 | %57.1 | %26.9 | 0.2321 |
-| İY/MS 1/1 | 5 | 20 | 100 | 5 | 54 / 95 | %56.8 | %46.8 – %66.3 | %51.2 | %26.9 | 0.2295 |
+| İY/MS 1/1 | 1 | 20 | 20 | 0 | 14 / 20 | %70.0 | %48.1 – %85.5 | %61.8 | %26.9 | 0.1783 |
+| İY/MS 1/1 | 3 | 20 | 60 | 3 | 36 / 57 | %63.2 | %50.2 – %74.5 | %56.8 | %26.9 | 0.2312 |
+| İY/MS 1/1 | 5 | 20 | 100 | 4 | 54 / 96 | %56.2 | %46.3 – %65.7 | %51.2 | %26.9 | 0.2291 |
 | İY/MS 1/1 | 10 | 17 | 170 | 5 | 82 / 165 | %49.7 | %42.2 – %57.2 | %46.3 | %26.9 | 0.2288 |
-| İY/MS 1/0 | 1 | 20 | 20 | 1 | 2 / 19 | %10.5 | %2.9 – %31.4 | %6.3 | %6.3 | 0.0958 |
-| İY/MS 1/0 | 3 | 20 | 60 | 8 | 4 / 52 | %7.7 | %3.0 – %18.2 | %6.2 | %6.3 | 0.0711 |
-| İY/MS 1/0 | 5 | 20 | 100 | 11 | 7 / 89 | %7.9 | %3.9 – %15.4 | %6.0 | %6.3 | 0.0728 |
+| İY/MS 1/0 | 1 | 20 | 20 | 1 | 2 / 19 | %10.5 | %2.9 – %31.4 | %6.3 | %6.4 | 0.0958 |
+| İY/MS 1/0 | 3 | 20 | 60 | 8 | 4 / 52 | %7.7 | %3.0 – %18.2 | %6.2 | %6.4 | 0.0711 |
+| İY/MS 1/0 | 5 | 20 | 100 | 11 | 7 / 89 | %7.9 | %3.9 – %15.4 | %6.0 | %6.4 | 0.0728 |
 | İY/MS 1/0 | 10 | 17 | 170 | 13 | 11 / 157 | %7.0 | %4.0 – %12.1 | %6.0 | %6.4 | 0.0653 |
 | İY/MS 1/2 | 1 | 20 | 20 | 4 | 2 / 16 | %12.5 | %3.5 – %36.0 | %4.5 | %3.4 | 0.1149 |
 | İY/MS 1/2 | 3 | 20 | 60 | 8 | 2 / 52 | %3.8 | %1.1 – %13.0 | %4.1 | %3.4 | 0.0365 |
 | İY/MS 1/2 | 5 | 20 | 100 | 11 | 3 / 89 | %3.4 | %1.2 – %9.4 | %3.9 | %3.4 | 0.0322 |
 | İY/MS 1/2 | 10 | 17 | 170 | 9 | 5 / 161 | %3.1 | %1.3 – %7.1 | %3.8 | %3.5 | 0.0299 |
-| İY/MS 0/1 | 1 | 20 | 20 | 2 | 4 / 18 | %22.2 | %9.0 – %45.2 | %21.1 | %12.2 | 0.1726 |
-| İY/MS 0/1 | 3 | 20 | 60 | 6 | 13 / 54 | %24.1 | %14.6 – %36.9 | %20.3 | %12.2 | 0.1841 |
-| İY/MS 0/1 | 5 | 20 | 100 | 10 | 17 / 90 | %18.9 | %12.1 – %28.2 | %19.4 | %12.2 | 0.1513 |
+| İY/MS 0/1 | 1 | 20 | 20 | 1 | 4 / 19 | %21.1 | %8.5 – %43.3 | %21.0 | %12.2 | 0.1653 |
+| İY/MS 0/1 | 3 | 20 | 60 | 5 | 13 / 55 | %23.6 | %14.4 – %36.3 | %20.3 | %12.2 | 0.1814 |
+| İY/MS 0/1 | 5 | 20 | 100 | 9 | 17 / 91 | %18.7 | %12.0 – %27.9 | %19.4 | %12.2 | 0.1500 |
 | İY/MS 0/1 | 10 | 17 | 170 | 9 | 30 / 161 | %18.6 | %13.4 – %25.4 | %18.7 | %12.4 | 0.1503 |
-| İY/MS 0/0 | 1 | 20 | 20 | 2 | 6 / 18 | %33.3 | %16.3 – %56.3 | %22.5 | %14.5 | 0.2296 |
-| İY/MS 0/0 | 3 | 20 | 60 | 8 | 17 / 52 | %32.7 | %21.5 – %46.2 | %20.8 | %14.5 | 0.2308 |
-| İY/MS 0/0 | 5 | 20 | 100 | 15 | 23 / 85 | %27.1 | %18.8 – %37.3 | %19.4 | %14.5 | 0.2001 |
+| İY/MS 0/0 | 1 | 20 | 20 | 2 | 6 / 18 | %33.3 | %16.3 – %56.3 | %22.5 | %14.4 | 0.2296 |
+| İY/MS 0/0 | 3 | 20 | 60 | 8 | 17 / 52 | %32.7 | %21.5 – %46.2 | %20.8 | %14.4 | 0.2308 |
+| İY/MS 0/0 | 5 | 20 | 100 | 15 | 23 / 85 | %27.1 | %18.8 – %37.3 | %19.4 | %14.4 | 0.2001 |
 | İY/MS 0/0 | 10 | 17 | 170 | 16 | 29 / 154 | %18.8 | %13.4 – %25.7 | %18.1 | %14.1 | 0.1478 |
 | İY/MS 0/2 | 1 | 20 | 20 | 1 | 3 / 19 | %15.8 | %5.5 – %37.6 | %21.7 | %9.7 | 0.1399 |
 | İY/MS 0/2 | 3 | 20 | 60 | 4 | 11 / 56 | %19.6 | %11.3 – %31.8 | %20.0 | %9.7 | 0.1592 |
 | İY/MS 0/2 | 5 | 20 | 100 | 9 | 17 / 91 | %18.7 | %12.0 – %27.9 | %18.9 | %9.7 | 0.1527 |
 | İY/MS 0/2 | 10 | 17 | 170 | 11 | 23 / 159 | %14.5 | %9.8 – %20.8 | %18.1 | %9.6 | 0.1235 |
-| İY/MS 2/1 | 1 | 20 | 20 | 1 | 0 / 19 | %0.0 | %0.0 – %16.8 | %4.4 | %2.6 | 0.0020 |
-| İY/MS 2/1 | 3 | 20 | 60 | 3 | 1 / 57 | %1.8 | %0.3 – %9.3 | %4.2 | %2.6 | 0.0180 |
-| İY/MS 2/1 | 5 | 20 | 100 | 7 | 3 / 93 | %3.2 | %1.1 – %9.1 | %4.0 | %2.6 | 0.0313 |
+| İY/MS 2/1 | 1 | 20 | 20 | 0 | 0 / 20 | %0.0 | %0.0 – %16.1 | %4.4 | %2.6 | 0.0019 |
+| İY/MS 2/1 | 3 | 20 | 60 | 2 | 1 / 58 | %1.7 | %0.3 – %9.1 | %4.2 | %2.6 | 0.0177 |
+| İY/MS 2/1 | 5 | 20 | 100 | 6 | 3 / 94 | %3.2 | %1.1 – %9.0 | %4.0 | %2.6 | 0.0310 |
 | İY/MS 2/1 | 10 | 17 | 170 | 8 | 4 / 162 | %2.5 | %1.0 – %6.2 | %3.9 | %2.6 | 0.0243 |
 | İY/MS 2/0 | 1 | 20 | 20 | 1 | 1 / 19 | %5.3 | %0.9 – %24.6 | %6.0 | %5.7 | 0.0497 |
 | İY/MS 2/0 | 3 | 20 | 60 | 7 | 4 / 53 | %7.5 | %3.0 – %17.9 | %5.9 | %5.7 | 0.0698 |
@@ -667,7 +667,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
-| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %65.8 | Eksik |
+| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %65.8 | Tutmadı |
 | 2 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %54.3 | Eksik |
 | 3 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %52.4 | Eksik |
 | 4 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %46.7 | Tutmadı |
@@ -685,7 +685,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %24.6 | Tutmadı |
 | 4 | 202612312000-cavalier-mount-pleasant-fa | 31.12 12.25 | 23.00 | %23.6 | Eksik |
 | 5 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %23.0 | Eksik |
-| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %19.6 | Eksik |
+| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %19.6 | Tuttu |
 
 </details>
 
@@ -698,7 +698,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %28.6 | Tuttu |
 | 4 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %22.8 | Eksik |
 | 5 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %21.9 | Eksik |
-| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %14.6 | Eksik |
+| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %14.6 | Tutmadı |
 
 </details>
 
@@ -706,7 +706,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
-| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %61.5 | Eksik |
+| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %61.5 | Tuttu |
 | 2 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %58.5 | Tuttu |
 
 </details>
@@ -716,7 +716,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %60.5 | Tuttu |
-| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %55.7 | Eksik |
+| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %55.7 | Tuttu |
 
 </details>
 
@@ -725,7 +725,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %49.4 | Tuttu |
-| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %46.7 | Eksik |
+| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %46.7 | Tuttu |
 
 </details>
 
@@ -733,7 +733,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
-| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %45.9 | Eksik |
+| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %45.9 | Tutmadı |
 | 2 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %31.3 | Tutmadı |
 
 </details>
@@ -743,7 +743,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %8.5 | Tutmadı |
-| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %6.4 | Eksik |
+| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %6.4 | Tuttu |
 
 </details>
 
@@ -752,7 +752,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %18.7 | Tuttu |
-| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %9.2 | Eksik |
+| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %9.2 | Tutmadı |
 
 </details>
 
@@ -760,7 +760,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
-| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %48.9 | Eksik |
+| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %48.9 | Tuttu |
 | 2 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %40.8 | Eksik |
 | 3 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %38.8 | Eksik |
 | 4 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %36.7 | Tutmadı |
@@ -778,7 +778,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612312000-cavalier-mount-pleasant-fa | 31.12 12.25 | 23.00 | %40.4 | Eksik |
 | 4 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %38.5 | Tutmadı |
 | 5 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %38.4 | Eksik |
-| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %35.2 | Eksik |
+| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %35.2 | Tutmadı |
 
 </details>
 
@@ -791,7 +791,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %24.9 | Tuttu |
 | 4 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %20.8 | Eksik |
 | 5 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %19.7 | Eksik |
-| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %15.9 | Eksik |
+| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %15.9 | Tutmadı |
 
 </details>
 
@@ -799,7 +799,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
-| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %41.4 | Eksik |
+| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %41.4 | Tutmadı |
 | 2 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %39.0 | Tutmadı |
 
 </details>
@@ -809,7 +809,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %23.6 | Tutmadı |
-| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %22.0 | Eksik |
+| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %22.0 | Tutmadı |
 
 </details>
 
@@ -818,7 +818,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %7.7 | Tutmadı |
-| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %6.5 | Eksik |
+| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %6.5 | Tutmadı |
 
 </details>
 
@@ -826,7 +826,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
-| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %9.7 | Eksik |
+| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %9.7 | Tutmadı |
 | 2 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %8.3 | Tutmadı |
 
 </details>
@@ -835,7 +835,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
-| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %24.4 | Eksik |
+| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %24.4 | Tutmadı |
 | 2 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %16.2 | Tutmadı |
 
 </details>
@@ -845,7 +845,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %13.1 | Tutmadı |
-| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %11.6 | Eksik |
+| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %11.6 | Tutmadı |
 
 </details>
 
@@ -854,7 +854,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
 | 1 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %9.7 | Tutmadı |
-| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %5.4 | Eksik |
+| 2 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %5.4 | Tutmadı |
 
 </details>
 
@@ -862,7 +862,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
-| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %43.0 | Eksik |
+| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %43.0 | Tutmadı |
 | 2 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %33.6 | Eksik |
 | 3 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %31.8 | Eksik |
 | 4 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %28.4 | Tutmadı |
@@ -880,7 +880,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %5.3 | Eksik |
 | 4 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %5.2 | Eksik |
 | 5 | 202612312000-cavalier-mount-pleasant-fa | 31.12 12.25 | 23.00 | %4.9 | Eksik |
-| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %4.5 | Eksik |
+| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %4.5 | Tuttu |
 
 </details>
 
@@ -893,7 +893,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %2.5 | Tutmadı |
 | 4 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %2.0 | Eksik |
 | 5 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %1.7 | Eksik |
-| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %1.4 | Eksik |
+| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %1.4 | Tutmadı |
 
 </details>
 
@@ -901,7 +901,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
-| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %18.8 | Eksik |
+| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %18.8 | Tutmadı |
 | 2 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %17.5 | Eksik |
 | 3 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %17.1 | Eksik |
 | 4 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %14.9 | Tutmadı |
@@ -919,7 +919,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612312000-cavalier-mount-pleasant-fa | 31.12 12.25 | 23.00 | %13.9 | Eksik |
 | 4 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %13.3 | Tutmadı |
 | 5 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %12.8 | Eksik |
-| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %10.8 | Eksik |
+| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %10.8 | Tutmadı |
 
 </details>
 
@@ -932,7 +932,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %10.3 | Tutmadı |
 | 4 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %8.7 | Eksik |
 | 5 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %8.6 | Eksik |
-| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %5.6 | Eksik |
+| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %5.6 | Tutmadı |
 
 </details>
 
@@ -940,7 +940,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 
 | Sıra | Maç kimliği | Kayıt | Başlama | Tahmin | Sonuç |
 |---:|---|---:|---:|---:|---|
-| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %4.0 | Eksik |
+| 1 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %4.0 | Tutmadı |
 | 2 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %3.6 | Eksik |
 | 3 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %3.5 | Tutmadı |
 | 4 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %3.1 | Eksik |
@@ -958,7 +958,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %5.1 | Eksik |
 | 4 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %5.0 | Eksik |
 | 5 | 202612312000-cavalier-mount-pleasant-fa | 31.12 12.25 | 23.00 | %4.7 | Eksik |
-| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %4.3 | Eksik |
+| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %4.3 | Tutmadı |
 
 </details>
 
@@ -971,7 +971,7 @@ Sıralama ilk tahmin anındaki olasılığa dayanır. Güncel fiyat veya maç du
 | 3 | 202612311510-al-kholood-saudi-club-al-hazem-sc | 31.12 07.39 | 18.10 | %15.8 | Tuttu |
 | 4 | 202612312000-racing-united-fc-molynes-united-fc | 31.12 12.25 | 23.00 | %12.2 | Eksik |
 | 5 | 202612312000-portmore-united-fc-arnett-gardens | 31.12 12.25 | 23.00 | %11.4 | Eksik |
-| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %7.6 | Eksik |
+| 6 | 202612311700-al-ittihad-saudi-club-al-taawoun-saudi-club | 31.12 12.25 | 20.00 | %7.6 | Tutmadı |
 
 </details>
 
