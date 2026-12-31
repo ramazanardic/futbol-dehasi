@@ -1,5 +1,5 @@
 {
- "started_utc": "2026-12-31T10:08:49+00:00",
+ "started_utc": "2026-12-31T10:38:45+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 15,
@@ -11,7 +11,7 @@
   "matchbook_events": 149,
   "matchbook_references": 12,
   "matchbook_references_ah": 11,
-  "polymarket_events": 23,
+  "polymarket_events": 20,
   "polymarket_references": 4,
   "the_odds_api_references": 0,
   "references_total": 473,
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45522544",
    "inplay_enabled": true,
-   "modified": "2026-12-31T06:10:04.166207Z",
+   "modified": "2026-12-31T10:29:55.240743Z",
    "name": "Felgueiras 1932 vs Estrela Amadora",
    "parent_id": "28961607",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -125,7 +125,6 @@
    "CORNERS_WINNER_THREE_WAY | Most corners": 3,
    "TO_QUALIFY | To qualify": 3,
    "METHOD_OF_QUALIFICATION | Method of qualification": 3,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -2.5 / Al-Fayha FC +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -2.0 / Al-Fayha FC +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -1.5 / Al-Fayha FC +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Al-Ettifaq -1.0 / Al-Fayha FC +1.0": 1,
@@ -139,7 +138,8 @@
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Ettifaq -1.0 / Al-Fayha FC +1.0": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Ettifaq -0.5 / Al-Fayha FC +0.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Ettifaq +0.5 / Al-Fayha FC -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Ettifaq -2.0 / Al-Fayha FC +2.0 (3-way)": 1
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Ettifaq -2.0 / Al-Fayha FC +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Ettifaq -1.0 / Al-Fayha FC +1.0 (3-way)": 1
   },
   "smarkets_contract": {
    "competitor_id": 201740,
@@ -162,46 +162,42 @@
    "515870012": {
     "bids": [
      {
-      "price": 5076,
-      "quantity": 70624
-     },
-     {
-      "price": 5051,
-      "quantity": 1187883
-     },
-     {
-      "price": 5025,
-      "quantity": 492209
-     },
-     {
       "price": 4950,
-      "quantity": 487896
+      "quantity": 750706
      },
      {
-      "price": 4902,
-      "quantity": 2039984
+      "price": 4854,
+      "quantity": 14013700
+     },
+     {
+      "price": 4808,
+      "quantity": 2102745
+     },
+     {
+      "price": 4673,
+      "quantity": 7265400
      }
     ],
     "offers": [
      {
-      "price": 5155,
-      "quantity": 5205696
+      "price": 5000,
+      "quantity": 4573644
+     },
+     {
+      "price": 5051,
+      "quantity": 495007
+     },
+     {
+      "price": 5102,
+      "quantity": 2041650
      },
      {
       "price": 5181,
-      "quantity": 50729
+      "quantity": 166316
      },
      {
       "price": 5208,
-      "quantity": 231078
-     },
-     {
-      "price": 5236,
-      "quantity": 2105929
-     },
-     {
-      "price": 5291,
-      "quantity": 3367
+      "quantity": 276066
      }
     ]
    }
@@ -218,63 +214,63 @@
    "type": "multirunner",
    "in-running-flag": false,
    "allow-live-betting": true,
-   "volume": 378.5822,
-   "back-overround": 101.80822,
-   "lay-overround": 98.22953,
+   "volume": 615.30106,
+   "back-overround": 100.88592,
+   "lay-overround": 98.93824,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 19.04659,
+       "available-amount": 19.08189,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.4,
-       "decimal-odds": 3.4,
+       "odds": 3.45,
+       "decimal-odds": 3.45,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 331.99892,
+       "available-amount": 2.54425,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.6,
-       "decimal-odds": 3.6,
+       "odds": 3.55,
+       "decimal-odds": 3.55,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T10:08:52.353Z",
+     "last-price-update-time": "2026-12-31T10:38:44.261Z",
      "event-id": 35258513623200002,
      "id": 35265278958401002,
      "market-id": 35265278957500002,
      "name": "Felgueiras 1932",
      "status": "open",
-     "volume": 29.93519,
+     "volume": 266.6540499999999,
      "event-participant-id": 35258513626900002
     },
     {
      "prices": [
       {
-       "available-amount": 47.33582,
+       "available-amount": 36.89166,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.44,
-       "decimal-odds": 2.44,
+       "odds": 2.46,
+       "decimal-odds": 2.46,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 5.07981,
+       "available-amount": 12.72126,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.54,
-       "decimal-odds": 2.54,
+       "odds": 2.5,
+       "decimal-odds": 2.5,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T10:08:53.171Z",
+     "last-price-update-time": "2026-12-31T10:38:44.371Z",
      "event-id": 35258513623200002,
      "id": 35265278958900002,
      "market-id": 35265278957500002,
@@ -286,25 +282,25 @@
     {
      "prices": [
       {
-       "available-amount": 82.53292,
+       "available-amount": 3.81638,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.15,
-       "decimal-odds": 3.15,
+       "odds": 3.2,
+       "decimal-odds": 3.2,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 33.07528,
+       "available-amount": 19.08189,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.3,
-       "decimal-odds": 3.3,
+       "odds": 3.25,
+       "decimal-odds": 3.25,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T10:08:53.171Z",
+     "last-price-update-time": "2026-12-31T10:38:46.272Z",
      "event-id": 35258513623200002,
      "id": 35265278959101002,
      "market-id": 35265278957500002,
@@ -328,32 +324,32 @@
    "in-running-flag": false,
    "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 102.31452,
-   "lay-overround": 97.81979,
+   "back-overround": 101.35422,
+   "lay-overround": 98.69975,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 10.87257,
+       "available-amount": 16.3341,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.35,
-       "decimal-odds": 3.35,
+       "odds": 3.4,
+       "decimal-odds": 3.4,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 157.11053,
+       "available-amount": 9.89714,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.65,
-       "decimal-odds": 3.65,
+       "odds": 3.6,
+       "decimal-odds": 3.6,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T10:08:53.175Z",
+     "last-price-update-time": "2026-12-31T10:38:38.046Z",
      "event-id": 35258513623200002,
      "id": 35265281995001002,
      "market-id": 35265281994200002,
@@ -366,25 +362,25 @@
     {
      "prices": [
       {
-       "available-amount": 253.04032,
+       "available-amount": 2.54425,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.38,
-       "decimal-odds": 1.38,
+       "odds": 1.39,
+       "decimal-odds": 1.39,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 22.8582,
+       "available-amount": 30.53103,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.42,
-       "decimal-odds": 1.42,
+       "odds": 1.41,
+       "decimal-odds": 1.41,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T10:08:53.175Z",
+     "last-price-update-time": "2026-12-31T10:38:38.046Z",
      "event-id": 35258513623200002,
      "id": 35265281995301002,
      "market-id": 35265281994200002,
@@ -413,14 +409,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-31T10:09:18+00:00",
+  "last_seen_utc": "2026-12-31T10:39:13+00:00",
   "last_used": 452,
   "last_remaining": 48
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 38,
+  "allowance": 39,
   "remaining": 48,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -434,6 +430,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-31T10:09:21+00:00",
+ "finished_utc": "2026-12-31T10:39:13+00:00",
  "refresh_status": "published"
 }
