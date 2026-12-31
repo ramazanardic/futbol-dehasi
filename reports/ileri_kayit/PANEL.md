@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-31T19:26:54+00:00.
+Son kayıt turu (UTC) 2026-12-31T20:26:35+00:00.
 Maç öncesi tahmin 1951, doğrulanmış sonuç 1830.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-31 | Team FC – Dayrout | Hnd(-1) 1 | 2.26 | 2.81 | +24.34% |
-| 2026-12-31 | Central Coast Mariners – Melbourne City FC | 6+ Gol | 7.52 | 9.18 | +22.07% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 2 | 8.62 | 6.89 | -20.07% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | Dep 0.5 Alt | 1.73 | 2.06 | +19.08% |
-| 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 3-3 | 43.00 | 51.00 | +18.60% |
-| 2026-12-31 | Team FC – Dayrout | MS 2 | 5.37 | 4.38 | -18.44% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 2 | 7.38 | 6.07 | -17.75% |
-| 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 2-4 | 34.00 | 40.00 | +17.65% |
-| 2026-12-31 | Team FC – Dayrout | Ev 1.5 Üst | 1.64 | 1.92 | +17.07% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | KG Yok | 1.61 | 1.88 | +16.77% |
+| 2027-01-01 | Auckland FC – Adelaide United | Skor 0-4 | 90.00 | 86.00 | -4.44% |
+| 2027-01-01 | Auckland FC – Adelaide United | Skor 5-0 | 115.00 | 120.00 | +4.35% |
+| 2027-01-01 | Auckland FC – Adelaide United | İY/MS 1/0 | 12.15 | 12.65 | +4.12% |
+| 2027-01-01 | Auckland FC – Adelaide United | İY/MS 2/0 | 12.50 | 13.00 | +4.00% |
+| 2027-01-01 | Auckland FC – Adelaide United | MS X + KG Var | 3.85 | 4.00 | +3.90% |
+| 2027-01-01 | Auckland FC – Adelaide United | Skor 2-2 | 9.22 | 9.56 | +3.69% |
+| 2027-01-01 | Auckland FC – Adelaide United | MS X + 4.5 Alt | 3.54 | 3.67 | +3.67% |
+| 2027-01-01 | Auckland FC – Adelaide United | MS X + 1.5 Üst | 3.83 | 3.97 | +3.66% |
+| 2027-01-01 | Auckland FC – Adelaide United | MS X + 3.5 Alt | 5.21 | 5.40 | +3.65% |
+| 2027-01-01 | Auckland FC – Adelaide United | Skor 0-0 | 15.20 | 15.75 | +3.62% |
