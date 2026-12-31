@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-31T11:11:26+00:00.
+Son kayıt turu (UTC) 2026-12-31T12:11:27+00:00.
 Maç öncesi tahmin 1949, doğrulanmış sonuç 1817.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-31 | Team FC – Dayrout | Hnd(-1) 1 | 2.26 | 2.81 | +24.34% |
 | 2026-12-31 | Central Coast Mariners – Melbourne City FC | 6+ Gol | 7.52 | 9.18 | +22.07% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | MS 2 | 8.62 | 6.89 | -20.07% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | Dep 0.5 Alt | 1.73 | 2.06 | +19.08% |
 | 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 3-3 | 43.00 | 51.00 | +18.60% |
+| 2026-12-31 | Team FC – Dayrout | MS 2 | 5.37 | 4.38 | -18.44% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | İY 2 | 7.38 | 6.07 | -17.75% |
 | 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 2-4 | 34.00 | 40.00 | +17.65% |
+| 2026-12-31 | Team FC – Dayrout | Ev 1.5 Üst | 1.64 | 1.92 | +17.07% |
 | 2026-12-31 | Waterhouse – Chapelton Maroons FC | KG Yok | 1.61 | 1.88 | +16.77% |
-| 2026-12-31 | Central Coast Mariners – Melbourne City FC | Skor 1-5 | 45.50 | 53.00 | +16.48% |
-| 2026-12-31 | Central Coast Mariners – Melbourne City FC | MS 1 + 4.5 Üst | 19.55 | 22.70 | +16.11% |
-| 2026-12-31 | Waterhouse – Chapelton Maroons FC | 2Y 2 | 6.73 | 5.66 | -15.90% |
