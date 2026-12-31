@@ -1,11 +1,11 @@
 {
- "started_utc": "2026-12-31T17:23:37+00:00",
+ "started_utc": "2026-12-31T17:24:22+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 3,
   "smarkets_markets": 265,
   "smarkets_contracts": 339,
-  "smarkets_markets_illiquid": 80,
+  "smarkets_markets_illiquid": 81,
   "smarkets_references": 3,
   "smarkets_references_ah": 0,
   "matchbook_events": 146,
@@ -194,16 +194,16 @@
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 6326.329470000002,
+   "volume": 9139.36055,
    "back-overround": 101.38639,
-   "lay-overround": 99.11615,
+   "lay-overround": 99.64469,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 366.67466,
-       "currency": "USD",
+       "available-amount": 713.0117,
+       "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 1.58,
        "decimal-odds": 1.58,
@@ -211,8 +211,8 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 293.08597,
-       "currency": "USD",
+       "available-amount": 408.7445,
+       "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 1.6,
        "decimal-odds": 1.6,
@@ -220,20 +220,20 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T17:23:36.983Z",
+     "last-price-update-time": "2026-12-31T17:24:23.260Z",
      "event-id": 35217661716800002,
      "id": 35217661723601002,
      "market-id": 35217661722900002,
      "name": "Al-Ittihad Jeddah",
      "status": "open",
-     "volume": 4007.9188700000013,
+     "volume": 5790.05817,
      "event-participant-id": 35217661721800002
     },
     {
      "prices": [
       {
-       "available-amount": 234.15107,
-       "currency": "USD",
+       "available-amount": 125.07874,
+       "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 7.0,
        "decimal-odds": 7.0,
@@ -241,29 +241,29 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 3.80631,
-       "currency": "USD",
+       "available-amount": 20.16228,
+       "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 7.2,
-       "decimal-odds": 7.2,
+       "odds": 7.4,
+       "decimal-odds": 7.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T17:23:38.260Z",
+     "last-price-update-time": "2026-12-31T17:24:23.252Z",
      "event-id": 35217661716800002,
      "id": 35217661724001002,
      "market-id": 35217661722900002,
      "name": "Al-Taawoun Buraidah",
      "status": "open",
-     "volume": 1972.5690899999995,
+     "volume": 2849.68088,
      "event-participant-id": 35217661722300002
     },
     {
      "prices": [
       {
-       "available-amount": 999.67692,
-       "currency": "USD",
+       "available-amount": 1138.08766,
+       "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 4.2,
        "decimal-odds": 4.2,
@@ -271,22 +271,22 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 196.65942,
-       "currency": "USD",
+       "available-amount": 16.49641,
+       "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 4.4,
-       "decimal-odds": 4.4,
+       "odds": 4.3,
+       "decimal-odds": 4.3,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T17:23:37.013Z",
+     "last-price-update-time": "2026-12-31T17:24:23.254Z",
      "event-id": 35217661716800002,
      "id": 35217661725900002,
      "market-id": 35217661722900002,
      "name": "Draw",
      "status": "open",
-     "volume": 345.84150999999997
+     "volume": 499.62151
     }
    ]
   },
@@ -311,8 +311,8 @@
     {
      "prices": [
       {
-       "available-amount": 90.42911,
-       "currency": "USD",
+       "available-amount": 130.63882,
+       "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 1.61,
        "decimal-odds": 1.61,
@@ -320,8 +320,8 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 8.84585,
-       "currency": "USD",
+       "available-amount": 12.7792,
+       "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 1.84,
        "decimal-odds": 1.84,
@@ -342,8 +342,8 @@
     {
      "prices": [
       {
-       "available-amount": 7.37154,
-       "currency": "USD",
+       "available-amount": 10.64933,
+       "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 2.2,
        "decimal-odds": 2.2,
@@ -351,8 +351,8 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 105.91258,
-       "currency": "USD",
+       "available-amount": 153.00709,
+       "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 2.64,
        "decimal-odds": 2.64,
@@ -385,10 +385,10 @@
    "other | Half-time Result": 4
   }
  },
- "mode": "light (4 h)",
+ "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-31T17:24:16+00:00",
+  "last_seen_utc": "2026-12-31T17:24:46+00:00",
   "last_used": 458,
   "last_remaining": 42
  },
@@ -409,6 +409,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-31T17:24:21+00:00",
+ "finished_utc": "2026-12-31T17:24:46+00:00",
  "refresh_status": "published"
 }
