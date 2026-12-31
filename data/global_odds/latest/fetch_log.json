@@ -1,11 +1,11 @@
 {
- "started_utc": "2026-12-31T22:10:02+00:00",
+ "started_utc": "2026-12-31T22:40:03+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 2,
   "smarkets_markets": 191,
   "smarkets_contracts": 226,
-  "smarkets_markets_illiquid": 49,
+  "smarkets_markets_illiquid": 43,
   "smarkets_references": 2,
   "smarkets_references_ah": 0,
   "matchbook_events": 151,
@@ -163,11 +163,11 @@
     "bids": [
      {
       "price": 4348,
-      "quantity": 1946113
+      "quantity": 1644827
      },
      {
       "price": 4310,
-      "quantity": 1457074
+      "quantity": 1028305
      },
      {
       "price": 4274,
@@ -175,21 +175,21 @@
      },
      {
       "price": 4132,
-      "quantity": 6764800
+      "quantity": 7750900
      }
     ],
     "offers": [
      {
-      "price": 4386,
-      "quantity": 441491
+      "price": 4425,
+      "quantity": 441737
      },
      {
       "price": 4464,
-      "quantity": 11458370
+      "quantity": 7285725
      },
      {
       "price": 4505,
-      "quantity": 19374786
+      "quantity": 4698786
      }
     ]
    }
@@ -206,7 +206,7 @@
    "type": "multirunner",
    "in-running-flag": false,
    "allow-live-betting": true,
-   "volume": 440.64304,
+   "volume": 441.27203,
    "back-overround": 102.21739,
    "lay-overround": 97.68219,
    "number-of-winners": 1,
@@ -232,7 +232,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T22:06:19.050Z",
+     "last-price-update-time": "2026-12-31T22:39:09.196Z",
      "event-id": 35180906878400002,
      "id": 35180906882800002,
      "market-id": 35180906882200002,
@@ -253,7 +253,7 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 7.60066,
+       "available-amount": 620.94007,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 3.25,
@@ -262,7 +262,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T22:06:19.050Z",
+     "last-price-update-time": "2026-12-31T22:39:09.196Z",
      "event-id": 35180906878400002,
      "id": 35180906883001002,
      "market-id": 35180906882200002,
@@ -274,7 +274,7 @@
     {
      "prices": [
       {
-       "available-amount": 219.36726,
+       "available-amount": 246.17299,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 3.95,
@@ -283,7 +283,7 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 6.33388,
+       "available-amount": 6.18412,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 4.2,
@@ -292,13 +292,13 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T22:00:51.214Z",
+     "last-price-update-time": "2026-12-31T22:32:52.212Z",
      "event-id": 35180906878400002,
      "id": 35180906883201002,
      "market-id": 35180906882200002,
      "name": "Draw",
      "status": "open",
-     "volume": 111.23055
+     "volume": 111.85954
     }
    ]
   },
@@ -316,14 +316,14 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 39.60795,
-   "back-overround": 103.38346,
-   "lay-overround": 96.83017,
+   "back-overround": 103.00208,
+   "lay-overround": 97.14757,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 330.23631,
+       "available-amount": 213.93036,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.68,
@@ -332,16 +332,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 182.36589,
+       "available-amount": 121.935,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.78,
-       "decimal-odds": 1.78,
+       "odds": 1.77,
+       "decimal-odds": 1.77,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T22:10:00.940Z",
+     "last-price-update-time": "2026-12-31T22:39:23.428Z",
      "event-id": 35180906878400002,
      "id": 35180908335301002,
      "market-id": 35180908332200002,
@@ -354,11 +354,11 @@
     {
      "prices": [
       {
-       "available-amount": 307.35034,
+       "available-amount": 93.79615,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.28,
-       "decimal-odds": 2.28,
+       "odds": 2.3,
+       "decimal-odds": 2.3,
        "side": "back",
        "exchange-type": "back-lay"
       },
@@ -372,7 +372,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T22:10:00.940Z",
+     "last-price-update-time": "2026-12-31T22:39:23.428Z",
      "event-id": 35180906878400002,
      "id": 35180908335700002,
      "market-id": 35180908332200002,
@@ -406,14 +406,14 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-31T22:10:28+00:00",
+  "last_seen_utc": "2026-12-31T22:40:29+00:00",
   "last_used": 458,
   "last_remaining": 42
  },
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 40,
+  "allowance": 41,
   "remaining": 42,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -427,6 +427,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-31T22:10:28+00:00",
+ "finished_utc": "2026-12-31T22:40:29+00:00",
  "refresh_status": "published"
 }
