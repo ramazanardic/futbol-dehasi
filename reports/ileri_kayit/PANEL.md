@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-31T12:41:31+00:00.
-Maç öncesi tahmin 1949, doğrulanmış sonuç 1817.
+Son kayıt turu (UTC) 2026-12-31T13:41:10+00:00.
+Maç öncesi tahmin 1949, doğrulanmış sonuç 1818.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
