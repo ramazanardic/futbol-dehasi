@@ -16,8 +16,8 @@ Nesine sonuç akışından (maç koduyla) doğrulanan sonuç: 308.
 Depodaki football-data lig dosyalarından doğrulanan sonuç: 2.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
 İlk yarı skoru doğrulanan: 1814/1834 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 644; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-31T22:18:46+00:00): 44 arandı, 4 eklendi; 44 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
+Çalışma: 645; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-31T22:41:49+00:00): 40 arandı, 0 eklendi; 40 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
 Son tur saatine göre açık kayıtlar: 4 başlamamış, 0 ilk 90 dakikada, 40 arama penceresinde ama doğrulanmamış, 75 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
