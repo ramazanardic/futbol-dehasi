@@ -1,53 +1,50 @@
 {
- "started_utc": "2026-12-31T16:54:22+00:00",
+ "started_utc": "2026-12-31T17:23:37+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 4,
-  "smarkets_markets": 364,
-  "smarkets_contracts": 452,
-  "smarkets_markets_illiquid": 90,
-  "smarkets_references": 4,
-  "smarkets_references_ah": 1,
-  "matchbook_events": 147,
-  "matchbook_references": 5,
-  "matchbook_references_ah": 5,
+  "smarkets_events": 3,
+  "smarkets_markets": 265,
+  "smarkets_contracts": 339,
+  "smarkets_markets_illiquid": 80,
+  "smarkets_references": 3,
+  "smarkets_references_ah": 0,
+  "matchbook_events": 146,
+  "matchbook_references": 4,
+  "matchbook_references_ah": 4,
   "polymarket_events": 11,
-  "polymarket_references": 1,
+  "polymarket_references": 0,
   "the_odds_api_references": 0,
   "references_total": 474,
-  "usable_refreshed": 10
+  "usable_refreshed": 7
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-24T17:31:24.551973Z",
-   "description": null,
+   "created": "2026-12-30T05:24:49.150155Z",
+   "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/saudi-arabia-pro-league/2026/12/31/17-00/al-ittihad-jeddah-vs-al-taawoun-buraidah",
+   "full_slug": "/sport/football/jamaica-national-premier-league/2026/12/31/20-00/cavalier-vs-mount-pleasant-fa",
    "hidden": false,
-   "id": "45518912",
-   "inplay_enabled": true,
-   "modified": "2026-12-31T16:46:05.976572Z",
-   "name": "Al-Ittihad Jeddah vs Al-Taawoun Buraidah",
-   "parent_id": "25349331",
+   "id": "45525873",
+   "inplay_enabled": false,
+   "modified": "2026-12-31T15:02:00.066125Z",
+   "name": "Cavalier vs Mount Pleasant FA",
+   "parent_id": "42638193",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ALI vs. ALT",
-   "slug": "al-ittihad-jeddah-vs-al-taawoun-buraidah",
-   "special_rules": null,
+   "short_name": "CAV vs. MOU",
+   "slug": "cavalier-vs-mount-pleasant-fa",
+   "special_rules": "",
    "start_date": "2026-12-31",
-   "start_datetime": "2026-12-31T17:00:00Z",
+   "start_datetime": "2026-12-31T20:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 23000,
-    "city": "Saudi Arabia",
-    "country_code": "SAU",
-    "country_name": "Saudi Arabia",
-    "name": "Prince Abdullah al-Faisal Stadium",
+    "country_code": "JAM",
+    "country_name": "Jamaica",
     "neutral": false
    }
   },
@@ -62,352 +59,336 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-24T17:31:24.789Z",
+   "created": "2026-12-30T05:24:49.303Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45518912",
+   "event_id": "45525873",
    "hidden": false,
-   "id": "187686957",
+   "id": "188668558",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-31T16:21:34.624Z",
+   "modified": "2026-12-30T05:24:54.241Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 4,
-   "CORRECT_SCORE | Correct score": 4,
-   "BTTS | Both teams to score": 4,
-   "OVER_UNDER | Over/under 0.5": 4,
-   "OVER_UNDER | Over/under 1.5": 4,
-   "OVER_UNDER | Over/under 2.5": 4,
-   "OVER_UNDER | Over/under 3.5": 4,
-   "OVER_UNDER | Over/under 4.5": 4,
-   "OVER_UNDER | Over/under 5.5": 4,
-   "OVER_UNDER | Over/under 6.5": 4,
-   "WINNER_AND_BTTS | Winner and both teams to score": 4,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 4,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 4,
-   "DOUBLE_CHANCE | Double chance": 4,
-   "HALF_FULL | Half-time/full-time": 4,
-   "SCORE_RANGE | Goal range": 4,
-   "WINNER_DNB | Draw No Bet": 4,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 4,
-   "EXACT_GOALS | Exact goals": 4,
-   "ODD_EVEN | Odd or even score": 4,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 4,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 4,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 4,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 4,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 4,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 4,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 4,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 4,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 4,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 4,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 4,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 4,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 4,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 4,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 4,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 4,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 4,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 4,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 4,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ittihad Jeddah -2.5 / Al-Taawoun Buraidah +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ittihad Jeddah -2.0 / Al-Taawoun Buraidah +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ittihad Jeddah -1.5 / Al-Taawoun Buraidah +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ittihad Jeddah -1.0 / Al-Taawoun Buraidah +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ittihad Jeddah -0.5 / Al-Taawoun Buraidah +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Ittihad Jeddah +0.5 / Al-Taawoun Buraidah -0.5": 1,
-   "HANDICAP_3_WAY | Handicap Al-Ittihad Jeddah -2.0 / Al-Taawoun Buraidah +2.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Al-Ittihad Jeddah -1.0 / Al-Taawoun Buraidah +1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Al-Ittihad Jeddah +1.0 / Al-Taawoun Buraidah -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Al-Ittihad Jeddah +2.0 / Al-Taawoun Buraidah -2.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Ittihad Jeddah -1.5 / Al-Taawoun Buraidah +1.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Ittihad Jeddah -1.0 / Al-Taawoun Buraidah +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Ittihad Jeddah -0.5 / Al-Taawoun Buraidah +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Ittihad Jeddah +0.5 / Al-Taawoun Buraidah -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Ittihad Jeddah -2.0 / Al-Taawoun Buraidah +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Ittihad Jeddah -1.0 / Al-Taawoun Buraidah +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Ittihad Jeddah +1.0 / Al-Taawoun Buraidah -1.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Al-Ittihad Jeddah over/under 0.5 goals": 1
+   "WINNER_3_WAY | Full-time result": 3,
+   "CORRECT_SCORE | Correct score": 3,
+   "BTTS | Both teams to score": 3,
+   "OVER_UNDER | Over/under 0.5": 3,
+   "OVER_UNDER | Over/under 1.5": 3,
+   "OVER_UNDER | Over/under 2.5": 3,
+   "OVER_UNDER | Over/under 3.5": 3,
+   "OVER_UNDER | Over/under 4.5": 3,
+   "OVER_UNDER | Over/under 5.5": 3,
+   "OVER_UNDER | Over/under 6.5": 3,
+   "WINNER_AND_BTTS | Winner and both teams to score": 3,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 3,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 3,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 3,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 3,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
+   "DOUBLE_CHANCE | Double chance": 3,
+   "HALF_FULL | Half-time/full-time": 3,
+   "SCORE_RANGE | Goal range": 3,
+   "WINNER_DNB | Draw No Bet": 3,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 3,
+   "EXACT_GOALS | Exact goals": 3,
+   "ODD_EVEN | Odd or even score": 3,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 3,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 3,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 3,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 3,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 3,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 3,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 3,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 3,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 3,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 3,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 3,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 3,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 3,
+   "ASIAN_HANDICAP | Asian Handicap Cavalier -0.5 / Mount Pleasant FA +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Cavalier +0.5 / Mount Pleasant FA -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Cavalier +1.0 / Mount Pleasant FA -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Cavalier +1.5 / Mount Pleasant FA -1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Cavalier +2.0 / Mount Pleasant FA -2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Cavalier +2.5 / Mount Pleasant FA -2.5": 1,
+   "HANDICAP_3_WAY | Handicap Cavalier +1.0 / Mount Pleasant FA -1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Cavalier -0.5 / Mount Pleasant FA +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Cavalier +0.5 / Mount Pleasant FA -0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Cavalier +1.0 / Mount Pleasant FA -1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Cavalier +1.5 / Mount Pleasant FA -1.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Cavalier -1.0 / Mount Pleasant FA +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Cavalier +1.0 / Mount Pleasant FA -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Cavalier +2.0 / Mount Pleasant FA -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Cavalier over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Cavalier over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Cavalier over/under 2.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Cavalier over/under 3.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 201741,
+   "competitor_id": 10134537,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-24T17:31:24.856Z",
+   "created": "2026-12-30T05:24:49.351Z",
    "display_order": 0,
    "hidden": false,
-   "id": "515917593",
+   "id": "518444000",
    "info": {},
-   "market_id": "187686957",
-   "modified": "2026-12-24T17:31:24.856Z",
-   "name": "Al-Ittihad Jeddah",
+   "market_id": "188668558",
+   "modified": "2026-12-30T05:24:49.351Z",
+   "name": "Cavalier",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "515917593": {
+   "518444000": {
     "bids": [
      {
-      "price": 6536,
-      "quantity": 5955417
+      "price": 1471,
+      "quantity": 277631
      },
      {
-      "price": 6494,
-      "quantity": 3470891
-     },
-     {
-      "price": 6369,
-      "quantity": 7219800
-     },
-     {
-      "price": 6329,
-      "quantity": 1337532
+      "price": 1282,
+      "quantity": 22285700
      }
     ],
     "offers": [
      {
-      "price": 6579,
-      "quantity": 122862
+      "price": 1724,
+      "quantity": 2416626
      },
      {
-      "price": 6623,
-      "quantity": 30474662
-     },
-     {
-      "price": 6667,
-      "quantity": 3000300
-     },
-     {
-      "price": 6897,
-      "quantity": 9657400
+      "price": 1786,
+      "quantity": 3465000
      }
     ]
    }
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35216883111700002,
-   "id": 35216883117600002,
+   "event-id": 35217661716800002,
+   "id": 35217661722900002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-31T15:12:00.000Z",
+   "start": "2026-12-31T17:02:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 11265.35085,
-   "back-overround": 101.24859,
-   "lay-overround": 98.68122,
+   "volume": 6326.329470000002,
+   "back-overround": 101.38639,
+   "lay-overround": 99.11615,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 5.49481,
-       "currency": "CAD",
+       "available-amount": 366.67466,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 30.0,
-       "decimal-odds": 30.0,
+       "odds": 1.58,
+       "decimal-odds": 1.58,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 22.8767,
-       "currency": "CAD",
+       "available-amount": 293.08597,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 36.0,
-       "decimal-odds": 36.0,
+       "odds": 1.6,
+       "decimal-odds": 1.6,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T16:54:24.106Z",
-     "event-id": 35216883111700002,
-     "id": 35216883118400002,
-     "market-id": 35216883117600002,
-     "name": "Al-Kholood Club",
-     "status": "open",
-     "volume": 3749.95761,
-     "event-participant-id": 35216883116600002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 5.49481,
-       "currency": "CAD",
-       "odds-type": "DECIMAL",
-       "odds": 1.33,
-       "decimal-odds": 1.33,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 304.04576,
-       "currency": "CAD",
-       "odds-type": "DECIMAL",
-       "odds": 1.34,
-       "decimal-odds": 1.34,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-31T16:54:23.381Z",
-     "event-id": 35216883111700002,
-     "id": 35216883118601002,
-     "market-id": 35216883117600002,
-     "name": "Al-Hazem Saudi Club",
-     "status": "open",
-     "volume": 6925.72359,
-     "event-participant-id": 35216883116901002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 355.33058,
-       "currency": "CAD",
-       "odds-type": "DECIMAL",
-       "odds": 4.4,
-       "decimal-odds": 4.4,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 135.44689,
-       "currency": "CAD",
-       "odds-type": "DECIMAL",
-       "odds": 4.7,
-       "decimal-odds": 4.7,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-31T16:54:23.297Z",
-     "event-id": 35216883111700002,
-     "id": 35216883118900002,
-     "market-id": 35216883117600002,
-     "name": "Draw",
-     "status": "open",
-     "volume": 589.66965
-    }
-   ]
-  },
-  "matchbook_handicap_market": {
-   "live": false,
-   "event-id": 35217661716800002,
-   "id": 35217662780000002,
-   "name": "Handicap",
-   "product": "EXCHANGE",
-   "start": "2026-12-31T17:00:00.000Z",
-   "status": "open",
-   "market-type": "handicap",
-   "type": "binary",
-   "handicap": 0,
-   "in-running-flag": false,
-   "allow-live-betting": false,
-   "volume": 0.0,
-   "back-overround": 106.48491,
-   "lay-overround": 93.27651,
-   "number-of-winners": 1,
-   "runners": [
-    {
-     "prices": [
-      {
-       "available-amount": 655.1087,
-       "currency": "CAD",
-       "odds-type": "DECIMAL",
-       "odds": 1.18,
-       "decimal-odds": 1.18,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 237.77475,
-       "currency": "CAD",
-       "odds-type": "DECIMAL",
-       "odds": 1.28,
-       "decimal-odds": 1.28,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-31T16:41:07.723Z",
+     "last-price-update-time": "2026-12-31T17:23:36.983Z",
      "event-id": 35217661716800002,
-     "id": 35217662782000002,
-     "market-id": 35217662780000002,
-     "name": "Al-Ittihad Jeddah +0.0",
+     "id": 35217661723601002,
+     "market-id": 35217661722900002,
+     "name": "Al-Ittihad Jeddah",
      "status": "open",
-     "handicap": 0,
-     "volume": 0.0,
+     "volume": 4007.9188700000013,
      "event-participant-id": 35217661721800002
     },
     {
      "prices": [
       {
-       "available-amount": 33.02376,
-       "currency": "CAD",
+       "available-amount": 234.15107,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.6,
-       "decimal-odds": 4.6,
+       "odds": 7.0,
+       "decimal-odds": 7.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 191.18361,
-       "currency": "CAD",
+       "available-amount": 3.80631,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 6.6,
-       "decimal-odds": 6.6,
+       "odds": 7.2,
+       "decimal-odds": 7.2,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T16:41:07.723Z",
+     "last-price-update-time": "2026-12-31T17:23:38.260Z",
      "event-id": 35217661716800002,
-     "id": 35217662782400002,
-     "market-id": 35217662780000002,
-     "name": "Al-Taawoun Buraidah -0.0",
+     "id": 35217661724001002,
+     "market-id": 35217661722900002,
+     "name": "Al-Taawoun Buraidah",
      "status": "open",
-     "handicap": 0,
-     "volume": 0.0,
+     "volume": 1972.5690899999995,
      "event-participant-id": 35217661722300002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 999.67692,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 4.2,
+       "decimal-odds": 4.2,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 196.65942,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 4.4,
+       "decimal-odds": 4.4,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-31T17:23:37.013Z",
+     "event-id": 35217661716800002,
+     "id": 35217661725900002,
+     "market-id": 35217661722900002,
+     "name": "Draw",
+     "status": "open",
+     "volume": 345.84150999999997
+    }
+   ]
+  },
+  "matchbook_handicap_market": {
+   "live": false,
+   "event-id": 35261753734500002,
+   "id": 35265143684700002,
+   "name": "Handicap",
+   "product": "EXCHANGE",
+   "start": "2026-12-31T20:00:00.000Z",
+   "status": "open",
+   "market-type": "handicap",
+   "type": "binary",
+   "asian-handicap": "+1.0/1.5",
+   "in-running-flag": false,
+   "allow-live-betting": false,
+   "volume": 0.0,
+   "back-overround": 107.56636,
+   "lay-overround": 92.2266,
+   "number-of-winners": 1,
+   "runners": [
+    {
+     "prices": [
+      {
+       "available-amount": 90.42911,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.61,
+       "decimal-odds": 1.61,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 8.84585,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.84,
+       "decimal-odds": 1.84,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-31T17:09:07.888Z",
+     "event-id": 35261753734500002,
+     "id": 35265143686601002,
+     "market-id": 35265143684700002,
+     "name": "Cavalier (+1.0/1.5)",
+     "status": "open",
+     "asian-handicap": "+1.0/1.5",
+     "volume": 0.0,
+     "event-participant-id": 35261753737000002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 7.37154,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.2,
+       "decimal-odds": 2.2,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 105.91258,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.64,
+       "decimal-odds": 2.64,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-31T17:09:07.888Z",
+     "event-id": 35261753734500002,
+     "id": 35265143687301002,
+     "market-id": 35265143684700002,
+     "name": "Mount Pleasant FA (-1.0/1.5)",
+     "status": "open",
+     "asian-handicap": "-1.0/1.5",
+     "volume": 0.0,
+     "event-participant-id": 35261753737201002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 66,
-   "total | Total": 40,
-   "total | 1st Half Total": 15,
-   "one_x_two | Match Odds": 5,
-   "both_to_score | Both Teams To Score": 5,
-   "correct_score | Correct Score": 5,
-   "other | Double Chance": 5,
-   "other | Draw No Bet": 5,
-   "other | Half-time Result": 5,
-   "half_time_full_time | Half Time/Full Time": 4
+   "handicap | Handicap": 51,
+   "total | Total": 32,
+   "total | 1st Half Total": 12,
+   "one_x_two | Match Odds": 4,
+   "both_to_score | Both Teams To Score": 4,
+   "correct_score | Correct Score": 4,
+   "half_time_full_time | Half Time/Full Time": 4,
+   "other | Double Chance": 4,
+   "other | Draw No Bet": 4,
+   "other | Half-time Result": 4
   }
  },
- "mode": "light (8 h)",
+ "mode": "light (4 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-31T16:54:47+00:00",
+  "last_seen_utc": "2026-12-31T17:24:16+00:00",
   "last_used": 458,
   "last_remaining": 42
  },
@@ -428,6 +409,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-31T16:54:47+00:00",
+ "finished_utc": "2026-12-31T17:24:21+00:00",
  "refresh_status": "published"
 }
