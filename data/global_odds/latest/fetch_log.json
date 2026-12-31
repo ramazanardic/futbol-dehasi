@@ -1,14 +1,14 @@
 {
- "started_utc": "2026-12-31T20:24:21+00:00",
+ "started_utc": "2026-12-31T20:40:02+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
   "smarkets_markets": 101,
   "smarkets_contracts": 113,
-  "smarkets_markets_illiquid": 22,
+  "smarkets_markets_illiquid": 24,
   "smarkets_references": 1,
   "smarkets_references_ah": 0,
-  "matchbook_events": 152,
+  "matchbook_events": 155,
   "matchbook_references": 1,
   "matchbook_references_ah": 1,
   "polymarket_events": 19,
@@ -177,15 +177,15 @@
     "offers": [
      {
       "price": 4425,
-      "quantity": 441742
+      "quantity": 329735
      },
      {
       "price": 4464,
-      "quantity": 1795908
+      "quantity": 9266529
      },
      {
       "price": 4505,
-      "quantity": 7746048
+      "quantity": 219686
      },
      {
       "price": 4587,
@@ -206,26 +206,25 @@
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 575.96369,
-   "back-overround": 102.43158,
-   "lay-overround": 96.15438,
+   "volume": 403.1494200000002,
+   "back-overround": 102.11706,
+   "lay-overround": 96.83618,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 40.72989,
-       "currency": "CAD",
+       "available-amount": 43.76451,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.95,
-       "decimal-odds": 3.95,
+       "odds": 4.0,
+       "decimal-odds": 4.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 411.91819,
-       "currency": "CAD",
+       "available-amount": 7.60461,
+       "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 4.3,
        "decimal-odds": 4.3,
@@ -233,75 +232,73 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T20:24:22.107Z",
+     "last-price-update-time": "2026-12-31T20:40:05.004Z",
      "event-id": 35261753733200002,
      "id": 35265453713100002,
      "market-id": 35265453712500002,
      "name": "Tivoli Gardens",
      "status": "open",
-     "volume": 147.45708,
+     "volume": 104.22536000000001,
      "event-participant-id": 35261753735600002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 56.82389,
-       "currency": "CAD",
+       "available-amount": 6.33717,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.06,
-       "decimal-odds": 2.06,
+       "odds": 2.32,
+       "decimal-odds": 2.32,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 192.04641,
-       "currency": "CAD",
+       "available-amount": 73.04225,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.18,
-       "decimal-odds": 2.18,
+       "odds": 2.42,
+       "decimal-odds": 2.42,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T20:24:21.236Z",
+     "last-price-update-time": "2026-12-31T20:40:04.280Z",
      "event-id": 35261753733200002,
      "id": 35265453713601002,
      "market-id": 35265453712500002,
      "name": "Tru-Juice FC",
      "status": "open",
-     "volume": 376.12846,
+     "volume": 262.7075700000001,
      "event-participant-id": 35261753735801002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 18.33028,
-       "currency": "CAD",
+       "available-amount": 18.8721,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.5,
-       "decimal-odds": 3.5,
+       "odds": 2.94,
+       "decimal-odds": 2.94,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 71.09733,
-       "currency": "CAD",
+       "available-amount": 24.08126,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.7,
-       "decimal-odds": 3.7,
+       "odds": 3.1,
+       "decimal-odds": 3.1,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T20:24:21.005Z",
+     "last-price-update-time": "2026-12-31T20:40:02.778Z",
      "event-id": 35261753733200002,
      "id": 35265453713900002,
      "market-id": 35265453712500002,
      "name": "Draw",
      "status": "open",
-     "volume": 52.37814
+     "volume": 36.21649
     }
    ]
   },
@@ -318,17 +315,16 @@
    "handicap": 0,
    "in-running-flag": false,
    "allow-live-betting": false,
-   "volume": 57.28305,
+   "volume": 39.60795,
    "back-overround": 103.00208,
    "lay-overround": 96.81975,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 282.59802,
-       "currency": "CAD",
+       "available-amount": 195.40037,
+       "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.68,
        "decimal-odds": 1.68,
@@ -336,8 +332,8 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 271.00983,
-       "currency": "CAD",
+       "available-amount": 263.50991,
+       "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.77,
        "decimal-odds": 1.77,
@@ -345,7 +341,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T20:23:24.629Z",
+     "last-price-update-time": "2026-12-31T20:39:49.462Z",
      "event-id": 35180906878400002,
      "id": 35180908335301002,
      "market-id": 35180908332200002,
@@ -356,11 +352,10 @@
      "event-participant-id": 35180906881400002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 32.54065,
-       "currency": "CAD",
+       "available-amount": 81.05547,
+       "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 2.3,
        "decimal-odds": 2.3,
@@ -368,8 +363,8 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 192.16665,
-       "currency": "CAD",
+       "available-amount": 264.83753,
+       "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 2.48,
        "decimal-odds": 2.48,
@@ -377,14 +372,14 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-31T20:23:24.629Z",
+     "last-price-update-time": "2026-12-31T20:39:49.462Z",
      "event-id": 35180906878400002,
      "id": 35180908335700002,
      "market-id": 35180908332200002,
      "name": "Adelaide United -0.0",
      "status": "open",
      "handicap": 0,
-     "volume": 57.28305,
+     "volume": 39.60795,
      "event-participant-id": 35180906881700002
     }
    ]
@@ -410,7 +405,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-31T20:24:46+00:00",
+  "last_seen_utc": "2026-12-31T20:40:30+00:00",
   "last_used": 458,
   "last_remaining": 42
  },
@@ -431,6 +426,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-31T20:24:46+00:00",
+ "finished_utc": "2026-12-31T20:40:32+00:00",
  "refresh_status": "published"
 }
