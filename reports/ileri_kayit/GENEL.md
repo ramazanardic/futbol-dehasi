@@ -16,9 +16,9 @@ Nesine sonuç akışından (maç koduyla) doğrulanan sonuç: 299.
 Depodaki football-data lig dosyalarından doğrulanan sonuç: 2.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
 İlk yarı skoru doğrulanan: 1796/1816 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 626; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-31T07:29:43+00:00): 48 arandı, 0 eklendi; 47 bitmiş ESPN maçına eşleşmedi, 1 skor teyidi yok, 0 özet erişim hatası.
-Son tur saatine göre açık kayıtlar: 13 başlamamış, 0 ilk 90 dakikada, 48 arama penceresinde ama doğrulanmamış, 67 arama penceresinden eski.
+Çalışma: 627; Nesine erişilemeyen: 1; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-31T08:26:07+00:00): 48 arandı, 0 eklendi; 47 bitmiş ESPN maçına eşleşmedi, 1 skor teyidi yok, 0 özet erişim hatası.
+Son tur saatine göre açık kayıtlar: 12 başlamamış, 1 ilk 90 dakikada, 48 arama penceresinde ama doğrulanmamış, 67 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -140,7 +140,7 @@ Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 4 | %25.0 | −%48.8 | 2 | −%24.59 |
 | Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi) | 15 | %33.3 | −%8.0 | 16 | −%16.65 |
-| Maç başına en olası seçenek (bilgi, oynanmaz) | 216 | %33.3 | −%24.1 | 207 | −%19.26 |
+| Maç başına en olası seçenek (bilgi, oynanmaz) | 216 | %33.3 | −%24.1 | 207 | −%19.27 |
 | Motor değerli seçimi (kayıt anındaki eşik) | 4 | %25.0 | −%48.8 | 2 | −%24.59 |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | %0.0 | −%100.0 | 0 | - |
 
