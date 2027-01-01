@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T06:27:55+00:00.
-Maç öncesi tahmin 1994, doğrulanmış sonuç 1835.
+Son kayıt turu (UTC) 2027-01-01T07:13:29+00:00.
+Maç öncesi tahmin 1998, doğrulanmış sonuç 1835.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0118, gün kümeli bootstrap 95% aralığı -0.0067 / +0.0323, 283 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1585; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 237.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1589; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 237.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 + 3.5 Üst | 5.82 | 7.51 | +29.04% |
+| 2027-01-01 | Bromley FC – Stevenage FC | 6+ Gol | 17.60 | 22.70 | +28.98% |
+| 2027-01-01 | Bromley FC – Stevenage FC | Skor 3-3 | 63.00 | 80.00 | +26.98% |
+| 2027-01-01 | Bromley FC – Stevenage FC | Skor 2-4 | 75.00 | 94.00 | +25.33% |
+| 2027-01-01 | Bromley FC – Stevenage FC | Skor 4-2 | 105.00 | 130.00 | +23.81% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS X + KG Yok | 14.85 | 18.10 | +21.89% |
+| 2027-01-01 | Bromley FC – Stevenage FC | MS 1 + 4.5 Üst | 18.65 | 22.70 | +21.72% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-0 | 11.60 | 14.10 | +21.55% |
 | 2027-01-01 | Kashima Antlers – Gamba Osaka | Hnd(-1) 1 | 3.34 | 4.05 | +21.26% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 + 2.5 Üst | 2.99 | 3.62 | +21.07% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | 6+ Gol | 15.35 | 18.30 | +19.22% |
-| 2027-01-01 | Accrington Stanley FC – Shrewsbury Town FC | Skor 5-0 | 105.00 | 125.00 | +19.05% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 + 1.5 Üst | 2.31 | 2.74 | +18.61% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 + KG Var | 3.87 | 4.57 | +18.09% |
-| 2027-01-01 | Auckland FC – Adelaide United | Skor 0-4 | 90.00 | 76.00 | -15.56% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS X + KG Yok | 9.18 | 7.86 | -14.38% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 | 1.81 | 2.07 | +14.36% |
+| 2027-01-01 | Bromley FC – Stevenage FC | MS 2 + 4.5 Üst | 12.55 | 15.20 | +21.12% |
