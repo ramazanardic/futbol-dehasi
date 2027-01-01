@@ -1,50 +1,48 @@
 {
- "started_utc": "2027-01-01T13:56:55+00:00",
+ "started_utc": "2027-01-01T14:26:54+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 42,
-  "smarkets_markets": 5031,
-  "smarkets_contracts": 4849,
-  "smarkets_markets_illiquid": 856,
-  "smarkets_references": 37,
-  "smarkets_references_ah": 21,
-  "matchbook_events": 159,
-  "matchbook_references": 38,
+  "smarkets_events": 41,
+  "smarkets_markets": 4866,
+  "smarkets_contracts": 4687,
+  "smarkets_markets_illiquid": 805,
+  "smarkets_references": 36,
+  "smarkets_references_ah": 18,
+  "matchbook_events": 157,
+  "matchbook_references": 37,
   "matchbook_references_ah": 37,
   "polymarket_events": 158,
-  "polymarket_references": 33,
-  "the_odds_api_references": 1,
+  "polymarket_references": 32,
+  "the_odds_api_references": 0,
   "references_total": 603,
-  "usable_refreshed": 109
+  "usable_refreshed": 105
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-25T14:25:28.094918Z",
-   "description": null,
-   "display_order": 10,
+   "created": "2026-12-29T15:12:45.873187Z",
+   "description": "",
+   "display_order": 30,
    "end_date": null,
-   "full_slug": "/sport/football/saudi-arabia-pro-league/2027/01/01/14-00/neom-sc-vs-al-ahli-jeddah",
+   "full_slug": "/sport/football/wales-premier-league/2027/01/01/14-30/briton-ferry-vs-haverfordwest-county",
    "hidden": false,
-   "id": "45520051",
+   "id": "45525486",
    "inplay_enabled": true,
-   "modified": "2027-01-01T13:42:49.640520Z",
-   "name": "Neom SC vs Al Ahli Jeddah",
-   "parent_id": "25349331",
+   "modified": "2027-01-01T14:06:36.107989Z",
+   "name": "Briton Ferry vs Haverfordwest County",
+   "parent_id": "28953177",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "NEO vs. ALA",
-   "slug": "neom-sc-vs-al-ahli-jeddah",
-   "special_rules": null,
+   "short_name": "BRI vs. HAV",
+   "slug": "briton-ferry-vs-haverfordwest-county",
+   "special_rules": "",
    "start_date": "2027-01-01",
-   "start_datetime": "2027-01-01T14:00:00Z",
+   "start_datetime": "2027-01-01T14:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "SAU",
-    "country_name": "Saudi Arabia",
     "neutral": false
    }
   },
@@ -59,13 +57,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-25T14:25:28.211Z",
+   "created": "2026-12-25T15:03:06.116Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45520051",
+   "event_id": "45520054",
    "hidden": false,
-   "id": "187787492",
+   "id": "187790814",
    "info": {
     "reason": ""
    },
@@ -73,55 +71,55 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2027-01-01T12:57:44.253Z",
+   "modified": "2026-12-26T14:04:18.502Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 40,
-   "CORRECT_SCORE | Correct score": 40,
-   "BTTS | Both teams to score": 40,
-   "OVER_UNDER | Over/under 0.5": 40,
-   "OVER_UNDER | Over/under 1.5": 40,
-   "OVER_UNDER | Over/under 2.5": 40,
-   "OVER_UNDER | Over/under 3.5": 40,
-   "OVER_UNDER | Over/under 4.5": 40,
-   "OVER_UNDER | Over/under 5.5": 40,
-   "OVER_UNDER | Over/under 6.5": 40,
-   "WINNER_AND_BTTS | Winner and both teams to score": 40,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 40,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 40,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 40,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 40,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 40,
-   "DOUBLE_CHANCE | Double chance": 40,
-   "SCORE_RANGE | Goal range": 40,
-   "WINNER_DNB | Draw No Bet": 40,
-   "EXACT_GOALS | Exact goals": 40,
-   "ODD_EVEN | Odd or even score": 40,
-   "HALF_FULL | Half-time/full-time": 37,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 37,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 37,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 37,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 37,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 37,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 37,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 37,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 37,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 37,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 37,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 37,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 37,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 37,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 37,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 37,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 37,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 37,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 37,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 37,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 37,
+   "WINNER_3_WAY | Full-time result": 39,
+   "CORRECT_SCORE | Correct score": 39,
+   "BTTS | Both teams to score": 39,
+   "OVER_UNDER | Over/under 0.5": 39,
+   "OVER_UNDER | Over/under 1.5": 39,
+   "OVER_UNDER | Over/under 2.5": 39,
+   "OVER_UNDER | Over/under 3.5": 39,
+   "OVER_UNDER | Over/under 4.5": 39,
+   "OVER_UNDER | Over/under 5.5": 39,
+   "OVER_UNDER | Over/under 6.5": 39,
+   "WINNER_AND_BTTS | Winner and both teams to score": 39,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 39,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 39,
+   "DOUBLE_CHANCE | Double chance": 39,
+   "WINNER_DNB | Draw No Bet": 39,
+   "EXACT_GOALS | Exact goals": 39,
+   "ODD_EVEN | Odd or even score": 39,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 38,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 38,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 38,
+   "SCORE_RANGE | Goal range": 38,
+   "HALF_FULL | Half-time/full-time": 36,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 36,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 36,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 36,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 36,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 36,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 36,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 36,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 36,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 36,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 36,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 36,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 35,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 35,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 35,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 35,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 35,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 35,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 35,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 35,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 35,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 30,
    "FIRST_GOALSCORER | First goalscorer": 30,
    "LAST_GOALSCORER | Last goalscorer": 30,
@@ -129,83 +127,99 @@
    "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 30,
    "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Header": 30,
    "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Outside the Box": 30,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 30,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 30,
-   "WIN_MARGIN | Winning margin": 30,
-   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 30,
-   "WHICH_TEAM_TO_SCORE | Which team to score": 30,
    "LAST_TEAM_TO_SCORE | Last team to score": 30,
    "NEXT_TEAM_TO_SCORE | Team to score first goal": 30,
    "CORNER_RANGE | Total corners in range": 30,
-   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 30,
    "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 30,
-   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER_CORNERS | Over under 0.5 corners in 1 minute to 10 minute time bracket": 30
+   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER_CORNERS | Over under 0.5 corners in 1 minute to 10 minute time bracket": 30,
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 29,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 29,
+   "WIN_MARGIN | Winning margin": 29,
+   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 29,
+   "WHICH_TEAM_TO_SCORE | Which team to score": 29,
+   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 29
   },
   "smarkets_contract": {
-   "competitor_id": 21743844,
+   "competitor_id": 186541,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-25T14:25:28.253Z",
+   "created": "2026-12-25T15:03:06.176Z",
    "display_order": 0,
    "hidden": false,
-   "id": "516134849",
+   "id": "516141793",
    "info": {},
-   "market_id": "187787492",
-   "modified": "2026-12-25T14:25:28.253Z",
-   "name": "Neom SC",
+   "market_id": "187790814",
+   "modified": "2026-12-25T15:03:06.176Z",
+   "name": "Southampton",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "516134849": {
+   "516141793": {
     "bids": [
      {
-      "price": 2326,
-      "quantity": 3858401
+      "price": 5181,
+      "quantity": 2003893
      },
      {
-      "price": 2273,
-      "quantity": 13709172
+      "price": 5155,
+      "quantity": 8013356
      },
      {
-      "price": 2128,
-      "quantity": 31730000
+      "price": 5128,
+      "quantity": 474331
+     },
+     {
+      "price": 5102,
+      "quantity": 3916
+     },
+     {
+      "price": 5076,
+      "quantity": 1893595
      }
     ],
     "offers": [
      {
-      "price": 2500,
-      "quantity": 10857133
+      "price": 5236,
+      "quantity": 45325684
      },
      {
-      "price": 2532,
-      "quantity": 28292064
+      "price": 5291,
+      "quantity": 13573800
+     },
+     {
+      "price": 5319,
+      "quantity": 2043215
+     },
+     {
+      "price": 5348,
+      "quantity": 9218600
      }
     ]
    }
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35267693371400002,
-   "id": 35275798384100002,
+   "event-id": 35224772305900002,
+   "id": 35224772312100002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2027-01-01T12:30:00.000Z",
+   "start": "2027-01-01T12:50:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 181.48880000000003,
-   "back-overround": 118.72104,
+   "volume": 2230.4173800000003,
+   "back-overround": 101.32426,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 27.87318,
+       "available-amount": 13.9353,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.02,
@@ -214,7 +228,7 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 190.24711,
+       "available-amount": 839.91829,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.03,
@@ -223,153 +237,162 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T13:57:04.013Z",
-     "event-id": 35267693371400002,
-     "id": 35275798385401002,
-     "market-id": 35275798384100002,
-     "name": "Defence Force SC",
+     "last-price-update-time": "2027-01-01T14:27:04.070Z",
+     "event-id": 35224772305900002,
+     "id": 35224772312701002,
+     "market-id": 35224772312100002,
+     "name": "Abha",
      "status": "open",
-     "volume": 135.79919,
-     "event-participant-id": 35267693374800002
+     "volume": 1712.1709799999996,
+     "event-participant-id": 35224772311200002
     },
     {
      "prices": [
       {
-       "available-amount": 8.86874,
+       "available-amount": 5.68813,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 5.5,
-       "decimal-odds": 5.5,
+       "odds": 90.0,
+       "decimal-odds": 90.0,
        "side": "back",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T13:57:03.010Z",
-     "event-id": 35267693371400002,
-     "id": 35275798385700002,
-     "market-id": 35275798384100002,
-     "name": "Adama Kenema FC",
+     "last-price-update-time": "2027-01-01T14:27:04.634Z",
+     "event-id": 35224772305900002,
+     "id": 35224772313000002,
+     "market-id": 35224772312100002,
+     "name": "Al-Fateh Al-Hasa",
      "status": "open",
-     "volume": 2.21504,
-     "event-participant-id": 35267693375101002
+     "volume": 344.02608,
+     "event-participant-id": 35224772311600002
     },
     {
      "prices": [
       {
-       "available-amount": 8.59001,
+       "available-amount": 8.86792,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 40.0,
-       "decimal-odds": 40.0,
+       "odds": 46.0,
+       "decimal-odds": 46.0,
        "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 11.3636,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 60.0,
+       "decimal-odds": 60.0,
+       "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T13:57:06.010Z",
-     "event-id": 35267693371400002,
-     "id": 35275798385901002,
-     "market-id": 35275798384100002,
+     "last-price-update-time": "2027-01-01T14:27:03.919Z",
+     "event-id": 35224772305900002,
+     "id": 35224772313201002,
+     "market-id": 35224772312100002,
      "name": "Draw",
      "status": "open",
-     "volume": 43.47456999999999
+     "volume": 174.22032000000002
     }
    ]
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35225185720800002,
-   "id": 35225187754100002,
+   "event-id": 35260029628900002,
+   "id": 35260031883800002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2027-01-01T14:00:00.000Z",
+   "start": "2027-01-01T14:30:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "+1.0/1.5",
+   "handicap": 0.5,
    "in-running-flag": false,
-   "allow-live-betting": false,
+   "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 110.30615,
-   "lay-overround": 89.9201,
+   "back-overround": 101.67254,
+   "lay-overround": 98.37727,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 684.50189,
+       "available-amount": 32.93797,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.37,
-       "decimal-odds": 1.37,
+       "odds": 1.42,
+       "decimal-odds": 1.42,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 126.69626,
+       "available-amount": 69.67648,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.59,
-       "decimal-odds": 1.59,
+       "odds": 1.45,
+       "decimal-odds": 1.45,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T13:50:55.625Z",
-     "event-id": 35225185720800002,
-     "id": 35225187755200002,
-     "market-id": 35225187754100002,
-     "name": "Neom SC (+1.0/1.5)",
+     "last-price-update-time": "2027-01-01T14:27:04.304Z",
+     "event-id": 35260029628900002,
+     "id": 35260031884701002,
+     "market-id": 35260031883800002,
+     "name": "Briton Ferry +0.5",
      "status": "open",
-     "asian-handicap": "+1.0/1.5",
+     "handicap": 0.5,
      "volume": 0.0,
-     "event-participant-id": 35225185725300002
+     "event-participant-id": 35260029632900002
     },
     {
      "prices": [
       {
-       "available-amount": 74.75079,
+       "available-amount": 51.62394,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.68,
-       "decimal-odds": 2.68,
+       "odds": 3.2,
+       "decimal-odds": 3.2,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 126.69626,
+       "available-amount": 26.5024,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.7,
-       "decimal-odds": 3.7,
+       "odds": 3.4,
+       "decimal-odds": 3.4,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T13:50:55.625Z",
-     "event-id": 35225185720800002,
-     "id": 35225187755501002,
-     "market-id": 35225187754100002,
-     "name": "Al Ahli Jeddah (-1.0/1.5)",
+     "last-price-update-time": "2027-01-01T14:27:04.304Z",
+     "event-id": 35260029628900002,
+     "id": 35260031885000002,
+     "market-id": 35260031883800002,
+     "name": "Haverfordwest County -0.5",
      "status": "open",
-     "asian-handicap": "-1.0/1.5",
+     "handicap": -0.5,
      "volume": 0.0,
-     "event-participant-id": 35225185725800002
+     "event-participant-id": 35260029633200002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 578,
-   "total | Total": 319,
-   "total | 1st Half Total": 125,
+   "handicap | Handicap": 565,
+   "total | Total": 311,
+   "total | 1st Half Total": 122,
    "other | Match Result and Total Goals": 84,
    "total | Home Team Total Goals": 61,
    "total | Away Team Total Goals": 60,
-   "one_x_two | Match Odds": 38,
-   "both_to_score | Both Teams To Score": 38,
-   "correct_score | Correct Score": 38,
-   "other | Draw No Bet": 38,
-   "other | Double Chance": 38,
-   "other | Half-time Result": 36,
+   "one_x_two | Match Odds": 37,
+   "both_to_score | Both Teams To Score": 37,
+   "correct_score | Correct Score": 37,
+   "other | Draw No Bet": 37,
+   "other | Double Chance": 37,
+   "other | Half-time Result": 35,
    "half_time_full_time | Half Time/Full Time": 30,
    "other | Match Result and Both Teams To Score": 30,
    "other | Odd or Even Total": 30,
@@ -387,7 +410,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2027-01-01T13:57:58+00:00",
+  "last_seen_utc": "2027-01-01T14:27:51+00:00",
   "last_used": 9,
   "last_remaining": 491,
   "reset_utc": "2027-01-01T00:10:30+00:00",
@@ -395,13 +418,13 @@
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 1,
-  "allowance": 1,
+  "credits_spent": 0,
+  "allowance": 0,
   "remaining": 491,
   "markets": "h2h,totals",
-  "leagues_due": 1,
-  "leagues_priced": 1,
-  "matches_priced": 1,
+  "leagues_due": 0,
+  "leagues_priced": 0,
+  "matches_priced": 0,
   "window_min": [
    2.0,
    45.0
@@ -410,6 +433,6 @@
   "period_start_utc": "2027-01-01T00:10:30+00:00",
   "period_end_utc": "2027-02-01T00:10:30+00:00"
  },
- "finished_utc": "2027-01-01T13:57:58+00:00",
+ "finished_utc": "2027-01-01T14:27:51+00:00",
  "refresh_status": "published"
 }
