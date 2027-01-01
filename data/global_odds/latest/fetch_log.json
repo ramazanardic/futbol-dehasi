@@ -1,15 +1,15 @@
 {
- "started_utc": "2027-01-01T11:10:59+00:00",
+ "started_utc": "2027-01-01T11:40:59+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 50,
-  "smarkets_markets": 5835,
+  "smarkets_markets": 5836,
   "smarkets_contracts": 5868,
-  "smarkets_markets_illiquid": 1125,
-  "smarkets_references": 44,
-  "smarkets_references_ah": 21,
+  "smarkets_markets_illiquid": 1083,
+  "smarkets_references": 43,
+  "smarkets_references_ah": 24,
   "matchbook_events": 159,
-  "matchbook_references": 47,
+  "matchbook_references": 48,
   "matchbook_references_ah": 46,
   "polymarket_events": 158,
   "polymarket_references": 34,
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45520025",
    "inplay_enabled": true,
-   "modified": "2027-01-01T11:08:02.666678Z",
+   "modified": "2027-01-01T11:40:47.009903Z",
    "name": "Millwall vs Wolverhampton",
    "parent_id": "28936072",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -166,26 +166,38 @@
    "516108083": {
     "bids": [
      {
+      "price": 2857,
+      "quantity": 15593334
+     },
+     {
+      "price": 2817,
+      "quantity": 3470545
+     },
+     {
       "price": 2778,
-      "quantity": 13665347
+      "quantity": 9947200
      },
      {
       "price": 2740,
-      "quantity": 3568075
-     },
-     {
-      "price": 2667,
-      "quantity": 340403
-     },
-     {
-      "price": 2500,
-      "quantity": 16534800
+      "quantity": 25714300
      }
     ],
     "offers": [
      {
       "price": 2899,
-      "quantity": 60947518
+      "quantity": 849651
+     },
+     {
+      "price": 2941,
+      "quantity": 49441787
+     },
+     {
+      "price": 2985,
+      "quantity": 13723263
+     },
+     {
+      "price": 3077,
+      "quantity": 7510600
      }
     ]
    }
@@ -202,25 +214,24 @@
    "type": "multirunner",
    "in-running-flag": false,
    "allow-live-betting": true,
-   "volume": 25.43913,
-   "back-overround": 102.38096,
-   "lay-overround": 96.23079,
+   "volume": 37.18431,
+   "back-overround": 103.87,
+   "lay-overround": 95.18728,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 56.43452,
+       "available-amount": 25.80693,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 2.4,
-       "decimal-odds": 2.4,
+       "odds": 2.42,
+       "decimal-odds": 2.42,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 32.55194,
+       "available-amount": 23.95573,
        "currency": "CAD",
        "odds-type": "DECIMAL",
        "odds": 2.66,
@@ -229,7 +240,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T11:11:01.040Z",
+     "last-price-update-time": "2027-01-01T11:40:40.898Z",
      "event-id": 35267693371400002,
      "id": 35275798385401002,
      "market-id": 35275798384100002,
@@ -239,65 +250,63 @@
      "event-participant-id": 35267693374800002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 26.54009,
+       "available-amount": 37.00584,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 3.65,
-       "decimal-odds": 3.65,
+       "odds": 3.75,
+       "decimal-odds": 3.75,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 3.66576,
+       "available-amount": 35.20961,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 4.1,
-       "decimal-odds": 4.1,
+       "odds": 4.2,
+       "decimal-odds": 4.2,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T11:11:00.167Z",
+     "last-price-update-time": "2027-01-01T11:40:44.322Z",
      "event-id": 35267693371400002,
      "id": 35275798385700002,
      "market-id": 35275798384100002,
      "name": "Adama Kenema FC",
      "status": "open",
-     "volume": 0.0,
+     "volume": 3.20456,
      "event-participant-id": 35267693375101002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 34.76836,
+       "available-amount": 22.87433,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 2.78,
-       "decimal-odds": 2.78,
+       "odds": 2.76,
+       "decimal-odds": 2.76,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 7.33154,
+       "available-amount": 21.55465,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 2.92,
-       "decimal-odds": 2.92,
+       "odds": 2.96,
+       "decimal-odds": 2.96,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T11:11:01.470Z",
+     "last-price-update-time": "2027-01-01T11:40:49.334Z",
      "event-id": 35267693371400002,
      "id": 35275798385901002,
      "market-id": 35275798384100002,
      "name": "Draw",
      "status": "open",
-     "volume": 25.43913
+     "volume": 33.97975
     }
    ]
   },
@@ -320,7 +329,6 @@
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
        "available-amount": 405.25163,
@@ -352,7 +360,6 @@
      "event-participant-id": 35267693374800002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
        "available-amount": 39.00378,
@@ -410,7 +417,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2027-01-01T11:11:51+00:00",
+  "last_seen_utc": "2027-01-01T11:41:51+00:00",
   "last_used": 4,
   "last_remaining": 496,
   "reset_utc": "2027-01-01T00:10:30+00:00",
@@ -433,6 +440,6 @@
   "period_start_utc": "2027-01-01T00:10:30+00:00",
   "period_end_utc": "2027-02-01T00:10:30+00:00"
  },
- "finished_utc": "2027-01-01T11:11:52+00:00",
+ "finished_utc": "2027-01-01T11:41:54+00:00",
  "refresh_status": "published"
 }
