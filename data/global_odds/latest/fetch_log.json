@@ -1,21 +1,21 @@
 {
- "started_utc": "2027-01-01T15:13:18+00:00",
+ "started_utc": "2027-01-01T15:26:54+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 4,
-  "smarkets_markets": 400,
-  "smarkets_contracts": 427,
-  "smarkets_markets_illiquid": 88,
-  "smarkets_references": 3,
-  "smarkets_references_ah": 0,
-  "matchbook_events": 182,
-  "matchbook_references": 4,
-  "matchbook_references_ah": 4,
-  "polymarket_events": 153,
-  "polymarket_references": 2,
+  "smarkets_events": 7,
+  "smarkets_markets": 644,
+  "smarkets_contracts": 634,
+  "smarkets_markets_illiquid": 116,
+  "smarkets_references": 4,
+  "smarkets_references_ah": 2,
+  "matchbook_events": 180,
+  "matchbook_references": 5,
+  "matchbook_references_ah": 5,
+  "polymarket_events": 149,
+  "polymarket_references": 3,
   "the_odds_api_references": 0,
   "references_total": 603,
-  "usable_refreshed": 9
+  "usable_refreshed": 12
  },
  "samples": {
   "smarkets_event": {
@@ -83,66 +83,66 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 4,
-   "CORRECT_SCORE | Correct score": 4,
-   "BTTS | Both teams to score": 4,
-   "OVER_UNDER | Over/under 0.5": 4,
-   "OVER_UNDER | Over/under 1.5": 4,
-   "OVER_UNDER | Over/under 2.5": 4,
-   "OVER_UNDER | Over/under 3.5": 4,
-   "OVER_UNDER | Over/under 4.5": 4,
-   "OVER_UNDER | Over/under 5.5": 4,
-   "OVER_UNDER | Over/under 6.5": 4,
-   "WINNER_AND_BTTS | Winner and both teams to score": 4,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 4,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 4,
-   "DOUBLE_CHANCE | Double chance": 4,
-   "SCORE_RANGE | Goal range": 4,
-   "WINNER_DNB | Draw No Bet": 4,
-   "EXACT_GOALS | Exact goals": 4,
-   "ODD_EVEN | Odd or even score": 4,
-   "HALF_FULL | Half-time/full-time": 3,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 3,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 3,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 3,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 3,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 3,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 3,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 3,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 3,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 3,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 3,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 3,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 3,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 3,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 3,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 3,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 3,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 3,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 3,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 3,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 3,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 2,
-   "ASIAN_HANDICAP | Asian Handicap Al-Nassr Riyadh -1.5 / Al-Hilal Riyadh +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Nassr Riyadh -1.0 / Al-Hilal Riyadh +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Nassr Riyadh -0.5 / Al-Hilal Riyadh +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Nassr Riyadh +0.5 / Al-Hilal Riyadh -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Nassr Riyadh +1.0 / Al-Hilal Riyadh -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Nassr Riyadh +1.5 / Al-Hilal Riyadh -1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Nassr Riyadh +2.0 / Al-Hilal Riyadh -2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Al-Nassr Riyadh +2.5 / Al-Hilal Riyadh -2.5": 1,
-   "HANDICAP_3_WAY | Handicap Al-Nassr Riyadh -2.0 / Al-Hilal Riyadh +2.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Al-Nassr Riyadh -1.0 / Al-Hilal Riyadh +1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Al-Nassr Riyadh +1.0 / Al-Hilal Riyadh -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Al-Nassr Riyadh +2.0 / Al-Hilal Riyadh -2.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Nassr Riyadh -0.5 / Al-Hilal Riyadh +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Nassr Riyadh +0.5 / Al-Hilal Riyadh -0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Al-Nassr Riyadh +1.0 / Al-Hilal Riyadh -1.0": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Nassr Riyadh -2.0 / Al-Hilal Riyadh +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Al-Nassr Riyadh -1.0 / Al-Hilal Riyadh +1.0 (3-way)": 1
+   "WINNER_3_WAY | Full-time result": 6,
+   "CORRECT_SCORE | Correct score": 6,
+   "BTTS | Both teams to score": 6,
+   "OVER_UNDER | Over/under 0.5": 6,
+   "OVER_UNDER | Over/under 1.5": 6,
+   "OVER_UNDER | Over/under 2.5": 6,
+   "OVER_UNDER | Over/under 3.5": 6,
+   "OVER_UNDER | Over/under 4.5": 6,
+   "OVER_UNDER | Over/under 5.5": 6,
+   "OVER_UNDER | Over/under 6.5": 6,
+   "WINNER_AND_BTTS | Winner and both teams to score": 6,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 6,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 6,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 6,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 6,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 6,
+   "DOUBLE_CHANCE | Double chance": 6,
+   "SCORE_RANGE | Goal range": 6,
+   "WINNER_DNB | Draw No Bet": 6,
+   "EXACT_GOALS | Exact goals": 6,
+   "ODD_EVEN | Odd or even score": 6,
+   "HALF_FULL | Half-time/full-time": 4,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 4,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 4,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 4,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 4,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 4,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 4,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 4,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 4,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 4,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 4,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 4,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 4,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 4,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 4,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 4,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 4,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 4,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 4,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 4,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 4,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 3,
+   "ANYTIME_GOALSCORER | Anytime goalscorer": 2,
+   "PLAYER_CARDED | Player to be carded": 2,
+   "PLAYER_SHOTS_ON_TARGET | Player to have over 0.5 shots on target": 2,
+   "PLAYER_SHOTS_ON_TARGET | Player to have over 1.5 shots on target": 2,
+   "PLAYER_SHOTS_ON_TARGET | Player to have over 2.5 shots on target": 2,
+   "PLAYER_SHOTS | Player to have over 0.5 shots": 2,
+   "PLAYER_SHOTS | Player to have over 1.5 shots": 2,
+   "PLAYER_SHOTS | Player to have over 2.5 shots": 2,
+   "PLAYER_SHOTS | Player to have over 3.5 shots": 2,
+   "PLAYER_SHOTS | Player to have over 4.5 shots": 2,
+   "PLAYER_FOULS | Player to commit over 0.5 fouls": 2,
+   "PLAYER_ANYTIME_ASSISTS | Anytime assists": 2,
+   "PLAYER_FOULS | Player to commit over 1.5 fouls": 2,
+   "PLAYER_SCORE_OR_ASSIST | Player to score or assist": 2,
+   "FIRST_GOALSCORER | First goalscorer": 2,
+   "LAST_GOALSCORER | Last goalscorer": 2,
+   "PLAYER_SENT_OFF | Player to be sent off": 2
   },
   "smarkets_contract": {
    "competitor_id": 201743,
@@ -165,122 +165,91 @@
    "516204177": {
     "bids": [
      {
-      "price": 2222,
-      "quantity": 10277029
-     },
-     {
       "price": 2174,
-      "quantity": 4599816
+      "quantity": 318845
      },
      {
       "price": 2128,
-      "quantity": 8372500
+      "quantity": 742965
      },
      {
       "price": 2083,
-      "quantity": 2960534
+      "quantity": 23748468
+     },
+     {
+      "price": 2000,
+      "quantity": 5386024
      }
     ],
     "offers": [
      {
-      "price": 2273,
-      "quantity": 321069
+      "price": 2222,
+      "quantity": 315332
      },
      {
-      "price": 2326,
-      "quantity": 7147014
+      "price": 2273,
+      "quantity": 18936071
      },
      {
       "price": 2381,
-      "quantity": 325375
-     },
-     {
-      "price": 2439,
-      "quantity": 1322576
+      "quantity": 9375100
      },
      {
       "price": 2500,
-      "quantity": 14357600
+      "quantity": 4909400
      }
     ]
    }
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35267962937100002,
-   "id": 35274219584000002,
+   "event-id": 35225185720800002,
+   "id": 35225185726400002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2027-01-01T13:15:00.000Z",
-   "status": "open",
+   "start": "2027-01-01T14:00:00.000Z",
+   "status": "suspended",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 9643.514389999997,
+   "volume": 1808.08424,
    "number-of-winners": 1,
    "runners": [
     {
-     "prices": [
-      {
-       "available-amount": 2.53433,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 160.0,
-       "decimal-odds": 160.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2027-01-01T15:13:10.008Z",
-     "event-id": 35267962937100002,
-     "id": 35274219584900002,
-     "market-id": 35274219584000002,
-     "name": "Muaither SC",
-     "status": "open",
-     "volume": 1121.0048300000003,
-     "event-participant-id": 35267962940500002
+     "withdrawn": false,
+     "prices": [],
+     "last-price-update-time": "2027-01-01T15:24:59.756Z",
+     "event-id": 35225185720800002,
+     "id": 35225185726800002,
+     "market-id": 35225185726400002,
+     "name": "Neom SC",
+     "status": "suspended",
+     "volume": 523.24928,
+     "event-participant-id": 35225185725300002
     },
     {
-     "prices": [
-      {
-       "available-amount": 107.70916,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.09,
-       "decimal-odds": 1.09,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2027-01-01T15:10:34.854Z",
-     "event-id": 35267962937100002,
-     "id": 35274219585300002,
-     "market-id": 35274219584000002,
-     "name": "Al-Mesaimeer",
-     "status": "open",
-     "volume": 8489.372109999997,
-     "event-participant-id": 35267962940800002
+     "withdrawn": false,
+     "prices": [],
+     "last-price-update-time": "2027-01-01T15:24:59.758Z",
+     "event-id": 35225185720800002,
+     "id": 35225185727200002,
+     "market-id": 35225185726400002,
+     "name": "Al Ahli Jeddah",
+     "status": "suspended",
+     "volume": 76.44000000000001,
+     "event-participant-id": 35225185725800002
     },
     {
-     "prices": [
-      {
-       "available-amount": 17.74033,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 12.0,
-       "decimal-odds": 12.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2027-01-01T15:13:18.264Z",
-     "event-id": 35267962937100002,
-     "id": 35274219585601002,
-     "market-id": 35274219584000002,
+     "withdrawn": false,
+     "prices": [],
+     "last-price-update-time": "2027-01-01T15:24:59.760Z",
+     "event-id": 35225185720800002,
+     "id": 35225185727401002,
+     "market-id": 35225185726400002,
      "name": "Draw",
-     "status": "open",
-     "volume": 33.13745
+     "status": "suspended",
+     "volume": 1208.39496
     }
    ]
   },
@@ -298,32 +267,32 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
-   "back-overround": 110.30627,
-   "lay-overround": 89.33631,
+   "back-overround": 109.12277,
+   "lay-overround": 91.37708,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 174.78029,
+       "available-amount": 162.19731,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.29,
-       "decimal-odds": 1.29,
+       "odds": 1.31,
+       "decimal-odds": 1.31,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 101.36762,
+       "available-amount": 50.68666,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.49,
-       "decimal-odds": 1.49,
+       "odds": 1.48,
+       "decimal-odds": 1.48,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T15:11:28.766Z",
+     "last-price-update-time": "2027-01-01T15:26:46.849Z",
      "event-id": 35268953912400002,
      "id": 35274514330400002,
      "market-id": 35274514324900002,
@@ -336,7 +305,7 @@
     {
      "prices": [
       {
-       "available-amount": 24.72242,
+       "available-amount": 49.05202,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 3.05,
@@ -345,16 +314,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 101.37294,
+       "available-amount": 50.68666,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.5,
-       "decimal-odds": 4.5,
+       "odds": 4.2,
+       "decimal-odds": 4.2,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T15:11:28.766Z",
+     "last-price-update-time": "2027-01-01T15:26:46.849Z",
      "event-id": 35268953912400002,
      "id": 35274514330700002,
      "market-id": 35274514324900002,
@@ -367,31 +336,36 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 63,
-   "total | Total": 33,
-   "total | 1st Half Total": 13,
-   "one_x_two | Match Odds": 4,
-   "both_to_score | Both Teams To Score": 4,
-   "correct_score | Correct Score": 4,
-   "other | Draw No Bet": 4,
-   "other | Double Chance": 4,
-   "other | Match Result and Total Goals": 4,
-   "other | Half-time Result": 3,
+   "handicap | Handicap": 77,
+   "total | Total": 41,
+   "total | 1st Half Total": 16,
+   "other | Match Result and Total Goals": 8,
+   "one_x_two | Match Odds": 5,
+   "both_to_score | Both Teams To Score": 5,
+   "correct_score | Correct Score": 5,
+   "other | Draw No Bet": 5,
+   "other | Double Chance": 5,
+   "other | Half-time Result": 4,
    "total | Away Team Total Goals": 3,
    "total | Home Team Total Goals": 3,
+   "total | Everton Goals Over / Under": 3,
+   "total | Leeds United Goals Over / Under": 3,
+   "half_time_full_time | Half Time/Full Time": 2,
+   "other | Match Result and Both Teams To Score": 2,
+   "other | Odd or Even Total": 2,
    "to_qualify | To Qualify": 1,
    "other | Half Time Result": 1,
-   "half_time_full_time | Half Time/Full Time": 1,
-   "other | Match Result and Both Teams To Score": 1,
-   "other | Odd or Even Total": 1,
    "other | Home Team To Win To Nil": 1,
-   "other | Away Team To Win To Nil": 1
+   "other | Away Team To Win To Nil": 1,
+   "correct_score | Half-time Correct Score": 1,
+   "other | Everton To Win To Nil": 1,
+   "other | Leeds United To Win To Nil": 1
   }
  },
- "mode": "light (4 h)",
+ "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2027-01-01T15:13:57+00:00",
+  "last_seen_utc": "2027-01-01T15:27:36+00:00",
   "last_used": 9,
   "last_remaining": 491,
   "reset_utc": "2027-01-01T00:10:30+00:00",
@@ -414,6 +388,6 @@
   "period_start_utc": "2027-01-01T00:10:30+00:00",
   "period_end_utc": "2027-02-01T00:10:30+00:00"
  },
- "finished_utc": "2027-01-01T15:14:01+00:00",
+ "finished_utc": "2027-01-01T15:27:36+00:00",
  "refresh_status": "published"
 }
