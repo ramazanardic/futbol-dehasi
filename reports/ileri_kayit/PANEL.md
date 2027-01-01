@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T13:59:22+00:00.
-Maç öncesi tahmin 2005, doğrulanmış sonuç 1839.
+Son kayıt turu (UTC) 2027-01-01T14:59:57+00:00.
+Maç öncesi tahmin 2005, doğrulanmış sonuç 1847.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 283 | %52.7 | 0.5959 | 0.9967 |
-| Kapanış | 283 | %51.2 | 0.5872 | 0.9848 |
-| Öğrenen karışım | 283 | %51.9 | 0.5885 | 0.9866 |
-| Log-Pool karışım | 283 | %51.9 | 0.5876 | 0.9854 |
+| Pro | 284 | %52.5 | 0.5964 | 0.9973 |
+| Kapanış | 284 | %51.1 | 0.5881 | 0.9860 |
+| Öğrenen karışım | 284 | %51.8 | 0.5894 | 0.9878 |
+| Log-Pool karışım | 284 | %51.8 | 0.5884 | 0.9865 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0118, gün kümeli bootstrap 95% aralığı -0.0067 / +0.0323, 283 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0113, gün kümeli bootstrap 95% aralığı -0.0081 / +0.0315, 284 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1594; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 239.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 203 | 161/42 | 161/42 | 0.5193 / 0.5193 |
-| 2.5 Üst | 203 | 119/84 | 115/88 | 0.6829 / 0.6753 |
-| 3.5 Üst | 203 | 134/69 | 134/69 | 0.6238 / 0.6286 |
-| 4.5 Üst | 203 | 165/38 | 165/38 | 0.4696 / 0.4688 |
-| KG Var | 203 | 119/84 | 123/80 | 0.6769 / 0.6626 |
-| Ev 1.5 Üst | 203 | 120/83 | 123/80 | 0.6499 / 0.6543 |
-| Dep 1.5 Üst | 203 | 133/70 | 132/71 | 0.6295 / 0.6286 |
+| 1.5 Üst | 204 | 162/42 | 162/42 | 0.5181 / 0.5181 |
+| 2.5 Üst | 204 | 119/85 | 115/89 | 0.6831 / 0.6756 |
+| 3.5 Üst | 204 | 135/69 | 135/69 | 0.6224 / 0.6272 |
+| 4.5 Üst | 204 | 166/38 | 166/38 | 0.4680 / 0.4672 |
+| KG Var | 204 | 119/85 | 123/81 | 0.6775 / 0.6634 |
+| Ev 1.5 Üst | 204 | 120/84 | 123/81 | 0.6518 / 0.6567 |
+| Dep 1.5 Üst | 204 | 134/70 | 133/71 | 0.6292 / 0.6286 |
 
 ## Nesine oran hareketleri
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2027-01-01 | Barnsley – Notts County | Skor 4-0 | 58.00 | 99.00 | +70.69% |
+| 2027-01-01 | Barnsley – Notts County | Skor 4-1 | 39.50 | 62.00 | +56.96% |
 | 2027-01-01 | Reading – MK Dons | Skor 5-0 | 67.00 | 105.00 | +56.72% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-4 | 38.50 | 59.00 | +53.25% |
 | 2027-01-01 | Reading – MK Dons | Skor 5-1 | 57.00 | 86.00 | +50.88% |
-| 2027-01-01 | Swansea – Charlton | Skor 5-0 | 44.50 | 63.00 | +41.57% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-3 | 16.70 | 23.60 | +41.32% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-0 | 78.00 | 46.50 | -40.38% |
-| 2027-01-01 | Reading – MK Dons | Skor 4-0 | 24.85 | 34.50 | +38.83% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-1 | 46.50 | 29.00 | -37.63% |
-| 2027-01-01 | Reading – MK Dons | MS 1 + 4.5 Üst | 6.04 | 8.12 | +34.44% |
-| 2027-01-01 | Reading – MK Dons | Skor 4-1 | 21.20 | 28.50 | +34.43% |
+| 2027-01-01 | Barnsley – Notts County | Skor 4-2 | 53.00 | 77.00 | +45.28% |
+| 2027-01-01 | Barnsley – Notts County | Skor 3-0 | 21.45 | 31.00 | +44.52% |
+| 2027-01-01 | York City – Salford City | Skor 5-1 | 69.00 | 99.00 | +43.48% |
+| 2027-01-01 | Reading – MK Dons | Skor 4-0 | 24.85 | 35.50 | +42.86% |
+| 2027-01-01 | Barnsley – Notts County | MS 1 + 4.5 Üst | 9.82 | 14.00 | +42.57% |
+| 2027-01-01 | Barnsley – Notts County | MS 1 + 3.5 Üst | 6.06 | 8.51 | +40.43% |
