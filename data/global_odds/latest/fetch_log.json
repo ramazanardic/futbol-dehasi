@@ -1,21 +1,21 @@
 {
- "started_utc": "2027-01-01T12:10:59+00:00",
+ "started_utc": "2027-01-01T12:26:55+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 53,
-  "smarkets_markets": 6074,
+  "smarkets_markets": 6065,
   "smarkets_contracts": 6067,
-  "smarkets_markets_illiquid": 1134,
+  "smarkets_markets_illiquid": 1114,
   "smarkets_references": 45,
   "smarkets_references_ah": 22,
   "matchbook_events": 159,
   "matchbook_references": 49,
-  "matchbook_references_ah": 49,
+  "matchbook_references_ah": 48,
   "polymarket_events": 158,
   "polymarket_references": 35,
-  "the_odds_api_references": 2,
+  "the_odds_api_references": 0,
   "references_total": 612,
-  "usable_refreshed": 131
+  "usable_refreshed": 129
  },
  "samples": {
   "smarkets_event": {
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45520025",
    "inplay_enabled": true,
-   "modified": "2027-01-01T12:10:40.062560Z",
+   "modified": "2027-01-01T12:26:49.422353Z",
    "name": "Millwall vs Wolverhampton",
    "parent_id": "28936072",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -140,10 +140,10 @@
    "NEXT_TEAM_TO_SCORE | Team to score first goal": 32,
    "CORNER_RANGE | Total corners in range": 32,
    "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 32,
-   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 32,
    "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER_CORNERS | Over under 0.5 corners in 1 minute to 10 minute time bracket": 32,
    "PLAYER_ANYTIME_ASSISTS | Anytime assists": 31,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 31
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 31,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 31
   },
   "smarkets_contract": {
    "competitor_id": 198016,
@@ -166,16 +166,16 @@
    "516108083": {
     "bids": [
      {
+      "price": 2703,
+      "quantity": 12414528
+     },
+     {
       "price": 2667,
-      "quantity": 2230220
+      "quantity": 14454033
      },
      {
-      "price": 2632,
-      "quantity": 46173045
-     },
-     {
-      "price": 2564,
-      "quantity": 3726812
+      "price": 2597,
+      "quantity": 3679456
      },
      {
       "price": 2326,
@@ -184,16 +184,8 @@
     ],
     "offers": [
      {
-      "price": 2703,
-      "quantity": 1757306
-     },
-     {
-      "price": 2740,
-      "quantity": 79609413
-     },
-     {
-      "price": 2985,
-      "quantity": 3249581
+      "price": 2778,
+      "quantity": 48866277
      },
      {
       "price": 3077,
@@ -214,25 +206,25 @@
    "type": "multirunner",
    "in-running-flag": false,
    "allow-live-betting": true,
-   "volume": 62.07568,
-   "back-overround": 102.91756,
-   "lay-overround": 98.20933,
+   "volume": 45.68961,
+   "back-overround": 102.24887,
+   "lay-overround": 97.61449,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 63.29354,
-       "currency": "CAD",
+       "available-amount": 15.2036,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.52,
-       "decimal-odds": 2.52,
+       "odds": 2.54,
+       "decimal-odds": 2.54,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 12.831,
-       "currency": "CAD",
+       "available-amount": 40.54292,
+       "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 2.66,
        "decimal-odds": 2.66,
@@ -240,7 +232,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T12:10:59.360Z",
+     "last-price-update-time": "2027-01-01T12:26:59.284Z",
      "event-id": 35267693371400002,
      "id": 35275798385401002,
      "market-id": 35275798384100002,
@@ -252,61 +244,61 @@
     {
      "prices": [
       {
-       "available-amount": 27.49503,
-       "currency": "CAD",
+       "available-amount": 12.66966,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.9,
-       "decimal-odds": 3.9,
+       "odds": 4.0,
+       "decimal-odds": 4.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 54.31076,
-       "currency": "CAD",
+       "available-amount": 21.53574,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.2,
-       "decimal-odds": 4.2,
+       "odds": 4.3,
+       "decimal-odds": 4.3,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T12:11:04.373Z",
+     "last-price-update-time": "2027-01-01T12:27:07.416Z",
      "event-id": 35267693371400002,
      "id": 35275798385700002,
      "market-id": 35275798384100002,
      "name": "Adama Kenema FC",
      "status": "open",
-     "volume": 3.20464,
+     "volume": 2.21504,
      "event-participant-id": 35267693375101002
     },
     {
      "prices": [
       {
-       "available-amount": 12.83047,
-       "currency": "CAD",
+       "available-amount": 8.86876,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.66,
-       "decimal-odds": 2.66,
+       "odds": 2.64,
+       "decimal-odds": 2.64,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 10.99801,
-       "currency": "CAD",
+       "available-amount": 8.86876,
+       "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.78,
-       "decimal-odds": 2.78,
+       "odds": 2.72,
+       "decimal-odds": 2.72,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T12:11:02.366Z",
+     "last-price-update-time": "2027-01-01T12:27:06.967Z",
      "event-id": 35267693371400002,
      "id": 35275798385901002,
      "market-id": 35275798384100002,
      "name": "Draw",
      "status": "open",
-     "volume": 58.87104
+     "volume": 43.47456999999999
     }
    ]
   },
@@ -353,7 +345,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 703,
+   "handicap | Handicap": 704,
    "total | Total": 393,
    "total | 1st Half Total": 154,
    "other | Match Result and Total Goals": 90,
@@ -382,7 +374,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2027-01-01T12:11:56+00:00",
+  "last_seen_utc": "2027-01-01T12:27:54+00:00",
   "last_used": 8,
   "last_remaining": 492,
   "reset_utc": "2027-01-01T00:10:30+00:00",
@@ -390,13 +382,13 @@
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 4,
-  "allowance": 4,
+  "credits_spent": 0,
+  "allowance": 0,
   "remaining": 492,
   "markets": "h2h,totals",
-  "leagues_due": 2,
-  "leagues_priced": 2,
-  "matches_priced": 2,
+  "leagues_due": 0,
+  "leagues_priced": 0,
+  "matches_priced": 0,
   "window_min": [
    2.0,
    45.0
@@ -405,6 +397,6 @@
   "period_start_utc": "2027-01-01T00:10:30+00:00",
   "period_end_utc": "2027-02-01T00:10:30+00:00"
  },
- "finished_utc": "2027-01-01T12:11:56+00:00",
+ "finished_utc": "2027-01-01T12:27:55+00:00",
  "refresh_status": "published"
 }
