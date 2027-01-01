@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T12:14:07+00:00.
+Son kayıt turu (UTC) 2027-01-01T12:29:52+00:00.
 Maç öncesi tahmin 2005, doğrulanmış sonuç 1839.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -51,4 +51,4 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 5-1 | 130.00 | 90.00 | -30.77% |
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-2 | 54.00 | 37.50 | -30.56% |
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 1 + 4.5 Üst | 10.10 | 7.12 | -29.50% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 + 3.5 Üst | 5.82 | 7.51 | +29.04% |
+| 2027-01-01 | Abha – Al-Fateh Al-Hasa | MS 2 + KG Yok | 4.48 | 5.80 | +29.46% |
