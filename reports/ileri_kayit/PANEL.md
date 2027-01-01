@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T09:43:18+00:00.
-Maç öncesi tahmin 2003, doğrulanmış sonuç 1837.
+Son kayıt turu (UTC) 2027-01-01T10:44:03+00:00.
+Maç öncesi tahmin 2003, doğrulanmış sonuç 1838.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -46,9 +46,9 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-0 | 78.00 | 49.00 | -37.18% |
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-3 | 16.70 | 22.70 | +35.93% |
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-1 | 46.50 | 30.00 | -35.48% |
+| 2027-01-01 | Reading – MK Dons | Skor 5-0 | 67.00 | 90.00 | +34.33% |
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 5-1 | 130.00 | 86.00 | -33.85% |
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-2 | 54.00 | 36.50 | -32.41% |
 | 2027-01-01 | Reading – MK Dons | Skor 5-1 | 57.00 | 75.00 | +31.58% |
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 1 + 4.5 Üst | 10.10 | 6.92 | -31.49% |
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 2 + KG Yok | 4.06 | 5.31 | +30.79% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-2 | 9.65 | 12.60 | +30.57% |
