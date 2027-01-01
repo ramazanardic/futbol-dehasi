@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T01:57:38+00:00.
+Son kayıt turu (UTC) 2027-01-01T02:57:45+00:00.
 Maç öncesi tahmin 1953, doğrulanmış sonuç 1834.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2027-01-01 | Auckland FC – Adelaide United | Skor 5-0 | 115.00 | 130.00 | +13.04% |
+| 2027-01-01 | Auckland FC – Adelaide United | Skor 0-4 | 90.00 | 81.00 | -10.00% |
+| 2027-01-01 | Auckland FC – Adelaide United | Skor 1-4 | 49.50 | 45.50 | -8.08% |
 | 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 2 + 3.5 Üst | 11.10 | 10.30 | -7.21% |
+| 2027-01-01 | Auckland FC – Adelaide United | Skor 0-3 | 33.00 | 31.00 | -6.06% |
+| 2027-01-01 | Auckland FC – Adelaide United | Hnd(+1) 2 | 5.15 | 4.84 | -6.02% |
+| 2027-01-01 | Auckland FC – Adelaide United | MS 2 + 3.5 Üst | 6.38 | 6.00 | -5.96% |
+| 2027-01-01 | Auckland FC – Adelaide United | MS 2 + 4.5 Üst | 9.69 | 9.13 | -5.78% |
 | 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 2 + 2.5 Üst | 5.07 | 4.78 | -5.72% |
 | 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 2 + 1.5 Üst | 3.92 | 3.70 | -5.61% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | Hnd(-1) 1 | 3.34 | 3.52 | +5.39% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 + KG Yok | 3.12 | 3.28 | +5.13% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 2 + KG Var | 5.94 | 5.64 | -5.05% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 + 3.5 Üst | 5.82 | 6.10 | +4.81% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 2 | 2.88 | 2.75 | -4.51% |
-| 2027-01-01 | Auckland FC – Adelaide United | Skor 0-4 | 90.00 | 86.00 | -4.44% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 | 1.81 | 1.89 | +4.42% |
