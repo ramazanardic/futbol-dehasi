@@ -1,6 +1,6 @@
 # Pro: xG katkısı
 
-201 maç önü kontrol kaydı; 180 tamamlanan ortak maç.
+201 maç önü kontrol kaydı; 196 tamamlanan ortak maç.
 
 Aynı Pro yapısı ve geçmiş skorlar; kontrolde yalnız geçmiş xG sütunları çıkarıldı. Arşivdeki HxG/AxG kullanılır; bu deney tek başına Understat etkisini ölçmez.
 Tahminler maçtan en az 60 dakika önce ve birbirinden en fazla 5 dakika arayla dondurulur. Eski maçlara tahmin üretilmez; sonuçlar yalnız 90 dakika içindir.
@@ -8,12 +8,12 @@ Küçük örneklerde fark yön gösterir, üstünlük kanıtlamaz. Canlı seçim
 
 | Pazar | Maç | Doğru xG / kontrol | Log-loss xG / kontrol | Brier xG / kontrol |
 |---|---:|---:|---:|---:|
-| 1X2 | 180 | 89 / 90 | 1.02049 / 1.04345 | 0.61369 / 0.63143 |
-| MS X | 180 | 128 / 128 | 0.61465 / 0.62261 | 0.42080 / 0.42618 |
-| 1.5 Üst | 180 | 145 / 145 | 0.49783 / 0.50791 | 0.31708 / 0.32378 |
-| 2.5 Üst | 180 | 105 / 105 | 0.68376 / 0.68733 | 0.49057 / 0.49389 |
-| 3.5 Üst | 180 | 117 / 115 | 0.63036 / 0.62782 | 0.44090 / 0.43951 |
-| 4.5 Üst | 180 | 145 / 145 | 0.47709 / 0.47959 | 0.30473 / 0.30704 |
-| KG Var | 180 | 106 / 107 | 0.67764 / 0.67897 | 0.48452 / 0.48584 |
-| Ev 1.5 Üst | 180 | 101 / 95 | 0.66249 / 0.67539 | 0.46960 / 0.48297 |
-| Dep 1.5 Üst | 180 | 119 / 119 | 0.62148 / 0.63655 | 0.43249 / 0.44557 |
+| 1X2 | 196 | 100 / 101 | 1.00966 / 1.02847 | 0.60549 / 0.62039 |
+| MS X | 196 | 142 / 142 | 0.59854 / 0.60526 | 0.40639 / 0.41085 |
+| 1.5 Üst | 196 | 157 / 157 | 0.50256 / 0.51141 | 0.32145 / 0.32727 |
+| 2.5 Üst | 196 | 116 / 115 | 0.68175 / 0.68480 | 0.48860 / 0.49143 |
+| 3.5 Üst | 196 | 130 / 128 | 0.61944 / 0.61820 | 0.43081 / 0.43059 |
+| 4.5 Üst | 196 | 159 / 159 | 0.46670 / 0.46998 | 0.29682 / 0.29958 |
+| KG Var | 196 | 114 / 115 | 0.67835 / 0.68043 | 0.48525 / 0.48731 |
+| Ev 1.5 Üst | 196 | 115 / 108 | 0.65212 / 0.66245 | 0.45976 / 0.47068 |
+| Dep 1.5 Üst | 196 | 131 / 131 | 0.61827 / 0.63104 | 0.42924 / 0.44019 |
