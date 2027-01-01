@@ -1,21 +1,21 @@
 {
- "started_utc": "2027-01-01T05:25:31+00:00",
+ "started_utc": "2027-01-01T05:55:32+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 15,
-  "smarkets_markets": 1161,
-  "smarkets_contracts": 1447,
-  "smarkets_markets_illiquid": 336,
-  "smarkets_references": 5,
-  "smarkets_references_ah": 2,
-  "matchbook_events": 166,
-  "matchbook_references": 10,
-  "matchbook_references_ah": 8,
+  "smarkets_events": 16,
+  "smarkets_markets": 1202,
+  "smarkets_contracts": 1511,
+  "smarkets_markets_illiquid": 348,
+  "smarkets_references": 7,
+  "smarkets_references_ah": 3,
+  "matchbook_events": 165,
+  "matchbook_references": 9,
+  "matchbook_references_ah": 7,
   "polymarket_events": 38,
   "polymarket_references": 3,
   "the_odds_api_references": 0,
-  "references_total": 598,
-  "usable_refreshed": 18
+  "references_total": 600,
+  "usable_refreshed": 19
  },
  "samples": {
   "smarkets_event": {
@@ -80,27 +80,27 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 15,
-   "CORRECT_SCORE | Correct score": 15,
-   "BTTS | Both teams to score": 15,
-   "OVER_UNDER | Over/under 0.5": 15,
-   "OVER_UNDER | Over/under 1.5": 15,
-   "OVER_UNDER | Over/under 2.5": 15,
-   "OVER_UNDER | Over/under 3.5": 15,
-   "OVER_UNDER | Over/under 4.5": 15,
-   "OVER_UNDER | Over/under 5.5": 15,
-   "OVER_UNDER | Over/under 6.5": 15,
-   "WINNER_AND_BTTS | Winner and both teams to score": 15,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 15,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 15,
-   "DOUBLE_CHANCE | Double chance": 15,
-   "WINNER_DNB | Draw No Bet": 15,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 12,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 12,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 12,
-   "SCORE_RANGE | Goal range": 12,
-   "EXACT_GOALS | Exact goals": 12,
-   "ODD_EVEN | Odd or even score": 12,
+   "WINNER_3_WAY | Full-time result": 16,
+   "CORRECT_SCORE | Correct score": 16,
+   "BTTS | Both teams to score": 16,
+   "OVER_UNDER | Over/under 0.5": 16,
+   "OVER_UNDER | Over/under 1.5": 16,
+   "OVER_UNDER | Over/under 2.5": 16,
+   "OVER_UNDER | Over/under 3.5": 16,
+   "OVER_UNDER | Over/under 4.5": 16,
+   "OVER_UNDER | Over/under 5.5": 16,
+   "OVER_UNDER | Over/under 6.5": 16,
+   "WINNER_AND_BTTS | Winner and both teams to score": 16,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 16,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 16,
+   "DOUBLE_CHANCE | Double chance": 16,
+   "WINNER_DNB | Draw No Bet": 16,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 13,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 13,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 13,
+   "SCORE_RANGE | Goal range": 13,
+   "EXACT_GOALS | Exact goals": 13,
+   "ODD_EVEN | Odd or even score": 13,
    "HALF_FULL | Half-time/full-time": 11,
    "HIGHEST_SCORING_HALF | Highest scoring half": 11,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 11,
@@ -162,20 +162,12 @@
    "514018455": {
     "bids": [
      {
-      "price": 5848,
-      "quantity": 245211
-     },
-     {
       "price": 5814,
-      "quantity": 854029
+      "quantity": 4051139
      },
      {
       "price": 5780,
-      "quantity": 1730104
-     },
-     {
-      "price": 5747,
-      "quantity": 5149900
+      "quantity": 6643606
      },
      {
       "price": 5714,
@@ -184,79 +176,45 @@
     ],
     "offers": [
      {
-      "price": 5882,
-      "quantity": 424133
-     },
-     {
-      "price": 5952,
-      "quantity": 3101173
-     },
-     {
       "price": 5988,
-      "quantity": 7066022
+      "quantity": 4823402
+     },
+     {
+      "price": 6024,
+      "quantity": 2515091
      },
      {
       "price": 6061,
-      "quantity": 7444100
+      "quantity": 7401600
      }
     ]
    }
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35180906878400002,
-   "id": 35180906882200002,
+   "event-id": 35251597117900002,
+   "id": 35251597128400002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2027-01-01T04:01:00.000Z",
+   "start": "2027-01-01T04:45:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 4222.0327099999995,
-   "back-overround": 101.13797,
-   "lay-overround": 98.33958,
+   "volume": 669.9505800000004,
+   "back-overround": 100.77636,
+   "lay-overround": 99.43809,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 12.36446,
+       "available-amount": 302.21984,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 9.6,
-       "decimal-odds": 9.6,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 81.07843,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 10.5,
-       "decimal-odds": 10.5,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2027-01-01T05:25:35.235Z",
-     "event-id": 35180906878400002,
-     "id": 35180906882800002,
-     "market-id": 35180906882200002,
-     "name": "Auckland FC",
-     "status": "open",
-     "volume": 1342.56286,
-     "event-participant-id": 35180906881400002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 518.14183,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.57,
-       "decimal-odds": 1.57,
+       "odds": 2.72,
+       "decimal-odds": 2.72,
        "side": "back",
        "exchange-type": "back-lay"
       },
@@ -264,20 +222,20 @@
        "available-amount": 3.80055,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.6,
-       "decimal-odds": 1.6,
+       "odds": 2.76,
+       "decimal-odds": 2.76,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T05:25:35.248Z",
-     "event-id": 35180906878400002,
-     "id": 35180906883001002,
-     "market-id": 35180906882200002,
-     "name": "Adelaide United",
+     "last-price-update-time": "2027-01-01T05:55:36.050Z",
+     "event-id": 35251597117900002,
+     "id": 35251597128800002,
+     "market-id": 35251597128400002,
+     "name": "Kashima Antlers",
      "status": "open",
-     "volume": 2613.89402,
-     "event-participant-id": 35180906881700002
+     "volume": 161.05029000000005,
+     "event-participant-id": 35251597122400002
     },
     {
      "prices": [
@@ -285,28 +243,58 @@
        "available-amount": 3.80055,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.7,
-       "decimal-odds": 3.7,
+       "odds": 4.7,
+       "decimal-odds": 4.7,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 282.33028,
+       "available-amount": 141.88725,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.8,
-       "decimal-odds": 3.8,
+       "odds": 4.8,
+       "decimal-odds": 4.8,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T05:25:35.230Z",
-     "event-id": 35180906878400002,
-     "id": 35180906883201002,
-     "market-id": 35180906882200002,
+     "last-price-update-time": "2027-01-01T05:55:36.050Z",
+     "event-id": 35251597117900002,
+     "id": 35251597129100002,
+     "market-id": 35251597128400002,
+     "name": "Gamba Osaka",
+     "status": "open",
+     "volume": 73.91692,
+     "event-participant-id": 35251597122700002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 105.14859,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.34,
+       "decimal-odds": 2.34,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 3.80055,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.36,
+       "decimal-odds": 2.36,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2027-01-01T05:55:36.050Z",
+     "event-id": 35251597117900002,
+     "id": 35251597129400002,
+     "market-id": 35251597128400002,
      "name": "Draw",
      "status": "open",
-     "volume": 265.57583000000005
+     "volume": 434.98337
     }
    ]
   },
@@ -340,7 +328,7 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 5.0674,
+       "available-amount": 32.60873,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.72,
@@ -349,7 +337,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T05:05:41.615Z",
+     "last-price-update-time": "2027-01-01T05:54:05.599Z",
      "event-id": 35265713056400002,
      "id": 35265725232700002,
      "market-id": 35265725231800002,
@@ -362,7 +350,7 @@
     {
      "prices": [
       {
-       "available-amount": 3.64853,
+       "available-amount": 23.47829,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 2.38,
@@ -380,7 +368,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T05:05:41.615Z",
+     "last-price-update-time": "2027-01-01T05:54:05.599Z",
      "event-id": 35265713056400002,
      "id": 35265725233000002,
      "market-id": 35265725231800002,
@@ -417,7 +405,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2027-01-01T05:26:02+00:00",
+  "last_seen_utc": "2027-01-01T05:56:04+00:00",
   "last_used": 2,
   "last_remaining": 498,
   "reset_utc": "2027-01-01T00:10:30+00:00",
@@ -440,6 +428,6 @@
   "period_start_utc": "2027-01-01T00:10:30+00:00",
   "period_end_utc": "2027-02-01T00:10:30+00:00"
  },
- "finished_utc": "2027-01-01T05:26:03+00:00",
+ "finished_utc": "2027-01-01T05:56:04+00:00",
  "refresh_status": "published"
 }
