@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T08:43:41+00:00.
-Maç öncesi tahmin 1999, doğrulanmış sonuç 1836.
+Son kayıt turu (UTC) 2027-01-01T09:43:18+00:00.
+Maç öncesi tahmin 2003, doğrulanmış sonuç 1837.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0118, gün kümeli bootstrap 95% aralığı -0.0067 / +0.0323, 283 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1590; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 237.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1592; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 239.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-1 | 46.50 | 31.00 | -33.33% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-2 | 54.00 | 36.00 | -33.33% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-0 | 78.00 | 53.00 | -32.05% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 1 + 4.5 Üst | 10.10 | 6.93 | -31.39% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 5-1 | 130.00 | 90.00 | -30.77% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 + 3.5 Üst | 5.82 | 7.51 | +29.04% |
-| 2027-01-01 | Bromley FC – Stevenage FC | 6+ Gol | 17.60 | 22.70 | +28.98% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 1 + 3.5 Üst | 6.53 | 4.66 | -28.64% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-4 | 38.50 | 49.50 | +28.57% |
-| 2027-01-01 | Reading – MK Dons | Skor 5-0 | 67.00 | 86.00 | +28.36% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-4 | 38.50 | 56.00 | +45.45% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-0 | 78.00 | 49.00 | -37.18% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-3 | 16.70 | 22.70 | +35.93% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-1 | 46.50 | 30.00 | -35.48% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 5-1 | 130.00 | 86.00 | -33.85% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-2 | 54.00 | 36.50 | -32.41% |
+| 2027-01-01 | Reading – MK Dons | Skor 5-1 | 57.00 | 75.00 | +31.58% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 1 + 4.5 Üst | 10.10 | 6.92 | -31.49% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 2 + KG Yok | 4.06 | 5.31 | +30.79% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-2 | 9.65 | 12.60 | +30.57% |
