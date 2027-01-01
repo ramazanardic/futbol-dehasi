@@ -1,17 +1,17 @@
 {
- "started_utc": "2027-01-01T20:42:26+00:00",
+ "started_utc": "2027-01-01T21:12:25+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
   "smarkets_markets": 100,
   "smarkets_contracts": 113,
-  "smarkets_markets_illiquid": 15,
+  "smarkets_markets_illiquid": 16,
   "smarkets_references": 1,
   "smarkets_references_ah": 1,
   "matchbook_events": 155,
   "matchbook_references": 1,
   "matchbook_references_ah": 1,
-  "polymarket_events": 11,
+  "polymarket_events": 10,
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 567,
@@ -167,16 +167,16 @@
    "514027131": {
     "bids": [
      {
-      "price": 4902,
-      "quantity": 712840
+      "price": 4950,
+      "quantity": 3852723
      },
      {
       "price": 4854,
-      "quantity": 2060157
+      "quantity": 2016636
      },
      {
       "price": 4762,
-      "quantity": 22278900
+      "quantity": 25953200
      }
     ],
     "offers": [
@@ -186,15 +186,15 @@
      },
      {
       "price": 5155,
-      "quantity": 1492150
+      "quantity": 2063983
      },
      {
       "price": 5181,
-      "quantity": 2075119
+      "quantity": 1800024
      },
      {
       "price": 5208,
-      "quantity": 8500900
+      "quantity": 10140300
      }
     ]
    }
@@ -211,99 +211,102 @@
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 247071.49699999974,
-   "back-overround": 100.76821,
-   "lay-overround": 99.55317,
+   "volume": 311386.0572099995,
+   "back-overround": 100.56295,
+   "lay-overround": 99.50979,
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 5921.14995,
+       "available-amount": 5797.33549,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.06,
-       "decimal-odds": 1.06,
+       "odds": 1.01,
+       "decimal-odds": 1.01,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 3296.11492,
+       "available-amount": 4686.10431,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.07,
-       "decimal-odds": 1.07,
+       "odds": 1.02,
+       "decimal-odds": 1.02,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T20:42:12.192Z",
+     "last-price-update-time": "2027-01-01T21:12:21.833Z",
      "event-id": 35235011053400002,
      "id": 35235011060801002,
      "market-id": 35235011059000002,
      "name": "Leeds United",
      "status": "open",
-     "volume": 118008.30781000001,
+     "volume": 120849.68251999999,
      "event-participant-id": 35235011057000002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 18.16086,
+       "available-amount": 2.53371,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 70.0,
-       "decimal-odds": 70.0,
+       "odds": 330.0,
+       "decimal-odds": 330.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 6.55039,
+       "available-amount": 24.36753,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 80.0,
-       "decimal-odds": 80.0,
+       "odds": 340.0,
+       "decimal-odds": 340.0,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T20:42:25.851Z",
+     "last-price-update-time": "2027-01-01T21:12:24.245Z",
      "event-id": 35235011053400002,
      "id": 35235011061100002,
      "market-id": 35235011059000002,
      "name": "Everton",
      "status": "open",
-     "volume": 88719.38136999987,
+     "volume": 130211.89166999987,
      "event-participant-id": 35235011057501002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 164.81842,
+       "available-amount": 8.868,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 19.5,
-       "decimal-odds": 19.5,
+       "odds": 75.0,
+       "decimal-odds": 75.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 4.43367,
+       "available-amount": 2.53371,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 21.0,
-       "decimal-odds": 21.0,
+       "odds": 85.0,
+       "decimal-odds": 85.0,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T20:42:26.830Z",
+     "last-price-update-time": "2027-01-01T21:12:18.615Z",
      "event-id": 35235011053400002,
      "id": 35235011061301002,
      "market-id": 35235011059000002,
      "name": "Draw",
      "status": "open",
-     "volume": 40343.80781999997
+     "volume": 60324.48301999993
     }
    ]
   },
@@ -326,6 +329,7 @@
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
        "available-amount": 22.5,
@@ -337,7 +341,7 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 72.6483,
+       "available-amount": 86.65514,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 2.3,
@@ -346,7 +350,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T20:42:21.441Z",
+     "last-price-update-time": "2027-01-01T21:05:00.831Z",
      "event-id": 35180909237700002,
      "id": 35180913755700002,
      "market-id": 35180913755200002,
@@ -357,9 +361,10 @@
      "event-participant-id": 35180909241700002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 94.34844,
+       "available-amount": 112.53914,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.77,
@@ -377,7 +382,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T20:42:21.441Z",
+     "last-price-update-time": "2027-01-01T21:05:00.831Z",
      "event-id": 35180909237700002,
      "id": 35180913756101002,
      "market-id": 35180913755200002,
@@ -410,7 +415,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2027-01-01T20:42:57+00:00",
+  "last_seen_utc": "2027-01-01T21:12:56+00:00",
   "last_used": 13,
   "last_remaining": 487,
   "reset_utc": "2027-01-01T00:10:30+00:00",
@@ -419,7 +424,7 @@
  "the_odds_api": {
   "mode": "closing",
   "credits_spent": 0,
-  "allowance": 0,
+  "allowance": 1,
   "remaining": 487,
   "markets": "h2h,totals",
   "leagues_due": 0,
@@ -433,6 +438,6 @@
   "period_start_utc": "2027-01-01T00:10:30+00:00",
   "period_end_utc": "2027-02-01T00:10:30+00:00"
  },
- "finished_utc": "2027-01-01T20:42:57+00:00",
+ "finished_utc": "2027-01-01T21:13:01+00:00",
  "refresh_status": "published"
 }
