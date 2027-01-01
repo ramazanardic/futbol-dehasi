@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T03:19:12+00:00.
+Son kayıt turu (UTC) 2027-01-01T03:27:46+00:00.
 Maç öncesi tahmin 1992, doğrulanmış sonuç 1834.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -51,4 +51,4 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2027-01-01 | Auckland FC – Adelaide United | MS 2 + 3.5 Üst | 6.38 | 5.81 | -8.93% |
 | 2027-01-01 | Auckland FC – Adelaide United | MS 2 + 4.5 Üst | 9.69 | 8.83 | -8.88% |
 | 2027-01-01 | Auckland FC – Adelaide United | Skor 5-1 | 79.00 | 86.00 | +8.86% |
-| 2027-01-01 | Auckland FC – Adelaide United | Hnd(-2) 1 | 6.92 | 7.49 | +8.24% |
+| 2027-01-01 | Penybont FC – Cambrian United F.C | MS 2 | 8.96 | 8.21 | -8.37% |
