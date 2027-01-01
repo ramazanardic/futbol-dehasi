@@ -1,50 +1,50 @@
 {
- "started_utc": "2027-01-01T08:10:58+00:00",
+ "started_utc": "2027-01-01T08:40:58+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 51,
-  "smarkets_markets": 5690,
-  "smarkets_contracts": 5851,
-  "smarkets_markets_illiquid": 1246,
-  "smarkets_references": 40,
-  "smarkets_references_ah": 16,
-  "matchbook_events": 165,
-  "matchbook_references": 42,
-  "matchbook_references_ah": 39,
-  "polymarket_events": 151,
-  "polymarket_references": 32,
+  "smarkets_events": 48,
+  "smarkets_markets": 5589,
+  "smarkets_contracts": 5658,
+  "smarkets_markets_illiquid": 1168,
+  "smarkets_references": 41,
+  "smarkets_references_ah": 19,
+  "matchbook_events": 163,
+  "matchbook_references": 43,
+  "matchbook_references_ah": 40,
+  "polymarket_events": 156,
+  "polymarket_references": 33,
   "the_odds_api_references": 0,
-  "references_total": 611,
-  "usable_refreshed": 114
+  "references_total": 612,
+  "usable_refreshed": 117
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-29T10:57:06.672099Z",
+   "created": "2026-12-31T09:00:07.417163Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/bangladesh-premier-league/2027/01/01/08-30/bangladesh-police-football-club-vs-bashundhara-kings",
+   "full_slug": "/sport/football/myanmar-national-league/2027/01/01/09-00/sagaing-united-fc-vs-yangon-united-fc",
    "hidden": false,
-   "id": "45525190",
+   "id": "45527673",
    "inplay_enabled": true,
-   "modified": "2027-01-01T08:02:21.174760Z",
-   "name": "Bangladesh Police Football Club vs Bashundhara Kings",
-   "parent_id": "41615183",
+   "modified": "2027-01-01T08:26:54.860333Z",
+   "name": "Sagaing United FC vs Yangon United FC",
+   "parent_id": "41615964",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "BAN vs. BAS",
-   "slug": "bangladesh-police-football-club-vs-bashundhara-kings",
+   "short_name": "SAG vs. YAN",
+   "slug": "sagaing-united-fc-vs-yangon-united-fc",
    "special_rules": "",
    "start_date": "2027-01-01",
-   "start_datetime": "2027-01-01T08:30:00Z",
+   "start_datetime": "2027-01-01T09:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "BGD",
-    "country_name": "Bangladesh",
+    "country_code": "MMR",
+    "country_name": "Myanmar",
     "neutral": false
    }
   },
@@ -80,48 +80,48 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 51,
-   "CORRECT_SCORE | Correct score": 51,
-   "BTTS | Both teams to score": 51,
-   "OVER_UNDER | Over/under 0.5": 51,
-   "OVER_UNDER | Over/under 1.5": 51,
-   "OVER_UNDER | Over/under 2.5": 51,
-   "OVER_UNDER | Over/under 3.5": 51,
-   "OVER_UNDER | Over/under 4.5": 51,
-   "OVER_UNDER | Over/under 5.5": 51,
-   "OVER_UNDER | Over/under 6.5": 51,
-   "WINNER_AND_BTTS | Winner and both teams to score": 51,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 51,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 51,
-   "DOUBLE_CHANCE | Double chance": 51,
-   "WINNER_DNB | Draw No Bet": 51,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 48,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 48,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 48,
-   "SCORE_RANGE | Goal range": 48,
-   "EXACT_GOALS | Exact goals": 48,
-   "ODD_EVEN | Odd or even score": 48,
-   "HALF_FULL | Half-time/full-time": 45,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 45,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 45,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 45,
+   "WINNER_3_WAY | Full-time result": 48,
+   "CORRECT_SCORE | Correct score": 48,
+   "BTTS | Both teams to score": 48,
+   "OVER_UNDER | Over/under 0.5": 48,
+   "OVER_UNDER | Over/under 1.5": 48,
+   "OVER_UNDER | Over/under 2.5": 48,
+   "OVER_UNDER | Over/under 3.5": 48,
+   "OVER_UNDER | Over/under 4.5": 48,
+   "OVER_UNDER | Over/under 5.5": 48,
+   "OVER_UNDER | Over/under 6.5": 48,
+   "WINNER_AND_BTTS | Winner and both teams to score": 48,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 48,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 48,
+   "DOUBLE_CHANCE | Double chance": 48,
+   "WINNER_DNB | Draw No Bet": 48,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 47,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 47,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 47,
+   "SCORE_RANGE | Goal range": 47,
+   "EXACT_GOALS | Exact goals": 47,
+   "ODD_EVEN | Odd or even score": 47,
    "HALF_TIME_CORRECT_SCORE | Half-time correct score": 45,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 45,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 45,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 45,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 45,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 45,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 45,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 45,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 45,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 45,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 45,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 45,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 45,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 45,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 45,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 45,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 44,
+   "HALF_FULL | Half-time/full-time": 44,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 44,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 44,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 44,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 44,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 44,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 44,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 44,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 44,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 44,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 44,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 44,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 44,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 44,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 44,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 44,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 44,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 44,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 44,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 43,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 30,
    "PLAYER_ANYTIME_ASSISTS | Anytime assists": 30,
    "FIRST_GOALSCORER | First goalscorer": 30,
@@ -162,30 +162,30 @@
    "516108083": {
     "bids": [
      {
-      "price": 2597,
-      "quantity": 3214025
+      "price": 2532,
+      "quantity": 12387507
      },
      {
-      "price": 2564,
-      "quantity": 27867556
+      "price": 2500,
+      "quantity": 13566600
+     },
+     {
+      "price": 2439,
+      "quantity": 23161500
      }
     ],
     "offers": [
      {
+      "price": 2597,
+      "quantity": 29247607
+     },
+     {
       "price": 2667,
-      "quantity": 20883538
-     },
-     {
-      "price": 2703,
-      "quantity": 9788800
-     },
-     {
-      "price": 2740,
-      "quantity": 341787
+      "quantity": 327971
      },
      {
       "price": 2778,
-      "quantity": 5283500
+      "quantity": 7070700
      }
     ]
    }
@@ -202,63 +202,53 @@
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 172.20952,
-   "back-overround": 101.416,
-   "lay-overround": 97.6985,
+   "volume": 276.66954,
+   "back-overround": 101.34301,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 71.47264,
+       "available-amount": 361.02847,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 2.56,
-       "decimal-odds": 2.56,
+       "odds": 1.14,
+       "decimal-odds": 1.14,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 57.81954,
+       "available-amount": 21.99158,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 2.66,
-       "decimal-odds": 2.66,
+       "odds": 1.15,
+       "decimal-odds": 1.15,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T08:11:09.745Z",
+     "last-price-update-time": "2027-01-01T08:41:08.654Z",
      "event-id": 35265713056400002,
      "id": 35265723852301002,
      "market-id": 35265723851300002,
      "name": "North District",
      "status": "open",
-     "volume": 66.4538,
+     "volume": 170.91382,
      "event-participant-id": 35265713061300002
     },
     {
      "prices": [
       {
-       "available-amount": 5.4979,
+       "available-amount": 8.1369,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 3.95,
-       "decimal-odds": 3.95,
+       "odds": 70.0,
+       "decimal-odds": 70.0,
        "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 160.48357,
-       "currency": "CAD",
-       "odds-type": "DECIMAL",
-       "odds": 4.1,
-       "decimal-odds": 4.1,
-       "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T08:11:10.017Z",
+     "last-price-update-time": "2027-01-01T08:41:07.293Z",
      "event-id": 35265713056400002,
      "id": 35265723852700002,
      "market-id": 35265723851300002,
@@ -270,25 +260,25 @@
     {
      "prices": [
       {
-       "available-amount": 140.59951,
+       "available-amount": 5.4979,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 2.7,
-       "decimal-odds": 2.7,
+       "odds": 8.2,
+       "decimal-odds": 8.2,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 119.12107,
+       "available-amount": 34.82,
        "currency": "CAD",
        "odds-type": "DECIMAL",
-       "odds": 2.8,
-       "decimal-odds": 2.8,
+       "odds": 8.8,
+       "decimal-odds": 8.8,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T08:11:09.017Z",
+     "last-price-update-time": "2027-01-01T08:41:09.019Z",
      "event-id": 35265713056400002,
      "id": 35265723853100002,
      "market-id": 35265723851300002,
@@ -300,15 +290,15 @@
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35281699161700002,
-   "id": 35281700927700002,
+   "event-id": 35267693371400002,
+   "id": 35275798957000002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2027-01-01T08:30:00.000Z",
+   "start": "2027-01-01T12:30:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "asian-handicap": "+0.5/1.0",
+   "asian-handicap": "+0.0/0.5",
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 0.0,
@@ -316,41 +306,41 @@
    "runners": [
     {
      "prices": [],
-     "event-id": 35281699161700002,
-     "id": 35281700930201002,
-     "market-id": 35281700927700002,
-     "name": "Arambagh (+0.5/1.0)",
+     "event-id": 35267693371400002,
+     "id": 35275798958601002,
+     "market-id": 35275798957000002,
+     "name": "Defence Force SC (+0.0/0.5)",
      "status": "open",
-     "asian-handicap": "+0.5/1.0",
+     "asian-handicap": "+0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35281699166000002
+     "event-participant-id": 35267693374800002
     },
     {
      "prices": [],
-     "event-id": 35281699161700002,
-     "id": 35281700930500002,
-     "market-id": 35281700927700002,
-     "name": "PWD Sports Club (-0.5/1.0)",
+     "event-id": 35267693371400002,
+     "id": 35275798958801002,
+     "market-id": 35275798957000002,
+     "name": "Adama Kenema FC (-0.0/0.5)",
      "status": "open",
-     "asian-handicap": "-0.5/1.0",
+     "asian-handicap": "-0.0/0.5",
      "volume": 0.0,
-     "event-participant-id": 35281699166500002
+     "event-participant-id": 35267693375101002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 690,
-   "total | Total": 383,
-   "total | 1st Half Total": 153,
+   "handicap | Handicap": 650,
+   "total | Total": 366,
+   "total | 1st Half Total": 144,
    "other | Match Result and Total Goals": 82,
    "total | Home Team Total Goals": 61,
    "total | Away Team Total Goals": 60,
-   "one_x_two | Match Odds": 49,
-   "both_to_score | Both Teams To Score": 49,
-   "correct_score | Correct Score": 49,
-   "other | Draw No Bet": 49,
-   "other | Double Chance": 49,
-   "other | Half-time Result": 44,
+   "one_x_two | Match Odds": 46,
+   "both_to_score | Both Teams To Score": 46,
+   "correct_score | Correct Score": 46,
+   "other | Draw No Bet": 46,
+   "other | Double Chance": 46,
+   "other | Half-time Result": 41,
    "half_time_full_time | Half Time/Full Time": 35,
    "other | Odd or Even Total": 30,
    "other | Match Result and Both Teams To Score": 30,
@@ -363,7 +353,7 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2027-01-01T08:11:53+00:00",
+  "last_seen_utc": "2027-01-01T08:41:54+00:00",
   "last_used": 4,
   "last_remaining": 496,
   "reset_utc": "2027-01-01T00:10:30+00:00",
@@ -386,6 +376,6 @@
   "period_start_utc": "2027-01-01T00:10:30+00:00",
   "period_end_utc": "2027-02-01T00:10:30+00:00"
  },
- "finished_utc": "2027-01-01T08:11:53+00:00",
+ "finished_utc": "2027-01-01T08:41:55+00:00",
  "refresh_status": "published"
 }
