@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T13:29:48+00:00.
+Son kayıt turu (UTC) 2027-01-01T13:59:22+00:00.
 Maç öncesi tahmin 2005, doğrulanmış sonuç 1839.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2027-01-01 | Reading – MK Dons | Skor 5-0 | 67.00 | 99.00 | +47.76% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-4 | 38.50 | 56.00 | +45.45% |
-| 2027-01-01 | Reading – MK Dons | Skor 5-1 | 57.00 | 81.00 | +42.11% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-0 | 78.00 | 49.00 | -37.18% |
-| 2027-01-01 | Reading – MK Dons | Skor 4-0 | 24.85 | 34.00 | +36.82% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-3 | 16.70 | 22.70 | +35.93% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-1 | 46.50 | 30.50 | -34.41% |
-| 2027-01-01 | Al Nassr Saudi Club – Al Hilal Saudi Club | MS 1 + 3.5 Üst | 6.41 | 8.58 | +33.85% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 1-5 | 79.00 | 105.00 | +32.91% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 5-1 | 130.00 | 90.00 | -30.77% |
+| 2027-01-01 | Reading – MK Dons | Skor 5-0 | 67.00 | 105.00 | +56.72% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-4 | 38.50 | 59.00 | +53.25% |
+| 2027-01-01 | Reading – MK Dons | Skor 5-1 | 57.00 | 86.00 | +50.88% |
+| 2027-01-01 | Swansea – Charlton | Skor 5-0 | 44.50 | 63.00 | +41.57% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-3 | 16.70 | 23.60 | +41.32% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-0 | 78.00 | 46.50 | -40.38% |
+| 2027-01-01 | Reading – MK Dons | Skor 4-0 | 24.85 | 34.50 | +38.83% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-1 | 46.50 | 29.00 | -37.63% |
+| 2027-01-01 | Reading – MK Dons | MS 1 + 4.5 Üst | 6.04 | 8.12 | +34.44% |
+| 2027-01-01 | Reading – MK Dons | Skor 4-1 | 21.20 | 28.50 | +34.43% |
