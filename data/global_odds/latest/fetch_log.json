@@ -1,50 +1,50 @@
 {
- "started_utc": "2027-01-01T03:55:32+00:00",
+ "started_utc": "2027-01-01T04:25:31+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 8,
-  "smarkets_markets": 606,
-  "smarkets_contracts": 778,
-  "smarkets_markets_illiquid": 149,
-  "smarkets_references": 5,
+  "smarkets_events": 7,
+  "smarkets_markets": 505,
+  "smarkets_contracts": 665,
+  "smarkets_markets_illiquid": 139,
+  "smarkets_references": 3,
   "smarkets_references_ah": 1,
-  "matchbook_events": 164,
-  "matchbook_references": 5,
-  "matchbook_references_ah": 5,
+  "matchbook_events": 165,
+  "matchbook_references": 4,
+  "matchbook_references_ah": 4,
   "polymarket_events": 34,
-  "polymarket_references": 2,
+  "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 596,
-  "usable_refreshed": 12
+  "usable_refreshed": 8
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-20T11:25:39.892689Z",
+   "created": "2026-12-28T15:47:22.353741Z",
    "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/australia-a-league/2027/01/01/04-00/auckland-fc-vs-adelaide-united",
+   "full_slug": "/sport/football/japan-emperor-s-cup/2027/01/01/04-45/kashima-antlers-vs-gamba-osaka",
    "hidden": false,
-   "id": "45512955",
+   "id": "45524014",
    "inplay_enabled": true,
-   "modified": "2027-01-01T03:33:44.920030Z",
-   "name": "Auckland FC vs Adelaide United",
-   "parent_id": "29626177",
+   "modified": "2027-01-01T04:15:28.747273Z",
+   "name": "Kashima Antlers vs Gamba Osaka",
+   "parent_id": "42002336",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "AUC vs. ADE",
-   "slug": "auckland-fc-vs-adelaide-united",
+   "short_name": "KAS vs. GAM",
+   "slug": "kashima-antlers-vs-gamba-osaka",
    "special_rules": null,
    "start_date": "2027-01-01",
-   "start_datetime": "2027-01-01T04:00:00Z",
+   "start_datetime": "2027-01-01T04:45:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "AUS",
-    "country_name": "Australia",
+    "country_code": "JPN",
+    "country_name": "Japan",
     "neutral": false
    }
   },
@@ -80,50 +80,48 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 8,
-   "CORRECT_SCORE | Correct score": 8,
-   "BTTS | Both teams to score": 8,
-   "OVER_UNDER | Over/under 0.5": 8,
-   "OVER_UNDER | Over/under 1.5": 8,
-   "OVER_UNDER | Over/under 2.5": 8,
-   "OVER_UNDER | Over/under 3.5": 8,
-   "OVER_UNDER | Over/under 4.5": 8,
-   "OVER_UNDER | Over/under 5.5": 8,
-   "OVER_UNDER | Over/under 6.5": 8,
-   "WINNER_AND_BTTS | Winner and both teams to score": 8,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 8,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 8,
-   "DOUBLE_CHANCE | Double chance": 8,
-   "WINNER_DNB | Draw No Bet": 8,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 7,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 7,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 7,
-   "SCORE_RANGE | Goal range": 7,
-   "EXACT_GOALS | Exact goals": 7,
-   "ODD_EVEN | Odd or even score": 7,
-   "HALF_FULL | Half-time/full-time": 6,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 6,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 6,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 6,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 6,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 6,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 6,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 6,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 6,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 6,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 6,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 6,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 6,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 6,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 6,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 6,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 4,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 2,
-   "CARDS_WINNER_THREE_WAY | Most cards": 2,
+   "WINNER_3_WAY | Full-time result": 7,
+   "CORRECT_SCORE | Correct score": 7,
+   "BTTS | Both teams to score": 7,
+   "OVER_UNDER | Over/under 0.5": 7,
+   "OVER_UNDER | Over/under 1.5": 7,
+   "OVER_UNDER | Over/under 2.5": 7,
+   "OVER_UNDER | Over/under 3.5": 7,
+   "OVER_UNDER | Over/under 4.5": 7,
+   "OVER_UNDER | Over/under 5.5": 7,
+   "OVER_UNDER | Over/under 6.5": 7,
+   "WINNER_AND_BTTS | Winner and both teams to score": 7,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 7,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 7,
+   "DOUBLE_CHANCE | Double chance": 7,
+   "WINNER_DNB | Draw No Bet": 7,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 6,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 6,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 6,
+   "SCORE_RANGE | Goal range": 6,
+   "EXACT_GOALS | Exact goals": 6,
+   "ODD_EVEN | Odd or even score": 6,
+   "HALF_FULL | Half-time/full-time": 5,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 5,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 5,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 5,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 5,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 5,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 5,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 5,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 5,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 5,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 5,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 5,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 5,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 5,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 3,
    "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -2.5 / Macarthur FC +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -2.0 / Macarthur FC +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Western Sydney Wanderers -1.5 / Macarthur FC +1.5": 1,
@@ -139,7 +137,9 @@
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Western Sydney Wanderers -0.5 / Macarthur FC +0.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Western Sydney Wanderers +0.5 / Macarthur FC -0.5": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Western Sydney Wanderers -2.0 / Macarthur FC +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Western Sydney Wanderers -1.0 / Macarthur FC +1.0 (3-way)": 1
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Western Sydney Wanderers -1.0 / Macarthur FC +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Western Sydney Wanderers +1.0 / Macarthur FC -1.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Western Sydney Wanderers over/under 0.5 goals": 1
   },
   "smarkets_contract": {
    "competitor_id": 202945,
@@ -162,66 +162,81 @@
    "514018455": {
     "bids": [
      {
+      "price": 5814,
+      "quantity": 421798
+     },
+     {
       "price": 5780,
-      "quantity": 1319202
+      "quantity": 1358129
+     },
+     {
+      "price": 5747,
+      "quantity": 14871175
      },
      {
       "price": 5714,
-      "quantity": 11434931
+      "quantity": 9684843
      }
     ],
     "offers": [
      {
-      "price": 5848,
-      "quantity": 341246
+      "price": 5917,
+      "quantity": 9128454
      },
      {
-      "price": 5917,
-      "quantity": 34074038
+      "price": 5952,
+      "quantity": 9124400
+     },
+     {
+      "price": 5988,
+      "quantity": 2492522
+     },
+     {
+      "price": 6061,
+      "quantity": 17965400
      }
     ]
    }
   },
   "matchbook_market": {
-   "live": false,
+   "live": true,
    "event-id": 35180906878400002,
    "id": 35180906882200002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2027-01-01T04:00:00.000Z",
+   "start": "2027-01-01T04:01:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
-   "in-running-flag": false,
+   "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 4150.57674,
-   "back-overround": 102.15987,
-   "lay-overround": 97.38989,
+   "volume": 4175.09943,
+   "back-overround": 100.80397,
+   "lay-overround": 99.65825,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 22.81026,
+       "available-amount": 51.94963,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.34,
-       "decimal-odds": 2.34,
+       "odds": 4.2,
+       "decimal-odds": 4.2,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 20.27579,
+       "available-amount": 6.33532,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.42,
-       "decimal-odds": 2.42,
+       "odds": 4.3,
+       "decimal-odds": 4.3,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T03:55:21.779Z",
+     "last-price-update-time": "2027-01-01T04:25:32.012Z",
      "event-id": 35180906878400002,
      "id": 35180906882800002,
      "market-id": 35180906882200002,
@@ -231,175 +246,171 @@
      "event-participant-id": 35180906881400002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 10.1379,
+       "available-amount": 6.33532,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.96,
-       "decimal-odds": 2.96,
+       "odds": 1.96,
+       "decimal-odds": 1.96,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 658.2155,
+       "available-amount": 16.47184,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.1,
-       "decimal-odds": 3.1,
+       "odds": 1.97,
+       "decimal-odds": 1.97,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T03:55:21.779Z",
+     "last-price-update-time": "2027-01-01T04:25:33.696Z",
      "event-id": 35180906878400002,
      "id": 35180906883001002,
      "market-id": 35180906882200002,
      "name": "Adelaide United",
      "status": "open",
-     "volume": 2553.38981,
+     "volume": 2574.3898400000003,
      "event-participant-id": 35180906881700002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 222.28464,
+       "available-amount": 31.67661,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.9,
-       "decimal-odds": 3.9,
+       "odds": 3.85,
+       "decimal-odds": 3.85,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 246.76673,
+       "available-amount": 2.53413,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.3,
-       "decimal-odds": 4.3,
+       "odds": 3.9,
+       "decimal-odds": 3.9,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T03:55:30.061Z",
+     "last-price-update-time": "2027-01-01T04:25:33.013Z",
      "event-id": 35180906878400002,
      "id": 35180906883201002,
      "market-id": 35180906882200002,
      "name": "Draw",
      "status": "open",
-     "volume": 261.6068
+     "volume": 265.12946000000005
     }
    ]
   },
   "matchbook_handicap_market": {
    "live": false,
-   "event-id": 35180906878400002,
-   "id": 35180908332200002,
+   "event-id": 35251597117900002,
+   "id": 35251600549400002,
    "name": "Handicap",
    "product": "EXCHANGE",
-   "start": "2027-01-01T04:00:00.000Z",
+   "start": "2027-01-01T04:45:00.000Z",
    "status": "open",
    "market-type": "handicap",
    "type": "binary",
-   "handicap": 0,
+   "handicap": -0.5,
    "in-running-flag": false,
-   "allow-live-betting": false,
-   "volume": 39.60795,
-   "back-overround": 103.43916,
-   "lay-overround": 96.21097,
+   "allow-live-betting": true,
+   "volume": 0.0,
+   "back-overround": 101.03224,
+   "lay-overround": 99.06759,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 295.54499,
+       "available-amount": 117.33015,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.75,
-       "decimal-odds": 1.75,
+       "odds": 2.52,
+       "decimal-odds": 2.52,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 364.75552,
+       "available-amount": 119.80092,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.87,
-       "decimal-odds": 1.87,
+       "odds": 2.6,
+       "decimal-odds": 2.6,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T03:55:21.778Z",
-     "event-id": 35180906878400002,
-     "id": 35180908335301002,
-     "market-id": 35180908332200002,
-     "name": "Auckland FC +0.0",
+     "last-price-update-time": "2027-01-01T04:25:33.059Z",
+     "event-id": 35251597117900002,
+     "id": 35251600550101002,
+     "market-id": 35251600549400002,
+     "name": "Kashima Antlers -0.5",
      "status": "open",
-     "handicap": 0,
+     "handicap": -0.5,
      "volume": 0.0,
-     "event-participant-id": 35180906881400002
+     "event-participant-id": 35251597122400002
     },
     {
-     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 314.44441,
+       "available-amount": 107.70046,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.16,
-       "decimal-odds": 2.16,
+       "odds": 1.63,
+       "decimal-odds": 1.63,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 221.65874,
+       "available-amount": 106.4334,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.34,
-       "decimal-odds": 2.34,
+       "odds": 1.65,
+       "decimal-odds": 1.65,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T03:55:21.778Z",
-     "event-id": 35180906878400002,
-     "id": 35180908335700002,
-     "market-id": 35180908332200002,
-     "name": "Adelaide United -0.0",
+     "last-price-update-time": "2027-01-01T04:25:33.059Z",
+     "event-id": 35251597117900002,
+     "id": 35251600550400002,
+     "market-id": 35251600549400002,
+     "name": "Gamba Osaka +0.5",
      "status": "open",
-     "handicap": 0,
-     "volume": 39.60795,
-     "event-participant-id": 35180906881700002
+     "handicap": 0.5,
+     "volume": 0.0,
+     "event-participant-id": 35251597122700002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 106,
-   "total | Total": 53,
-   "total | 1st Half Total": 21,
-   "one_x_two | Match Odds": 7,
-   "both_to_score | Both Teams To Score": 7,
-   "correct_score | Correct Score": 7,
-   "other | Draw No Bet": 7,
-   "other | Double Chance": 7,
-   "other | Half-time Result": 7,
-   "total | Away Team Total Goals": 6,
-   "total | Home Team Total Goals": 6,
-   "other | Match Result and Total Goals": 4,
-   "half_time_full_time | Half Time/Full Time": 2,
-   "other | Odd or Even Total": 2,
-   "other | Match Result and Both Teams To Score": 2,
-   "to_qualify | To Qualify": 1
+   "handicap | Handicap": 91,
+   "total | Total": 45,
+   "total | 1st Half Total": 18,
+   "one_x_two | Match Odds": 6,
+   "both_to_score | Both Teams To Score": 6,
+   "correct_score | Correct Score": 6,
+   "other | Draw No Bet": 6,
+   "other | Double Chance": 6,
+   "other | Half-time Result": 6,
+   "total | Away Team Total Goals": 3,
+   "total | Home Team Total Goals": 3,
+   "other | Match Result and Total Goals": 2,
+   "to_qualify | To Qualify": 1,
+   "half_time_full_time | Half Time/Full Time": 1,
+   "other | Match Result and Both Teams To Score": 1,
+   "other | Odd or Even Total": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2027-01-01T03:56:01+00:00",
+  "last_seen_utc": "2027-01-01T04:26:00+00:00",
   "last_used": 2,
   "last_remaining": 498,
   "reset_utc": "2027-01-01T00:10:30+00:00",
@@ -422,6 +433,6 @@
   "period_start_utc": "2027-01-01T00:10:30+00:00",
   "period_end_utc": "2027-02-01T00:10:30+00:00"
  },
- "finished_utc": "2027-01-01T03:56:02+00:00",
+ "finished_utc": "2027-01-01T04:26:00+00:00",
  "refresh_status": "published"
 }
