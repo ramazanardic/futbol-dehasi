@@ -1,21 +1,21 @@
 {
- "started_utc": "2027-01-01T15:26:54+00:00",
+ "started_utc": "2027-01-01T15:56:54+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 7,
-  "smarkets_markets": 644,
+  "smarkets_markets": 641,
   "smarkets_contracts": 634,
-  "smarkets_markets_illiquid": 116,
+  "smarkets_markets_illiquid": 114,
   "smarkets_references": 4,
   "smarkets_references_ah": 2,
-  "matchbook_events": 180,
+  "matchbook_events": 179,
   "matchbook_references": 5,
   "matchbook_references_ah": 5,
   "polymarket_events": 149,
   "polymarket_references": 3,
-  "the_odds_api_references": 0,
-  "references_total": 603,
-  "usable_refreshed": 12
+  "the_odds_api_references": 1,
+  "references_total": 604,
+  "usable_refreshed": 13
  },
  "samples": {
   "smarkets_event": {
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45528497",
    "inplay_enabled": false,
-   "modified": "2027-01-01T04:01:52.263099Z",
+   "modified": "2027-01-01T15:33:34.502369Z",
    "name": "Newry City vs Rathfriland Rangers",
    "parent_id": "45528488",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -72,11 +72,11 @@
    "info": {
     "reason": ""
    },
-   "inplay_enabled": false,
+   "inplay_enabled": true,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-25T16:54:57.767Z",
+   "modified": "2027-01-01T15:33:46.975Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -165,30 +165,22 @@
    "516204177": {
     "bids": [
      {
-      "price": 2174,
-      "quantity": 318845
+      "price": 2222,
+      "quantity": 1092420
      },
      {
       "price": 2128,
-      "quantity": 742965
+      "quantity": 4965933
      },
      {
       "price": 2083,
-      "quantity": 23748468
-     },
-     {
-      "price": 2000,
-      "quantity": 5386024
+      "quantity": 12106362
      }
     ],
     "offers": [
      {
-      "price": 2222,
-      "quantity": 315332
-     },
-     {
-      "price": 2273,
-      "quantity": 18936071
+      "price": 2326,
+      "quantity": 33896519
      },
      {
       "price": 2381,
@@ -196,60 +188,106 @@
      },
      {
       "price": 2500,
-      "quantity": 4909400
+      "quantity": 3778800
      }
     ]
    }
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35225185720800002,
-   "id": 35225185726400002,
+   "event-id": 35260073906200002,
+   "id": 35260073911000002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2027-01-01T14:00:00.000Z",
-   "status": "suspended",
+   "start": "2027-01-01T14:29:00.000Z",
+   "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 1808.08424,
+   "volume": 4111.72729,
+   "back-overround": 111.95995,
    "number-of-winners": 1,
    "runners": [
     {
-     "withdrawn": false,
-     "prices": [],
-     "last-price-update-time": "2027-01-01T15:24:59.756Z",
-     "event-id": 35225185720800002,
-     "id": 35225185726800002,
-     "market-id": 35225185726400002,
-     "name": "Neom SC",
-     "status": "suspended",
-     "volume": 523.24928,
-     "event-participant-id": 35225185725300002
+     "prices": [
+      {
+       "available-amount": 3.8015,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.18,
+       "decimal-odds": 1.18,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 2.53433,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.26,
+       "decimal-odds": 1.26,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2027-01-01T15:56:57.097Z",
+     "event-id": 35260073906200002,
+     "id": 35260073911401002,
+     "market-id": 35260073911000002,
+     "name": "Flint Town United",
+     "status": "open",
+     "volume": 3990.53446,
+     "event-participant-id": 35260073910400002
     },
     {
-     "withdrawn": false,
-     "prices": [],
-     "last-price-update-time": "2027-01-01T15:24:59.758Z",
-     "event-id": 35225185720800002,
-     "id": 35225185727200002,
-     "market-id": 35225185726400002,
-     "name": "Al Ahli Jeddah",
-     "status": "suspended",
-     "volume": 76.44000000000001,
-     "event-participant-id": 35225185725800002
+     "prices": [
+      {
+       "available-amount": 5.06867,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 11.5,
+       "decimal-odds": 11.5,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2027-01-01T15:56:57.096Z",
+     "event-id": 35260073906200002,
+     "id": 35260073911700002,
+     "market-id": 35260073911000002,
+     "name": "Llandudno Town",
+     "status": "open",
+     "volume": 79.0311,
+     "event-participant-id": 35260073910600002
     },
     {
-     "withdrawn": false,
-     "prices": [],
-     "last-price-update-time": "2027-01-01T15:24:59.760Z",
-     "event-id": 35225185720800002,
-     "id": 35225185727401002,
-     "market-id": 35225185726400002,
+     "prices": [
+      {
+       "available-amount": 3.8015,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 5.4,
+       "decimal-odds": 5.4,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 3.8015,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 8.0,
+       "decimal-odds": 8.0,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2027-01-01T15:56:57.102Z",
+     "event-id": 35260073906200002,
+     "id": 35260073911901002,
+     "market-id": 35260073911000002,
      "name": "Draw",
-     "status": "suspended",
-     "volume": 1208.39496
+     "status": "open",
+     "volume": 42.161730000000006
     }
    ]
   },
@@ -274,7 +312,7 @@
     {
      "prices": [
       {
-       "available-amount": 162.19731,
+       "available-amount": 325.69982,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.31,
@@ -292,7 +330,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T15:26:46.849Z",
+     "last-price-update-time": "2027-01-01T15:27:04.470Z",
      "event-id": 35268953912400002,
      "id": 35274514330400002,
      "market-id": 35274514324900002,
@@ -323,7 +361,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T15:26:46.849Z",
+     "last-price-update-time": "2027-01-01T15:27:04.470Z",
      "event-id": 35268953912400002,
      "id": 35274514330700002,
      "market-id": 35274514324900002,
@@ -336,7 +374,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 77,
+   "handicap | Handicap": 78,
    "total | Total": 41,
    "total | 1st Half Total": 16,
    "other | Match Result and Total Goals": 8,
@@ -365,21 +403,21 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2027-01-01T15:27:36+00:00",
-  "last_used": 9,
-  "last_remaining": 491,
+  "last_seen_utc": "2027-01-01T15:57:35+00:00",
+  "last_used": 10,
+  "last_remaining": 490,
   "reset_utc": "2027-01-01T00:10:30+00:00",
   "reset_after_utc": "2026-12-31T23:40:29+00:00"
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 0,
+  "credits_spent": 1,
   "allowance": 1,
-  "remaining": 491,
+  "remaining": 490,
   "markets": "h2h,totals",
-  "leagues_due": 0,
-  "leagues_priced": 0,
-  "matches_priced": 0,
+  "leagues_due": 1,
+  "leagues_priced": 1,
+  "matches_priced": 1,
   "window_min": [
    2.0,
    45.0
@@ -388,6 +426,6 @@
   "period_start_utc": "2027-01-01T00:10:30+00:00",
   "period_end_utc": "2027-02-01T00:10:30+00:00"
  },
- "finished_utc": "2027-01-01T15:27:36+00:00",
+ "finished_utc": "2027-01-01T15:57:35+00:00",
  "refresh_status": "published"
 }
