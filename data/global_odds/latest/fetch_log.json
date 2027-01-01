@@ -1,21 +1,21 @@
 {
- "started_utc": "2027-01-01T22:57:56+00:00",
+ "started_utc": "2027-01-01T23:27:54+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 1,
-  "smarkets_markets": 101,
-  "smarkets_contracts": 113,
-  "smarkets_markets_illiquid": 11,
+  "smarkets_events": 2,
+  "smarkets_markets": 190,
+  "smarkets_contracts": 226,
+  "smarkets_markets_illiquid": 32,
   "smarkets_references": 1,
   "smarkets_references_ah": 1,
   "matchbook_events": 155,
-  "matchbook_references": 1,
-  "matchbook_references_ah": 1,
-  "polymarket_events": 5,
+  "matchbook_references": 2,
+  "matchbook_references_ah": 2,
+  "polymarket_events": 4,
   "polymarket_references": 1,
   "the_odds_api_references": 0,
   "references_total": 578,
-  "usable_refreshed": 3
+  "usable_refreshed": 4
  },
  "samples": {
   "smarkets_event": {
@@ -85,22 +85,48 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 1,
-   "CORRECT_SCORE | Correct score": 1,
-   "BTTS | Both teams to score": 1,
-   "OVER_UNDER | Over/under 0.5": 1,
-   "OVER_UNDER | Over/under 1.5": 1,
-   "OVER_UNDER | Over/under 2.5": 1,
-   "OVER_UNDER | Over/under 3.5": 1,
-   "OVER_UNDER | Over/under 4.5": 1,
-   "OVER_UNDER | Over/under 5.5": 1,
-   "OVER_UNDER | Over/under 6.5": 1,
-   "WINNER_AND_BTTS | Winner and both teams to score": 1,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 1,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
+   "WINNER_3_WAY | Full-time result": 2,
+   "CORRECT_SCORE | Correct score": 2,
+   "BTTS | Both teams to score": 2,
+   "OVER_UNDER | Over/under 0.5": 2,
+   "OVER_UNDER | Over/under 1.5": 2,
+   "OVER_UNDER | Over/under 2.5": 2,
+   "OVER_UNDER | Over/under 3.5": 2,
+   "OVER_UNDER | Over/under 4.5": 2,
+   "OVER_UNDER | Over/under 5.5": 2,
+   "OVER_UNDER | Over/under 6.5": 2,
+   "WINNER_AND_BTTS | Winner and both teams to score": 2,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 2,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 2,
+   "DOUBLE_CHANCE | Double chance": 2,
+   "HALF_FULL | Half-time/full-time": 2,
+   "SCORE_RANGE | Goal range": 2,
+   "WINNER_DNB | Draw No Bet": 2,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 2,
+   "EXACT_GOALS | Exact goals": 2,
+   "ODD_EVEN | Odd or even score": 2,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 2,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 2,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 2,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
    "ASIAN_HANDICAP | Asian Handicap Wellington Phoenix -2.5 / Newcastle United Jets +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Wellington Phoenix -2.0 / Newcastle United Jets +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Wellington Phoenix -1.5 / Newcastle United Jets +1.5": 1,
@@ -108,43 +134,17 @@
    "ASIAN_HANDICAP | Asian Handicap Wellington Phoenix -0.5 / Newcastle United Jets +0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Wellington Phoenix +0.5 / Newcastle United Jets -0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Wellington Phoenix +1.0 / Newcastle United Jets -1.0": 1,
-   "DOUBLE_CHANCE | Double chance": 1,
-   "HALF_FULL | Half-time/full-time": 1,
    "HANDICAP_3_WAY | Handicap Wellington Phoenix -2.0 / Newcastle United Jets +2.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Wellington Phoenix -1.0 / Newcastle United Jets +1.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Wellington Phoenix +1.0 / Newcastle United Jets -1.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Wellington Phoenix +2.0 / Newcastle United Jets -2.0 (3-way)": 1,
-   "SCORE_RANGE | Goal range": 1,
-   "WINNER_DNB | Draw No Bet": 1,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 1,
-   "EXACT_GOALS | Exact goals": 1,
-   "ODD_EVEN | Odd or even score": 1,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Wellington Phoenix -1.0 / Newcastle United Jets +1.0": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Wellington Phoenix -0.5 / Newcastle United Jets +0.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Wellington Phoenix +0.5 / Newcastle United Jets -0.5": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Wellington Phoenix -2.0 / Newcastle United Jets +2.0 (3-way)": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Wellington Phoenix -1.0 / Newcastle United Jets +1.0 (3-way)": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Wellington Phoenix +1.0 / Newcastle United Jets -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Wellington Phoenix +2.0 / Newcastle United Jets -2.0 (3-way)": 1,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 1,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
-   "HOME_TEAM_OVER_UNDER | Wellington Phoenix over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Wellington Phoenix over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Wellington Phoenix over/under 2.5 goals": 1
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Wellington Phoenix +2.0 / Newcastle United Jets -2.0 (3-way)": 1
   },
   "smarkets_contract": {
    "competitor_id": 200429,
@@ -168,41 +168,41 @@
     "bids": [
      {
       "price": 5181,
-      "quantity": 217717
-     },
-     {
-      "price": 5155,
-      "quantity": 684382
+      "quantity": 3933790
      },
      {
       "price": 5128,
-      "quantity": 7061006
+      "quantity": 473673
      },
      {
       "price": 5102,
-      "quantity": 632102
+      "quantity": 8665502
      },
      {
       "price": 5076,
       "quantity": 109731
+     },
+     {
+      "price": 5051,
+      "quantity": 1616827
      }
     ],
     "offers": [
      {
       "price": 5236,
-      "quantity": 476208
+      "quantity": 14120208
      },
      {
       "price": 5263,
-      "quantity": 8405385
+      "quantity": 7846041
      },
      {
-      "price": 5291,
-      "quantity": 15697393
+      "price": 5319,
+      "quantity": 2136296
      },
      {
-      "price": 5405,
-      "quantity": 6744200
+      "price": 5435,
+      "quantity": 8904100
      }
     ]
    }
@@ -219,15 +219,15 @@
    "type": "multirunner",
    "in-running-flag": false,
    "allow-live-betting": true,
-   "volume": 2135.1591,
-   "back-overround": 101.76799,
-   "lay-overround": 97.92857,
+   "volume": 2491.76577,
+   "back-overround": 101.39775,
+   "lay-overround": 97.86265,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 653.19768,
+       "available-amount": 647.19905,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.9,
@@ -236,46 +236,46 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 23.34135,
+       "available-amount": 7.76639,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.94,
-       "decimal-odds": 1.94,
+       "odds": 1.93,
+       "decimal-odds": 1.93,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T22:57:32.842Z",
+     "last-price-update-time": "2027-01-01T23:27:53.254Z",
      "event-id": 35180909237700002,
      "id": 35180910811100002,
      "market-id": 35180910809600002,
      "name": "Wellington Phoenix",
      "status": "open",
-     "volume": 737.9536099999999,
+     "volume": 1094.56028,
      "event-participant-id": 35180909241700002
     },
     {
      "prices": [
       {
-       "available-amount": 282.35952,
+       "available-amount": 5.17759,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.65,
-       "decimal-odds": 3.65,
+       "odds": 3.7,
+       "decimal-odds": 3.7,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 334.73624,
+       "available-amount": 451.99786,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 3.85,
-       "decimal-odds": 3.85,
+       "odds": 3.9,
+       "decimal-odds": 3.9,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T22:57:32.842Z",
+     "last-price-update-time": "2027-01-01T23:27:28.765Z",
      "event-id": 35180909237700002,
      "id": 35180910811401002,
      "market-id": 35180910809600002,
@@ -305,7 +305,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T22:55:36.234Z",
+     "last-price-update-time": "2027-01-01T23:17:42.936Z",
      "event-id": 35180909237700002,
      "id": 35180910811601002,
      "market-id": 35180910809600002,
@@ -330,7 +330,7 @@
    "allow-live-betting": false,
    "volume": 0.0,
    "back-overround": 102.26386,
-   "lay-overround": 97.40106,
+   "lay-overround": 97.81056,
    "number-of-winners": 1,
    "runners": [
     {
@@ -345,16 +345,16 @@
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 199.48656,
+       "available-amount": 74.27256,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 2.22,
-       "decimal-odds": 2.22,
+       "odds": 2.2,
+       "decimal-odds": 2.2,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T22:56:39.228Z",
+     "last-price-update-time": "2027-01-01T23:22:47.027Z",
      "event-id": 35180909237700002,
      "id": 35180913755700002,
      "market-id": 35180913755200002,
@@ -367,7 +367,7 @@
     {
      "prices": [
       {
-       "available-amount": 67.16461,
+       "available-amount": 178.60881,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 1.83,
@@ -385,7 +385,7 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2027-01-01T22:56:39.228Z",
+     "last-price-update-time": "2027-01-01T23:22:47.027Z",
      "event-id": 35180909237700002,
      "id": 35180913756101002,
      "market-id": 35180913755200002,
@@ -398,27 +398,27 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 14,
-   "total | Total": 8,
-   "total | 1st Half Total": 3,
+   "handicap | Handicap": 31,
+   "total | Total": 16,
+   "total | 1st Half Total": 6,
    "total | Away Team Total Goals": 3,
    "total | Home Team Total Goals": 3,
+   "one_x_two | Match Odds": 2,
+   "both_to_score | Both Teams To Score": 2,
+   "correct_score | Correct Score": 2,
+   "other | Draw No Bet": 2,
    "other | Match Result and Total Goals": 2,
-   "one_x_two | Match Odds": 1,
-   "both_to_score | Both Teams To Score": 1,
-   "correct_score | Correct Score": 1,
+   "other | Half-time Result": 2,
+   "other | Double Chance": 2,
    "half_time_full_time | Half Time/Full Time": 1,
-   "other | Draw No Bet": 1,
    "other | Match Result and Both Teams To Score": 1,
-   "other | Half-time Result": 1,
-   "other | Double Chance": 1,
    "other | Odd or Even Total": 1
   }
  },
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2027-01-01T22:58:19+00:00",
+  "last_seen_utc": "2027-01-01T23:28:17+00:00",
   "last_used": 13,
   "last_remaining": 487,
   "reset_utc": "2027-01-01T00:10:30+00:00",
@@ -441,6 +441,6 @@
   "period_start_utc": "2027-01-01T00:10:30+00:00",
   "period_end_utc": "2027-02-01T00:10:30+00:00"
  },
- "finished_utc": "2027-01-01T22:58:22+00:00",
+ "finished_utc": "2027-01-01T23:28:17+00:00",
  "refresh_status": "published"
 }
