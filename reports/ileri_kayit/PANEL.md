@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T07:13:29+00:00.
-Maç öncesi tahmin 1998, doğrulanmış sonuç 1835.
+Son kayıt turu (UTC) 2027-01-01T07:43:39+00:00.
+Maç öncesi tahmin 1998, doğrulanmış sonuç 1836.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -45,10 +45,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 + 3.5 Üst | 5.82 | 7.51 | +29.04% |
 | 2027-01-01 | Bromley FC – Stevenage FC | 6+ Gol | 17.60 | 22.70 | +28.98% |
 | 2027-01-01 | Bromley FC – Stevenage FC | Skor 3-3 | 63.00 | 80.00 | +26.98% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS X + KG Yok | 14.85 | 18.85 | +26.94% |
+| 2027-01-01 | Reading – MK Dons | Skor 5-0 | 67.00 | 85.00 | +26.87% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-0 | 11.60 | 14.70 | +26.72% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-2 | 54.00 | 40.00 | -25.93% |
 | 2027-01-01 | Bromley FC – Stevenage FC | Skor 2-4 | 75.00 | 94.00 | +25.33% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 1 + 4.5 Üst | 10.10 | 7.66 | -24.16% |
 | 2027-01-01 | Bromley FC – Stevenage FC | Skor 4-2 | 105.00 | 130.00 | +23.81% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS X + KG Yok | 14.85 | 18.10 | +21.89% |
-| 2027-01-01 | Bromley FC – Stevenage FC | MS 1 + 4.5 Üst | 18.65 | 22.70 | +21.72% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-0 | 11.60 | 14.10 | +21.55% |
-| 2027-01-01 | Kashima Antlers – Gamba Osaka | Hnd(-1) 1 | 3.34 | 4.05 | +21.26% |
-| 2027-01-01 | Bromley FC – Stevenage FC | MS 2 + 4.5 Üst | 12.55 | 15.20 | +21.12% |
