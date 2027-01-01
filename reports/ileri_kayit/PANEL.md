@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T19:44:16+00:00.
+Son kayıt turu (UTC) 2027-01-01T20:34:24+00:00.
 Maç öncesi tahmin 2006, doğrulanmış sonuç 1884.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2027-01-01 | Barnsley – Notts County | Skor 4-0 | 58.00 | 99.00 | +70.69% |
-| 2027-01-01 | Barnsley – Notts County | Skor 4-1 | 39.50 | 62.00 | +56.96% |
-| 2027-01-01 | Reading – MK Dons | Skor 5-0 | 67.00 | 105.00 | +56.72% |
-| 2027-01-01 | Reading – MK Dons | Skor 5-1 | 57.00 | 86.00 | +50.88% |
-| 2027-01-01 | Barnsley – Notts County | Skor 4-2 | 53.00 | 77.00 | +45.28% |
-| 2027-01-01 | Barnsley – Notts County | Skor 3-0 | 21.45 | 31.00 | +44.52% |
-| 2027-01-01 | York City – Salford City | Skor 5-1 | 69.00 | 99.00 | +43.48% |
-| 2027-01-01 | Reading – MK Dons | Skor 4-0 | 24.85 | 35.50 | +42.86% |
-| 2027-01-01 | Barnsley – Notts County | MS 1 + 4.5 Üst | 9.82 | 14.00 | +42.57% |
-| 2027-01-01 | Barnsley – Notts County | MS 1 + 3.5 Üst | 6.06 | 8.51 | +40.43% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-4 | 94.00 | 99.00 | +5.32% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 5-0 | 85.00 | 81.00 | -4.71% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | MS X + KG Yok | 25.50 | 26.50 | +3.92% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-3 | 38.50 | 40.00 | +3.90% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 5-1 | 53.00 | 51.00 | -3.77% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 3-3 | 24.00 | 24.85 | +3.54% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 3-0 | 18.25 | 17.65 | -3.29% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | MS X + 3.5 Üst | 7.26 | 7.49 | +3.17% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Hnd(-2) 1 | 5.52 | 5.35 | -3.08% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | MS X + 2.5 Üst | 7.23 | 7.44 | +2.90% |
