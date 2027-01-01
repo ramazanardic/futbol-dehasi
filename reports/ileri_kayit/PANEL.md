@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T11:54:49+00:00.
+Son kayıt turu (UTC) 2027-01-01T12:14:07+00:00.
 Maç öncesi tahmin 2005, doğrulanmış sonuç 1839.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -45,10 +45,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-4 | 38.50 | 56.00 | +45.45% |
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-0 | 78.00 | 49.00 | -37.18% |
 | 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-3 | 16.70 | 22.70 | +35.93% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-1 | 46.50 | 30.00 | -35.48% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-1 | 46.50 | 30.50 | -34.41% |
 | 2027-01-01 | Al Nassr Saudi Club – Al Hilal Saudi Club | MS 1 + 3.5 Üst | 6.41 | 8.58 | +33.85% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 5-1 | 130.00 | 86.00 | -33.85% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-2 | 54.00 | 36.50 | -32.41% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 1 + 4.5 Üst | 10.10 | 6.92 | -31.49% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 2 + KG Yok | 4.06 | 5.31 | +30.79% |
-| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 0-2 | 9.65 | 12.60 | +30.57% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 1-5 | 79.00 | 105.00 | +32.91% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 5-1 | 130.00 | 90.00 | -30.77% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | Skor 4-2 | 54.00 | 37.50 | -30.56% |
+| 2027-01-01 | Wycombe Wanderers FC – Leicester City FC | MS 1 + 4.5 Üst | 10.10 | 7.12 | -29.50% |
+| 2027-01-01 | Kashima Antlers – Gamba Osaka | MS 1 + 3.5 Üst | 5.82 | 7.51 | +29.04% |
