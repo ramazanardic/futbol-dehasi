@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-02T14:33:21+00:00.
+Son kayıt turu (UTC) 2027-01-02T14:49:18+00:00.
 Maç öncesi tahmin 2157, doğrulanmış sonuç 1896.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2027-01-02 | Queen of the South – Alloa | 6+ Gol | 7.46 | 11.90 | +59.52% |
 | 2027-01-02 | Coleraine FC – Carrick Rangers | Skor 1-3 | 59.00 | 94.00 | +59.32% |
+| 2027-01-02 | Queen of the South – Alloa | 6+ Gol | 7.46 | 11.75 | +57.51% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-3 | 60.00 | 94.00 | +56.67% |
-| 2027-01-02 | Spalding United – Hereford United | 6+ Gol | 9.78 | 15.25 | +55.93% |
+| 2027-01-02 | Spalding United – Hereford United | 6+ Gol | 9.78 | 15.20 | +55.42% |
+| 2027-01-02 | Southport – Chorley | 6+ Gol | 11.45 | 17.60 | +53.71% |
 | 2027-01-02 | Coleraine FC – Carrick Rangers | Skor 3-3 | 59.00 | 90.00 | +52.54% |
+| 2027-01-02 | Queen of the South – Alloa | MS 1 + 4.5 Üst | 7.12 | 10.85 | +52.39% |
 | 2027-01-02 | Coleraine FC – Carrick Rangers | Skor 2-3 | 48.00 | 72.00 | +50.00% |
 | 2027-01-02 | Hednesford Town – Macclesfield Town | 6+ Gol | 11.85 | 17.75 | +49.79% |
 | 2027-01-02 | Coleraine FC – Carrick Rangers | MS 2 + 3.5 Üst | 23.15 | 34.50 | +49.03% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-2 | 20.65 | 30.50 | +47.70% |
-| 2027-01-02 | Cambridge Utd – Mansfield | 6+ Gol | 12.40 | 18.15 | +46.37% |
