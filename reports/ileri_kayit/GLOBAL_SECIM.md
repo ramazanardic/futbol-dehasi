@@ -1,6 +1,6 @@
 # Global fiyat kuralı: canlı karne
 
-Güncelleme: 02.01 15:05 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
+Güncelleme: 02.01 16:05 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en yüksek oran en az 1,30 ve Pinnacle'ın adil oranının üstünde. Seçim maç başlamadan kaydedilir, sonradan değişmez. Getiri her seçime 1 birim yatırılmış gibi hesaplanır. Nesine'ye taşınmaz (Nesine adil oranın ~%80'ini öder).
 
 ## Sonuç
 
@@ -12,7 +12,7 @@ Güncelleme: 02.01 15:05 (TSİ). Kural: tutma ihtimali en az %55, piyasadaki en 
 
 ## Önümüzdeki 24 saat
 
-- 02.01 15:30 Brighton - Man Utd: MS 1, en yüksek oran 1,79 (onexbet), Pinnacle 1,74, ihtimal %56,7
+- Şu an kayıtlı seçim yok. Fiyatlar maçtan en çok 45 dakika önce alınır, liste yalnız yaklaşan maçları gösterir.
 
 ## Son sonuçlananlar
 
