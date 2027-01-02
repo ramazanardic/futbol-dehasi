@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-02T05:15:50+00:00.
-Maç öncesi tahmin 2118, doğrulanmış sonuç 1885.
+Son kayıt turu (UTC) 2027-01-02T06:16:37+00:00.
+Maç öncesi tahmin 2120, doğrulanmış sonuç 1886.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0116, gün kümeli bootstrap 95% aralığı -0.0059 / +0.0306, 304 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1671; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 275.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1673; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 275.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -44,11 +44,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 |---|---|---|---:|---:|---:|
 | 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-4 | 94.00 | 130.00 | +38.30% |
 | 2027-01-02 | Sunderland – Hull | 6+ Gol | 27.50 | 34.50 | +25.45% |
+| 2027-01-02 | Queen of the South – Alloa | MS 2 | 1.91 | 2.38 | +24.61% |
 | 2027-01-02 | Sunderland – Hull | Skor 4-2 | 105.00 | 130.00 | +23.81% |
 | 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 5-0 | 85.00 | 65.00 | -23.53% |
 | 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 1-4 | 47.00 | 58.00 | +23.40% |
 | 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-3 | 38.50 | 47.00 | +22.08% |
+| 2027-01-02 | Queen of the South – Alloa | MS 1 | 2.44 | 1.96 | -19.67% |
 | 2027-01-02 | Wellington Phoenix – Newcastle United Jets | MS 2 + 4.5 Üst | 8.15 | 9.69 | +18.90% |
 | 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 2-4 | 45.50 | 54.00 | +18.68% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 4-0 | 35.00 | 28.50 | -18.57% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | MS 2 + 3.5 Üst | 5.72 | 6.78 | +18.53% |
