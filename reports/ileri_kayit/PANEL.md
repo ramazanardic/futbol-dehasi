@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-02T07:17:20+00:00.
-Maç öncesi tahmin 2123, doğrulanmış sonuç 1886.
+Son kayıt turu (UTC) 2027-01-02T08:18:39+00:00.
+Maç öncesi tahmin 2128, doğrulanmış sonuç 1886.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0116, gün kümeli bootstrap 95% aralığı -0.0059 / +0.0306, 304 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1676; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 275.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1681; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 275.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-3 | 60.00 | 94.00 | +56.67% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-2 | 20.65 | 29.50 | +42.86% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-0 | 78.00 | 45.50 | -41.67% |
 | 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-4 | 94.00 | 130.00 | +38.30% |
-| 2027-01-02 | Stockport – Burton Albion | Skor 3-3 | 94.00 | 125.00 | +32.98% |
-| 2027-01-02 | Stockport – Burton Albion | 6+ Gol | 7.43 | 9.43 | +26.92% |
-| 2027-01-02 | Stockport – Burton Albion | Skor 4-2 | 34.50 | 43.00 | +24.64% |
-| 2027-01-02 | Queen of the South – Alloa | MS 2 | 1.91 | 2.38 | +24.61% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 5-0 | 85.00 | 65.00 | -23.53% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 1-4 | 47.00 | 58.00 | +23.40% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-3 | 60.00 | 74.00 | +23.33% |
-| 2027-01-02 | Heart of Midlothian FC – Kilmarnock FC | MS 2 + 3.5 Üst | 20.85 | 25.50 | +22.30% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-3 | 38.50 | 47.00 | +22.08% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + KG Yok | 7.30 | 9.95 | +36.30% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 1-3 | 34.50 | 47.00 | +36.23% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 3.5 Üst | 14.35 | 19.40 | +35.19% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-1 | 75.00 | 49.50 | -34.00% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | İY/MS 2/2 | 6.62 | 8.83 | +33.38% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 1.5 Üst | 5.15 | 6.84 | +32.82% |
