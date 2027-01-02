@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-02T10:34:07+00:00.
-Maç öncesi tahmin 2157, doğrulanmış sonuç 1887.
+Son kayıt turu (UTC) 2027-01-02T11:03:29+00:00.
+Maç öncesi tahmin 2157, doğrulanmış sonuç 1888.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-3 | 60.00 | 94.00 | +56.67% |
-| 2027-01-02 | Cambridge Utd – Mansfield | 6+ Gol | 12.40 | 19.20 | +54.84% |
-| 2027-01-02 | Cambridge Utd – Mansfield | Skor 2-4 | 86.00 | 130.00 | +51.16% |
-| 2027-01-02 | Cambridge Utd – Mansfield | Skor 3-3 | 46.50 | 69.00 | +48.39% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-2 | 20.65 | 30.50 | +47.70% |
-| 2027-01-02 | Cambridge Utd – Mansfield | Skor 4-2 | 54.00 | 79.00 | +46.30% |
+| 2027-01-02 | Cambridge Utd – Mansfield | 6+ Gol | 12.40 | 18.15 | +46.37% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-0 | 78.00 | 43.50 | -44.23% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + KG Yok | 7.30 | 10.45 | +43.15% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 2.5 Alt | 8.40 | 11.85 | +41.07% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-1 | 75.00 | 44.50 | -40.67% |
+| 2027-01-02 | Cambridge Utd – Mansfield | Skor 2-4 | 86.00 | 120.00 | +39.53% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-1 | 10.70 | 14.90 | +39.25% |
+| 2027-01-02 | Cambridge Utd – Mansfield | Skor 4-2 | 54.00 | 75.00 | +38.89% |
