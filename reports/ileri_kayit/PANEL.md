@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-01T22:59:52+00:00.
+Son kayıt turu (UTC) 2027-01-01T23:59:34+00:00.
 Maç öncesi tahmin 2008, doğrulanmış sonuç 1885.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-4 | 94.00 | 120.00 | +27.66% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 1-4 | 47.00 | 57.00 | +21.28% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 5-0 | 85.00 | 69.00 | -18.82% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-3 | 38.50 | 45.50 | +18.18% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 4-0 | 35.00 | 29.50 | -15.71% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | MS 2 + 3.5 Üst | 5.72 | 6.59 | +15.21% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | MS 2 + 4.5 Üst | 8.15 | 9.39 | +15.21% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Hnd(+1) 2 | 5.28 | 6.07 | +14.96% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 2-4 | 45.50 | 52.00 | +14.29% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 5-1 | 53.00 | 45.50 | -14.15% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-4 | 94.00 | 130.00 | +38.30% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 5-0 | 85.00 | 65.00 | -23.53% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 1-4 | 47.00 | 58.00 | +23.40% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-3 | 38.50 | 47.00 | +22.08% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | MS 2 + 4.5 Üst | 8.15 | 9.69 | +18.90% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 2-4 | 45.50 | 54.00 | +18.68% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 4-0 | 35.00 | 28.50 | -18.57% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | MS 2 + 3.5 Üst | 5.72 | 6.78 | +18.53% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Hnd(+1) 2 | 5.28 | 6.25 | +18.37% |
+| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 5-1 | 53.00 | 43.50 | -17.92% |
