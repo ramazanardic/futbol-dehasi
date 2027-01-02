@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-02T13:03:59+00:00.
-Maç öncesi tahmin 2157, doğrulanmış sonuç 1890.
+Son kayıt turu (UTC) 2027-01-02T13:34:15+00:00.
+Maç öncesi tahmin 2157, doğrulanmış sonuç 1891.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -47,8 +47,8 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2027-01-02 | Cambridge Utd – Mansfield | 6+ Gol | 12.40 | 18.15 | +46.37% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-0 | 78.00 | 43.50 | -44.23% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + KG Yok | 7.30 | 10.45 | +43.15% |
+| 2027-01-02 | Coleraine FC – Carrick Rangers | MS 2 + 3.5 Üst | 23.15 | 33.00 | +42.55% |
+| 2027-01-02 | Montrose – Cove Rangers | MS 1 + 3.5 Üst | 6.92 | 9.82 | +41.91% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 2.5 Alt | 8.40 | 11.85 | +41.07% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-1 | 75.00 | 44.50 | -40.67% |
 | 2027-01-02 | Cambridge Utd – Mansfield | Skor 2-4 | 86.00 | 120.00 | +39.53% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-1 | 10.70 | 14.90 | +39.25% |
-| 2027-01-02 | Cambridge Utd – Mansfield | Skor 4-2 | 54.00 | 75.00 | +38.89% |
