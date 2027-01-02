@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-02T09:33:47+00:00.
-Maç öncesi tahmin 2155, doğrulanmış sonuç 1887.
+Son kayıt turu (UTC) 2027-01-02T10:34:07+00:00.
+Maç öncesi tahmin 2157, doğrulanmış sonuç 1887.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0116, gün kümeli bootstrap 95% aralığı -0.0059 / +0.0306, 304 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1699; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 284.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1701; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 284.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-3 | 60.00 | 94.00 | +56.67% |
+| 2027-01-02 | Cambridge Utd – Mansfield | 6+ Gol | 12.40 | 19.20 | +54.84% |
+| 2027-01-02 | Cambridge Utd – Mansfield | Skor 2-4 | 86.00 | 130.00 | +51.16% |
+| 2027-01-02 | Cambridge Utd – Mansfield | Skor 3-3 | 46.50 | 69.00 | +48.39% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-2 | 20.65 | 30.50 | +47.70% |
+| 2027-01-02 | Cambridge Utd – Mansfield | Skor 4-2 | 54.00 | 79.00 | +46.30% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-0 | 78.00 | 43.50 | -44.23% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + KG Yok | 7.30 | 10.45 | +43.15% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 2.5 Alt | 8.40 | 11.85 | +41.07% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-1 | 75.00 | 44.50 | -40.67% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-1 | 10.70 | 14.90 | +39.25% |
-| 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-4 | 94.00 | 130.00 | +38.30% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 3.5 Alt | 4.93 | 6.67 | +35.29% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 4.5 Alt | 4.31 | 5.83 | +35.27% |
