@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-02T08:35:26+00:00.
-Maç öncesi tahmin 2128, doğrulanmış sonuç 1886.
+Son kayıt turu (UTC) 2027-01-02T09:18:43+00:00.
+Maç öncesi tahmin 2155, doğrulanmış sonuç 1887.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -19,7 +19,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0116, gün kümeli bootstrap 95% aralığı -0.0059 / +0.0306, 304 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1681; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 275.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1699; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 284.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
