@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-02T13:34:15+00:00.
-Maç öncesi tahmin 2157, doğrulanmış sonuç 1891.
+Son kayıt turu (UTC) 2027-01-02T14:33:21+00:00.
+Maç öncesi tahmin 2157, doğrulanmış sonuç 1896.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 304 | %53.6 | 0.5907 | 0.9896 |
-| Kapanış | 304 | %52.0 | 0.5822 | 0.9781 |
-| Öğrenen karışım | 304 | %52.6 | 0.5834 | 0.9797 |
-| Log-Pool karışım | 304 | %52.6 | 0.5825 | 0.9786 |
+| Pro | 306 | %53.6 | 0.5902 | 0.9891 |
+| Kapanış | 306 | %52.0 | 0.5821 | 0.9780 |
+| Öğrenen karışım | 306 | %52.6 | 0.5833 | 0.9796 |
+| Log-Pool karışım | 306 | %52.6 | 0.5824 | 0.9784 |
 
-Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0116, gün kümeli bootstrap 95% aralığı -0.0059 / +0.0306, 304 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): +0.0111, gün kümeli bootstrap 95% aralığı -0.0065 / +0.0309, 306 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 1701; eşit pencere dışında 105; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 284.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -28,13 +28,13 @@ Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan g
 
 | Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
 |---|---:|---:|---:|---:|
-| 1.5 Üst | 224 | 178/46 | 178/46 | 0.5169 / 0.5152 |
-| 2.5 Üst | 224 | 132/92 | 127/97 | 0.6820 / 0.6727 |
-| 3.5 Üst | 224 | 150/74 | 149/75 | 0.6166 / 0.6218 |
-| 4.5 Üst | 224 | 183/41 | 183/41 | 0.4612 / 0.4609 |
-| KG Var | 224 | 130/94 | 134/90 | 0.6775 / 0.6641 |
-| Ev 1.5 Üst | 224 | 136/88 | 138/86 | 0.6443 / 0.6487 |
-| Dep 1.5 Üst | 224 | 148/76 | 148/76 | 0.6250 / 0.6210 |
+| 1.5 Üst | 226 | 180/46 | 180/46 | 0.5144 / 0.5124 |
+| 2.5 Üst | 226 | 134/92 | 129/97 | 0.6811 / 0.6714 |
+| 3.5 Üst | 226 | 150/76 | 149/77 | 0.6206 / 0.6250 |
+| 4.5 Üst | 226 | 184/42 | 184/42 | 0.4641 / 0.4640 |
+| KG Var | 226 | 132/94 | 136/90 | 0.6768 / 0.6626 |
+| Ev 1.5 Üst | 226 | 137/89 | 139/87 | 0.6452 / 0.6494 |
+| Dep 1.5 Üst | 226 | 148/78 | 148/78 | 0.6291 / 0.6234 |
 
 ## Nesine oran hareketleri
 
@@ -42,13 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2027-01-02 | Queen of the South – Alloa | 6+ Gol | 7.46 | 11.90 | +59.52% |
+| 2027-01-02 | Coleraine FC – Carrick Rangers | Skor 1-3 | 59.00 | 94.00 | +59.32% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-3 | 60.00 | 94.00 | +56.67% |
+| 2027-01-02 | Spalding United – Hereford United | 6+ Gol | 9.78 | 15.25 | +55.93% |
+| 2027-01-02 | Coleraine FC – Carrick Rangers | Skor 3-3 | 59.00 | 90.00 | +52.54% |
+| 2027-01-02 | Coleraine FC – Carrick Rangers | Skor 2-3 | 48.00 | 72.00 | +50.00% |
+| 2027-01-02 | Hednesford Town – Macclesfield Town | 6+ Gol | 11.85 | 17.75 | +49.79% |
+| 2027-01-02 | Coleraine FC – Carrick Rangers | MS 2 + 3.5 Üst | 23.15 | 34.50 | +49.03% |
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-2 | 20.65 | 30.50 | +47.70% |
 | 2027-01-02 | Cambridge Utd – Mansfield | 6+ Gol | 12.40 | 18.15 | +46.37% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-0 | 78.00 | 43.50 | -44.23% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + KG Yok | 7.30 | 10.45 | +43.15% |
-| 2027-01-02 | Coleraine FC – Carrick Rangers | MS 2 + 3.5 Üst | 23.15 | 33.00 | +42.55% |
-| 2027-01-02 | Montrose – Cove Rangers | MS 1 + 3.5 Üst | 6.92 | 9.82 | +41.91% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 2.5 Alt | 8.40 | 11.85 | +41.07% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-1 | 75.00 | 44.50 | -40.67% |
-| 2027-01-02 | Cambridge Utd – Mansfield | Skor 2-4 | 86.00 | 120.00 | +39.53% |
