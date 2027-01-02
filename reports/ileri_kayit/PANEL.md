@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2027-01-02T08:18:39+00:00.
+Son kayıt turu (UTC) 2027-01-02T08:35:26+00:00.
 Maç öncesi tahmin 2128, doğrulanmış sonuç 1886.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -43,12 +43,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-3 | 60.00 | 94.00 | +56.67% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-2 | 20.65 | 29.50 | +42.86% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-0 | 78.00 | 45.50 | -41.67% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-2 | 20.65 | 30.50 | +47.70% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-0 | 78.00 | 43.50 | -44.23% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + KG Yok | 7.30 | 10.45 | +43.15% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 2.5 Alt | 8.40 | 11.85 | +41.07% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-1 | 75.00 | 44.50 | -40.67% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 0-1 | 10.70 | 14.90 | +39.25% |
 | 2027-01-02 | Wellington Phoenix – Newcastle United Jets | Skor 0-4 | 94.00 | 130.00 | +38.30% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + KG Yok | 7.30 | 9.95 | +36.30% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 1-3 | 34.50 | 47.00 | +36.23% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 3.5 Üst | 14.35 | 19.40 | +35.19% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | Skor 5-1 | 75.00 | 49.50 | -34.00% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | İY/MS 2/2 | 6.62 | 8.83 | +33.38% |
-| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 1.5 Üst | 5.15 | 6.84 | +32.82% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 3.5 Alt | 4.93 | 6.67 | +35.29% |
+| 2027-01-02 | Sydney FC – Brisbane Roar | MS 2 + 4.5 Alt | 4.31 | 5.83 | +35.27% |
